@@ -1,0 +1,2002 @@
+{
+  "name": "百信",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122142934943_4461",
+      "type": "module",
+      "name": "跳转",
+      "full_path": "百信 > 跳转",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142934943_3219",
+          "type": "test_case",
+          "title": "带参纳税人识别号",
+          "full_path": "百信 > 跳转 > 带参纳税人识别号",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "查看跳转链接"
+          ],
+          "expected_results": [
+            "自动带出纳税人识别号，不可修改"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142934943_1973",
+          "type": "test_case",
+          "title": "未带参",
+          "full_path": "百信 > 跳转 > 未带参",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "查看跳转链接"
+          ],
+          "expected_results": [
+            "纳税人识别号为空"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142934943_5190",
+          "type": "test_case",
+          "title": "带回调地址",
+          "full_path": "百信 > 跳转 > 带回调地址",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "查看跳转链接"
+          ],
+          "expected_results": [
+            "授权成功自动回调"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142934943_3770",
+          "type": "test_case",
+          "title": "未带回调地址",
+          "full_path": "百信 > 跳转 > 未带回调地址",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "查看跳转链接"
+          ],
+          "expected_results": [
+            "授权成功不回调"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142934943_5822",
+      "type": "module",
+      "name": "输入信息项检查",
+      "full_path": "百信 > 输入信息项检查",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142934943_6190",
+          "type": "test_case",
+          "title": "包含输入项",
+          "full_path": "百信 > 输入信息项检查 > 包含输入项",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "查看前端输入框"
+          ],
+          "expected_results": [
+            "展示四项输入：\n1. 统一社会信用代码/纳税人识别号\n2. 身份证号码/手机号码/用户名\n3. 个人用户密码\n4. 验证码"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142934943_7965",
+          "type": "module",
+          "name": "各项输入内容格式校验",
+          "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142934943_2343",
+              "type": "module",
+              "name": "统一社会信用代码/纳税人识别号",
+              "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934943_8047",
+                  "type": "test_case",
+                  "title": "输入14位提交报错",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入14位提交报错",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入91440112345678\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "提示输入错误"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_8879",
+                  "type": "test_case",
+                  "title": "输入15位支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入15位支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_5464",
+                  "type": "test_case",
+                  "title": "输入18位支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入18位支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789101\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_1294",
+                  "type": "test_case",
+                  "title": "输入19位不支持输入",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入19位不支持输入",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789111\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "只支持最长输入18位"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_8355",
+                  "type": "test_case",
+                  "title": "输入特殊符号不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入特殊符号不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144011234567891。、\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_8553",
+                  "type": "test_case",
+                  "title": "输入空格不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入空格不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144   011234567891\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_9451",
+                  "type": "test_case",
+                  "title": "输入中文不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入中文不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入“阿瓦哇发发”\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_6648",
+                  "type": "test_case",
+                  "title": "输入小写英文自动转换",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入小写英文自动转换",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144010123abc\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "转换成大写"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_5059",
+                  "type": "test_case",
+                  "title": "输入纯数字支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入纯数字支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789101\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_1845",
+                  "type": "test_case",
+                  "title": "输入数字+大写字母组合支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入数字+大写字母组合支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789ABC\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_8049",
+                  "type": "test_case",
+                  "title": "支持复制",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 支持复制",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789ABC\n2.长按复制"
+                  ],
+                  "expected_results": [
+                    "支持复制"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_7151",
+                  "type": "test_case",
+                  "title": "支持黏贴",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 支持黏贴",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "长按黏贴914401123456789ABC"
+                  ],
+                  "expected_results": [
+                    "支持黏贴"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142934943_5025",
+              "type": "module",
+              "name": "身份证号码/手机号码/用户名",
+              "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934943_6004",
+                  "type": "test_case",
+                  "title": "输入17位不支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 输入17位不支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "提示错误"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_6323",
+                  "type": "test_case",
+                  "title": "输入18位支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 输入18位支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789101\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_3385",
+                  "type": "test_case",
+                  "title": "输入19位不支持输入",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 输入19位不支持输入",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789111\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "只支持最长输入18位"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_3397",
+                  "type": "test_case",
+                  "title": "输入空格不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 输入空格不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144   011234567891\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入空格"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_8304",
+                  "type": "test_case",
+                  "title": "输入特殊符号不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 输入特殊符号不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144   011234567891\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入特殊符号"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_6029",
+                  "type": "test_case",
+                  "title": "支持复制",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 支持复制",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789ABC\n2.长按复制"
+                  ],
+                  "expected_results": [
+                    "支持复制"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_5337",
+                  "type": "test_case",
+                  "title": "支持黏贴",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码/手机号码/用户名 > 支持黏贴",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "长按黏贴914401123456789ABC"
+                  ],
+                  "expected_results": [
+                    "支持黏贴"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142934943_2303",
+              "type": "module",
+              "name": "个人用户密码",
+              "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934943_8569",
+                  "type": "test_case",
+                  "title": "输入自动掩码",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 输入自动掩码",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入abc\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "掩码展示"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_9833",
+                  "type": "test_case",
+                  "title": "不支持复制",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 不支持复制",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入abc\n2.长按复制"
+                  ],
+                  "expected_results": [
+                    "不支持复制"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_1313",
+                  "type": "test_case",
+                  "title": "输入20位支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 输入20位支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入91440112345678910112\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_5867",
+                  "type": "test_case",
+                  "title": "输入21位不支持输入",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 输入21位不支持输入",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789111231\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "只支持最长输入20位"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_1552",
+                  "type": "test_case",
+                  "title": "输入空格不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 输入空格不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144   011234567891\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入空格"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_3477",
+                  "type": "test_case",
+                  "title": "支持查看明文",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 支持查看明文",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "请补充操作步骤"
+                  ],
+                  "expected_results": [
+                    "点击\"眼睛\"查看明文密码"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_7990",
+                  "type": "test_case",
+                  "title": "不支持复制",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 不支持复制",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789ABC\n2.长按复制"
+                  ],
+                  "expected_results": [
+                    "不支持复制"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934943_9965",
+                  "type": "test_case",
+                  "title": "支持黏贴",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 个人用户密码 > 支持黏贴",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "长按黏贴914401123456789ABC"
+                  ],
+                  "expected_results": [
+                    "支持黏贴"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142934943_3186",
+              "type": "module",
+              "name": "验证码",
+              "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934944_8918",
+                  "type": "test_case",
+                  "title": "输入5位不支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入5位不支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入91440112345678910112\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_6526",
+                  "type": "test_case",
+                  "title": "输入6位支持提交",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入6位支持提交",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入91440112345678910112\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "支持提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_7175",
+                  "type": "test_case",
+                  "title": "输入7位不支持输入",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入7位不支持输入",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789111231\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "只支持最长输入6位"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_9740",
+                  "type": "test_case",
+                  "title": "输入空格不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入空格不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144   011234567891\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入空格"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_9808",
+                  "type": "test_case",
+                  "title": "输入特殊符号不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入特殊符号不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入9144011234567891。、\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_7996",
+                  "type": "test_case",
+                  "title": "输入中文不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入中文不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入“阿瓦哇发发”\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_1204",
+                  "type": "test_case",
+                  "title": "输入英文不支持",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 输入英文不支持",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入“阿瓦哇发发”\n2.点击确定"
+                  ],
+                  "expected_results": [
+                    "不支持输入"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_9827",
+                  "type": "test_case",
+                  "title": "支持复制",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 支持复制",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.输入914401123456789ABC\n2.长按复制"
+                  ],
+                  "expected_results": [
+                    "支持复制"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_3428",
+                  "type": "test_case",
+                  "title": "支持黏贴",
+                  "full_path": "百信 > 输入信息项检查 > 各项输入内容格式校验 > 验证码 > 支持黏贴",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "长按黏贴914401123456789ABC"
+                  ],
+                  "expected_results": [
+                    "支持黏贴"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142934944_1673",
+      "type": "module",
+      "name": "接口调用",
+      "full_path": "百信 > 接口调用",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142934944_6042",
+          "type": "module",
+          "name": "发送验证码",
+          "full_path": "百信 > 接口调用 > 发送验证码",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142934944_4336",
+              "type": "module",
+              "name": "检查传参正确",
+              "full_path": "百信 > 接口调用 > 发送验证码 > 检查传参正确",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934944_4499",
+                  "type": "test_case",
+                  "title": "请求地址",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 检查传参正确 > 请求地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "http://localhost:8088/api/3300/get_sms_code"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_2825",
+                  "type": "test_case",
+                  "title": "请求方式",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 检查传参正确 > 请求方式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "POST请求"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_2179",
+                  "type": "test_case",
+                  "title": "请求头",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 检查传参正确 > 请求头",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "Content-Type：applicatio/json，token=XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_1445",
+                  "type": "test_case",
+                  "title": "请求参数",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 检查传参正确 > 请求参数",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"password\": \"密码\",\n        \"business_serial_number\": \"流水号\",\n        \"tax_number\": \"纳税人识别号\",\n        \"cd_code\": \"手机号码\",\n        \"app_id\": \"appid\"\n    },\n    \"sign\": \"xxxxxx\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_4557",
+              "type": "test_case",
+              "title": "发送成功",
+              "full_path": "百信 > 接口调用 > 发送验证码 > 发送成功",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1. 查看返回内容",
+                "2. 查看前端状态"
+              ],
+              "expected_results": [
+                "1. 停留页面，提示成功",
+                "2.记录xj_tas_refer表，oper_step：2，code：00000000，msg：成功",
+                "3.推送操作行为接口，operStep：PROCESS，code：00000000，msg：成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142934944_5886",
+              "type": "module",
+              "name": "发送失败",
+              "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934944_1914",
+                  "type": "test_case",
+                  "title": "请求接口超时",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 请求接口超时",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_8574",
+                  "type": "test_case",
+                  "title": "请求接口404",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 请求接口404",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_5871",
+                  "type": "test_case",
+                  "title": "操作频繁",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 操作频繁",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_8939",
+                  "type": "test_case",
+                  "title": "发送超上限（每日20？）",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 发送超上限（每日20？）",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_3323",
+                  "type": "test_case",
+                  "title": "纳税人识别号不存在",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 纳税人识别号不存在",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_3903",
+                  "type": "test_case",
+                  "title": "纳税人识别号已注销",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 纳税人识别号已注销",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_5034",
+                  "type": "test_case",
+                  "title": "身份证号码不正确",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 身份证号码不正确",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_3227",
+                  "type": "test_case",
+                  "title": "用户名不正确",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 用户名不正确",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_8818",
+                  "type": "test_case",
+                  "title": "手机号不正确",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 手机号不正确",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_8790",
+                  "type": "test_case",
+                  "title": "身份证号码正确未注册",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 身份证号码正确未注册",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_2384",
+                  "type": "test_case",
+                  "title": "手机号正确未注册",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 手机号正确未注册",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_1878",
+                  "type": "test_case",
+                  "title": "纳税人识别号与用户名不匹配",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 纳税人识别号与用户名不匹配",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_1130",
+                  "type": "test_case",
+                  "title": "密码错误",
+                  "full_path": "百信 > 接口调用 > 发送验证码 > 发送失败 > 密码错误",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1. 查看返回内容",
+                    "2. 查看前端状态"
+                  ],
+                  "expected_results": [
+                    "1. 停留页面，提示失败",
+                    "2.记录xj_tas_refer表，oper_step：2，code：99999999，失败原因：XXX",
+                    "3.推送操作行为接口，operStep：PROCESS，code：99999999，失败原因：XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142934944_5634",
+          "type": "module",
+          "name": "提交授权",
+          "full_path": "百信 > 接口调用 > 提交授权",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142934944_2527",
+              "type": "module",
+              "name": "检查传参正确",
+              "full_path": "百信 > 接口调用 > 提交授权 > 检查传参正确",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142934944_6832",
+                  "type": "test_case",
+                  "title": "请求地址",
+                  "full_path": "百信 > 接口调用 > 提交授权 > 检查传参正确 > 请求地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "http://localhost:8088/api/3300/login"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_3959",
+                  "type": "test_case",
+                  "title": "请求方式",
+                  "full_path": "百信 > 接口调用 > 提交授权 > 检查传参正确 > 请求方式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "POST请求"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_1705",
+                  "type": "test_case",
+                  "title": "请求头",
+                  "full_path": "百信 > 接口调用 > 提交授权 > 检查传参正确 > 请求头",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "Content-Type：applicatio/json，token=XXX"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142934944_7230",
+                  "type": "test_case",
+                  "title": "请求参数",
+                  "full_path": "百信 > 接口调用 > 提交授权 > 检查传参正确 > 请求参数",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看请求内容"
+                  ],
+                  "expected_results": [
+                    "{\"data\":{\"password\":\"密码\",\"business_serial_number\":\"流水号\",\"tax_number\":\"纳税人识别号\",\"sms_code\":\"验证码\",\"cd_code\":\"用户名\",\"app_id\":\"appid\"},\"sign\":\"xxxxxx\"}\n18079117595"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_9651",
+              "type": "test_case",
+              "title": "验证码正确",
+              "full_path": "百信 > 接口调用 > 提交授权 > 验证码正确",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 跳转页面，提示授权成功",
+                "2.记录xj_tas_refer表，oper_step：END，code：00000000，msg：成功",
+                "3.推送操作行为接口，operStep：END，code：00000000，msg：成功",
+                "4.推送授权结果接口，taxAuthCode：00000000，taxAuthNote：成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_1367",
+              "type": "test_case",
+              "title": "验证码错误",
+              "full_path": "百信 > 接口调用 > 提交授权 > 验证码错误",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 停留页面，提示失败",
+                "2.记录xj_tas_refer表，oper_step：END，code：99999999，msg：失败原因",
+                "3.推送操作行为接口，operStep：END，code：99999999，msg：失败原因"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_6358",
+              "type": "test_case",
+              "title": "验证码过期",
+              "full_path": "百信 > 接口调用 > 提交授权 > 验证码过期",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 停留页面，提示失败",
+                "2.记录xj_tas_refer表，oper_step：END，code：99999999，msg：失败原因",
+                "3.推送操作行为接口，operStep：END，code：99999999，msg：失败原因"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_7502",
+              "type": "test_case",
+              "title": "失败次数超限制",
+              "full_path": "百信 > 接口调用 > 提交授权 > 失败次数超限制",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 停留页面，提示失败",
+                "2.记录xj_tas_refer表，oper_step：END，code：99999999，msg：失败原因",
+                "3.推送操作行为接口，operStep：END，code：99999999，msg：失败原因"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934944_8545",
+              "type": "test_case",
+              "title": "多身份",
+              "full_path": "百信 > 接口调用 > 提交授权 > 多身份",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "默认选择法人>财务>办税员？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934945_8781",
+              "type": "test_case",
+              "title": "已存在授权记录",
+              "full_path": "百信 > 接口调用 > 提交授权 > 已存在授权记录",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 跳转页面，提示授权成功",
+                "2.记录xj_tas_refer表，oper_step：END，code：00000000，msg：成功",
+                "3.推送操作行为接口，operStep：END，code：00000000，msg：成功",
+                "4.推送授权结果接口，taxAuthCode：00000000，taxAuthNote：成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142934945_9362",
+              "type": "test_case",
+              "title": "无授权记录",
+              "full_path": "百信 > 接口调用 > 提交授权 > 无授权记录",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "1. 跳转页面，提示授权成功",
+                "2.记录xj_tas_refer表，oper_step：END，code：00000000，msg：成功",
+                "3.推送操作行为接口，operStep：END，code：00000000，msg：成功",
+                "4.推送授权结果接口，taxAuthCode：00000000，taxAuthNote：成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142934945_6957",
+      "type": "test_case",
+      "title": "回调参数检查",
+      "full_path": "百信 > 回调参数检查",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "1.查看返回结果"
+      ],
+      "expected_results": [
+        "与税局回调参数一致",
+        "报文结构正确"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142934945_5665",
+      "type": "module",
+      "name": "认证状态更新（无采集）",
+      "full_path": "百信 > 认证状态更新（无采集）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142934945_4726",
+          "type": "test_case",
+          "title": "采集超时",
+          "full_path": "百信 > 认证状态更新（无采集） > 采集超时",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1. 查看返回内容"
+          ],
+          "expected_results": [
+            "1. xj_tas_record表记录失败原因",
+            "2. 删除xj_tas_temp_order表记录"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142934945_1857",
+          "type": "test_case",
+          "title": "清洗失败",
+          "full_path": "百信 > 认证状态更新（无采集） > 清洗失败",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1. 查看返回内容"
+          ],
+          "expected_results": [
+            "1. xj_tas_record表记录失败原因",
+            "2. 删除xj_tas_temp_order表记录"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142934945_2365",
+          "type": "test_case",
+          "title": "清洗成功",
+          "full_path": "百信 > 认证状态更新（无采集） > 清洗成功",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1. 查看返回内容"
+          ],
+          "expected_results": [
+            "1. xj_tas_record表记录成功",
+            "2. 删除xj_tas_temp_order表记录"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:29:34.945304",
+  "updated_at": "2026-01-22T14:29:34.945313",
+  "filename": "百信.xmind",
+  "id": "PROJECT_2026-01-22_142934_486",
+  "original_filename": "百信.xmind"
+}

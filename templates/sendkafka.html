@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多卡片测试平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 24px auto;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .scene-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: var(--shadow);
+            min-height: 550px;
+            position: relative;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-status {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            transition: background 0.25s;
+        }
+
+        .scene-status.success {
+            background: #4caf50;
+        }
+
+        .scene-status.error {
+            background: #f44336;
+        }
+
+        .scene-status.executing {
+            background: orange;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .scene-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .parameters-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .parameter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .parameter-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .parameter-input {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+            color: var(--text);
+            transition: all 0.25s;
+        }
+
+        .parameter-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 2px rgba(74, 85, 104, 0.1);
+        }
+
+        /* 添加空值错误样式 */
+        .parameter-input.error {
+            border-color: #f44336;
+            box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2);
+        }
+
+        .file-upload-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .file-input-button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+        }
+
+        .file-name {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* 新增多文件列表样式 */
+        .file-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-item-name {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-item-size {
+            color: var(--text-secondary);
+            margin-left: 8px;
+            font-size: 0.75rem;
+        }
+
+        .file-item-remove {
+            color: #f44336;
+            cursor: pointer;
+            margin-left: 8px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: background 0.25s;
+        }
+
+        .file-item-remove:hover {
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .execute-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            height: 50px;
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .execute-btn.disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .scene-details {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* 日志区域 - 单个卡片 */
+        .log-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .logs-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logs {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .log-status.success {
+            background: #4caf50;
+        }
+
+        .log-status.error {
+            background: #f44336;
+        }
+
+        .log-time {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            min-width: 80px;
+            flex-shrink: 0;
+        }
+
+        .log-message {
+            flex: 1;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .scene-card {
+                min-height: 500px;
+            }
+
+            .execute-btn {
+                padding: 12px 20px;
+                height: 45px;
+            }
+        }
+        * 在B页面CSS的最后添加滚动条样式 */
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .scene-card {
+                min-height: 500px;
+            }
+
+            .execute-btn {
+                padding: 12px 20px;
+                height: 45px;
+            }
+        }
+
+        /* ===== 滚动条样式（与A页面保持一致）===== */
+        ::-webkit-scrollbar{width:10px;height:10px;}
+        ::-webkit-scrollbar-track{
+            background:linear-gradient(180deg,var(--bg-start) 0,var(--bg-end) 100%);
+            border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background:#f1f3f5;border:1px solid #d1d6db;border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb:hover{background:#ebedf0;}
+        *{scrollbar-width:thin;scrollbar-color:#f1f3f5 var(--bg-start);}
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶部标题栏 -->
+    <header>
+        <h1>测试工具</h1>
+    </header>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 卡片区域 -->
+        <div class="cards-container">
+            <!-- 卡片1：文件上传测试 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">文件上传S3</div>
+                    <div class="scene-status" id="status-upload_test"></div>
+                </div>
+                <div class="scene-description">将文件按照参数目录上传（支持多文件上传）</div>
+
+                <!-- 文件上传区域 -->
+                <div class="file-upload-container">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="file-upload" class="file-input" multiple onchange="updateFileList(this)">
+                        <div class="file-input-button">
+                            <i class="fas fa-cloud-upload-alt"></i> 选择文件（可多选）
+                        </div>
+                    </div>
+                    <div class="file-name" id="file-name">未选择文件</div>
+
+                    <!-- 文件列表区域 -->
+                    <div class="file-list" id="file-list" style="display: none;">
+                        <!-- 文件列表将动态生成在这里 -->
+                    </div>
+                </div>
+
+                <!-- 参数输入区域 -->
+                <div class="parameters-container">
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="upload-nsrsbh">nsrsbh</label>
+                        <input type="text" id="upload-nsrsbh" class="parameter-input" placeholder="913201000000000000">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="upload-lsh">lsh</label>
+                        <input type="text" id="upload-lsh" class="parameter-input" placeholder="TAXYWLSH176008986733702510101934">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="upload-date">date</label>
+                        <input type="text" id="upload-date" class="parameter-input" placeholder="20251010">
+                    </div>
+                </div>
+
+                <!-- 固定在底部的按钮 -->
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeUploadTest('upload_test', this)">
+                        <i class="fas fa-play"></i> 执行测试
+                    </button>
+                </div>
+            </div>
+
+            <!-- 卡片2：写入上传记录 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">写入上传记录</div>
+                    <div class="scene-status" id="status-param_test2"></div>
+                </div>
+                <div class="scene-description">将以下参数插入上传记录表</div>
+
+                <!-- 参数输入区域 -->
+                <div class="parameters-container">
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-nsrsbh">nsrsbh</label>
+                        <input type="text" id="param2-nsrsbh" class="parameter-input" placeholder="913201000000000000">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-lsh">lsh</label>
+                        <input type="text" id="param2-lsh" class="parameter-input" placeholder="TAXYWLSH176008986733702510101934">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-date">date</label>
+                        <input type="text" id="param2-date" class="parameter-input" placeholder="20251010">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-area">area</label>
+                        <input type="text" id="param2-area" class="parameter-input" placeholder="3200">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-type">type</label>
+                        <input type="text" id="param2-type" class="parameter-input" placeholder="tax">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="param2-filename">filename</label>
+                        <input type="text" id="param2-filename" class="parameter-input" placeholder="tax_20250910165817.json">
+                    </div>
+                </div>
+
+                <!-- 固定在底部的按钮 -->
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeWriteRecordTest('param_test2', this)">
+                        <i class="fas fa-play"></i> 执行测试
+                    </button>
+                </div>
+            </div>
+
+            <!-- 卡片3：发送kafka -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">发送kafka</div>
+                    <div class="scene-status" id="status-param_test"></div>
+                </div>
+                <div class="scene-description">将以下参数发送至kafka消息</div>
+
+                <!-- 参数输入区域 -->
+                <div class="parameters-container">
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="area">area</label>
+                        <input type="text" id="area" class="parameter-input" placeholder="3200">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="cleanType">cleanType</label>
+                        <input type="text" id="cleanType" class="parameter-input" placeholder="rpa">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="lsh">lsh</label>
+                        <input type="text" id="lsh" class="parameter-input" placeholder="TAXYWLSH176008986733702510101934">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="nsrsbh">nsrsbh</label>
+                        <input type="text" id="nsrsbh" class="parameter-input" placeholder="913201000000000000">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="rpaChannel">rpaChannel</label>
+                        <input type="text" id="rpaChannel" class="parameter-input" placeholder="1">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="appId">appId</label>
+                        <input type="text" id="appId" class="parameter-input" placeholder="e392562e88c94e1a98558d05924e48e1">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="topic">topic</label>
+                        <input type="text" id="topic" class="parameter-input" placeholder="zbx.tdm.data.clean">
+                    </div>
+                </div>
+
+                <!-- 固定在底部的按钮 -->
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeKafkaTest('param_test', this)">
+                        <i class="fas fa-play"></i> 执行测试
+                    </button>
+                </div>
+            </div>
+
+            <!-- 新增卡片4：查询清洗结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">查询清洗结果</div>
+                    <div class="scene-status" id="status-query_clean_result"></div>
+                </div>
+                <div class="scene-description">根据nsrsbh和lsh查询清洗结果</div>
+
+                <!-- 参数输入区域 -->
+                <div class="parameters-container">
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="query-nsrsbh">nsrsbh</label>
+                        <input type="text" id="query-nsrsbh" class="parameter-input" placeholder="913201000000000000">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="query-lsh">lsh</label>
+                        <input type="text" id="query-lsh" class="parameter-input" placeholder="TAXYWLSH176008986733702510101934">
+                    </div>
+                </div>
+
+                <!-- 固定在底部的按钮 -->
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeQueryCleanResult('query_clean_result', this)">
+                        <i class="fas fa-play"></i> 执行测试
+                    </button>
+                </div>
+            </div>
+
+            <!-- 新增卡片5：清除税务发票数据 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">生成身份证号码</div>
+                    <div class="scene-status" id="status-clear_tax_data"></div>
+                </div>
+                <div class="scene-description">生成随机的可用于测试的身份证号码</div>
+
+                <!-- 参数输入区域 -->
+                <div class="parameters-container">
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="clear-nsrsbh">nsrsbh</label>
+                        <input type="text" id="clear-nsrsbh" class="parameter-input" placeholder="913201000000000000">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="clear-lsh">lsh</label>
+                        <input type="text" id="clear-lsh" class="parameter-input" placeholder="TAXYWLSH176008986733702510101934">
+                    </div>
+                    <div class="parameter-group">
+                        <label class="parameter-label" for="clear-area">area</label>
+                        <input type="text" id="clear-area" class="parameter-input" placeholder="3200">
+                    </div>
+                </div>
+
+                <!-- 固定在底部的按钮 -->
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeClearTaxData('clear_tax_data', this)">
+                        <i class="fas fa-play"></i> 执行测试
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统一的日志区域 - 单个卡片 -->
+        <div class="log-card">
+            <h3 class="logs-title"><i class="fas fa-list-alt"></i> 所有测试执行记录</h3>
+            <div class="logs" id="logs-global">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- JS逻辑 -->
+    <script>
+        // 存储当前选中的文件
+        let selectedFiles = [];
+
+        // 更新文件列表显示
+        function updateFileList(input) {
+            const files = Array.from(input.files);
+            selectedFiles = files;
+
+            const fileNameDisplay = document.getElementById('file-name');
+            const fileListContainer = document.getElementById('file-list');
+
+            if (files.length === 0) {
+                fileNameDisplay.textContent = '未选择文件';
+                fileListContainer.style.display = 'none';
+                return;
+            }
+
+            fileNameDisplay.textContent = `已选择 ${files.length} 个文件`;
+            fileListContainer.style.display = 'block';
+
+            // 清空文件列表
+            fileListContainer.innerHTML = '';
+
+            // 添加文件列表项
+            files.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+
+                const fileSize = formatFileSize(file.size);
+
+                fileItem.innerHTML = `
+                    <div class="file-item-name" title="${file.name}">${file.name}</div>
+                    <div class="file-item-size">${fileSize}</div>
+                    <div class="file-item-remove" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </div>
+                `;
+
+                fileListContainer.appendChild(fileItem);
+            });
+        }
+
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // 移除单个文件
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+
+            // 更新文件输入框的 files 属性
+            const fileInput = document.getElementById('file-upload');
+            const dt = new DataTransfer();
+            selectedFiles.forEach(file => dt.items.add(file));
+            fileInput.files = dt.files;
+
+            // 重新渲染文件列表
+            updateFileList(fileInput);
+        }
+
+        // 渲染日志到指定容器
+        function renderLogs(list, containerId) {
+            const logs = document.getElementById(containerId);
+            logs.innerHTML = '';
+            if (!Array.isArray(list) || list.length === 0) {
+                logs.innerHTML = '<div class="log-entry">暂无记录</div>';
+                return;
+            }
+            list.forEach(item => {
+                const ok = String(item.success).toLowerCase() === 'true';
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerHTML = `
+                    <div class="log-status ${ok ? 'success' : 'error'}"></div>
+                    <div class="log-time">${item.datetime || '--'}</div>
+                    <div class="log-message">${item.title || ''} ${item.duanyan || ''}</div>
+                `;
+                logs.prepend(entry);
+            });
+        }
+
+        // 加载日志 - 使用同一个日志接口
+        function loadRobotLogs(containerId) {
+            const timestamp = new Date().getTime();
+            fetch(`http://10.58.12.85:5001/get_kafka_logs?t=${timestamp}`)
+                .then(r => {
+                    if (!r.ok) throw new Error('Network response was not ok');
+                    return r.json();
+                })
+                .then(res => {
+                    console.log('接口返回数据:', res); // 添加调试信息
+                    if (res.success) {
+                        // 检查数据在哪个字段中
+                        let logData = [];
+                        if (Array.isArray(res.mock_data)) {
+                            logData = res.mock_data;
+                        } else if (Array.isArray(res.data)) {
+                            logData = res.data;
+                        }
+                        renderLogs(logData, containerId);
+                    } else {
+                        renderLogs([], containerId);
+                    }
+                })
+                .catch(error => {
+                    console.error('加载日志失败:', error);
+                    renderLogs([], containerId);
+                });
+        }
+
+        // 轮询日志更新
+        function pollLogs(containerId, duration = 20000, interval = 800) {
+            const startTime = Date.now();
+            const pollInterval = setInterval(() => {
+                loadRobotLogs(containerId);
+
+                if (Date.now() - startTime > duration) {
+                    clearInterval(pollInterval);
+                }
+            }, interval);
+
+            return pollInterval;
+        }
+
+        // 设置执行状态
+        function setExecutingStatus(type, btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 执行中...';
+            const statusDot = document.getElementById(`status-${type}`);
+            statusDot.classList.remove('success', 'error');
+            statusDot.classList.add('executing');
+        }
+
+        // 重置执行状态
+        function resetExecutingStatus(type, btn, success, message) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-play"></i> 执行测试';
+            const statusDot = document.getElementById(`status-${type}`);
+            statusDot.classList.remove('executing');
+            statusDot.classList.add(success ? 'success' : 'error');
+
+            if (message) {
+                console.log(`${type} 执行结果:`, message);
+            }
+        }
+
+        // 清除错误样式
+        function clearErrorStyles(inputs) {
+            inputs.forEach(input => {
+                input.classList.remove('error');
+            });
+        }
+
+        // 检查输入框是否为空
+        function validateInputs(inputIds) {
+            let isValid = true;
+
+            inputIds.forEach(id => {
+                const input = document.getElementById(id);
+                if (!input || input.value.trim() === '') {
+                    input.classList.add('error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+
+            return isValid;
+        }
+
+        // 执行文件上传测试 - 多文件版本
+        function executeUploadTest(type, btn) {
+            // 清除之前的错误样式
+            const inputIds = ['upload-nsrsbh', 'upload-lsh', 'upload-date'];
+            clearErrorStyles(inputIds.map(id => document.getElementById(id)));
+
+            // 校验输入框
+            if (!validateInputs(inputIds)) {
+                alert('请填写所有必填参数');
+                return;
+            }
+
+            if (selectedFiles.length === 0) {
+                alert('请先选择至少一个文件');
+                return;
+            }
+
+            setExecutingStatus(type, btn);
+
+            const parameters = {
+                nsrsbh: document.getElementById('upload-nsrsbh').value,
+                lsh: document.getElementById('upload-lsh').value,
+                date: document.getElementById('upload-date').value
+            };
+
+            // 开始轮询日志
+            const pollInterval = pollLogs('logs-global', 5000, 5000);
+
+
+            const formData = new FormData();
+
+            // 添加多个文件
+            selectedFiles.forEach((file, index) => {
+                formData.append('files', file);
+            });
+
+            formData.append('test_type', type);
+            formData.append('parameters', JSON.stringify(parameters));
+
+            fetch('http://10.58.12.85:5001/new_upload_file', {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                const success = String(data.success).toLowerCase() === 'true';
+                resetExecutingStatus(type, btn, success, data.message);
+
+                // 继续轮询一段时间确保获取最新日志
+                setTimeout(() => {
+                    clearInterval(pollInterval);
+                    loadRobotLogs('logs-global');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('上传失败:', error);
+                resetExecutingStatus(type, btn, false, error.message);
+                clearInterval(pollInterval);
+            });
+        }
+
+        // 执行写入记录测试
+        function executeWriteRecordTest(type, btn) {
+            // 清除之前的错误样式
+            const inputIds = ['param2-nsrsbh', 'param2-lsh', 'param2-date', 'param2-area', 'param2-type', 'param2-filename'];
+            clearErrorStyles(inputIds.map(id => document.getElementById(id)));
+
+            // 校验输入框
+            if (!validateInputs(inputIds)) {
+                alert('请填写所有必填参数');
+                return;
+            }
+
+            setExecutingStatus(type, btn);
+
+            const parameters = {
+                nsrsbh: document.getElementById('param2-nsrsbh').value,
+                lsh: document.getElementById('param2-lsh').value,
+                date: document.getElementById('param2-date').value,
+                area: document.getElementById('param2-area').value,
+                type: document.getElementById('param2-type').value,
+                filename: document.getElementById('param2-filename').value
+            };
+
+            // 开始轮询日志
+            const pollInterval = pollLogs('logs-global', 5000, 5000);
+
+
+            fetch('http://10.58.12.85:5001/inst_xc_origin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ test_type: type, parameters: parameters })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                const success = String(data.success).toLowerCase() === 'true';
+                resetExecutingStatus(type, btn, success, data.message);
+
+                setTimeout(() => {
+                    clearInterval(pollInterval);
+                    loadRobotLogs('logs-global');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('写入记录失败:', error);
+                resetExecutingStatus(type, btn, false, error.message);
+                clearInterval(pollInterval);
+            });
+        }
+
+        // 执行Kafka发送测试
+        function executeKafkaTest(type, btn) {
+            // 清除之前的错误样式
+            const inputIds = ['area', 'cleanType', 'lsh', 'nsrsbh', 'rpaChannel', 'appId', 'topic'];
+            clearErrorStyles(inputIds.map(id => document.getElementById(id)));
+
+            // 校验输入框
+            if (!validateInputs(inputIds)) {
+                alert('请填写所有必填参数');
+                return;
+            }
+
+            setExecutingStatus(type, btn);
+
+            const parameters = {
+                area: document.getElementById('area').value,
+                cleanType: document.getElementById('cleanType').value,
+                lsh: document.getElementById('lsh').value,
+                nsrsbh: document.getElementById('nsrsbh').value,
+                rpaChannel: document.getElementById('rpaChannel').value,
+                appId: document.getElementById('appId').value,
+                topic: document.getElementById('topic').value
+            };
+
+            // 开始轮询日志
+            const pollInterval = pollLogs('logs-global', 5000, 5000);
+
+
+            fetch('http://10.58.12.85:5001/send_to_kafka', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ test_type: type, parameters: parameters })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                const success = String(data.success).toLowerCase() === 'true';
+                resetExecutingStatus(type, btn, success, data.message);
+
+                setTimeout(() => {
+                    clearInterval(pollInterval);
+                    loadRobotLogs('logs-global');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('Kafka发送失败:', error);
+                resetExecutingStatus(type, btn, false, error.message);
+                clearInterval(pollInterval);
+            });
+        }
+
+        // 执行查询清洗结果测试
+        function executeQueryCleanResult(type, btn) {
+            // 清除之前的错误样式
+            const inputIds = ['query-nsrsbh', 'query-lsh'];
+            clearErrorStyles(inputIds.map(id => document.getElementById(id)));
+
+            // 校验输入框
+            if (!validateInputs(inputIds)) {
+                alert('请填写所有必填参数');
+                return;
+            }
+
+            setExecutingStatus(type, btn);
+
+            const parameters = {
+                nsrsbh: document.getElementById('query-nsrsbh').value,
+                lsh: document.getElementById('query-lsh').value
+            };
+
+            // 开始轮询日志
+            const pollInterval = pollLogs('logs-global', 5000, 5000);
+
+
+            fetch('http://10.58.12.85:5001/sele_xc_qx_records', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ test_type: type, parameters: parameters })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                const success = String(data.success).toLowerCase() === 'true';
+                resetExecutingStatus(type, btn, success, data.message);
+
+                setTimeout(() => {
+                    clearInterval(pollInterval);
+                    loadRobotLogs('logs-global');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('查询清洗结果失败:', error);
+                resetExecutingStatus(type, btn, false, error.message);
+                clearInterval(pollInterval);
+            });
+        }
+
+        // 执行清除税务发票数据测试
+        function executeClearTaxData(type, btn) {
+            // 清除之前的错误样式
+            const inputIds = ['clear-nsrsbh', 'clear-lsh', 'clear-area'];
+            clearErrorStyles(inputIds.map(id => document.getElementById(id)));
+
+            // 校验输入框
+            if (!validateInputs(inputIds)) {
+                alert('请填写所有必填参数');
+                return;
+            }
+
+            setExecutingStatus(type, btn);
+
+            const parameters = {
+                nsrsbh: document.getElementById('clear-nsrsbh').value,
+                lsh: document.getElementById('clear-lsh').value,
+                area: document.getElementById('clear-area').value
+            };
+
+            // 开始轮询日志
+            const pollInterval = pollLogs('logs-global', 5000, 5000);
+
+
+            fetch('http://10.58.12.85:5001/clear_tax_data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ test_type: type, parameters: parameters })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                const success = String(data.success).toLowerCase() === 'true';
+                resetExecutingStatus(type, btn, success, data.message);
+
+                setTimeout(() => {
+                    clearInterval(pollInterval);
+                    loadRobotLogs('logs-global');
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('清除税务发票数据失败:', error);
+                resetExecutingStatus(type, btn, false, error.message);
+                clearInterval(pollInterval);
+            });
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            try {
+                // 初始化日志
+                loadRobotLogs('logs-global');
+
+                // 为输入框添加焦点事件，移除错误样式
+                document.querySelectorAll('.parameter-input').forEach(input => {
+                    input.addEventListener('focus', function() {
+                        this.classList.remove('error');
+                    });
+                });
+            } catch (error) {
+                console.error('初始化日志失败:', error);
+            }
+        });
+    </script>
+</body>
+</html>

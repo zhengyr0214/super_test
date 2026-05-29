@@ -1,0 +1,468 @@
+{
+  "name": "金财清洗优化",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143545581_1845",
+      "type": "module",
+      "name": "基础信息信用等级",
+      "full_path": "金财清洗优化 > 基础信息信用等级",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143545581_9519",
+          "type": "test_case",
+          "title": "最近年度无信用评级",
+          "full_path": "金财清洗优化 > 基础信息信用等级 > 最近年度无信用评级",
+          "description": "",
+          "preconditions": [
+            "上一年存在评级"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "取上一年度评级"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545581_8878",
+          "type": "test_case",
+          "title": "最近年度评级为空",
+          "full_path": "金财清洗优化 > 基础信息信用等级 > 最近年度评级为空",
+          "description": "",
+          "preconditions": [
+            "上一年存在评级"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "取上一年度评级"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545581_1745",
+          "type": "test_case",
+          "title": "最近年度有评级",
+          "full_path": "金财清洗优化 > 基础信息信用等级 > 最近年度有评级",
+          "description": "",
+          "preconditions": [
+            "上一年存在评级"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "取当前年度评级"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545581_8252",
+          "type": "test_case",
+          "title": "最近年度及上一年年度无评价结果",
+          "full_path": "金财清洗优化 > 基础信息信用等级 > 最近年度及上一年年度无评价结果",
+          "description": "",
+          "preconditions": [
+            "上上一年存在评级"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "入库为空"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545581_4716",
+          "type": "test_case",
+          "title": "最近年度及上一年年度评级为空",
+          "full_path": "金财清洗优化 > 基础信息信用等级 > 最近年度及上一年年度评级为空",
+          "description": "",
+          "preconditions": [
+            "上上一年存在评级"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "入库为空"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143545581_6684",
+      "type": "module",
+      "name": "历史评级",
+      "full_path": "金财清洗优化 > 历史评级",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143545581_4386",
+          "type": "test_case",
+          "title": "正常落库及推送",
+          "full_path": "金财清洗优化 > 历史评级 > 正常落库及推送",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "入库正常，推送报文包含此表数据"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143545581_5330",
+      "type": "module",
+      "name": "征收信息税款种类",
+      "full_path": "金财清洗优化 > 征收信息税款种类",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143545581_6752",
+          "type": "module",
+          "name": "税款种类代码",
+          "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类代码",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143545581_1943",
+              "type": "test_case",
+              "title": "正确有值",
+              "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类代码 > 正确有值",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.执行清洗\n2.检查结果"
+              ],
+              "expected_results": [
+                "取wszm节点下的skzlDm",
+                "正常落表"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143545581_9605",
+              "type": "test_case",
+              "title": "为空",
+              "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类代码 > 为空",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.执行清洗\n2.检查结果"
+              ],
+              "expected_results": [
+                "取wszm节点下的skzlDm",
+                "落表为空"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143545581_2302",
+          "type": "module",
+          "name": "税款种类名称",
+          "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类名称",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143545581_1410",
+              "type": "test_case",
+              "title": "代码为空",
+              "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类名称 > 代码为空",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.执行清洗\n2.检查结果"
+              ],
+              "expected_results": [
+                "根据wszm节点下的skzlDm查询码表取得，type=skzl",
+                "落表为空"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143545581_8494",
+              "type": "test_case",
+              "title": "代码不为空，匹配不到名称",
+              "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类名称 > 代码不为空，匹配不到名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.执行清洗\n2.检查结果"
+              ],
+              "expected_results": [
+                "根据wszm节点下的skzlDm查询码表取得，type=skzl",
+                "落表为空"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143545581_5707",
+              "type": "test_case",
+              "title": "代码不为空，可以匹配名称",
+              "full_path": "金财清洗优化 > 征收信息税款种类 > 税款种类名称 > 代码不为空，可以匹配名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.执行清洗\n2.检查结果"
+              ],
+              "expected_results": [
+                "根据wszm节点下的skzlDm查询码表取得，type=skzl",
+                "正常落表"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143545582_7165",
+      "type": "module",
+      "name": "质量检查",
+      "full_path": "金财清洗优化 > 质量检查",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143545582_7560",
+          "type": "test_case",
+          "title": "近一年无等级，上一年有",
+          "full_path": "金财清洗优化 > 质量检查 > 近一年无等级，上一年有",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "无预警"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545582_7179",
+          "type": "test_case",
+          "title": "近一年无等级，上一年无",
+          "full_path": "金财清洗优化 > 质量检查 > 近一年无等级，上一年无",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "根据wszm节点下的skzlDm查询码表取得，type=skzl",
+            "预警"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143545582_1743",
+          "type": "test_case",
+          "title": "近一年有等级",
+          "full_path": "金财清洗优化 > 质量检查 > 近一年有等级",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.执行清洗\n2.检查结果"
+          ],
+          "expected_results": [
+            "根据wszm节点下的skzlDm查询码表取得，type=skzl",
+            "无预警"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122143545582_4796",
+      "type": "test_case",
+      "title": "高新技术表",
+      "full_path": "金财清洗优化 > 高新技术表",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "1.执行清洗\n2.检查结果"
+      ],
+      "expected_results": [
+        "有数据正常入库"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122143545582_5558",
+      "type": "test_case",
+      "title": "所得税年报",
+      "full_path": "金财清洗优化 > 所得税年报",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "1.执行清洗\n2.检查结果"
+      ],
+      "expected_results": [
+        "有数据正常入库"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:35:45.582225",
+  "updated_at": "2026-01-22T14:35:45.582233",
+  "filename": "金财清洗优化.xmind",
+  "id": "PROJECT_2026-01-22_143545_774",
+  "original_filename": "金财清洗优化.xmind"
+}

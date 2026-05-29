@@ -1,0 +1,754 @@
+{
+  "name": "江南农商延迟推送",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122142828460_6480",
+      "type": "module",
+      "name": "冒烟",
+      "full_path": "江南农商延迟推送 > 冒烟",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142828460_6402",
+          "type": "test_case",
+          "title": "集成授权",
+          "full_path": "江南农商延迟推送 > 冒烟 > 集成授权",
+          "description": "",
+          "preconditions": [
+            "已完成授权"
+          ],
+          "steps": [
+            "1.查看日志推送情况"
+          ],
+          "expected_results": [
+            "授权通知正常推送",
+            "税务数据延迟五分钟推送",
+            "发票数据延迟五分钟推送",
+            "发票明细数据延迟五分钟推送",
+            "PDF报告正常推送"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142828460_2728",
+      "type": "module",
+      "name": "功能",
+      "full_path": "江南农商延迟推送 > 功能",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142828460_2196",
+          "type": "module",
+          "name": "推送延迟开关关闭",
+          "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142828460_5615",
+              "type": "module",
+              "name": "已配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122142828460_9645",
+                  "type": "module",
+                  "name": "配置参数为空",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数为空",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828460_9653",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数为空 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据正常推送",
+                        "发票数据正常推送",
+                        "发票明细数据正常推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828460_3931",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数为空 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122142828460_2781",
+                  "type": "module",
+                  "name": "配置参数1",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数1",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828460_5663",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数1 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据正常推送",
+                        "发票数据正常推送",
+                        "发票明细数据正常推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828460_3477",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 已配置参数 > 配置参数1 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142828460_7815",
+              "type": "module",
+              "name": "未配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 未配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142828460_2814",
+                  "type": "test_case",
+                  "title": "集成授权",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 未配置参数 > 集成授权",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送",
+                    "税务数据正常推送",
+                    "发票数据正常推送",
+                    "发票明细数据正常推送",
+                    "PDF报告正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142828460_8095",
+                  "type": "test_case",
+                  "title": "纯银税",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关关闭 > 未配置参数 > 纯银税",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142828460_8507",
+          "type": "module",
+          "name": "推送延迟开关开启",
+          "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142828460_9104",
+              "type": "module",
+              "name": "已配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122142828461_9226",
+                  "type": "module",
+                  "name": "配置参数为空",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数为空",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828461_6653",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数为空 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据延迟五分钟推送",
+                        "发票数据延迟五分钟推送",
+                        "发票明细数据延迟五分钟推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828461_5886",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数为空 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122142828461_9087",
+                  "type": "module",
+                  "name": "配置参数1",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数1",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828461_4606",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数1 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据延迟一分钟推送",
+                        "发票数据延迟一分钟推送",
+                        "发票明细数据延迟一分钟推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828461_5499",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 已配置参数 > 配置参数1 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142828461_2547",
+              "type": "module",
+              "name": "未配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 未配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142828461_4228",
+                  "type": "test_case",
+                  "title": "集成授权",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 未配置参数 > 集成授权",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送",
+                    "税务数据延迟五分钟推送",
+                    "发票数据延迟五分钟推送",
+                    "发票明细数据延迟五分钟推送",
+                    "PDF报告正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142828461_8110",
+                  "type": "test_case",
+                  "title": "纯银税",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关开启 > 未配置参数 > 纯银税",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142828461_1889",
+          "type": "module",
+          "name": "推送延迟开关未配置",
+          "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142828461_1467",
+              "type": "module",
+              "name": "已配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122142828461_6435",
+                  "type": "module",
+                  "name": "配置参数为空",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数为空",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828461_7122",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数为空 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据延迟五分钟推送",
+                        "发票数据延迟五分钟推送",
+                        "发票明细数据延迟五分钟推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828461_4803",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数为空 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122142828461_9078",
+                  "type": "module",
+                  "name": "配置参数2",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数2",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122142828461_7644",
+                      "type": "test_case",
+                      "title": "集成授权",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数2 > 集成授权",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送",
+                        "税务数据延迟两分钟推送",
+                        "发票数据延迟两分钟推送",
+                        "发票明细数据延迟两分钟推送",
+                        "PDF报告正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122142828461_1347",
+                      "type": "test_case",
+                      "title": "纯银税",
+                      "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 已配置参数 > 配置参数2 > 纯银税",
+                      "description": "",
+                      "preconditions": [
+                        "已完成授权"
+                      ],
+                      "steps": [
+                        "1.查看日志推送情况"
+                      ],
+                      "expected_results": [
+                        "授权通知正常推送"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142828461_1081",
+              "type": "module",
+              "name": "未配置参数",
+              "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 未配置参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142828461_3833",
+                  "type": "test_case",
+                  "title": "集成授权",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 未配置参数 > 集成授权",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送",
+                    "税务数据延迟五分钟推送",
+                    "发票数据延迟五分钟推送",
+                    "发票明细数据延迟五分钟推送",
+                    "发票明细数据延迟五分钟推送",
+                    "PDF报告正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142828461_3246",
+                  "type": "test_case",
+                  "title": "纯银税",
+                  "full_path": "江南农商延迟推送 > 功能 > 推送延迟开关未配置 > 未配置参数 > 纯银税",
+                  "description": "",
+                  "preconditions": [
+                    "已完成授权"
+                  ],
+                  "steps": [
+                    "1.查看日志推送情况"
+                  ],
+                  "expected_results": [
+                    "授权通知正常推送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142828461_7567",
+      "type": "module",
+      "name": "回归",
+      "full_path": "江南农商延迟推送 > 回归",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142828461_1477",
+          "type": "test_case",
+          "title": "苏州中行",
+          "full_path": "江南农商延迟推送 > 回归 > 苏州中行",
+          "description": "",
+          "preconditions": [
+            "已完成授权"
+          ],
+          "steps": [
+            "1.查看日志推送情况"
+          ],
+          "expected_results": [
+            "完成后正常推送，无延迟"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142828461_4141",
+          "type": "test_case",
+          "title": "百信银行",
+          "full_path": "江南农商延迟推送 > 回归 > 百信银行",
+          "description": "",
+          "preconditions": [
+            "已完成授权"
+          ],
+          "steps": [
+            "1.查看日志推送情况"
+          ],
+          "expected_results": [
+            "完成后正常推送，无延迟"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:28:28.461416",
+  "updated_at": "2026-01-22T14:28:28.461422",
+  "filename": "江南农商延迟推送.xmind",
+  "id": "PROJECT_2026-01-22_142828_349",
+  "original_filename": "江南农商延迟推送.xmind"
+}

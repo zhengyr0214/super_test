@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>测试管理平台 | Test Management Platform</title>
+    <style>
+        /* ===== 全局变量 ===== */
+        :root{
+          --side-width:240px;                    /* 侧边栏展开宽度 */
+          --side-width-collapsed:48px;           /* 侧边栏折叠宽度 */
+          --side-animation:.35s;                 /* 折叠/展开过渡时长 */
+          --accent:#4a5568;          /* 石墨蓝灰本体 */
+          --accent-light:#7b8aa0;    /* 浅一级，用于 hover 背景 */
+          --text:#1f2937;                        /* 主文本色（深灰） */
+          --text-secondary:#6b7280;              /* 副文本色（浅灰） */
+          --glass:rgba(255,255,255,.35);         /* 毛玻璃背景色 */
+          --shadow:0 8px 32px rgba(31,38,135,.15); /* 卡片阴影 */
+          --bg-start:#e2e6eb;        /* 起始色 */
+          --bg-end:#c8cdd5;          /* 结束色 */
+          --error-color:#e53e3e;     /* 错误提示色 */
+          --success-color:#38a169;   /* 成功提示色 */
+          --tab-bg-active:rgba(255,255,255,0.6);  /* 活动页签背景 */
+          --tab-bg-inactive:rgba(255,255,255,0.3); /* 非活动页签背景 */
+          --tab-border:rgba(255,255,255,0.4);     /* 页签边框 */
+        }
+
+        /* 全局元素默认重置 */
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        /* 页面主体：Flex 左右分栏 + 渐变背景 */
+        body{
+          display:flex;                          /* 开启左右布局 */
+          height:100vh;                          /* 占满视口高度 */
+          font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+          color:var(--text);                     /* 使用变量控制文字颜色 */
+          background:linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+        }
+
+        /* ===== 登录模态框 ===== */
+        .login-modal {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(--glass); /* 改为与侧边栏相同的毛玻璃背景色 */
+			backdrop-filter: blur(12px); /* 增强模糊效果与侧边栏一致 */
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 1000;
+		}
+
+		.login-container {
+			background: var(--glass);
+			backdrop-filter: blur(12px);
+			border-radius: 20px;
+			padding: 40px;
+			box-shadow: var(--shadow);
+			border: 1px solid rgba(255, 255, 255, 0.5);
+			width: 400px;
+			max-width: 90%;
+		}
+
+        .login-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 14px;
+            margin-top: 8px;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            font-size: 14px;
+            margin-top: 8px;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        /* ===== 优化后的用户信息栏 ===== */
+        .user-info {
+			position: fixed;
+			top: 110px; /* 从顶部下移，避免贴顶 */
+			right: 52px; /* 从右侧内移，避免贴边 */
+			background: var(--glass);
+			backdrop-filter: blur(12px);
+			padding: 20px;
+			border-radius: 16px; /* 添加圆角 */
+			border: 1px solid rgba(255, 255, 255, 0.5);
+			box-shadow: var(--shadow);
+			display: none;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: flex-start;
+			z-index: 999;
+			width: 280px;
+			max-height: 70vh; /* 限制最大高度 */
+			overflow-y: auto;
+			margin-bottom: 20px; /* 底部留白减少 */
+		}
+
+        .user-info-header {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 15px; /* 减少底部间距 */
+			padding-bottom: 12px; /* 减少内边距 */
+			border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+		}
+
+        .user-info-title {
+			font-size: 38px;
+			font-weight: 600;
+			color: var(--accent);
+		}
+
+        .close-user-info {
+			background: none;
+			border: none;
+			font-size: 20px;
+			cursor: pointer;
+			color: var(--text-secondary);
+			padding: 5px;
+			border-radius: 4px;
+			transition: all 0.3s ease;
+		}
+
+        .close-user-info:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text);
+        }
+
+        .user-detail {
+			margin-bottom: 12px; /* 减少间距 */
+			width: 100%;
+		}
+
+        .user-detail-label {
+			font-size: 12px;
+			color: var(--text-secondary);
+			margin-bottom: 4px; /* 减少标签间距 */
+		}
+
+        .user-detail-value {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .logout-btn {
+			width: 100%;
+			background: var(--error-color);
+			color: white;
+			border: none;
+			padding: 10px; /* 减少内边距 */
+			border-radius: 8px;
+			cursor: pointer;
+			font-size: 14px;
+			font-weight: 600;
+			margin-top: 15px; /* 减少顶部间距 */
+			transition: all 0.3s ease;
+		}
+
+        .logout-btn:hover {
+            background: #c53030;
+            transform: translateY(-1px);
+        }
+
+        .user-info-toggle {
+            position: fixed;
+            top: 54px;
+            right: 55px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            z-index: 998;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .user-info-toggle:hover {
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        /* ===== 侧边栏 ===== */
+        .sidebar{
+          width:var(--side-width);               /* 默认展开宽度 */
+          background:var(--glass);               /* 毛玻璃背景 */
+          backdrop-filter:blur(12px);            /* 背景模糊 */
+          -webkit-backdrop-filter:blur(12px);    /* Safari 兼容 */
+          border-right:1px solid rgba(255,255,255,.5); /* 右侧白边分隔线 */
+          box-shadow:var(--shadow);              /* 投影层次 */
+          display:flex;flex-direction:column;    /* 上下排列：标题 + 菜单 */
+          padding:24px 0;                        /* 上下留空 */
+          position:relative;                     /* 给折叠按钮做定位基准 */
+          transition:width var(--side-animation) cubic-bezier(.4,0,.2,1); /* 宽度过渡动画 */
+        }
+        .sidebar.collapsed{width:var(--side-width-collapsed);} /* 折叠后窄宽度 */
+
+        /* ===== 右上角方形折叠按钮 ===== */
+        .collapse-btn{
+          position:absolute;                     /* 相对侧边栏绝对定位 */
+          top:70px;right:12px;                   /* 固定在右上角 */
+          width:32px;height:32px;                /* 正方形按钮 */
+          border:none;background:#fff;           /* 去边框 + 白色背景 */
+          border-radius:6px;                     /* 圆角小方块 */
+          box-shadow:0 2px 8px rgba(31,38,135,.25); /* 轻微投影 */
+          cursor:pointer;                        /* 手型指针 */
+          display:flex;align-items:center;justify-content:center; /* 内容居中 */
+          transition:background .25s, transform .25s; /* 背景色 + 放大过渡 */
+          z-index:10;                            /* 保证在最上层 */
+        }
+        .collapse-btn:hover{background:var(--accent);transform:scale(1.08);} /* 悬停变色+放大 */
+        .collapse-btn:hover .arrow-icon{stroke:#fff;} /* 悬停箭头变白 */
+        .arrow-icon{transition:transform var(--side-animation);} /* 箭头旋转过渡 */
+        .sidebar.collapsed .arrow-icon{transform:rotate(180deg);} /* 折叠时箭头向右 */
+
+        /* 侧边栏标题 */
+        .sidebar h3{
+          font-size:30px;font-weight:600;text-align:center; /* 字号 + 加粗 + 居中 */
+          margin-bottom:32px;letter-spacing:1px;color:var(--accent); /* 与主色调一致 */
+          transition:opacity var(--side-animation); /* 折叠时淡出 */
+          white-space:nowrap;                     /* 防止换行撑开高度 */
+        }
+        .sidebar.collapsed h3,
+        .sidebar.collapsed .menu-item{opacity:0;visibility:hidden;} /* 折叠时隐藏文字 */
+        .sidebar.collapsed .menu-item::before{display:none;}       /* 折叠时隐藏左侧彩条 */
+
+        /* ===== 菜单容器 ===== */
+        #menuNav{flex:1;overflow-y:auto;padding:0 16px;} /* 占满剩余高度 + 内部滚动 */
+        #menuNav::-webkit-scrollbar{width:4px;}           /* 自定义滚动条宽度 */
+        #menuNav::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px;} /* 滚动条滑块 */
+
+        /* 一级 & 二级菜单列表重置 */
+        .top-menu,.sub-menu{list-style:none;padding:0;margin:0;}
+
+        /* 菜单项基础样式 */
+        .menu-item{
+          position:relative;display:block;         /* 整行可点 */
+          padding:14px 20px;margin:6px 0;border-radius:8px; /* 圆角矩形 */
+          font-size:15px;color:var(--text-secondary);
+          text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1); /* 全属性过渡 */
+          overflow:hidden;                         /* 隐藏左侧彩条溢出 */
+          cursor: pointer;
+        }
+        /* 左侧彩色滑块（悬停/激活出现） */
+        .menu-item::before{
+          content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+          height:0;width:4px;background:var(--accent);border-radius:2px;transition:height .25s;
+        }
+        .menu-item:hover{background:rgba(255,255,255,.45);color:var(--accent);} /* 悬停高亮 */
+        .menu-item:hover::before{height:60%;}     /* 滑块露出 60% */
+        .menu-item.active{background:rgba(79,70,229,.1);color:var(--accent);font-weight:600;} /* 当前选中 */
+        .menu-item.active::before{height:100%;}   /* 滑块全长 */
+
+        /* ===== 二级菜单 ===== */
+        .has-sub{display:flex;align-items:center;justify-content:space-between;cursor:pointer;} /* 可点击展开 */
+        .sub-arrow{transition:transform .3s;}     /* 小箭头旋转过渡 */
+        .sub-wrap.open > .has-sub .sub-arrow{transform:rotate(90deg);} /* 展开时箭头向下 */
+        .sub-menu{display:none;padding-left:12px;} /* 默认隐藏二级 */
+        .sub-menu .menu-item{font-size:14px;padding:10px 16px;} /* 二级字号稍小 */
+        .sub-wrap.open > .sub-menu{display:block;} /* 展开时显示二级 */
+
+        /* ===== 页签栏样式 ===== */
+        .tabs-container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 0;
+            padding: 8px 8px 0;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--tab-border);
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .tabs-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 2px;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            margin-right: 4px;
+            background: var(--tab-bg-inactive);
+            border-radius: 8px 8px 0 0;
+            border: 1px solid var(--tab-border);
+            border-bottom: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            max-width: 200px;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .tab.active {
+            background: var(--tab-bg-active);
+            color: var(--accent);
+            font-weight: 500;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--tab-bg-active);
+            margin-bottom: -1px;
+        }
+
+        .tab-title {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-close {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .tab-close:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--error-color);
+        }
+
+        .tabs-content {
+            position: relative;
+            height: 100%;
+        }
+
+        .tab-pane {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 0 0 0 0;
+            display: none;
+            overflow: hidden;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .tab-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0 0 0 0;
+            display: block;
+        }
+
+        /* ===== 主内容区域 ===== */
+        .main-content{
+            flex:1;
+            padding:0px;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .glass-card{
+            flex:1;
+            background:var(--glass);
+            backdrop-filter:blur(12px);
+            border-radius:0px;
+            border:1px solid rgba(255,255,255,.5);
+            box-shadow:var(--shadow);
+            overflow:hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header{
+            margin-bottom:20px;
+        }
+
+        .content-header h1{
+            font-size:22px;
+            font-weight:600;
+        }
+
+        /* ========== 背景艺术装饰 ========== */
+        /* 光线容器：固定全屏，不占用布局，点击事件穿透 */
+        .bg-lines,
+        .bg-dots{
+          position:fixed;
+          inset:0;                      /* 等价 top:0;right:0;bottom:0;left:0; */
+          pointer-events:none;          /* 不阻挡鼠标 */
+          z-index:-1;                   /* 沉到最底层 */
+          overflow:hidden;
+        }
+
+        /* ---- 可见透光线 ---- */
+        .bg-lines::before,
+        .bg-lines::after{
+          position:absolute;
+          width:4px;                          /* 加粗 */
+          height:250%;                        /* 足够长，旋转不露头 */
+          background:linear-gradient(
+            45deg,
+            transparent 0,
+            rgba(255,255,255,.25) 30%,        /* 暖白+25%透明度 */
+            rgba(255,255,255,.25) 70%,
+            transparent 100%
+          );
+          animation:moveLines 12s linear infinite alternate;
+        }
+
+        .bg-lines::before{
+          left:45%;                           /* 中间区域，不被侧边栏挡 */
+          transform:translateY(-60%) rotate(25deg);
+          transform-origin:top center;
+          animation-duration:14s;
+        }
+        .bg-lines::after{
+          left:80%;
+          transform:translateY(-60%) rotate(-35deg);
+          transform-origin:top center;
+          animation-duration:10s;
+        }
+
+        .bg-lines{
+          position:fixed; inset:0;
+          pointer-events:none; z-index:-1;
+          width:0; height:0; overflow:visible;
+        }
+
+        @keyframes moveLines{
+          0%   {transform:translateY(-60%) rotate(25deg);}
+          100% {transform:translateY(60%) rotate(25deg);}
+        }
+
+        /* ---- 可选极淡噪点（电影级纹理）---- */
+        .bg-dots{
+          background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.015'/%3E%3C/svg%3E");
+          opacity:.15;
+          width:0;
+          height:0;
+          overflow:visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录模态框 -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <h2 class="login-title">测试管理平台</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 用户信息栏 -->
+    <div class="user-info" id="userInfo">
+        <div class="user-info-header">
+            <div class="user-info-title">用户信息</div>
+            <button class="close-user-info" onclick="toggleUserInfo()">×</button>
+        </div>
+        <div class="user-detail">
+            <div class="user-detail-label">用户名</div>
+            <div class="user-detail-value" id="userDisplayName"></div>
+        </div>
+        <div class="user-detail">
+            <div class="user-detail-label">登录时间</div>
+            <div class="user-detail-value" id="loginTime"></div>
+        </div>
+        <div class="user-detail">
+            <div class="user-detail-label">登录状态</div>
+            <div class="user-detail-value">已登录</div>
+        </div>
+        <button class="logout-btn" onclick="logout()">退出登录</button>
+    </div>
+
+    <!-- 用户信息切换按钮 -->
+    <div class="user-info-toggle" id="userInfoToggle" onclick="toggleUserInfo()">
+        <span>用户信息</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </div>
+
+    <div class="bg-lines"></div>
+    <div class="bg-dots"></div>
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar" style="display: none;">
+        <button class="collapse-btn" id="toggleBtn" title="折叠/展开">
+            <svg class="arrow-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <h3>测试管理平台</h3>
+        <nav id="menuNav">
+            <ul class="top-menu">
+                <li>
+                    <a class="menu-item" data-href="qianshou.html" data-title="挡板配置">挡板配置</a>
+                </li>
+                <!-- 二级菜单示例 -->
+                <li class="sub-wrap">
+                    <div class="menu-item has-sub">
+                        测试案例
+                        <svg class="sub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                            <polyline points="9 6 15 12 9 18"></polyline>
+                        </svg>
+                    </div>
+                    <ul class="sub-menu">
+                        <li>
+                            <a class="menu-item" data-href="anlihebing.html" data-title="案例仓库">案例仓库</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="xmind.html" data-title="案例执行">案例执行</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="robot.html" data-title="自动化">自动化</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="bug.html" data-title="BUG管理">BUG管理</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="wiki.html" data-title="wiki文档">wiki文档</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="bank.html" data-title="银行登记">银行登记</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="banben.html" data-title="版本管理">版本管理</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="xuqiu.html" data-title="需求管理">需求管理</a>
+                </li>
+                <li>
+                    <a class="menu-item" data-href="testjihua.html" data-title="测试计划">测试计划</a>
+                </li>
+                <li class="sub-wrap">
+                    <div class="menu-item has-sub">
+                        Ai生成
+                        <svg class="sub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                            <polyline points="9 6 15 12 9 18"></polyline>
+                        </svg>
+                    </div>
+                    <ul class="sub-menu">
+                        <li>
+                            <a class="menu-item" data-href="ai.html" data-title="AI客服">AI客服</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="deepseek.html" data-title="AI案例">AI案例</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="deepseek-bid.html" data-title="AI智能比对">AI智能比对</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="sub-wrap">
+                    <div class="menu-item has-sub">
+                        使用工具
+                        <svg class="sub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                            <polyline points="9 6 15 12 9 18"></polyline>
+                        </svg>
+                    </div>
+                    <ul class="sub-menu">
+                        <li>
+                            <a class="menu-item" data-href="phone.html" data-title="窗口测试">多窗口测试</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="sendkafka.html" data-title="使用工具">使用工具</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="jiancha.html" data-title="结果检查">结果检查</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content" id="mainContent" style="display: none;">
+        <div class="glass-card">
+            <div class="tabs-container" id="tabsContainer"></div>
+            <div class="tabs-content" id="tabsContent"></div>
+        </div>
+    </main>
+
+    <script>
+        // ========== 页签管理相关功能 ==========
+        class TabManager {
+            constructor() {
+                this.tabs = [];
+                this.activeTabId = null;
+                this.tabsContainer = document.getElementById('tabsContainer');
+                this.tabsContent = document.getElementById('tabsContent');
+                this.initDefaultTab();
+            }
+
+            // 初始化默认页签
+            initDefaultTab() {
+                this.addTab({
+                    id: 'home',
+                    title: '首页',
+                    url: 'tongyong.html'
+                });
+            }
+
+            // 添加新页签
+            addTab(tabData) {
+                const existingTab = this.tabs.find(tab => tab.id === tabData.id);
+                if (existingTab) {
+                    this.switchTab(existingTab.id);
+                    return existingTab;
+                }
+
+                const tabId = tabData.id || `tab_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                const tab = {
+                    id: tabId,
+                    title: tabData.title,
+                    url: tabData.url,
+                    createdAt: Date.now()
+                };
+
+                this.tabs.push(tab);
+                this.renderTabs();
+                this.createTabContent(tab);
+                this.switchTab(tab.id);
+                this.saveTabsToStorage();
+
+                return tab;
+            }
+
+            // 创建页签内容
+            createTabContent(tab) {
+                const pane = document.createElement('div');
+                pane.className = 'tab-pane';
+                pane.id = `pane_${tab.id}`;
+                pane.dataset.tabId = tab.id;
+
+                const iframe = document.createElement('iframe');
+                iframe.className = 'tab-iframe';
+                iframe.id = `iframe_${tab.id}`;
+                iframe.src = tab.url;
+                iframe.onload = () => {
+                    // 可以在这里添加加载完成的处理
+                };
+                iframe.onerror = () => {
+                    iframe.src = 'about:blank';
+                    console.error(`Failed to load: ${tab.url}`);
+                };
+
+                pane.appendChild(iframe);
+                this.tabsContent.appendChild(pane);
+            }
+
+            // 切换页签
+            switchTab(tabId) {
+                // 更新标签页状态
+                this.tabs.forEach(tab => {
+                    const tabElement = document.getElementById(`tab_${tab.id}`);
+                    if (tabElement) {
+                        if (tab.id === tabId) {
+                            tabElement.classList.add('active');
+                        } else {
+                            tabElement.classList.remove('active');
+                        }
+                    }
+                });
+
+                // 更新内容面板状态
+                const panes = this.tabsContent.querySelectorAll('.tab-pane');
+                panes.forEach(pane => {
+                    if (pane.dataset.tabId === tabId) {
+                        pane.classList.add('active');
+                    } else {
+                        pane.classList.remove('active');
+                    }
+                });
+
+                this.activeTabId = tabId;
+                this.saveTabsToStorage();
+            }
+
+            // 关闭页签
+            closeTab(tabId, e) {
+                if (e) e.stopPropagation();
+
+                const tabIndex = this.tabs.findIndex(tab => tab.id === tabId);
+                if (tabIndex === -1) return;
+
+                // 移除DOM元素
+                const tabElement = document.getElementById(`tab_${tabId}`);
+                const paneElement = document.getElementById(`pane_${tabId}`);
+                if (tabElement) tabElement.remove();
+                if (paneElement) paneElement.remove();
+
+                // 从数组中移除
+                this.tabs.splice(tabIndex, 1);
+
+                // 如果没有打开的页签了，添加默认页签
+                if (this.tabs.length === 0) {
+                    this.initDefaultTab();
+                } else {
+                    // 如果关闭的是当前激活的页签，切换到上一个或下一个页签
+                    if (this.activeTabId === tabId) {
+                        const newActiveIndex = Math.max(0, tabIndex - 1);
+                        this.switchTab(this.tabs[newActiveIndex].id);
+                    }
+                    this.renderTabs();
+                }
+
+                this.saveTabsToStorage();
+            }
+
+            // 渲染所有页签
+            renderTabs() {
+                this.tabsContainer.innerHTML = '';
+
+                this.tabs.forEach(tab => {
+                    const tabElement = document.createElement('div');
+                    tabElement.className = 'tab';
+                    tabElement.id = `tab_${tab.id}`;
+                    if (tab.id === this.activeTabId) {
+                        tabElement.classList.add('active');
+                    }
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'tab-title';
+                    titleSpan.textContent = tab.title;
+
+                    const closeSpan = document.createElement('span');
+                    closeSpan.className = 'tab-close';
+                    closeSpan.innerHTML = '×';
+                    closeSpan.onclick = (e) => this.closeTab(tab.id, e);
+
+                    tabElement.appendChild(titleSpan);
+                    tabElement.appendChild(closeSpan);
+                    tabElement.onclick = () => this.switchTab(tab.id);
+
+                    this.tabsContainer.appendChild(tabElement);
+                });
+            }
+
+            // 保存页签到本地存储
+            saveTabsToStorage() {
+                const tabsData = this.tabs.map(tab => ({
+                    id: tab.id,
+                    title: tab.title,
+                    url: tab.url,
+                    createdAt: tab.createdAt
+                }));
+                localStorage.setItem('savedTabs', JSON.stringify(tabsData));
+                localStorage.setItem('activeTabId', this.activeTabId);
+            }
+
+            // 从本地存储恢复页签
+            restoreTabsFromStorage() {
+                const savedTabs = localStorage.getItem('savedTabs');
+                const activeTabId = localStorage.getItem('activeTabId');
+
+                if (savedTabs) {
+                    try {
+                        const tabsData = JSON.parse(savedTabs);
+                        this.tabs = [];
+                        this.tabsContent.innerHTML = '';
+
+                        // 恢复所有页签
+                        tabsData.forEach(tabData => {
+                            this.addTab(tabData);
+                        });
+
+                        // 恢复激活的页签
+                        if (activeTabId && this.tabs.find(tab => tab.id === activeTabId)) {
+                            this.switchTab(activeTabId);
+                        }
+                    } catch (e) {
+                        console.error('Failed to restore tabs:', e);
+                        this.initDefaultTab();
+                    }
+                }
+            }
+        }
+
+        // ========== 登录相关功能 ==========
+        const LOGIN_EXPIRE_TIME = 2 * 60 * 60 * 1000; // 2小时（毫秒）
+        let logoutTimer = null;
+        let tabManager = null;
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            const loginData = localStorage.getItem('loginData');
+            if (!loginData) {
+                showLoginModal();
+                return false;
+            }
+
+            const { username, loginTime, expireTime } = JSON.parse(loginData);
+            const now = Date.now();
+
+            if (now > expireTime) {
+                localStorage.removeItem('loginData');
+                showLoginModal();
+                return false;
+            }
+
+            // 登录有效，显示主界面
+            showMainInterface(username, loginTime);
+            startLogoutTimer(expireTime - now);
+            return true;
+        }
+
+        // 显示登录模态框
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.getElementById('sidebar').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('userInfoToggle').style.display = 'none';
+        }
+
+        // 显示主界面
+        function showMainInterface(username, loginTime) {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('sidebar').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'flex';
+            document.getElementById('userInfoToggle').style.display = 'flex';
+
+            document.getElementById('userDisplayName').textContent = username;
+            document.getElementById('loginTime').textContent = new Date(loginTime).toLocaleString();
+
+            // 初始化页签管理器
+            if (!tabManager) {
+                tabManager = new TabManager();
+                tabManager.restoreTabsFromStorage();
+            }
+        }
+
+        // 切换用户信息面板显示/隐藏
+        function toggleUserInfo() {
+            const userInfo = document.getElementById('userInfo');
+            const userInfoToggle = document.getElementById('userInfoToggle');
+
+            if (userInfo.style.display === 'flex') {
+                userInfo.style.display = 'none';
+                userInfoToggle.innerHTML = '<span>用户信息</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+            } else {
+                userInfo.style.display = 'flex';
+                userInfoToggle.innerHTML = '<span>收起信息</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+            }
+        }
+
+        // 开始登出计时器
+        function startLogoutTimer(timeLeft) {
+            if (logoutTimer) clearTimeout(logoutTimer);
+            logoutTimer = setTimeout(() => {
+                logout();
+                alert('登录已过期，请重新登录');
+            }, timeLeft);
+        }
+
+        // 登录功能
+        async function login(username, password) {
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // 登录成功
+                    const loginTime = Date.now();
+                    const expireTime = loginTime + LOGIN_EXPIRE_TIME;
+
+                    const loginData = {
+                        username,
+                        loginTime,
+                        expireTime
+                    };
+
+                    localStorage.setItem('loginData', JSON.stringify(loginData));
+                    showMainInterface(username, loginTime);
+                    startLogoutTimer(LOGIN_EXPIRE_TIME);
+
+                    showMessage('登录成功！', 'success');
+                } else {
+                    showMessage(data.message || '登录失败', 'error');
+                }
+            } catch (error) {
+                console.error('登录请求失败:', error);
+                showMessage('网络错误，请稍后重试', 'error');
+            }
+        }
+
+        // 登出功能
+        function logout() {
+            localStorage.removeItem('loginData');
+            localStorage.removeItem('savedTabs');
+            localStorage.removeItem('activeTabId');
+            if (logoutTimer) {
+                clearTimeout(logoutTimer);
+                logoutTimer = null;
+            }
+            showLoginModal();
+            showMessage('已成功登出', 'success');
+        }
+
+        // 显示消息
+        function showMessage(message, type) {
+            const errorElement = document.getElementById('errorMessage');
+            const successElement = document.getElementById('successMessage');
+
+            if (type === 'error') {
+                errorElement.textContent = message;
+                successElement.textContent = '';
+            } else {
+                successElement.textContent = message;
+                errorElement.textContent = '';
+            }
+
+            // 3秒后清除消息
+            setTimeout(() => {
+                errorElement.textContent = '';
+                successElement.textContent = '';
+            }, 3000);
+        }
+
+        // 处理菜单点击打开页签
+        function handleMenuClick(e) {
+            e.preventDefault();
+            const menuItem = e.target.closest('.menu-item');
+            if (!menuItem) return;
+
+            // 更新菜单激活状态
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            menuItem.classList.add('active');
+
+            // 获取页签数据
+            const url = menuItem.getAttribute('data-href');
+            const title = menuItem.getAttribute('data-title');
+
+            if (url && title) {
+                // 创建页签ID（基于URL）
+                const tabId = `tab_${url.replace(/[^a-z0-9]/gi, '_')}`;
+
+                tabManager.addTab({
+                    id: tabId,
+                    title: title,
+                    url: url
+                });
+            }
+        }
+
+        // ========== 页面初始化 ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查登录状态
+            checkLoginStatus();
+
+            // 登录表单提交
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                if (!username || !password) {
+                    showMessage('请输入用户名和密码', 'error');
+                    return;
+                }
+
+                login(username, password);
+            });
+
+            // ========== 菜单点击事件 ==========
+            const menuNav = document.getElementById('menuNav');
+            menuNav.addEventListener('click', handleMenuClick);
+
+            // ========== 侧边栏折叠/展开 ==========
+            const sidebar = document.querySelector('.sidebar');
+            document.getElementById('toggleBtn')?.addEventListener('click', () => {
+                sidebar?.classList.toggle('collapsed');
+            });
+
+            // ========== 二级菜单展开/收起 ==========
+            document.querySelectorAll('.has-sub').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.closest('.sub-wrap')?.classList.toggle('open');
+                });
+            });
+
+            // 页面关闭前保存页签状态
+            window.addEventListener('beforeunload', () => {
+                if (tabManager) {
+                    tabManager.saveTabsToStorage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

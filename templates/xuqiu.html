@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>需求看板</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+            --success: #36b37e;
+            --warning: #ffab00;
+            --error: #ff5630;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        /* ===== 背景飘带动画效果 ===== */
+        .bg-ribbons {
+            /* 固定定位，覆盖整个视口 */
+            position: fixed;
+            /* 上下左右都为0 */
+            inset: 0;
+            /* 禁止鼠标事件 */
+            pointer-events: none;
+            /* 置于底层 */
+            z-index: -1;
+            /* 溢出隐藏 */
+            overflow: hidden;
+        }
+
+        /* 单个飘带样式 */
+        .ribbon {
+            /* 绝对定位 */
+            position: absolute;
+            /* 宽度120%，制造溢出效果 */
+            width: 120%;
+            /* 高度120% */
+            height: 120%;
+            /* 向上偏移10% */
+            top: -10%;
+            /* 向左偏移10% */
+            left: -10%;
+            /* 飘移动画：18秒，缓动函数，无限循环，交替反向 */
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        /* 第二个飘带样式 */
+        .ribbon-2 {
+            /* 使用不同的动画名称 */
+            animation-name: drift-2;
+            /* 动画时长22秒 */
+            animation-duration: 22s;
+            /* 动画延迟-5秒（提前开始） */
+            animation-delay: -5s;
+        }
+
+        /* 第一个飘带的动画关键帧 */
+        @keyframes drift {
+            /* 起始状态：向左上偏移，轻微旋转 */
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            /* 结束状态：向右下偏移，反向旋转 */
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+
+        /* 第二个飘带的动画关键帧 */
+        @keyframes drift-2 {
+            /* 起始状态：向右下偏移，轻微旋转 */
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            /* 结束状态：向左上偏移，反向旋转 */
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--accent); color: #fff;
+            display: flex; align-items: center; padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1); z-index: 1000;
+        }
+        .header h1 { font-size: 18px; font-weight: 500; }
+        .api-status { margin-left: auto; font-size: 14px; }
+        .main {
+            flex: 1; margin-top: 56px; padding: 24px; width: 100%; margin-left: auto; margin-right: auto;
+        }
+
+        /* 修改：去除玻璃卡片背景，使内容直接展示在背景上 */
+        .glass-card {
+            background: transparent; /* 改为透明背景 */
+            border: none; /* 去除边框 */
+            box-shadow: none; /* 去除阴影 */
+            padding: 0; /* 去除内边距 */
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+            /* 为标题添加玻璃效果 */
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px 20px;
+        }
+        .section-title h2 { font-size: 20px; font-weight: 600; }
+        .btn-primary {
+            padding: 8px 16px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px;
+            background: var(--accent); color: #fff; cursor: pointer; transition: background .25s;
+        }
+        .btn-primary:hover { background: var(--accent-light); }
+        .btn-secondary {
+            padding: 8px 16px; font-size: 14px; font-weight: 500; border: 1px solid var(--text-secondary); border-radius: 8px;
+            background: transparent; color: var(--text-secondary); cursor: pointer; transition: all .25s;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, .3); }
+        .btn-success {
+            padding: 8px 16px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px;
+            background: var(--success); color: #fff; cursor: pointer; transition: background .25s;
+        }
+        .btn-success:hover { background: #2d9a6e; }
+
+        /* 修改：看板使用网格布局，自适应屏幕宽度 */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            width: 100%;
+            /* 移除滚动条 */
+            overflow-x: visible;
+        }
+
+        /* 修改：列样式调整为直接展示在背景上 */
+        .board-column {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+            min-height: 400px; /* 设置最小高度保证视觉一致性 */
+        }
+        .column-header {
+            font-weight: 600; padding: 10px 0; display: flex; justify-content: space-between; align-items: center;
+            color: var(--text-secondary); border-bottom: 1px solid rgba(255, 255, 255, .5); margin-bottom: 10px;
+        }
+        .column-count {
+            background: rgba(255, 255, 255, .6); border-radius: 50%; width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+        }
+        .card {
+            background: white; border-radius: 8px; padding: 12px; margin-bottom: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .1); cursor: pointer; transition: all .2s;
+            border-left: 4px solid #4c9aff; position: relative;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 3px 6px rgba(0, 0, 0, .15); }
+        .card-priority {
+            position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px;
+            font-size: 12px; font-weight: bold; color: #fff;
+        }
+        .priority-high { background: var(--error); }
+        .priority-medium { background: var(--warning); }
+        .priority-low { background: var(--success); }
+        .card-title { font-weight: 600; margin-bottom: 6px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-content { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
+        .card-attachment { display: flex; align-items: center; gap: 4px; }
+        .add-card {
+            display: flex; align-items: center; gap: 8px; color: var(--text-secondary);
+            padding: 10px; border-radius: 6px; cursor: pointer; transition: background .25s;
+        }
+        .add-card:hover { background: rgba(255, 255, 255, .6); color: var(--text); }
+
+        /* ===== 模态框 ===== */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, .5); border-radius: 12px; box-shadow: var(--shadow);
+            width: 600px; max-width: 90%; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header {
+            padding: 16px 24px; border-bottom: 1px solid rgba(255, 255, 255, .5);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, .5); display: flex; justify-content: flex-end; gap: 12px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+        .form-control {
+            width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: 8px; background: rgba(255, 255, 255, .5); color: var(--text);
+        }
+        .form-control:focus { outline: none; border-color: var(--accent-light); }
+        textarea.form-control { resize: vertical; min-height: 80px; }
+
+        /* 附件相关样式 */
+        .attachment-section { margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, .5); padding-top: 16px; }
+        .attachment-list { margin-top: 12px; }
+        .attachment-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 8px 12px; background: rgba(255, 255, 255, .4); border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .attachment-info { display: flex; align-items: center; gap: 8px; }
+        .attachment-name { font-size: 14px; }
+        .attachment-actions { display: flex; gap: 8px; }
+        .attachment-action {
+            background: none; border: none; cursor: pointer; color: var(--text-secondary);
+            font-size: 14px; padding: 4px 8px; border-radius: 4px;
+        }
+        .attachment-action:hover { background: rgba(255, 255, 255, .3); }
+        .file-upload-area {
+            border: 2px dashed rgba(255, 255, 255, .5); border-radius: 8px; padding: 20px;
+            text-align: center; cursor: pointer; transition: all .25s; margin-top: 12px;
+        }
+        .file-upload-area:hover { border-color: var(--accent-light); background: rgba(255, 255, 255, .2); }
+        .file-upload-area i { font-size: 24px; margin-bottom: 8px; color: var(--text-secondary); }
+        .file-upload-area p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+        .file-input { display: none; }
+
+        /* 通知样式 */
+        .notification {
+            position: fixed; top: 70px; right: 20px; padding: 12px 20px;
+            border-radius: 8px; background: white; box-shadow: var(--shadow);
+            display: flex; align-items: center; gap: 10px; z-index: 3000;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: translateX(120%); opacity: 0;
+        }
+        .notification.show {
+            transform: translateX(0); opacity: 1;
+        }
+        .notification.success { border-left: 4px solid var(--success); }
+        .notification.error { border-left: 4px solid var(--error); }
+        .notification i { font-size: 18px; }
+        .notification.success i { color: var(--success); }
+        .notification.error i { color: var(--error); }
+
+        /* 微灰白滑块 + 淡灰描边 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;           /* 微灰白 */
+            border: 1px solid #d1d6db;     /* 淡灰描边 */
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;           /* hover 再浅一点 */
+        }
+
+        /* Firefox 同款 */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* 保存按钮加载状态 */
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            margin-top: -8px;
+            margin-left: -8px;
+            border: 2px solid transparent;
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶栏 -->
+    <header class="header">
+        <h1>需求看板</h1>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main">
+        <div class="glass-card">
+                <button class="btn-primary" id="add-requirement-btn"><i class="fas fa-plus"></i> 新建需求</button>
+        </div>
+        <div class="board" id="kanban-board"></div>
+    </main>
+
+    <!-- 需求卡片模态框 -->
+    <div class="modal" id="card-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>需求详情</h3>
+                <button class="btn-secondary" id="close-card-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editing-card-id">
+                <input type="hidden" id="card-status">
+                <div class="form-group">
+                    <label>需求标题</label>
+                    <input type="text" class="form-control" id="card-title" placeholder="输入需求标题">
+                </div>
+                <div class="form-group">
+                    <label>需求描述</label>
+                    <textarea class="form-control" id="card-content" rows="4" placeholder="输入需求详细描述"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>优先级</label>
+                    <select class="form-control" id="card-priority">
+                        <option value="0">高</option>
+                        <option value="1" selected>中</option>
+                        <option value="2">低</option>
+                    </select>
+                </div>
+
+                <!-- 附件上传区域 -->
+                <div class="attachment-section">
+                    <label>附件</label>
+                    <div class="file-upload-area" id="file-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p id="upload-hint">点击或拖拽文件到此处上传</p>
+                        <input type="file" class="file-input" id="file-input" multiple>
+                    </div>
+
+                    <!-- 附件列表 -->
+                    <div class="attachment-list" id="attachment-list">
+                        <!-- 附件列表将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-card">取消</button>
+                <button class="btn-primary" id="save-card">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知组件 -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">操作成功</span>
+    </div>
+
+    <script>
+        let targetRequirementTitle = null; // 存储目标需求标题
+        // 模拟数据（后备）
+        const mockData = {
+            requirements: [
+                { id: 1, title: "用户登录功能优化", content: "增加多因素认证支持，提升安全性", status: 0, priority: 0, attachments: [
+                    { id: 1, name: "需求文档.docx", size: "2.4 MB", filename: "req_1_doc.docx" },
+                    { id: 2, name: "设计图.png", size: "1.2 MB", filename: "req_1_design.png" }
+                ], created: "2023-05-10" },
+                { id: 2, title: "支付流程重构", content: "重构支付流程以提高用户转化率", status: 1, priority: 1, attachments: [], created: "2023-05-15" },
+                { id: 3, title: "数据导出功能", content: "增加用户数据导出功能，支持多种格式", status: 2, priority: 0, attachments: [
+                    { id: 3, name: "技术规范.pdf", size: "3.1 MB", filename: "req_3_spec.pdf" }
+                ], created: "2023-05-18" }
+            ]
+        };
+
+        const statuses = [
+            { id: 0, name: "意向需求" },
+            { id: 1, name: "需求澄清" },
+            { id: 2, name: "开发" },
+            { id: 3, name: "测试" },
+            { id: 4, name: "上线准备" },
+            { id: 5, name: "已上线" }
+        ];
+
+        const priorities = [
+            { id: 0, name: "高", class: "priority-high" },
+            { id: 1, name: "中", class: "priority-medium" },
+            { id: 2, name: "低", class: "priority-low" }
+        ];
+
+        const API_BASE_URL = 'http://10.58.12.85:5001/api';
+
+        // 存储待上传的文件
+        let pendingFiles = [];
+        // 防止重复提交
+        let isSaving = false;
+
+        // 通用安全赋值
+        const safeSet = (id, val, attr = 'value') => {
+            const el = document.getElementById(id);
+            if (el) el[attr] = val;
+        };
+        const safeGet = (id, attr = 'value') => {
+            const el = document.getElementById(id);
+            return el ? el[attr] : '';
+        };
+        const safeShow = (sel, show = true) => {
+            const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+            if (el) el.style.display = show ? 'flex' : 'none';
+        };
+
+        // 显示通知
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notification-text');
+
+            text.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 初始化看板
+        function initKanbanBoard() {
+            const board = document.getElementById('kanban-board');
+            if (!board) return;
+            board.innerHTML = '';
+            statuses.forEach(st => {
+                const col = document.createElement('div');
+                col.className = 'board-column';
+                col.dataset.status = st.id;
+                col.innerHTML = `
+                    <div class="column-header">
+                        <span>${st.name}</span>
+                        <div class="column-count">0</div>
+                    </div>
+                    <div class="cards-container"></div>
+                    <div class="add-card" onclick="openCardModal(${st.id})">
+                    </div>
+                `;
+                board.appendChild(col);
+            });
+            fetchRequirements();
+        }
+
+        // 获取需求
+        function fetchRequirements() {
+            const apiStatus = document.querySelector('.api-status');
+            if (apiStatus) apiStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            fetch(`${API_BASE_URL}/requirements`)
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(json => {
+                    if (apiStatus) apiStatus.innerHTML = '<i class="fas fa-check-circle"></i>';
+                    renderCards(json.data || []);
+                })
+                .catch(() => {
+                    if (apiStatus) apiStatus.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 使用模拟数据';
+                    renderCards(mockData.requirements);
+                });
+        }
+
+        // 渲染卡片
+        function renderCards(cards) {
+            document.querySelectorAll('.cards-container').forEach(con => con.innerHTML = '');
+            const sorted = [...cards].sort((a, b) => a.priority - b.priority);
+            sorted.forEach(c => addCardToBoard(c));
+        }
+
+        function addCardToBoard(card) {
+            const col = document.querySelector(`.board-column[data-status="${card.status}"]`);
+            if (!col) return;
+            const container = col.querySelector('.cards-container');
+            const cardEl = createCardElement(card);
+            if (container) container.appendChild(cardEl);
+            const countEl = col.querySelector('.column-count');
+            if (countEl) countEl.textContent = container.children.length;
+        }
+
+        function createCardElement(card) {
+            const div = document.createElement('div');
+            div.className = `card status-${card.status}`;
+            div.dataset.id = card.id;
+            div.dataset.oldStatus = card.status;
+            const pri = priorities.find(p => p.id === card.priority) || priorities[1];
+            const attachmentCount = card.attachments ? card.attachments.length : 0;
+            div.innerHTML = `
+                <div class="card-priority ${pri.class}">${pri.name}</div>
+                <div class="card-title">${card.title}</div>
+                <div class="card-content">${card.content}</div>
+                <div class="card-footer">
+                    <div class="card-attachment">
+                        <i class="fas fa-paperclip"></i> ${attachmentCount} 个附件
+                    </div>
+                    <div>${card.created}</div>
+                </div>
+            `;
+            div.onclick = () => openCardModal(card.status, card.id);
+            if (card.status !== 5) {
+                div.draggable = true;
+                div.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', card.id));
+            }
+            return div;
+        }
+
+        // 打开需求模态框
+        function openCardModal(statusId, cardId) {
+            safeShow('#card-modal');
+            safeSet('card-status', statusId);
+            const listBox = document.getElementById('attachment-list');
+            if (listBox) listBox.innerHTML = '';
+
+            // 重置待上传文件
+            pendingFiles = [];
+            updateUploadHint();
+
+            if (!cardId) {
+                // 新建模式
+                safeSet('editing-card-id', '');
+                safeSet('card-title', '');
+                safeSet('card-content', '');
+                safeSet('card-priority', '1');
+                renderAttachmentList([]);
+                return;
+            }
+
+            // 编辑模式：先读后端
+            fetch(`${API_BASE_URL}/requirements/${cardId}`)
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(json => {
+                    const c = json.data;
+                    if (!c) return;
+                    safeSet('editing-card-id', c.id);
+                    safeSet('card-title', c.title);
+                    safeSet('card-content', c.content);
+                    safeSet('card-priority', c.priority);
+                    // 渲染附件列表
+                    renderAttachmentList(c.attachments || []);
+                })
+                .catch(() => {
+                    // 失败则回退模拟数据
+                    const c = mockData.requirements.find(i => i.id === cardId);
+                    if (!c) return;
+                    safeSet('editing-card-id', c.id);
+                    safeSet('card-title', c.title);
+                    safeSet('card-content', c.content);
+                    safeSet('card-priority', c.priority);
+                    // 渲染附件列表
+                    renderAttachmentList(c.attachments || []);
+                });
+        }
+
+        // 更新上传提示
+        function updateUploadHint() {
+            const cardId = safeGet('editing-card-id');
+            const hintElement = document.getElementById('upload-hint');
+
+            if (!cardId) {
+                hintElement.innerHTML = '点击上传';
+                hintElement.style.color = 'var(--warning)';
+            } else {
+                hintElement.innerHTML = '点击或拖拽文件到此处上传';
+                hintElement.style.color = 'var(--text-secondary)';
+            }
+        }
+
+        // 渲染附件列表
+        function renderAttachmentList(attachments) {
+            const listBox = document.getElementById('attachment-list');
+            if (!listBox) return;
+
+            listBox.innerHTML = '';
+
+            // 如果没有附件和待上传文件，显示提示
+            if (attachments.length === 0 && pendingFiles.length === 0) {
+                listBox.innerHTML = '<p style="text-align: center; color: var(--text-secondary); font-size: 14px;">暂无附件</p>';
+                return;
+            }
+
+            // 只显示已保存的附件（带下载和删除按钮）
+            attachments.forEach(attachment => {
+                const item = document.createElement('div');
+                item.className = 'attachment-item';
+                item.innerHTML = `
+                    <div class="attachment-info">
+                        <i class="fas fa-file"></i>
+                        <span class="attachment-name">${attachment.name}</span>
+                        <span style="font-size: 12px; color: var(--text-secondary);">(${attachment.size})</span>
+                    </div>
+                    <div class="attachment-actions">
+                        <button class="attachment-action" onclick="downloadAttachment('${attachment.filename}', '${attachment.name}')" title="下载">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="attachment-action" onclick="deleteAttachment(${attachment.id})" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                listBox.appendChild(item);
+            });
+
+            // 只显示待上传的文件（带移除按钮）
+            pendingFiles.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = 'attachment-item';
+                item.style.opacity = '0.7';
+                item.innerHTML = `
+                    <div class="attachment-info">
+                        <i class="fas fa-file"></i>
+                        <span class="attachment-name">${file.name}</span>
+                        <span style="font-size: 12px; color: var(--text-secondary);">(等待上传)</span>
+                    </div>
+                    <div class="attachment-actions">
+                        <button class="attachment-action" onclick="removePendingFile(${index})" title="移除">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                listBox.appendChild(item);
+            });
+        }
+
+        // 移除待上传文件
+        function removePendingFile(index) {
+            pendingFiles.splice(index, 1);
+            const cardId = safeGet('editing-card-id');
+            if (cardId) {
+                // 重新获取附件列表
+                fetch(`${API_BASE_URL}/requirements/${cardId}`)
+                    .then(res => res.ok ? res.json() : Promise.reject())
+                    .then(json => {
+                        const c = json.data;
+                        if (c) {
+                            renderAttachmentList(c.attachments || []);
+                        }
+                    })
+                    .catch(() => {
+                        // 使用模拟数据
+                        const c = mockData.requirements.find(i => i.id === +cardId);
+                        if (c) {
+                            renderAttachmentList(c.attachments || []);
+                        }
+                    });
+            } else {
+                renderAttachmentList([]);
+            }
+        }
+
+        // 保存需求
+        function saveCard() {
+            // 防止重复提交
+            if (isSaving) return;
+            isSaving = true;
+
+            const saveButton = document.getElementById('save-card');
+            const originalText = saveButton.innerHTML;
+            saveButton.disabled = true;
+            saveButton.classList.add('btn-loading');
+
+            const id = safeGet('editing-card-id');
+            const title = safeGet('card-title').trim();
+            const content = safeGet('card-content').trim();
+            const priority = parseInt(safeGet('card-priority'));
+            const statusId = parseInt(safeGet('card-status')) || 0;
+
+            if (!title) {
+                showNotification('需求标题是必填项', 'error');
+                resetSaveButton(saveButton, originalText);
+                isSaving = false;
+                return;
+            }
+
+            // 创建FormData对象，支持文件上传
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('content', content);
+            formData.append('priority', priority);
+            formData.append('status', statusId);
+
+            // 添加待上传的文件 - 一步完成
+            pendingFiles.forEach(file => {
+                formData.append('attachments', file);
+            });
+
+            const url = id ? `${API_BASE_URL}/requirements/${id}` : `${API_BASE_URL}/requirements`;
+            const method = id ? 'PUT' : 'POST';
+
+            fetch(url, {
+                method,
+                body: formData
+            })
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(result => {
+                showNotification('保存成功');
+                safeShow('#card-modal', false);
+                // 清空待上传文件
+                pendingFiles = [];
+                initKanbanBoard();
+                resetSaveButton(saveButton, originalText);
+                isSaving = false;
+            })
+            .catch(() => {
+                // 失败时回写模拟数据
+                if (id) {
+                    const c = mockData.requirements.find(i => i.id === +id);
+                    if (c) {
+                        Object.assign(c, { title, content, priority, status: statusId });
+                        // 添加模拟附件
+                        pendingFiles.forEach(file => {
+                            const newAttachment = {
+                                id: Math.max(...c.attachments.map(a => a.id), 0) + 1,
+                                name: file.name,
+                                size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+                                filename: `req_${id}_${file.name}`
+                            };
+                            c.attachments.push(newAttachment);
+                        });
+                    }
+                } else {
+                    const newId = mockData.requirements.length ? Math.max(...mockData.requirements.map(i => i.id)) + 1 : 1;
+                    const newAttachments = pendingFiles.map((file, index) => ({
+                        id: index + 1,
+                        name: file.name,
+                        size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+                        filename: `req_${newId}_${file.name}`
+                    }));
+
+                    mockData.requirements.push({
+                        id: newId,
+                        title,
+                        content,
+                        status: statusId,
+                        priority,
+                        attachments: newAttachments,
+                        created: new Date().toISOString().split('T')[0]
+                    });
+                }
+
+                showNotification('保存成功（模拟数据）');
+                safeShow('#card-modal', false);
+                pendingFiles = [];
+                initKanbanBoard();
+                resetSaveButton(saveButton, originalText);
+                isSaving = false;
+            });
+        }
+
+        // 重置保存按钮状态
+        function resetSaveButton(saveButton, originalText) {
+            saveButton.disabled = false;
+            saveButton.classList.remove('btn-loading');
+            saveButton.innerHTML = originalText;
+        }
+
+        // 下载附件
+        function downloadAttachment(filename, originalName) {
+            // 使用 fetch 下载文件，确保使用原始文件名
+            fetch(`${API_BASE_URL}/attachments/${filename}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('下载失败');
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    // 创建下载链接
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = originalName; // 使用原始文件名而不是服务器存储的文件名
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    showNotification(`下载成功: ${originalName}`);
+                })
+                .catch(error => {
+                    console.error('下载失败:', error);
+                    showNotification('下载失败', 'error');
+                });
+        }
+
+        // 删除附件
+        function deleteAttachment(attachmentId) {
+            if (confirm('确定要删除这个附件吗？')) {
+                const cardId = safeGet('editing-card-id');
+
+                fetch(`${API_BASE_URL}/requirements/${cardId}/attachments/${attachmentId}`, {
+                    method: 'DELETE'
+                })
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(() => {
+                    showNotification('附件删除成功');
+                    // 重新加载附件列表
+                    fetch(`${API_BASE_URL}/requirements/${cardId}`)
+                        .then(res => res.ok ? res.json() : Promise.reject())
+                        .then(json => {
+                            const c = json.data;
+                            if (c) {
+                                renderAttachmentList(c.attachments || []);
+                            }
+                        })
+                        .catch(() => {
+                            // 使用模拟数据
+                            const c = mockData.requirements.find(i => i.id === +cardId);
+                            if (c) {
+                                c.attachments = c.attachments.filter(a => a.id !== attachmentId);
+                                renderAttachmentList(c.attachments);
+                            }
+                        });
+                })
+                .catch(() => {
+                    showNotification('附件删除失败', 'error');
+                });
+            }
+        }
+
+        // 处理文件上传
+        function handleFileUpload(files) {
+            const cardId = safeGet('editing-card-id');
+
+            // 无论是新建还是编辑，都先添加到pendingFiles
+            for (let i = 0; i < files.length; i++) {
+                pendingFiles.push(files[i]);
+            }
+
+            // 立即更新附件列表显示
+            if (cardId) {
+                // 编辑模式：重新获取附件列表并显示
+                fetch(`${API_BASE_URL}/requirements/${cardId}`)
+                    .then(res => res.ok ? res.json() : Promise.reject())
+                    .then(json => {
+                        const c = json.data;
+                        if (c) {
+                            renderAttachmentList(c.attachments || []);
+                        }
+                    })
+                    .catch(() => {
+                        // 模拟数据回退
+                        const c = mockData.requirements.find(i => i.id === +cardId);
+                        if (c) {
+                            renderAttachmentList(c.attachments || []);
+                        }
+                    });
+            } else {
+                // 新建模式：只显示待上传文件
+                renderAttachmentList([]);
+            }
+
+            showNotification(`已添加 ${files.length} 个文件，保存时将一并上传`);
+        }
+
+        // 拖放功能
+        function handleDragOver(e) {
+            e.preventDefault();
+            this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+        }
+
+        function handleDragLeave(e) {
+            this.style.backgroundColor = '';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            this.style.backgroundColor = '';
+
+            const cardId = e.dataTransfer.getData('text/plain');
+            const cardEl = document.querySelector(`.card[data-id="${cardId}"]`);
+
+            if (!cardEl) {
+                console.error('找不到卡片元素:', cardId);
+                return;
+            }
+
+            const newStatus = +this.dataset.status;
+            const oldStatus = +cardEl.dataset.oldStatus;
+
+            console.log(`拖动卡片 ${cardId} 从状态 ${oldStatus} 到 ${newStatus}`);
+
+            if (oldStatus === 5) {
+                showNotification('已上线的需求卡片不能移动', 'error');
+                return;
+            }
+
+            if (oldStatus === newStatus) {
+                // 如果拖放到同一列，不做任何操作
+                return;
+            }
+
+            // 保存旧状态用于可能的回滚
+            const originalStatus = oldStatus;
+            const originalColumn = document.querySelector(`.board-column[data-status="${originalStatus}"]`);
+
+            // 更新前端显示
+            updateFrontendDisplay(cardEl, cardId, newStatus, originalStatus, this);
+
+            // 更新后端数据
+            updateBackendStatus(cardId, newStatus, cardEl, originalStatus, originalColumn);
+        }
+
+        function updateFrontendDisplay(cardEl, cardId, newStatus, oldStatus, newColumn) {
+            // 更新卡片样式和数据属性
+            cardEl.className = `card status-${newStatus}`;
+            cardEl.dataset.status = newStatus;
+            cardEl.dataset.oldStatus = newStatus;
+
+            // 移动到新列
+            const newContainer = newColumn.querySelector('.cards-container');
+            if (newContainer) {
+                newContainer.appendChild(cardEl);
+            }
+
+            // 更新列计数
+            updateColumnCounts();
+        }
+
+        function updateColumnCounts() {
+            document.querySelectorAll('.board-column').forEach(col => {
+                const container = col.querySelector('.cards-container');
+                const countEl = col.querySelector('.column-count');
+                if (container && countEl) {
+                    countEl.textContent = container.children.length;
+                }
+            });
+        }
+
+        function updateBackendStatus(cardId, newStatus, cardEl, originalStatus, originalColumn) {
+            // 先更新模拟数据
+            const card = mockData.requirements.find(c => c.id === +cardId);
+            if (card) {
+                card.status = newStatus;
+            }
+
+            // 构建更新数据
+            const updateData = {
+                status: newStatus
+            };
+
+            // 如果知道其他字段，可以包含它们以避免被清空
+            if (card) {
+                updateData.title = card.title;
+                updateData.content = card.content;
+                updateData.priority = card.priority;
+            }
+
+            // 调用后端API更新状态
+            fetch(`${API_BASE_URL}/requirements/${cardId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(updateData)
+            })
+            .then(async res => {
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    throw new Error(`HTTP error! status: ${res.status}, message: ${errorText}`);
+                }
+                return res.json();
+            })
+            .then(result => {
+                console.log('状态更新成功:', result);
+                showNotification('需求状态已更新');
+            })
+            .catch(error => {
+                console.error('更新需求状态失败:', error);
+                showNotification('更新需求状态失败，已恢复原位置', 'error');
+
+                // 恢复前端状态
+                revertFrontendChange(cardEl, cardId, originalStatus, originalColumn);
+            });
+        }
+
+        function revertFrontendChange(cardEl, cardId, originalStatus, originalColumn) {
+            // 恢复卡片样式和数据属性
+            cardEl.className = `card status-${originalStatus}`;
+            cardEl.dataset.status = originalStatus;
+            cardEl.dataset.oldStatus = originalStatus;
+
+            // 移回原列
+            if (originalColumn) {
+                const originalContainer = originalColumn.querySelector('.cards-container');
+                if (originalContainer) {
+                    originalContainer.appendChild(cardEl);
+                }
+            }
+
+            // 恢复模拟数据
+            const card = mockData.requirements.find(c => c.id === +cardId);
+            if (card) {
+                card.status = originalStatus;
+            }
+
+            // 更新列计数
+            updateColumnCounts();
+        }
+
+        // 事件总绑定
+        // 初始化部分修改
+        document.addEventListener('DOMContentLoaded', () => {
+            // 解析URL参数，获取要自动打开的需求标题
+            parseUrlParams();
+
+            initKanbanBoard();
+
+            // 模态框事件
+            const closeModalHandler = () => {
+                safeShow('#card-modal', false);
+                pendingFiles = [];
+            };
+
+            const closeBtns = ['close-card-modal', 'cancel-card'];
+            closeBtns.forEach(id => {
+                document.getElementById(id)?.addEventListener('click', closeModalHandler);
+            });
+
+            // 保存按钮 - 确保只绑定一次
+            const saveButton = document.getElementById('save-card');
+            if (saveButton) {
+                saveButton.addEventListener('click', saveCard);
+            }
+
+            document.getElementById('add-requirement-btn')?.addEventListener('click', () => openCardModal(0));
+
+            // 文件上传事件
+            const fileInput = document.getElementById('file-input');
+            const fileUploadArea = document.getElementById('file-upload-area');
+
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = 'var(--accent-light)';
+                fileUploadArea.style.background = 'rgba(255, 255, 255, .3)';
+            });
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.style.borderColor = 'rgba(255, 255, 255, .5)';
+                fileUploadArea.style.background = '';
+            });
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = 'rgba(255, 255, 255, .5)';
+                fileUploadArea.style.background = '';
+
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files);
+                    // 重置文件输入框，允许重复选择相同文件
+                    fileInput.value = '';
+                }
+            });
+
+            // 拖放
+            document.querySelectorAll('.board-column').forEach(col => {
+                col.addEventListener('dragover', handleDragOver);
+                col.addEventListener('dragleave', handleDragLeave);
+                col.addEventListener('drop', handleDrop);
+            });
+
+            // 如果有目标需求标题，尝试自动打开
+            if (targetRequirementTitle) {
+                setTimeout(() => {
+                    autoOpenRequirement(targetRequirementTitle);
+                }, 1000); // 延迟1秒确保数据加载完成
+            }
+        });
+
+        // 解析URL参数
+        function parseUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const requirementParam = urlParams.get('requirement');
+
+            if (requirementParam) {
+                targetRequirementTitle = decodeURIComponent(requirementParam);
+                console.log('从URL获取到目标需求标题:', targetRequirementTitle);
+            }
+        }
+
+        // 根据标题自动查找并打开需求
+        function autoOpenRequirement(requirementTitle) {
+            console.log(`开始查找需求: "${requirementTitle}"`);
+
+            // 先尝试从后端API获取数据
+            fetch(`${API_BASE_URL}/requirements`)
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(json => {
+                    const requirements = json.data || [];
+                    const matchedRequirement = findRequirementByTitle(requirements, requirementTitle);
+
+                    if (matchedRequirement) {
+                        console.log('从API找到匹配的需求:', matchedRequirement);
+                        openCardModal(matchedRequirement.status, matchedRequirement.id);
+                    } else {
+                        // 如果没有找到，在模拟数据中查找
+                        const mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                        if (mockRequirement) {
+                            console.log('从模拟数据找到匹配的需求:', mockRequirement);
+                            openCardModal(mockRequirement.status, mockRequirement.id);
+                        } else {
+                            console.log(`未找到标题为"${requirementTitle}"的需求`);
+                            showNotification(`未找到需求: ${requirementTitle}`, 'error');
+                        }
+                    }
+                })
+                .catch(() => {
+                    // API失败时，在模拟数据中查找
+                    const mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                    if (mockRequirement) {
+                        console.log('从模拟数据找到匹配的需求:', mockRequirement);
+                        openCardModal(mockRequirement.status, mockRequirement.id);
+                    } else {
+                        console.log(`未找到标题为"${requirementTitle}"的需求`);
+                        showNotification(`未找到需求: ${requirementTitle}`, 'error');
+                    }
+                });
+        }
+
+        // 辅助函数：根据标题查找需求
+        function findRequirementByTitle(requirements, title) {
+            if (!requirements || !Array.isArray(requirements)) {
+                return null;
+            }
+
+            // 首先尝试完全匹配
+            let matched = requirements.find(req => req.title === title);
+            if (matched) return matched;
+
+            // 然后尝试包含匹配（不区分大小写）
+            const lowerTitle = title.toLowerCase();
+            matched = requirements.find(req =>
+                req.title && req.title.toLowerCase().includes(lowerTitle)
+            );
+            if (matched) return matched;
+
+            // 最后尝试被包含匹配
+            matched = requirements.find(req =>
+                req.title && lowerTitle.includes(req.title.toLowerCase())
+            );
+
+            return matched || null;
+        }
+
+        // 修改openCardModal函数，确保在打开时记录日志
+        function openCardModal(statusId, cardId) {
+            console.log(`打开需求模态框 - 状态: ${statusId}, 卡片ID: ${cardId}`);
+            safeShow('#card-modal');
+            safeSet('card-status', statusId);
+            const listBox = document.getElementById('attachment-list');
+            if (listBox) listBox.innerHTML = '';
+
+            // 重置待上传文件
+            pendingFiles = [];
+            updateUploadHint();
+
+            if (!cardId) {
+                // 新建模式
+                safeSet('editing-card-id', '');
+                safeSet('card-title', '');
+                safeSet('card-content', '');
+                safeSet('card-priority', '1');
+                renderAttachmentList([]);
+                return;
+            }
+
+            // 编辑模式：先读后端
+            fetch(`${API_BASE_URL}/requirements/${cardId}`)
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(json => {
+                    const c = json.data;
+                    if (!c) return;
+                    safeSet('editing-card-id', c.id);
+                    safeSet('card-title', c.title);
+                    safeSet('card-content', c.content);
+                    safeSet('card-priority', c.priority);
+                    // 渲染附件列表
+                    renderAttachmentList(c.attachments || []);
+
+                    // 清空目标标题，避免重复打开
+                    if (targetRequirementTitle && c.title === targetRequirementTitle) {
+                        targetRequirementTitle = null;
+                    }
+                })
+                .catch(() => {
+                    // 失败则回退模拟数据
+                    const c = mockData.requirements.find(i => i.id === cardId);
+                    if (!c) return;
+                    safeSet('editing-card-id', c.id);
+                    safeSet('card-title', c.title);
+                    safeSet('card-content', c.content);
+                    safeSet('card-priority', c.priority);
+                    // 渲染附件列表
+                    renderAttachmentList(c.attachments || []);
+
+                    // 清空目标标题，避免重复打开
+                    if (targetRequirementTitle && c.title === targetRequirementTitle) {
+                        targetRequirementTitle = null;
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

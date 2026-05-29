@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挡板配置</title>
+    <style>
+        /* ===== 与 A 页面一致的变量 ===== */
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+            --highlight: rgba(66, 153, 225, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* ===== 顶部标题栏 ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* ===== 主容器 ===== */
+        .main {
+            flex: 1;
+            margin-top: 56px;
+            padding: 24px;
+            overflow-y: auto;
+            min-height: 0;
+            width: 100%;
+        }
+
+        /* ===== 分区标题 ===== */
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 16px 0 12px 8px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .section-title:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ===== 网格布局：一行最多 6 卡 ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            position: relative;
+        }
+
+        /* ===== 单卡样式 ===== */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-name {
+            transform: scale(1.05);
+        }
+
+        /* ===== 高亮效果 ===== */
+        .card.highlight {
+            box-shadow: 0 0 20px 5px var(--highlight);
+            border-color: rgba(66, 153, 225, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .card.highlight::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--highlight);
+            opacity: 0.1;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.2;
+            }
+            100% {
+                opacity: 0.1;
+            }
+        }
+
+        /* ===== 背景飘带 ===== */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* ===== 响应式：窄屏自动减少列数 ===== */
+        @media (max-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 12px;
+            }
+        }
+
+        /* ===== 自定义滚动条：石墨蓝灰渐变 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;
+            border: 1px solid #d1d6db;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;
+        }
+
+        /* Firefox */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <h1>挡板配置</h1>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <!-- 三方接口 -->
+        <h2 class="section-title">其他接口</h2>
+        <div class="grid" id="grid1">
+            <div class="card" onclick="location.href='/shouzhan'">
+                <div class="card-name">SZ</div>
+            </div>
+            <div class="card" onclick="location.href='/ziyan'">
+                <div class="card-name">自研</div>
+            </div>
+            <div class="card" onclick="location.href='/rpays_zhejiang'">
+                <div class="card-name">浙江RPA银税</div>
+            </div>
+            <div class="card" onclick="location.href='/rpays_jiangsu'">
+                <div class="card-name">江苏RPA银税</div>
+            </div>
+            <div class="card" onclick="location.href='/qlyh'">
+                <div class="card-name">齐鲁银行</div>
+            </div>
+        </div>
+
+        <!-- 税局接口Ⅰ -->
+        <h2 class="section-title">税局接口</h2>
+        <div class="grid" id="grid2">
+            <div class="card" onclick="location.href='/beijing'"><div class="card-name">北京</div></div>
+            <div class="card" onclick="location.href='/tianjin'"><div class="card-name">天津</div></div>
+            <div class="card" onclick="location.href='/hebei'"><div class="card-name">河北</div></div>
+            <div class="card" onclick="location.href='/shanxi'"><div class="card-name">山西</div></div>
+            <div class="card" onclick="location.href='/neimenggu'"><div class="card-name">内蒙古</div></div>
+            <div class="card" onclick="location.href='/dalian'"><div class="card-name">大连</div></div>
+            <div class="card" onclick="location.href='/liaoning'"><div class="card-name">辽宁</div></div>
+            <div class="card" onclick="location.href='/jilin'"><div class="card-name">吉林</div></div>
+            <div class="card" onclick="location.href='/shanghai'"><div class="card-name">上海</div></div>
+            <div class="card" onclick="location.href='/jiangsu'"><div class="card-name">江苏</div></div>
+            <div class="card" onclick="location.href='/zhejiang'"><div class="card-name">浙江</div></div>
+            <div class="card" onclick="location.href='/anhui'"><div class="card-name">安徽</div></div>
+            <div class="card" onclick="location.href='/xiamen'"><div class="card-name">厦门</div></div>
+            <div class="card" onclick="location.href='/fujian'"><div class="card-name">福建</div></div>
+            <div class="card" onclick="location.href='/ningbo'"><div class="card-name">宁波</div></div>
+            <div class="card" onclick="location.href='/shenzhen'"><div class="card-name">深圳</div></div>
+            <div class="card" onclick="location.href='/qingdao'"><div class="card-name">青岛</div></div>
+            <div class="card" onclick="location.href='/shandong'"><div class="card-name">山东</div></div>
+            <div class="card" onclick="location.href='/henan'"><div class="card-name">河南</div></div>
+            <div class="card" onclick="location.href='/hubei'"><div class="card-name">湖北</div></div>
+            <div class="card" onclick="location.href='/hunan'"><div class="card-name">湖南</div></div>
+            <div class="card" onclick="location.href='/guangdong'"><div class="card-name">广东</div></div>
+            <div class="card" onclick="location.href='/guangxi'"><div class="card-name">广西</div></div>
+            <div class="card" onclick="location.href='/hainan'"><div class="card-name">海南</div></div>
+            <div class="card" onclick="location.href='/chongqing'"><div class="card-name">重庆</div></div>
+            <div class="card" onclick="location.href='/sichuan'"><div class="card-name">四川</div></div>
+            <div class="card" onclick="location.href='/guizhou'"><div class="card-name">贵州</div></div>
+            <div class="card" onclick="location.href='/yunnan'"><div class="card-name">云南</div></div>
+            <div class="card" onclick="location.href='/shaanxi'"><div class="card-name">陕西</div></div>
+            <div class="card" onclick="location.href='/gansu'"><div class="card-name">甘肃</div></div>
+            <div class="card" onclick="location.href='/xinjiang'"><div class="card-name">新疆</div></div>
+            <div class="card" onclick="location.href='/jiangxi'"><div class="card-name">江西</div></div>
+        </div>
+    </main>
+
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有卡片
+            const cards = document.querySelectorAll('.card');
+            const grids = document.querySelectorAll('.grid');
+
+            // 轮播状态变量
+            let currentGridIndex = 0;
+            let currentCardIndex = 0;
+            let autoCarouselInterval;
+            let isPaused = false;
+
+            // 初始化轮播
+            function initCarousel() {
+                // 从第一个网格的第一个卡片开始
+                highlightCard(currentGridIndex, currentCardIndex);
+
+                // 启动自动轮播
+                startAutoCarousel();
+
+                // 为所有卡片添加事件监听
+                cards.forEach(card => {
+                    card.addEventListener('mouseenter', handleCardHover);
+                    card.addEventListener('mouseleave', handleCardLeave);
+                });
+            }
+
+            // 高亮指定卡片
+            function highlightCard(gridIndex, cardIndex) {
+                // 移除所有高亮
+                cards.forEach(c => c.classList.remove('highlight'));
+
+                const grid = grids[gridIndex];
+                const gridCards = grid.querySelectorAll('.card');
+                const card = gridCards[cardIndex];
+
+                // 添加当前高亮
+                card.classList.add('highlight');
+            }
+
+            // 启动自动轮播
+            function startAutoCarousel() {
+                autoCarouselInterval = setInterval(() => {
+                    if (!isPaused) {
+                        // 获取当前网格的卡片数量
+                        const currentGridCards = grids[currentGridIndex].querySelectorAll('.card');
+
+                        // 移动到下一个卡片
+                        currentCardIndex = (currentCardIndex + 1) % currentGridCards.length;
+
+                        // 如果回到第一个卡片，则切换到下一个网格
+                        if (currentCardIndex === 0) {
+                            currentGridIndex = (currentGridIndex + 1) % grids.length;
+                        }
+
+                        highlightCard(currentGridIndex, currentCardIndex);
+                    }
+                }, 1500); // 每1.5秒移动一次
+            }
+
+            // 处理卡片悬停
+            function handleCardHover(e) {
+                const card = e.currentTarget;
+
+                // 找到卡片所在的网格和索引
+                let gridIndex = -1;
+                let cardIndex = -1;
+
+                grids.forEach((grid, gIndex) => {
+                    const gridCards = grid.querySelectorAll('.card');
+                    gridCards.forEach((c, cIndex) => {
+                        if (c === card) {
+                            gridIndex = gIndex;
+                            cardIndex = cIndex;
+                        }
+                    });
+                });
+
+                if (gridIndex !== -1 && cardIndex !== -1) {
+                    // 暂停自动轮播
+                    isPaused = true;
+
+                    // 立即高亮当前卡片
+                    currentGridIndex = gridIndex;
+                    currentCardIndex = cardIndex;
+                    highlightCard(currentGridIndex, currentCardIndex);
+                }
+            }
+
+            // 处理卡片离开
+            function handleCardLeave() {
+                // 短暂延迟后恢复自动轮播
+                setTimeout(() => {
+                    isPaused = false;
+                }, 500);
+            }
+
+            // 初始化轮播系统
+            initCarousel();
+        });
+    </script>
+</body>
+</html>

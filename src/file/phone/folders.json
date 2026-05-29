@@ -1,0 +1,211 @@
+{
+    "folders": [
+        {
+            "id": 1,
+            "name": "金城银行",
+            "parentId": null,
+            "createdAt": "2026-01-22T14:02:04.821675"
+        },
+        {
+            "id": 2,
+            "name": "字节-金城",
+            "parentId": null,
+            "createdAt": "2026-01-22T14:02:13.112715"
+        },
+        {
+            "id": 3,
+            "name": "公司环境",
+            "parentId": 1,
+            "createdAt": "2026-01-22T14:16:28.237757"
+        },
+        {
+            "id": 4,
+            "name": "行内环境",
+            "parentId": 1,
+            "createdAt": "2026-01-22T14:16:37.497694"
+        },
+        {
+            "id": 5,
+            "name": "百信银行",
+            "parentId": null,
+            "createdAt": "2026-01-22T16:29:11.806439"
+        }
+    ],
+    "windows": [
+        {
+            "id": 1,
+            "title": "字节-金城-吉林",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766458792548&version=1.0&content=3JVVvrb0BAiCp7KDmXePwOACJg8HvmjmT5vU9MPMqXjSCCOtCQClI0HJ3Yg4wKpxTVQkpLZwcqHDJq1fLy9XAW%2F84jz0TOOXp%2FPOB8THFZ1xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=d7f1c20eca45be89b590772b2d57e151ef50100d7937e479c2cb321afa5f9ed2",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 3,
+            "title": "字节-金城-四川",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766566993437&version=1.0&content=l7klEDCX9kGC9H0eCn%2B6c7yJR2xU9JvyfmxGqfPcOm4tNxt9DqSIQUFAy5tuh%2FhfvXxTF6ALaovU3uvXFsTomhbM6xXQI1hV5CupQskq6s9xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=678837d46b30cafdfadc3b54efa4e6d64fa89407ab16f242fabd2fbd8da24340",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 4,
+            "title": "字节-金城-山东",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766566952764&version=1.0&content=f32aiflO5oUPyTXzacREAQGUHnSHWESeVQyYu1oAZacnySpdVzjdQIBjaQwYJufrrT9AnnZrLmZ%2BeDuw5M6CFkEm3ISH9l8EeCcs8TP0Af5xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=1d19344f06b3b27db8980293bd8cd226ee4d8dd19c3599eb9bc583f05de03752",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 5,
+            "title": "字节-金城-广东（双采）",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987664018&version=1.0&content=AbVgJEDdBqj4ryFRMqao3sBA6xHTxc%2Bdpoi89%2FmBm6Al3Ynov9NjDgp5PJqFLWkxQZru8hN4zsLErqSgDSavy2sLGabbip6ArsL4XKns34Rxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=4524ac1729cfe8ca8fceab06815f39c139e5f43a14f95914b7c8ad0da8dab205",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 7,
+            "title": "字节-金城-河北",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987756370&version=1.0&content=qz8C6nXLoh%2FoPxKYbBM941TOSLKSW8OYAqhM7D%2B95Qc%2Bp34dUHeR9JzAdS15Bfs%2BGP7g%2B9Dng9uH01I6BPBzo3B0bYeeno%2FDhIVjZ05AYtdxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=88e5e43febfb15b629a72d815f5c52945f3e31faf30b0fc5613471ef66457126",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 8,
+            "title": "字节-金城-重庆",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987861854&version=1.0&content=X%2F1OzlgYtKzzmcd858GG%2Fn5gDN%2FW8p2d%2BepYZ8C%2B0LoJeUCiEPuY2%2FxEtGkdNEwrX%2B0sa03B2usPjDtieN8v6cas%2BBV0z5Ahi2ypbkYcsbNxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=0d6f6888b0ee7818cbd61d452ec215a4e7fbeaa05c8b63d01b38eceda483a6b5",
+            "ratio": "412x915",
+            "folderId": 2
+        },
+        {
+            "id": 9,
+            "title": "金城-江苏",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369280248&version=1.0&content=EvYkYkBvVyua6pcshFtq2yHrrqSD6REgQ3a5O2d9xAHP5X5HJPvygCkdW2M1lHHmihJsbwZe6ez1l7xmH10FDEfCUdYpjg8O2DI2DgD6KJWIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=6846d8db5d19c849f7374b95185b28d7e78456eadf2900954a0c2a1875f7ef84",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 10,
+            "title": "金城-北京",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369353639&version=1.0&content=47sXYv35vj8ojm%2Bb2pOt9YE1%2FlyJ484LfMnn%2BkpiWMNTk4G6VcCC9RCQObeAj0nfqlPE20HG8C5vdZh95%2BuKnx1UQOXAfDWxEdZg0VhZ4x6IBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=89a6e44ee2f04a8186a8ac32f2a1198e2ceafa2f211fcb48e708aab79da60c1c",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 11,
+            "title": "金城-江西",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369373551&version=1.0&content=k1Jpi5afDxmlU3goYZfoShd55xv9Ga4Eg5Cju34y6WYbf1V9Se0VpJ%2F%2BYfACAYruaK18Tud9bXPCQdryOB%2BGTOW%2BXg0GXw6DVyRL84oKWeKIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=07d85239e778f6d70d61f168342ba925fe1bfe7cb79a89df0956e98eb67c1aaf",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 12,
+            "title": "金城-辽宁",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369395456&version=1.0&content=rZgInrVhQlvudhxAVlUS5SvYq6spQ2VT6ePMQpAx6g3fRIxEMiCl6QJM%2B7de32Y6ddsV2nF0oKgIBTmVw0XpwImDtNP5bWUqKA%2FmN47HtPiIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=ab2fd8d93b227d2939563e816f57518b3b54cf34cf97229fd2843460dabbdf7b",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 13,
+            "title": "金城-浙江",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369414314&version=1.0&content=Wm2X%2BUuRrif5t5zWbh2MD5TMNXn9JPf2c8VMkljeN8gZsUd7SyBpZGeFGhwG2C%2BYLuxOrNC0XDJnSQmhg7Ce%2F3%2BA1SC0YpHOaXfiPsuTFnKIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=a5b1bfb0b90e264fe62040b06ef0c8ea665062e8b3ee53136facea61f1840bd9",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 14,
+            "title": "金城-湖北",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369434122&version=1.0&content=OWzsr4OZBM75bs2gqTeOHcqe7uL7C1OOga%2FfZXH%2B81wkozd%2B9zlgURX7gB7rWM%2BqWRh3pussoQX48MS1thni2Bp8Yaho%2F9UOFK376zcyHfiIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=360a9e0b73ac3da25c1596f5beba6353f680e167c817b5b2d9fd66760c3d287f",
+            "ratio": "412x915",
+            "folderId": 3
+        },
+        {
+            "id": 15,
+            "title": "广东",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=1c2286868394f9774b93016001754a5b733d0793aa0d3a45a1c97160493ed167&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqmmiZryRcJz3HYlYHS7stb8cpmuovyrwISDHxkBLeZc6iLLrEj%2BdG3yEFJr4pv9SD4jRuQNZiGbJ26ITLME4P6DIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BDbwz%2Fsx1uRL1x3%2BlrGqfYUZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 16,
+            "title": "河北",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=ce73042b616df3c3f9f7d2ca0798fd2bbec4e24db99e8ef5c751b08eacc19a63&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolgIk5imcGw4DnraTiQeBwT5iRa%2BZlvyvcTtYf0y%2FrP%2Fu5%2FvlunSa8cp9V9HbZQyI5cc2CeumSs3EJMIeMooHoRCy4wExi0X3gGgdIcz1TGYbOG4BWP9TxO9MzXVHvId8xvsIP9Dy7kNvV6wEa%2BTVvA14rr3%2FR3q7fnLy%2FWz0UwnZWkhR2VMLZvqhmyzXvCNFuZgeAx8Ci9ucPzPjPSqtlb4KADgWEi11d9o0%2BVxgmi02X1iwQ5NysCu5VAeYzvrS0YNnjgtVrnQUQ7huunilbce%2BdSPIfxAlBrRQZXygphJA%3D%3D&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 17,
+            "title": "重庆",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=e959bb269c23bd1ab93dd098a9924a99200d99ba50813ec1284bd5ed1a6d319f&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcq5iRa%2BZlvyvcTtYf0y%2FrP%2Fgbck0%2FOCkS9EdoVqhFm%2B42AL%2FPasDkh6mXwMhH6DFO%2BAbG%2BeGsi2hfB0M2E6uy%2FOjIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BEqnyINBcoC4sxZkQY2dNv0ZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 18,
+            "title": "四川",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=a56fc4e1fa818f6f2331bb711405ff297e06ca0d83d391dcbe6f4800e614e138&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcq6HSmNdrQDqCtxoRl400D%2F%2BtuxicR1JYnqoldxep87uIPkr7tsWDZCG4vgyFQs5kkv7yV8m7NimnwJ6WmuuDsLTIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BNS3ExzQVQco6Qp0OeNIrzkZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 19,
+            "title": "江苏",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=d4bd0f07ecf2232e0979c42ddab8cd9bcab47abf48319949f990dc72016ccc84&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqmmiZryRcJz3HYlYHS7stb1IRJ%2FVL2fEvCn6ROMrOfPauC%2BUGMXitr2pEWbdkB%2B1zGXzWAWus1wargqyvROu46TIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BTwjqYlUr3onOYgQtx67Jr0ZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 20,
+            "title": "江西",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=de1005f3359c2e2d89e9df42662e359b7d74ba2df4751ebb6afb4fa5799b9095&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqP2eVTZ6TimEHW6%2BXUzT0RuIyjUnytapOhIq3hU0Ch6L6Yt2l1I1xLRws%2BwiY0QkCbvElfof8aUXwVVWxyYKvBDIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BlYs2XLwAmdi2FB3I3pS8SEZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 21,
+            "title": "北京",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=256d06bb5e82aacb5e09d3abce50bc827d43fbf12107a61b1e3bc091a47c64c4&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqpVEDYQeP4CeYbamD3YyFtbpXg7%2FXYFlBoCSdALNkaXn1tAFEV0EAQ%2BMeC4qutOuH1O3wQMoYblRY5%2Fo34J94rDIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BuP8%2FMUKHt3zuTelprDcFxkZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 22,
+            "title": "辽宁",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&sign=497cfd76d85d8afd20824059c0de2a43739501ab40860fc584fa6656ccfc7769&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqGNKi7Gv9TuYRg%2FwzjnKQy15oiRcU02qW3i5hQdJQvpIdL64HnzCv6i%2FrvIdw%2BCprVg8Cwe1EjaqLC%2FSb8omW%2FjIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BehMJz7%2BT8IaEKuEzVWxp%2FUZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&timestamp=1744791827304",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 23,
+            "title": "浙江",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1744791827304&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqdRvPrO4bKxic1FjKCOqwz8elKVVnBi412DMUAPy9XsDtiiYv2P1LbgVgtqhquF64ADG2eO76bYmfb54HC4yghDIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BU2pvuJ02bge4AQPULDAaZEZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&sign=84c5f69a4abf6306ab71a99cc02e508ba73d690e2d3d1bb0f98a4e7892caa145",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 24,
+            "title": "湖北",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1744791827304&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqTNUXUTP2HzWS0GarbCwU%2FCFI9QIPNOjoxhod5LmqkiOO2%2FWpB0r5oVVMsGPptIMoo6EsPZqNtgi540RnZ1Mp9TIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2Bdbpg1lw3tnWgaRft8tX930ZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&sign=e1b5f2632761f93d6eeec335ddb318b039742720d1c21f5ac6d7957e245984b5",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 25,
+            "title": "吉林",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1744791827304&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqTNUXUTP2HzWS0GarbCwU%2FCFI9QIPNOjoxhod5LmqkiOO2%2FWpB0r5oVVMsGPptIMoo6EsPZqNtgi540RnZ1Mp9TIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2Bdbpg1lw3tnWgaRft8tX930ZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&sign=e1b5f2632761f93d6eeec335ddb318b039742720d1c21f5ac6d7957e245984b5",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 26,
+            "title": "山东",
+            "url": "https://xiian-front-auth.kincheng.com/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1744791827304&version=1.0&content=lzf%2FerPxlx84IEssKhu3n%2B5VVIZOQVnne85or3otnolWwEIRJ8rC7N%2FSWb8kmpcqeDt06A1OIXZe%2BQ5p68Jg%2FOH%2BoiYsLXAqdRJ5%2BBrsINVaUsn9YPwXHlQD7eiqDyQiJAKtHmdx7dicpK4SqamRujIukwwGRtrZXIFvQTzTSWm0%2BJ0sz%2BX4uTQD9uoRgf4%2BVN%2BRrPWS8OOxQxRuVzgxI0ZuC5rAlV5SgjrWfwqu7sP2cSRbg64vrWRdUPpMJ%2BeSE0PqqkX4XN77h8eKcUQDM%2Bg9paoI4zvgDx3h0W3h5bYdeE8pyk3FzvYQo5wd%2BXsP&sign=642fadc2446bff44ce167be1ec4fb09feaca7c20bdeb85030d6ee0b5a523300b",
+            "ratio": "412x915",
+            "folderId": 4
+        },
+        {
+            "id": 27,
+            "title": "山东",
+            "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=5d6f1bdc32ca4014b2c90596355cbc4b&timestamp=1769080691221&version=1.0&content=lGyr8KgfPb7Ol4iu2LsFiS5Etty5EUpg0bUdZSsUxv%2B3vU5PMSXJJyYnmhAYE6TSRZQB2KHxRRVDurHthZ1e%2F0otcjVv4wyl0hNvvDNzq%2BZvejUbc2AfOVahvuM6rxShkW2GIReR7sw8aiBL9%2BnqFw%3D%3D&sign=a97fc78469f359fd65d9e607541a317195a1ad2ea3759daf58f6ecb1e00ebf2c",
+            "ratio": "412x915",
+            "folderId": 5
+        }
+    ]
+}

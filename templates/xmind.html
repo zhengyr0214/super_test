@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试用例执行工具</title>
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-dark: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+            --success: #10b981;
+            --fail: #ef4444;
+            --pending: #f59e0b;
+            --border: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 毛玻璃标题头 */
+        .header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-top: 0px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* 侧边栏 - 毛玻璃效果 */
+        .sidebar {
+            width: 350px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* 项目列表 */
+        .projects-section {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .projects-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .projects-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .projects-list {
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .project-item {
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .project-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .project-item.active {
+            background: rgba(74, 85, 104, 0.2);
+            border-left: 3px solid var(--accent);
+        }
+
+        .project-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .project-filename {
+            font-size: 11px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 测试用例树 */
+        .test-tree-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .tree-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .tree-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .tree-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* 毛玻璃按钮 */
+        .btn {
+            background: var(--glass-dark);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            border: none;
+        }
+
+        .btn-fail {
+            background: var(--fail);
+            color: white;
+            border: none;
+        }
+
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        /* 测试用例树节点 */
+        .test-tree {
+            list-style: none;
+        }
+
+        .tree-node {
+            margin-bottom: 2px;
+        }
+
+        .node-content {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 1px;
+        }
+
+        .node-content:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .node-content.selected {
+            background: rgba(74, 85, 104, 0.2);
+            border-left: 3px solid var(--accent);
+        }
+
+        .node-toggle {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 6px;
+            color: var(--text-secondary);
+            font-size: 9px;
+            transition: transform 0.2s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .node-toggle.collapsed {
+            transform: rotate(90deg);
+        }
+
+        .node-title {
+            flex: 1;
+            font-size: 12px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .node-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: 6px;
+            flex-shrink: 0;
+        }
+
+        .status-pending {
+            background-color: var(--pending);
+        }
+
+        .status-pass {
+            background-color: var(--success);
+        }
+
+        .status-fail {
+            background-color: var(--fail);
+        }
+
+        .node-children {
+            margin-left: 22px;
+            overflow: hidden;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* 项目标题栏 */
+        .project-title-bar {
+            padding: 12px 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .project-filename-display {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* 统计栏 */
+        .stats-bar {
+            padding: 12px 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            padding: 19px;
+            border-radius: 8px;
+            background: var(--glass-dark);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 35px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* 测试详情区域 */
+        .test-detail-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* 测试详情头部 */
+        .test-detail-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .test-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .test-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-size: 12px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* 状态操作按钮 */
+        .status-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        .status-actions .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+            min-width: 60px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 测试详情内容区域 - 重新设计 */
+        .test-detail-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* 统一的部分样式 */
+        .detail-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title-icon {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .section-content {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 前置条件、操作步骤、预期结果的内容样式 */
+        .condition-list, .step-list, .result-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .condition-item, .step-item, .result-item {
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 4px;
+        }
+
+        /* 操作步骤的特殊样式 */
+        .step-item {
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .step-text {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* 实际结果区域 */
+        .execution-notes {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.1);
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        .execution-notes:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* 附件区域 */
+        .attachments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .attachment-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .attachment-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .attachment-preview {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .attachment-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .attachment-info {
+            padding: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .attachment-name {
+            font-size: 12px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+
+        .attachment-size {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .attachment-actions {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        /* 添加附件按钮 - 在附件区域内部 */
+        .add-attachment-btn {
+            width: 100%;
+            height: 44px;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .add-attachment-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .add-attachment-btn .icon {
+            font-size: 18px;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 30px 16px;
+        }
+
+        .empty-state-icon {
+            font-size: 36px;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            opacity: 0.7;
+        }
+
+        /* 背景装饰线条 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* 消息通知 */
+        .message-notification {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1001;
+            font-size: 12px;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-notification.error {
+            background: var(--fail);
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* 确保树形结构有正确的间距 */
+        .test-tree {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .tree-node {
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .node-toggle {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 6px;
+            color: var(--text-secondary);
+            font-size: 9px;
+            transition: transform 0.2s;
+            cursor: pointer;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .node-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .node-title {
+            flex: 1;
+            font-size: 12px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: none;
+        }
+
+        .node-children {
+            margin-left: 22px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        /* ===== 滚动条样式优化 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;
+            border: 1px solid #d1d6db;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;
+            border-color: #c1c6cb;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
+        /* Firefox 滚动条样式 */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* 特定区域的滚动条样式调整 */
+        .test-tree-container,
+        .test-detail-container,
+        .projects-list {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 rgba(255, 255, 255, 0.2);
+        }
+
+        .test-tree-container::-webkit-scrollbar-track,
+        .test-detail-container::-webkit-scrollbar-track,
+        .projects-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+
+        .test-tree-container::-webkit-scrollbar-thumb,
+        .test-detail-container::-webkit-scrollbar-thumb,
+        .projects-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .test-tree-container::-webkit-scrollbar-thumb:hover,
+        .test-detail-container::-webkit-scrollbar-thumb:hover,
+        .projects-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        /* 消息提示区域样式 */
+        .message-notification {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            padding: 8px 16px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            z-index: 10;
+        }
+
+        .message-notification.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .message-notification.error {
+            background: var(--fail);
+            color: white;
+        }
+
+        .message-notification.info {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* 调整统计栏的定位，为消息区域留出空间 */
+        .stats-bar {
+            padding: 12px 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            position: relative;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 毛玻璃标题头 -->
+    <header class="header">
+        <h1>案例执行</h1>
+        <div class="header-actions">
+            <!-- 原有的按钮代码 -->
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <!-- 项目列表 -->
+            <div class="projects-section">
+                <div class="projects-header">
+                    <h3>项目列表</h3>
+                </div>
+                <div class="projects-list" id="projects-list">
+                    <!-- 项目列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <!-- 测试用例树 -->
+            <div class="test-tree-container">
+                <div class="tree-header">
+                    <h3>测试用例结构</h3>
+                    <div class="tree-actions">
+                        <button class="btn btn-sm" onclick="expandAll()">展开</button>
+                        <button class="btn btn-sm" onclick="collapseAll()">折叠</button>
+                    </div>
+                </div>
+
+                <div id="test-tree" class="test-tree">
+                    <!-- 测试用例树将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- 内容区 -->
+        <main class="content-area">
+            <!-- 统计栏（包含消息提示） -->
+            <div class="stats-bar" id="stats-bar" style="display: none;">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-cases">0</div>
+                    <div class="stat-label">总用例数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="passed-cases">0</div>
+                    <div class="stat-label">已通过</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="failed-cases">0</div>
+                    <div class="stat-label">未通过</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="pending-cases">0</div>
+                    <div class="stat-label">待执行</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="progress-text">0%</div>
+                    <div class="stat-label">执行进度</div>
+                </div>
+
+                <!-- 消息提示区域 -->
+                <div class="message-notification" id="message-area" style="display: none;"></div>
+            </div>
+
+            <!-- 测试详情区域 -->
+            <div class="test-detail-container" id="detail-container">
+                <!-- 空状态 -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state-icon"></div>
+                    <div class="empty-state-title"></div>
+                    <p>请从左侧选择项目开始测试</p>
+                </div>
+
+                <!-- 测试用例详情 -->
+                <div id="test-detail" style="display: none;">
+                    <!-- 测试详情头部保持不变 -->
+                    <div class="test-detail-header">
+                        <div>
+                            <h1 class="test-title" id="test-title">测试用例标题</h1>
+                            <div class="test-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">ID</div>
+                                    <div class="meta-value" id="test-id">-</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">最后执行</div>
+                                    <div class="meta-value" id="test-last-executed">-</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="status-actions">
+                            <button class="btn btn-sm btn-success" onclick="markAs('pass')">通过</button>
+                            <button class="btn btn-sm btn-fail" onclick="markAs('fail')">失败</button>
+                            <button class="btn btn-sm" onclick="markAs('pending')">重置</button>
+                        </div>
+                    </div>
+
+                    <!-- 测试详情内容 -->
+                    <div class="test-detail-content" id="test-detail-content">
+                        <!-- 这里将通过JavaScript动态生成内容 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 背景装饰线条 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.15)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.12)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <input type="file" id="attachment-input" style="display: none;" accept="image/*,.pdf,.txt,.doc,.docx" multiple onchange="handleAttachmentUpload(this.files)">
+
+    <script>
+        // 全局变量
+        let currentTestCase = null;
+        let currentProjectId = null;
+        let currentProjectData = null;
+        let testCases = [];
+        let testTreeData = [];
+        let targetProjectName = null; // 存储目标项目名称
+
+        // API基础URL
+        const API_BASE_URL = 'http://10.58.12.85:5001/api';
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 解析URL参数，获取要自动选中的项目名称
+            parseUrlParams();
+
+            // 加载项目列表
+            loadProjectsList();
+
+            // 添加淡入动画
+            setTimeout(() => {
+                document.querySelectorAll('.detail-section, .stat-item, .upload-box').forEach(el => {
+                    el.classList.add('fade-in');
+                });
+            }, 100);
+
+            // 检查是否有保存的项目
+            const savedProjectId = localStorage.getItem('currentProjectId');
+            if (savedProjectId) {
+                switchProject(savedProjectId);
+            }
+        });
+
+        // 解析URL参数
+        function parseUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectParam = urlParams.get('project');
+
+            if (projectParam) {
+                targetProjectName = decodeURIComponent(projectParam);
+                console.log('从URL获取到目标项目名称:', targetProjectName);
+            }
+        }
+
+        // 加载项目列表
+        async function loadProjectsList() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/projects`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const projectsList = document.getElementById('projects-list');
+                    projectsList.innerHTML = '';
+
+                    if (result.data.length === 0) {
+                        projectsList.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 16px; font-size: 12px;">暂无项目，请上传XMind文件</div>';
+                        return;
+                    }
+
+                    let targetProjectFound = false;
+
+                    result.data.forEach(project => {
+                        const projectItem = document.createElement('div');
+
+                        // 获取项目显示名称（去除后缀后的名称）
+                        const displayName = project.name || project.original_filename || '未命名项目';
+                        const displayFile = project.original_filename || project.filename || '未知文件';
+
+                        // 检查是否是目标项目
+                        const isTargetProject = targetProjectName &&
+                            (displayName === targetProjectName ||
+                             displayName.includes(targetProjectName) ||
+                             targetProjectName.includes(displayName));
+
+                        if (isTargetProject) {
+                            targetProjectFound = true;
+                            projectItem.className = 'project-item active';
+
+                            // 自动切换到目标项目
+                            setTimeout(() => {
+                                switchProject(project.id);
+                            }, 100);
+                        } else {
+                            projectItem.className = `project-item ${currentProjectId === project.id ? 'active' : ''}`;
+                        }
+
+                        projectItem.innerHTML = `
+                            <div class="project-name">${displayName}</div>
+                            <div class="project-filename">${displayFile}</div>
+                        `;
+                        projectItem.onclick = () => switchProject(project.id);
+                        projectsList.appendChild(projectItem);
+                    });
+
+                    // 如果没有找到目标项目，显示提示
+                    if (targetProjectName && !targetProjectFound) {
+                        setTimeout(() => {
+                            showMessage(`未找到项目: ${targetProjectName}`, 'error');
+                        }, 500);
+                    }
+                }
+            } catch (error) {
+                console.error('加载项目列表失败:', error);
+                showMessage('加载项目列表失败，请检查后端服务', 'error');
+            }
+        }
+
+        // 刷新项目列表
+        async function refreshProjects() {
+            await loadProjectsList();
+            showMessage('项目列表已刷新');
+        }
+
+        // 切换项目
+        async function switchProject(projectId) {
+            try {
+                console.log(`切换到项目: ${projectId}`);
+
+                const response = await fetch(`${API_BASE_URL}/project/${projectId}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    currentProjectId = projectId;
+                    currentProjectData = result.data;
+
+                    // 保存当前项目ID到本地存储
+                    localStorage.setItem('currentProjectId', projectId);
+
+                    // 更新项目列表激活状态
+                    updateProjectListActiveState();
+
+                    // 处理项目数据
+                    testTreeData = currentProjectData.modules || [];
+                    testCases = flattenTestCases(testTreeData);
+
+                    console.log(`找到 ${testCases.length} 个测试用例`);
+
+                    // 渲染测试用例树
+                    renderTestTree();
+
+                    // 加载项目统计
+                    await loadProjectStats(projectId);
+
+                    // 显示空状态
+                    document.getElementById('empty-state').style.display = 'flex';
+                    document.getElementById('test-detail').style.display = 'none';
+
+                    // 显示统计栏
+                    document.getElementById('stats-bar').style.display = 'flex';
+
+                    const projectTitle = currentProjectData.name || currentProjectData.original_filename || '未命名项目';
+                    showMessage(`已切换到项目: ${projectTitle}`);
+
+                    // 如果是通过URL参数跳转过来的，展开第一个用例
+                    if (targetProjectName && testCases.length > 0) {
+                        setTimeout(() => {
+                            // 自动展开第一个用例
+                            selectTestCase(testCases[0].id);
+
+                            // 如果需要自动执行某个用例，可以在这里添加逻辑
+                            // 例如：根据用例名称查找特定的用例
+                            // autoSelectTestCaseByTitle('特定的用例名称');
+                        }, 800);
+                    }
+                } else {
+                    console.error("获取项目失败:", result.message);
+                    showMessage('切换项目失败: ' + (result.message || '未知错误'), 'error');
+                }
+            } catch (error) {
+                console.error('切换项目失败:', error);
+                showMessage('切换项目失败，请检查后端服务', 'error');
+            }
+        }
+
+        // 更新项目列表激活状态
+        function updateProjectListActiveState() {
+            const projectItems = document.querySelectorAll('.project-item');
+            projectItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // 找到当前项目对应的item并激活
+            const currentProjectItem = document.querySelector(`.project-item[onclick*="${currentProjectId}"]`);
+            if (currentProjectItem) {
+                currentProjectItem.classList.add('active');
+            }
+        }
+
+
+
+        // 根据标题自动查找并选中测试用例
+        function autoSelectTestCaseByTitle(caseTitle) {
+            if (!caseTitle || !testTreeData || testTreeData.length === 0) {
+                return;
+            }
+
+            // 在测试用例树中查找匹配的用例
+            const findTestCaseByTitle = (nodes) => {
+                for (const node of nodes) {
+                    // 检查是否是测试用例且标题匹配
+                    if (node.type === 'test_case' || node.title) {
+                        if (node.title === caseTitle ||
+                            node.title?.includes(caseTitle) ||
+                            caseTitle.includes(node.title)) {
+                            return node;
+                        }
+                    }
+                    // 如果有子节点，继续查找
+                    if (node.children && Array.isArray(node.children)) {
+                        const found = findTestCaseByTitle(node.children);
+                        if (found) return found;
+                    }
+                }
+                return null;
+            };
+
+            const matchedCase = findTestCaseByTitle(testTreeData);
+
+            if (matchedCase) {
+                selectTestCase(matchedCase.id);
+
+                // 展开父节点
+                expandParentNodes(matchedCase.id);
+
+                // 滚动到选中的节点
+                setTimeout(() => {
+                    scrollToSelectedNode(matchedCase.id);
+                }, 300);
+
+                showMessage(`已自动选中用例: ${matchedCase.title}`);
+            }
+        }
+
+        // 展开父节点
+        function expandParentNodes(nodeId) {
+            // 查找节点并展开其所有父节点
+            function findAndExpand(nodes, targetId, parentNodes = []) {
+                for (const node of nodes) {
+                    if (node.id === targetId) {
+                        // 展开所有父节点
+                        parentNodes.forEach(parent => {
+                            parent.expanded = true;
+                            const childrenContainer = document.getElementById(`children-${parent.id}`);
+                            const toggleBtn = document.querySelector(`[data-id="${parent.id}"] .node-toggle`);
+                            if (childrenContainer && toggleBtn) {
+                                childrenContainer.style.display = 'block';
+                                toggleBtn.classList.remove('collapsed');
+                            }
+                        });
+                        return true;
+                    }
+
+                    if (node.children && Array.isArray(node.children)) {
+                        if (findAndExpand(node.children, targetId, [...parentNodes, node])) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            findAndExpand(testTreeData, nodeId);
+        }
+
+        // 滚动到选中的节点
+        function scrollToSelectedNode(nodeId) {
+            const selectedNode = document.querySelector(`[data-id="${nodeId}"]`);
+            if (selectedNode) {
+                selectedNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 扁平化测试用例数据
+        function flattenTestCases(treeData) {
+            const cases = [];
+
+            function traverse(nodes) {
+                if (!nodes || !Array.isArray(nodes)) return;
+
+                for (const node of nodes) {
+                    // 检查是否是测试用例
+                    if (node.type === 'test_case' || node.title) {
+                        cases.push(node);
+                    }
+                    // 如果有子节点，继续遍历
+                    if (node.children && Array.isArray(node.children)) {
+                        traverse(node.children);
+                    }
+                }
+            }
+
+            traverse(treeData);
+            return cases;
+        }
+
+        // 渲染测试用例树
+        function renderTestTree() {
+            const treeContainer = document.getElementById('test-tree');
+
+            if (!currentProjectData || !currentProjectData.modules || currentProjectData.modules.length === 0) {
+                treeContainer.innerHTML = `
+                    <div class="empty-state" style="height: 150px; padding: 30px 16px;">
+                        <div class="empty-state-icon">📁</div>
+                        <div class="empty-state-title">暂无测试用例</div>
+                         <p>请从项目列表中选择项目</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 清空容器
+            treeContainer.innerHTML = '';
+
+            // 递归渲染函数
+            function renderTreeNode(node, level = 0, parentUl = treeContainer) {
+                if (!node) return;
+
+                const nodeId = node.id;
+                const isModule = node.type === 'module' || !node.title;
+                const isTestCase = !isModule;
+                const hasChildren = node.children && node.children.length > 0;
+                const isExpanded = node.expanded !== false;
+                const children = node.children || [];
+
+                // 创建节点容器
+                const li = document.createElement('li');
+                li.className = 'tree-node';
+                li.dataset.id = nodeId;
+                li.dataset.type = isModule ? 'module' : 'testcase';
+
+                // 创建节点内容
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'node-content';
+
+                // 如果是当前选中的测试用例，添加选中样式
+                if (currentTestCase && currentTestCase.id === nodeId && isTestCase) {
+                    contentDiv.classList.add('selected');
+                }
+
+                // 添加展开/折叠按钮（如果是模块且有子节点）
+                if (isModule && hasChildren) {
+                    const toggleSpan = document.createElement('span');
+                    toggleSpan.className = `node-toggle ${isExpanded ? '' : 'collapsed'}`;
+                    toggleSpan.innerHTML = '▼';
+                    toggleSpan.onclick = (e) => {
+                        e.stopPropagation();
+                        toggleTreeNode(nodeId, e);
+                    };
+                    contentDiv.appendChild(toggleSpan);
+                } else {
+                    // 测试用例节点或没有子节点的模块，添加占位符保持对齐
+                    const placeholderSpan = document.createElement('span');
+                    placeholderSpan.className = 'node-toggle';
+                    placeholderSpan.style.visibility = 'hidden';
+                    placeholderSpan.innerHTML = '▼';
+                    contentDiv.appendChild(placeholderSpan);
+                }
+
+                // 添加节点标题
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'node-title';
+
+                if (isTestCase) {
+                    titleSpan.textContent = node.title || '未命名测试用例';
+                    titleSpan.onclick = () => selectTestCase(nodeId);
+                } else {
+                    titleSpan.textContent = node.name || '未命名模块';
+                    titleSpan.onclick = (e) => {
+                        // 模块标题点击也展开/折叠
+                        if (hasChildren) {
+                            toggleTreeNode(nodeId, e);
+                        }
+                    };
+                }
+
+                contentDiv.appendChild(titleSpan);
+
+                // 添加状态指示器（如果是测试用例）
+                if (isTestCase) {
+                    const statusDiv = document.createElement('div');
+                    statusDiv.className = `node-status status-${node.status || 'pending'}`;
+                    contentDiv.appendChild(statusDiv);
+                }
+
+                li.appendChild(contentDiv);
+
+                // 如果有子节点，创建子容器并递归渲染
+                if (hasChildren) {
+                    const childrenContainer = document.createElement('div');
+                    childrenContainer.className = 'node-children';
+                    childrenContainer.id = `children-${nodeId}`;
+                    childrenContainer.style.display = isExpanded ? 'block' : 'none';
+                    li.appendChild(childrenContainer);
+
+                    // 递归渲染子节点
+                    children.forEach(child => {
+                        renderTreeNode(child, level + 1, childrenContainer);
+                    });
+                }
+
+                parentUl.appendChild(li);
+            }
+
+            // 开始渲染所有顶级模块
+            currentProjectData.modules.forEach(module => {
+                renderTreeNode(module);
+            });
+        }
+
+        // 简单的切换节点函数
+        function toggleTreeNode(nodeId) {
+            const children = document.getElementById(`children-${nodeId}`);
+            const toggle = document.querySelector(`[data-id="${nodeId}"] .node-toggle`);
+
+            if (children && toggle) {
+                if (children.style.display === 'none') {
+                    children.style.display = 'block';
+                    toggle.classList.remove('collapsed');
+                } else {
+                    children.style.display = 'none';
+                    toggle.classList.add('collapsed');
+                }
+            }
+        }
+
+        // 替换现有的 toggleTreeNode 函数
+        function toggleTreeNode(nodeId, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+
+            // 在数据中找到节点
+            const node = findNodeById(currentProjectData.modules, nodeId);
+            if (!node) {
+                console.error(`未找到节点: ${nodeId}`);
+                return;
+            }
+
+            // 切换展开状态
+            node.expanded = !node.expanded;
+
+            // 更新DOM
+            const childrenContainer = document.getElementById(`children-${nodeId}`);
+            const toggleBtn = document.querySelector(`[data-id="${nodeId}"] .node-toggle`);
+
+            if (childrenContainer && toggleBtn) {
+                if (node.expanded) {
+                    childrenContainer.style.display = 'block';
+                    toggleBtn.classList.remove('collapsed');
+                } else {
+                    childrenContainer.style.display = 'none';
+                    toggleBtn.classList.add('collapsed');
+                }
+            }
+        }
+
+        // 辅助函数：在树中查找节点
+        function findNodeById(nodes, nodeId) {
+            if (!nodes || !Array.isArray(nodes)) return null;
+
+            for (const node of nodes) {
+                if (node.id === nodeId) {
+                    return node;
+                }
+                if (node.children) {
+                    const found = findNodeById(node.children, nodeId);
+                    if (found) return found;
+                }
+            }
+            return null;
+        }
+
+        // 选择测试用例
+        async function selectTestCase(testId) {
+            try {
+                console.log(`选择测试用例: ${testId}`);
+
+                // 在树中查找测试用例
+                const findTestCaseInTree = (nodes) => {
+                    for (const node of nodes) {
+                        if (node.id === testId && (node.type === 'test_case' || node.title)) {
+                            return node;
+                        }
+                        if (node.children) {
+                            const found = findTestCaseInTree(node.children);
+                            if (found) return found;
+                        }
+                    }
+                    return null;
+                };
+
+                const localTestCase = findTestCaseInTree(currentProjectData.modules || []);
+
+                if (localTestCase) {
+                    currentTestCase = localTestCase;
+                    console.log("从本地找到测试用例:", currentTestCase);
+                } else {
+                    // 从API获取
+                    const response = await fetch(`${API_BASE_URL}/test-case/${testId}`);
+                    const result = await response.json();
+
+                    if (result.success) {
+                        currentTestCase = result.data;
+                        console.log("从API获取到测试用例:", currentTestCase);
+                    } else {
+                        showMessage('获取测试用例详情失败', 'error');
+                        return;
+                    }
+                }
+
+                // 更新树中的选中状态
+                document.querySelectorAll('.node-content').forEach(el => {
+                    el.classList.remove('selected');
+                });
+
+                const selectedNode = document.querySelector(`[data-id="${testId}"] .node-content`);
+                if (selectedNode) {
+                    selectedNode.classList.add('selected');
+                }
+
+                // 显示测试用例详情
+                document.getElementById('test-detail').style.display = 'block';
+                document.getElementById('empty-state').style.display = 'none';
+
+                displayTestCaseDetail();
+
+                showMessage(`已选择测试用例: ${currentTestCase.title}`);
+            } catch (error) {
+                console.error('选择测试用例失败:', error);
+                showMessage('获取测试用例详情失败', 'error');
+            }
+        }
+
+        // 显示测试用例详情
+        function displayTestCaseDetail() {
+            if (!currentTestCase) {
+                console.error("没有当前测试用例数据");
+                return;
+            }
+
+            const detailContent = document.getElementById('test-detail-content');
+            detailContent.innerHTML = '';
+
+            // 更新基本信息
+            document.getElementById('test-title').textContent = currentTestCase.title || '无标题';
+            document.getElementById('test-id').textContent = currentTestCase.id || '-';
+
+            // 显示完整路径（如果存在）
+            if (currentTestCase.full_path) {
+                const titleEl = document.getElementById('test-title');
+                titleEl.innerHTML = `${currentTestCase.title} <br/><small style="font-size: 12px; color: var(--text-secondary); font-weight: normal;">${currentTestCase.full_path}</small>`;
+            }
+
+            // 格式化最后执行时间
+            if (currentTestCase.last_executed) {
+                try {
+                    const date = new Date(currentTestCase.last_executed);
+                    document.getElementById('test-last-executed').textContent =
+                        `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                } catch (e) {
+                    document.getElementById('test-last-executed').textContent = '未知时间';
+                }
+            } else {
+                document.getElementById('test-last-executed').textContent = '从未执行';
+            }
+
+            // 创建详情内容
+            let html = '';
+
+            // 1. 前置条件
+            if (currentTestCase.preconditions && currentTestCase.preconditions.length > 0) {
+                html += `
+                    <div class="detail-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span class="section-title-icon"></span>
+                                <span>前置条件</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="condition-list">
+                                ${currentTestCase.preconditions.map(item => `<div class="condition-item">${item}</div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. 操作步骤
+            if (currentTestCase.steps && currentTestCase.steps.length > 0) {
+                html += `
+                    <div class="detail-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span class="section-title-icon"></span>
+                                <span>操作步骤</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="step-list">
+                                ${currentTestCase.steps.map((item, index) => `
+                                    <div class="step-item">
+                                        <div class="step-text">${item}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3. 预期结果
+            if (currentTestCase.expected_results && currentTestCase.expected_results.length > 0) {
+                html += `
+                    <div class="detail-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span class="section-title-icon"></span>
+                                <span>预期结果</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="result-list">
+                                ${currentTestCase.expected_results.map(item => `<div class="result-item">${item}</div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 4. 实际结果
+            html += `
+                <div class="detail-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="section-title-icon"></span>
+                            <span>实际结果</span>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <textarea
+                            class="execution-notes"
+                            id="execution-notes"
+                            placeholder="填写实际执行的结果..."
+                        >${currentTestCase.execution_notes || ''}</textarea>
+                    </div>
+                </div>
+            `;
+
+            // 5. 附件
+            html += `
+                <div class="detail-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="section-title-icon"></span>
+                            <span>附件</span>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="attachments-grid" id="attachments-grid">
+                            <!-- 附件将通过JavaScript动态生成 -->
+                        </div>
+                        <div class="add-attachment-btn" onclick="addAttachment()">
+                            <div class="icon">+</div>
+                            <div>添加截图或文件</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            detailContent.innerHTML = html;
+
+            // 渲染附件
+            renderAttachments();
+        }
+
+        // 渲染附件
+        function renderAttachments() {
+            const attachmentsGrid = document.getElementById('attachments-grid');
+
+            // 清空网格
+            attachmentsGrid.innerHTML = '';
+
+            // 如果没有附件，显示提示信息
+            if (!currentTestCase || !currentTestCase.attachments || currentTestCase.attachments.length === 0) {
+                attachmentsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--text-secondary); font-size: 13px;">
+                        暂无附件
+                    </div>
+                `;
+                return;
+            }
+
+            // 渲染已有附件
+            currentTestCase.attachments.forEach((attachment, index) => {
+                const isImage = attachment.file_type && attachment.file_type.startsWith('image/');
+                const attachmentUrl = `${API_BASE_URL}/attachment/${attachment.id}`;
+
+                const attachmentItem = document.createElement('div');
+                attachmentItem.className = 'attachment-item fade-in';
+                attachmentItem.style.animationDelay = `${index * 0.1}s`;
+
+                attachmentItem.innerHTML = `
+                    <div class="attachment-preview">
+                        ${isImage ?
+                            `<img src="${attachmentUrl}" alt="${attachment.original_filename}" loading="lazy">` :
+                            `<div style="font-size: 28px; color: rgba(74, 85, 104, 0.3); display: flex; align-items: center; justify-content: center; height: 100%;">📄</div>`
+                        }
+                    </div>
+                    <div class="attachment-info">
+                        <div class="attachment-name">${attachment.original_filename}</div>
+                        <div class="attachment-size">${formatFileSize(attachment.file_size)}</div>
+                        <div class="attachment-actions">
+                            <button class="btn btn-sm" onclick="deleteAttachment('${attachment.id}')">删除</button>
+                        </div>
+                    </div>
+                `;
+
+                attachmentsGrid.appendChild(attachmentItem);
+            });
+
+            // 添加动画效果
+            setTimeout(() => {
+                document.querySelectorAll('.attachment-item').forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.1}s`;
+                    item.classList.add('fade-in');
+                });
+            }, 100);
+        }
+
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (!bytes || bytes === 0) return '0 B';
+
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // 标记测试用例状态
+        async function markAs(status) {
+            if (!currentTestCase) {
+                showMessage('请先选择测试用例', 'error');
+                return;
+            }
+
+            if (!currentProjectId) {
+                showMessage('请先选择项目', 'error');
+                return;
+            }
+
+            try {
+                // 获取备注内容
+                const execution_notes = document.getElementById('execution-notes').value;
+
+                const response = await fetch(`${API_BASE_URL}/test-case/${currentTestCase.id}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        status: status,
+                        execution_notes: execution_notes
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // 更新本地数据
+                    currentTestCase.status = status;
+                    currentTestCase.last_executed = new Date().toISOString();
+                    currentTestCase.execution_notes = execution_notes;
+
+                    // 更新树中的状态指示器
+                    const treeContainer = document.getElementById('test-tree');
+                    const nodeStatus = treeContainer.querySelector(`[data-id="${currentTestCase.id}"] .node-status`);
+                    if (nodeStatus) {
+                        nodeStatus.className = `node-status status-${status}`;
+                    }
+
+                    // 更新统计信息
+                    await loadProjectStats(currentProjectId);
+
+                    // 显示成功消息
+                    const statusText = {
+                        'pass': '通过',
+                        'fail': '失败',
+                        'pending': '未执行'
+                    }[status];
+
+                    showMessage(`已将测试用例标记为"${statusText}"`);
+
+                    // 自动保存进度
+                    saveProgress();
+                } else {
+                    showMessage(result.message || '标记失败', 'error');
+                }
+            } catch (error) {
+                console.error('标记状态失败:', error);
+                showMessage('标记失败，请检查后端服务', 'error');
+            }
+        }
+
+        // 添加附件
+        function addAttachment() {
+            if (!currentTestCase) {
+                showMessage('请先选择测试用例', 'error');
+                return;
+            }
+
+            document.getElementById('attachment-input').click();
+        }
+
+        // 处理附件上传
+        async function handleAttachmentUpload(files) {
+            if (!currentTestCase) {
+                showMessage('请先选择测试用例', 'error');
+                return;
+            }
+
+            console.log(`上传附件到测试用例: ${currentTestCase.id}`);
+
+            // 显示加载状态
+            const originalButton = document.querySelector('.add-attachment-btn');
+            const originalContent = originalButton.innerHTML;
+            originalButton.innerHTML = '<div class="icon">⏳</div><div>正在上传...</div>';
+            originalButton.style.pointerEvents = 'none';
+
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('test_case_id', currentTestCase.id);
+
+                    const response = await fetch(`${API_BASE_URL}/upload-attachment`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (!result.success) {
+                        showMessage(`上传附件失败: ${result.message}`, 'error');
+                        return;
+                    }
+                }
+
+                // 重新获取测试用例数据
+                try {
+                    const response = await fetch(`${API_BASE_URL}/test-case/${currentTestCase.id}`);
+                    const result = await response.json();
+
+                    if (result.success) {
+                        currentTestCase = result.data;
+                        renderAttachments();
+                        showMessage(`已添加 ${files.length} 个附件`);
+                    } else {
+                        showMessage('获取更新后的测试用例数据失败', 'error');
+                    }
+                } catch (error) {
+                    console.error("重新获取测试用例数据失败:", error);
+                    await selectTestCase(currentTestCase.id);
+                }
+
+            } catch (error) {
+                console.error('上传附件失败:', error);
+                showMessage('上传附件失败', 'error');
+            } finally {
+                // 恢复按钮状态
+                originalButton.innerHTML = originalContent;
+                originalButton.style.pointerEvents = 'auto';
+            }
+        }
+
+        // 删除附件
+        async function deleteAttachment(attachmentId) {
+            if (!confirm('确定要删除这个附件吗？')) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/attachment/${attachmentId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // 从当前测试用例的附件列表中移除
+                    if (currentTestCase && currentTestCase.attachments) {
+                        currentTestCase.attachments = currentTestCase.attachments.filter(
+                            attachment => attachment.id !== attachmentId
+                        );
+                        renderAttachments();
+                    }
+
+                    showMessage('附件删除成功');
+                } else {
+                    showMessage(result.message || '删除失败', 'error');
+                }
+            } catch (error) {
+                console.error('删除附件失败:', error);
+                showMessage('删除附件失败', 'error');
+            }
+        }
+
+        // 加载项目统计
+        async function loadProjectStats(projectId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/project/${projectId}/stats`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const stats = result.data;
+
+                    document.getElementById('total-cases').textContent = stats.total;
+                    document.getElementById('passed-cases').textContent = stats.passed;
+                    document.getElementById('failed-cases').textContent = stats.failed;
+                    document.getElementById('pending-cases').textContent = stats.pending;
+                    document.getElementById('progress-text').textContent = `${stats.progress}%`;
+                }
+            } catch (error) {
+                console.error('加载项目统计失败:', error);
+            }
+        }
+
+        // 刷新项目统计
+        async function refreshProjectStats() {
+            if (!currentProjectId) return;
+            await loadProjectStats(currentProjectId);
+            showMessage('统计信息已刷新');
+        }
+
+        // 保存进度到本地存储
+        function saveProgress() {
+            try {
+                if (currentProjectId) {
+                    localStorage.setItem('currentProjectId', currentProjectId);
+                }
+            } catch (error) {
+                console.error('保存进度失败:', error);
+            }
+        }
+
+        // 导出报告
+        async function exportReport() {
+            if (!currentProjectId) {
+                showMessage('没有当前项目', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/project/${currentProjectId}/export`);
+                const result = await response.json();
+
+                if (result.success) {
+                    // 下载JSON报告
+                    const dataStr = JSON.stringify(result.data, null, 2);
+                    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                    const url = URL.createObjectURL(dataBlob);
+
+                    const a = document.createElement('a');
+                    a.href = url;
+                    const projectName = currentProjectData?.name || '项目';
+                    a.download = `${projectName}_测试报告_${new Date().toISOString().split('T')[0]}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 100);
+
+                    showMessage('报告导出成功');
+                } else {
+                    showMessage(result.message || '导出失败', 'error');
+                }
+            } catch (error) {
+                console.error('导出报告失败:', error);
+                showMessage('导出报告失败', 'error');
+            }
+        }
+
+        // 显示消息通知
+        function showMessage(message, type = 'success') {
+            if (type !== 'error') {
+                return;
+            }
+            const messageArea = document.getElementById('message-area');
+
+            // 设置消息内容和样式
+            messageArea.textContent = message;
+            messageArea.className = `message-notification ${type}`;
+            messageArea.style.display = 'block';
+
+            // 添加淡入动画
+            messageArea.style.animation = 'fadeIn 0.3s ease';
+
+            // 3秒后自动隐藏消息
+            setTimeout(() => {
+                messageArea.style.animation = 'fadeIn 0.3s ease reverse';
+                setTimeout(() => {
+                    messageArea.style.display = 'none';
+                }, 300);
+            }, 3000);
+        }
+
+        // 展开所有节点
+        function expandAll() {
+            if (!currentProjectData || !currentProjectData.modules) {
+                showMessage('请先加载项目', 'info');
+                return;
+            }
+
+            // 递归展开所有节点
+            function expandNodes(nodes) {
+                for (const node of nodes) {
+                    // 设置节点为展开状态
+                    node.expanded = true;
+
+                    // 更新DOM中的节点
+                    const childrenContainer = document.getElementById(`children-${node.id}`);
+                    const toggleBtn = document.querySelector(`[data-id="${node.id}"] .node-toggle`);
+
+                    if (childrenContainer && toggleBtn) {
+                        childrenContainer.style.display = 'block';
+                        toggleBtn.classList.remove('collapsed');
+                    }
+
+                    // 递归展开子节点
+                    if (node.children && Array.isArray(node.children)) {
+                        expandNodes(node.children);
+                    }
+                }
+            }
+
+            // 从顶级模块开始展开
+            expandNodes(currentProjectData.modules);
+            showMessage('已展开所有节点');
+        }
+
+        // 折叠所有节点
+        function collapseAll() {
+            if (!currentProjectData || !currentProjectData.modules) {
+                showMessage('请先加载项目', 'info');
+                return;
+            }
+
+            // 递归折叠所有节点
+            function collapseNodes(nodes) {
+                for (const node of nodes) {
+                    // 设置节点为折叠状态
+                    node.expanded = false;
+
+                    // 更新DOM中的节点
+                    const childrenContainer = document.getElementById(`children-${node.id}`);
+                    const toggleBtn = document.querySelector(`[data-id="${node.id}"] .node-toggle`);
+
+                    if (childrenContainer && toggleBtn) {
+                        childrenContainer.style.display = 'none';
+                        toggleBtn.classList.add('collapsed');
+                    }
+
+                    // 递归折叠子节点
+                    if (node.children && Array.isArray(node.children)) {
+                        collapseNodes(node.children);
+                    }
+                }
+            }
+
+            // 从顶级模块开始折叠
+            collapseNodes(currentProjectData.modules);
+            showMessage('已折叠所有节点');
+        }
+    </script>
+</body>
+</html>

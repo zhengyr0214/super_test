@@ -1,0 +1,15 @@
+{
+  "guangxi_sq": {
+    "resultcode": "00",
+    "resultmsg": "成功"
+  },
+  "guangxi_qs": "Y",
+  "guangxi_sqfk": {
+    "statusMsg": "入库成功",
+    "statusCode": "000000"
+  },
+  "guangxi_sxfk": {
+    "statusMsg": "入库成功",
+    "statusCode": "000000"
+  }
+}

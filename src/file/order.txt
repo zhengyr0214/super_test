@@ -1,0 +1,46 @@
+{
+    "projects": [
+        {
+            "name": "江南农商银行",
+            "client": "企金贷-集成",
+            "startDate": "RPA银税+RPA",
+            "sfbh": "否",
+            "endDate": "36",
+            "status": "江苏",
+            "responsible": "2025-07-29",
+            "progress": "章建承",
+            "rpaqd": "自研",
+            "appid": "e075f50517fc484bb41dc38754be8a0a",
+            "cpmy": "S1Go6fTUHR1X5TFZBUHihg==",
+            "pzsj": ""
+        },
+        {
+            "name": "江南农商银行",
+            "client": "企金贷-纯银税",
+            "startDate": "RPA银税",
+            "sfbh": "否",
+            "endDate": "36",
+            "status": "江苏",
+            "responsible": "2025-07-29",
+            "progress": "章建承",
+            "rpaqd": "自研",
+            "appid": "1209b93c25ed4661ae1e0a463bb8c7a8",
+            "cpmy": "GSl3YM27D4JJNZDBlA9BIg==",
+            "pzsj": ""
+        },
+        {
+            "appid": "353222c9bd1a496e989398e768fe3346",
+            "client": "企业贷款",
+            "cpmy": "NNt8bNrSodCAZmDdiGZAZw==",
+            "endDate": "36",
+            "name": "字节-金城",
+            "progress": "聂玉海",
+            "pzsj": "2026-01-06",
+            "responsible": "2025-12-30",
+            "rpaqd": "企享云",
+            "sfbh": "否",
+            "startDate": "RPA银税+RPA",
+            "status": "吉林RPA银税、山东RPA银税、广东双采、四川双采、重庆双采、河北双采"
+        }
+    ]
+}

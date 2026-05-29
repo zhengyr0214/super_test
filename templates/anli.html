@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>案例管理平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== 仅替换为 A 页面主题变量 ===== */
+        :root {
+            --accent: #4a5568;               /* 石墨蓝灰本体 */
+            --accent-light: #7b8aa0;         /* 浅一级 */
+            --accent-dark: #3c4556;          /* 深一级 */
+            --text: #1f2937;                 /* 主文本 */
+            --text-secondary: #6b7280;       /* 副文本 */
+            --glass: rgba(255, 255, 255, 0.35);/* 毛玻璃底色 */
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15); /* 卡片阴影 */
+
+            /* 统一渐变背景 */
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== 顶部标题栏（A 样式） ===== */
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 24px;
+            gap: 24px;
+        }
+
+        /* ===== 左侧上传玻璃面板 ===== */
+        .upload-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+        }
+
+        .upload-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .upload-container {
+            margin-top: 8px;
+            padding: 16px;
+            border: 1px dashed var(--accent-light);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+        .upload-container:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .upload-btn {
+            margin-top: 8px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+
+        .upload-btn:hover {
+            background: var(--accent-light);
+        }
+
+        /* ===== 右侧文件列表玻璃卡片 ===== */
+        .file-list-container {
+            flex: 1;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .file-list {
+            list-style: none;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            transition: background 0.25s;
+        }
+
+        .file-item:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .file-icon {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        .file-actions button {
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            border-radius: 4px;
+            padding: 4px 6px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--accent);
+            transition: background 0.25s;
+        }
+
+        .file-actions button:hover {
+            background: #fff;
+        }
+
+        /* ===== 文件预览浮层 ===== */
+        .file-preview {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .file-preview .preview-box {
+            width: 90%;
+            max-width: 800px;
+            height: 80%;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .preview-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .preview-actions button {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+
+        .preview-actions button:hover {
+            background: var(--accent-light);
+        }
+
+        .preview-content {
+            flex: 1;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 16px;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* ===== 滚动条：微灰白 + 淡灰描边 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;
+            border: 1px solid #d1d6db;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* ===== 背景飘带（同 A） ===== */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .upload-sidebar {
+                width: 100%;
+                max-height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶部标题栏 -->
+    <header>
+        <h1>案例管理平台</h1>
+    </header>
+
+    <div class="container">
+        <!-- 左侧上传 -->
+        <div class="upload-sidebar">
+            <h2>文件上传</h2>
+
+            <div class="upload-section">
+                <h3 class="upload-title">认证授权</h3>
+                <div class="upload-container" data-category="认证授权">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>点击或拖拽文件到此处上传</p>
+                    <button class="upload-btn">选择文件</button>
+                    <input type="file" class="file-input" hidden>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3 class="upload-title">采集</h3>
+                <div class="upload-container" data-category="采集">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>点击或拖拽文件到此处上传</p>
+                    <button class="upload-btn">选择文件</button>
+                    <input type="file" class="file-input" hidden>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3 class="upload-title">清洗</h3>
+                <div class="upload-container" data-category="清洗">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>点击或拖拽文件到此处上传</p>
+                    <button class="upload-btn">选择文件</button>
+                    <input type="file" class="file-input" hidden>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3 class="upload-title">后管</h3>
+                <div class="upload-container" data-category="后管">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>点击或拖拽文件到此处上传</p>
+                    <button class="upload-btn">选择文件</button>
+                    <input type="file" class="file-input" hidden>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h3 class="upload-title">其他</h3>
+                <div class="upload-container" data-category="其他">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>点击或拖拽文件到此处上传</p>
+                    <button class="upload-btn">选择文件</button>
+                    <input type="file" class="file-input" hidden>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧文件列表 -->
+        <div class="file-list-container">
+            <h2>文件列表</h2>
+            <div id="fileListContainer"></div>
+
+            <!-- 文件预览 -->
+            <div class="file-preview" id="filePreview">
+                <div class="preview-header">
+                    <h3 class="preview-title" id="previewTitle">文件预览</h3>
+                    <div class="preview-actions">
+                        <button id="downloadBtn"><i class="fas fa-download"></i> 下载</button>
+                        <button id="closePreviewBtn"><i class="fas fa-times"></i> 关闭</button>
+                    </div>
+                </div>
+                <div class="preview-content" id="previewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 原有 JS 不变 -->
+    <script>
+        // 你的完整原逻辑（未改动）
+        const fileInputs = document.querySelectorAll('.file-input');
+        const uploadBtns = document.querySelectorAll('.upload-btn');
+        const fileListContainer = document.getElementById('fileListContainer');
+        const filePreview = document.getElementById('filePreview');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewContent = document.getElementById('previewContent');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const closePreviewBtn = document.getElementById('closePreviewBtn');
+
+        let currentFilePath = null;
+        let files = [];
+
+        function initFileList() {
+            fetch('/api/files')
+                .then(response => response.json())
+                .then(data => {
+                    files = data;
+                    const categorizedFiles = {};
+                    files.forEach(file => {
+                        if (!categorizedFiles[file.category]) categorizedFiles[file.category] = {};
+                        if (!categorizedFiles[file.category][file.subcategory]) categorizedFiles[file.category][file.subcategory] = [];
+                        categorizedFiles[file.category][file.subcategory].push(file);
+                    });
+
+                    fileListContainer.innerHTML = '';
+                    for (const category in categorizedFiles) {
+                        const categorySection = document.createElement('div');
+                        categorySection.className = 'category-section';
+                        const categoryTitle = document.createElement('h3');
+                        categoryTitle.className = 'category-title';
+                        categoryTitle.textContent = category;
+                        categorySection.appendChild(categoryTitle);
+
+                        for (const subcategory in categorizedFiles[category]) {
+                            const subCategoryDiv = document.createElement('div');
+                            subCategoryDiv.className = 'sub-category';
+                            const fileList = document.createElement('ul');
+                            fileList.className = 'file-list';
+                            categorizedFiles[category][subcategory].forEach(file => {
+                                const listItem = document.createElement('li');
+                                listItem.className = 'file-item';
+                                listItem.dataset.path = file.path;
+                                listItem.dataset.category = file.category;
+                                listItem.dataset.subcategory = file.subcategory;
+                                const datetime = new Date(file.datetime);
+                                listItem.innerHTML = `
+                                    <div class="file-name"><span class="file-icon"><i class="fas fa-file"></i></span><span>${file.name}</span></div>
+                                    <div class="file-info"><span class="file-datetime">${datetime.toLocaleString()}</span></div>
+                                    <div class="file-actions"><button class="download-file"><i class="fas fa-download"></i></button></div>
+                                `;
+                                fileList.appendChild(listItem);
+                            });
+                            subCategoryDiv.appendChild(fileList);
+                            categorySection.appendChild(subCategoryDiv);
+                        }
+                        fileListContainer.appendChild(categorySection);
+                    }
+                    initFileListEvents();
+                })
+                .catch(error => {
+                    console.error('获取文件列表失败:', error);
+                    alert('获取文件列表失败，请重试');
+                });
+        }
+
+        function previewFile(filePath) {
+            fetch(`/api/preview?path=${encodeURIComponent(filePath)}`)
+                .then(response => response.text())
+                .then(content => {
+                    previewTitle.textContent = filePath.split('/').pop();
+                    previewContent.textContent = content;
+                    filePreview.style.display = 'block';
+                    currentFilePath = filePath;
+                })
+                .catch(error => {
+                    console.error('预览文件失败:', error);
+                    alert('预览文件失败，请重试');
+                });
+        }
+
+        function downloadFile(filePath) {
+            window.location.href = `/api/download?path=${encodeURIComponent(filePath)}`;
+        }
+
+        closePreviewBtn.addEventListener('click', () => {
+            filePreview.style.display = 'none';
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            if (currentFilePath) downloadFile(currentFilePath);
+        });
+
+        function initFileListEvents() {
+            document.querySelectorAll('.file-item').forEach(item => {
+                item.addEventListener('click', e => {
+                    if (e.target.closest('.file-actions')) return;
+                    previewFile(item.dataset.path);
+                });
+            });
+            document.querySelectorAll('.download-file').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    downloadFile(btn.closest('.file-item').dataset.path);
+                });
+            });
+        }
+
+        fileInputs.forEach((input, index) => {
+            uploadBtns[index].addEventListener('click', () => input.click());
+            input.addEventListener('change', e => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const card = input.closest('.upload-container');
+                const category = card.dataset.category;
+                const subcategory = card.dataset.subcategory || category;
+
+                const existingFile = files.find(f => f.name === file.name && f.category === category && f.subcategory === subcategory);
+                if (existingFile) {
+                    alert('已存在相同文件名称，请勿重复上传');
+                    input.value = '';
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('category', category);
+                formData.append('subcategory', subcategory);
+
+                fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('文件上传成功！');
+                            initFileList();
+                        } else {
+                            alert(`文件上传失败: ${data.message}`);
+                        }
+                        input.value = '';
+                    })
+                    .catch(error => {
+                        alert('文件上传失败，请重试');
+                        console.error('上传错误:', error);
+                        input.value = '';
+                    });
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', initFileList);
+    </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+{
+  "name": "苏州中行切换银税",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122144940934_2249",
+      "type": "module",
+      "name": "数据采集",
+      "full_path": "苏州中行切换银税 > 数据采集",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122144940934_5433",
+          "type": "test_case",
+          "title": "接收取数通知",
+          "full_path": "苏州中行切换银税 > 数据采集 > 接收取数通知",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "记录xc_ystdc_refetch表 record_state为0 exec_count为0"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122144940935_2956",
+          "type": "module",
+          "name": "定时任务执行（江苏取数）",
+          "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数）",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122144940935_6518",
+              "type": "test_case",
+              "title": "支持手动触发",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 支持手动触发",
+              "description": "",
+              "preconditions": [
+                "已配置"
+              ],
+              "steps": [
+                "1.执行任务"
+              ],
+              "expected_results": [
+                "1.支持立刻执行"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_8744",
+              "type": "test_case",
+              "title": "支持自动触发",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 支持自动触发",
+              "description": "",
+              "preconditions": [
+                "已配置"
+              ],
+              "steps": [
+                "1.查看任务"
+              ],
+              "expected_results": [
+                "支持配置时间执行"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_4269",
+              "type": "test_case",
+              "title": "存在符合条件的记录",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 存在符合条件的记录",
+              "description": "",
+              "preconditions": [
+                "xc_ystdc_refetch表存在初始化记录，且未达到重取次数上限"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "下载对应税号的sftp文件"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_3848",
+              "type": "test_case",
+              "title": "不存在符合条件的记录",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 不存在符合条件的记录",
+              "description": "",
+              "preconditions": [
+                "xc_ystdc_refetch表不存在初始化记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "结束此次任务"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_7792",
+              "type": "test_case",
+              "title": "文件为空",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 文件为空",
+              "description": "",
+              "preconditions": [
+                "存在符合条件的记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "结束此次任务，取数次数+1"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_9335",
+              "type": "test_case",
+              "title": "文件不为空，下载失败",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，下载失败",
+              "description": "",
+              "preconditions": [
+                "存在符合条件的记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "结束此次任务，取数次数+1"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_4933",
+              "type": "test_case",
+              "title": "文件不为空，文件个数不满足",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，文件个数不满足",
+              "description": "",
+              "preconditions": [
+                "存在符合条件的记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "结束此次任务，取数次数+1"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_6691",
+              "type": "test_case",
+              "title": "文件不为空，必须数据项不存在",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，必须数据项不存在",
+              "description": "",
+              "preconditions": [
+                "存在符合条件的记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "结束此次任务，取数次数+1"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_6049",
+              "type": "test_case",
+              "title": "文件不为空，个数及数据项均正确",
+              "full_path": "苏州中行切换银税 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，个数及数据项均正确",
+              "description": "",
+              "preconditions": [
+                "存在符合条件的记录"
+              ],
+              "steps": [
+                "1.执行任务\n2.查看日志"
+              ],
+              "expected_results": [
+                "1.进行文件下载、解密",
+                "2.原始数据入库 xc_origin_tax_jiangsu",
+                "3.结束此次任务，取数次数+1，状态更新为2",
+                "4.通知数据清洗"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122144940935_3759",
+      "type": "module",
+      "name": "数据清洗",
+      "full_path": "苏州中行切换银税 > 数据清洗",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122144940935_7653",
+          "type": "test_case",
+          "title": "接收清洗通知进行记录",
+          "full_path": "苏州中行切换银税 > 数据清洗 > 接收清洗通知进行记录",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "记录表 xc_tdm_global_lsh"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122144940935_5615",
+          "type": "test_case",
+          "title": "原始数据不存在",
+          "full_path": "苏州中行切换银税 > 数据清洗 > 原始数据不存在",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "结束流程，记录清洗结果表 xc_tdm_clean_result_records"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122144940935_7440",
+          "type": "test_case",
+          "title": "原始数据存在",
+          "full_path": "苏州中行切换银税 > 数据清洗 > 原始数据存在",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "1.完成数据清洗，记录清洗结果表 xc_tdm_clean_result_records",
+            "2.记录五要素 xc_tdm_auth_info",
+            "3.通知质量检查",
+            "4.通知前置"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122144940935_7673",
+      "type": "module",
+      "name": "认证结果获取",
+      "full_path": "苏州中行切换银税 > 认证结果获取",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122144940935_1235",
+          "type": "test_case",
+          "title": "清洗成功",
+          "full_path": "苏州中行切换银税 > 认证结果获取 > 清洗成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "更新xj_tas_record 表 认证成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122144940935_5846",
+          "type": "test_case",
+          "title": "清洗失败",
+          "full_path": "苏州中行切换银税 > 认证结果获取 > 清洗失败",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "更新xj_tas_record 表 认证失败"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122144940935_7365",
+      "type": "module",
+      "name": "前置推送",
+      "full_path": "苏州中行切换银税 > 前置推送",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122144940935_5581",
+          "type": "module",
+          "name": "接收RPA清洗结果",
+          "full_path": "苏州中行切换银税 > 前置推送 > 接收RPA清洗结果",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122144940935_6302",
+              "type": "test_case",
+              "title": "当前配置数据项为RPA",
+              "full_path": "苏州中行切换银税 > 前置推送 > 接收RPA清洗结果 > 当前配置数据项为RPA",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "1.查询RPA表进行报文组装",
+                "2.报文内容正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_8370",
+              "type": "test_case",
+              "title": "当前配置数据项为TAX",
+              "full_path": "苏州中行切换银税 > 前置推送 > 接收RPA清洗结果 > 当前配置数据项为TAX",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "不进行报文组装",
+                "收到RPA通知，需要推送银税数据，RPA不推送"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122144940935_3009",
+          "type": "module",
+          "name": "接收TAX清洗结果",
+          "full_path": "苏州中行切换银税 > 前置推送 > 接收TAX清洗结果",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122144940935_8097",
+              "type": "test_case",
+              "title": "当前配置数据项为RPA",
+              "full_path": "苏州中行切换银税 > 前置推送 > 接收TAX清洗结果 > 当前配置数据项为RPA",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "不进行报文组装",
+                "收到银税通知，需要推送rpa数据，银税不推送"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122144940935_4324",
+              "type": "test_case",
+              "title": "当前配置数据项为TAX",
+              "full_path": "苏州中行切换银税 > 前置推送 > 接收TAX清洗结果 > 当前配置数据项为TAX",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "1.查询YS表进行报文组装",
+                "2.报文内容正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:49:40.935686",
+  "updated_at": "2026-01-22T14:49:40.935697",
+  "filename": "苏州中行切换银税.xmind",
+  "id": "PROJECT_2026-01-22_144940_666",
+  "original_filename": "苏州中行切换银税.xmind"
+}

@@ -1,0 +1,418 @@
+{
+  "name": "跳转",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143305059_8929",
+      "type": "module",
+      "name": "山东",
+      "full_path": "跳转 > 山东",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143305059_1732",
+          "type": "module",
+          "name": "不带回调地址",
+          "full_path": "跳转 > 山东 > 不带回调地址",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143305059_7585",
+              "type": "test_case",
+              "title": "未配置",
+              "full_path": "跳转 > 山东 > 不带回调地址 > 未配置",
+              "description": "",
+              "preconditions": [
+                "子主题 1"
+              ],
+              "steps": [
+                "子主题 1"
+              ],
+              "expected_results": [
+                "子主题 1"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143305059_6461",
+              "type": "module",
+              "name": "已配置",
+              "full_path": "跳转 > 山东 > 不带回调地址 > 已配置",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143305059_5664",
+          "type": "module",
+          "name": "带回调地址",
+          "full_path": "跳转 > 山东 > 带回调地址",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143305059_9100",
+              "type": "module",
+              "name": "税号为空",
+              "full_path": "跳转 > 山东 > 带回调地址 > 税号为空",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143305059_3851",
+              "type": "module",
+              "name": "税号不为空",
+              "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143305059_4875",
+                  "type": "module",
+                  "name": "税号不存在",
+                  "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号不存在",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305059_1680",
+                  "type": "module",
+                  "name": "税号已注销",
+                  "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号已注销",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305059_6759",
+                  "type": "module",
+                  "name": "税号正常",
+                  "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号正常",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143305059_8803",
+                      "type": "module",
+                      "name": "小规模纳税人",
+                      "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号正常 > 小规模纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305059_4139",
+                      "type": "module",
+                      "name": "一般纳税人",
+                      "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号正常 > 一般纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305059_3473",
+                      "type": "module",
+                      "name": "个体户",
+                      "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 税号正常 > 个体户",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305059_8770",
+                  "type": "module",
+                  "name": "15位税号",
+                  "full_path": "跳转 > 山东 > 带回调地址 > 税号不为空 > 15位税号",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143305059_4051",
+      "type": "module",
+      "name": "青岛",
+      "full_path": "跳转 > 青岛",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143305059_9194",
+          "type": "module",
+          "name": "不带回调地址",
+          "full_path": "跳转 > 青岛 > 不带回调地址",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143305059_1913",
+          "type": "module",
+          "name": "带回调地址",
+          "full_path": "跳转 > 青岛 > 带回调地址",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143305059_5526",
+              "type": "module",
+              "name": "税号为空",
+              "full_path": "跳转 > 青岛 > 带回调地址 > 税号为空",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143305059_3999",
+              "type": "module",
+              "name": "税号不为空",
+              "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143305059_1758",
+                  "type": "module",
+                  "name": "税号不存在",
+                  "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号不存在",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_3759",
+                  "type": "module",
+                  "name": "税号已注销",
+                  "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号已注销",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_4371",
+                  "type": "module",
+                  "name": "税号正常",
+                  "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号正常",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143305060_9250",
+                      "type": "module",
+                      "name": "小规模纳税人",
+                      "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号正常 > 小规模纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305060_4933",
+                      "type": "module",
+                      "name": "一般纳税人",
+                      "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号正常 > 一般纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305060_2862",
+                      "type": "module",
+                      "name": "个体户",
+                      "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 税号正常 > 个体户",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_4884",
+                  "type": "module",
+                  "name": "15位税号",
+                  "full_path": "跳转 > 青岛 > 带回调地址 > 税号不为空 > 15位税号",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143305060_2178",
+      "type": "module",
+      "name": "天津",
+      "full_path": "跳转 > 天津",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143305060_9623",
+          "type": "module",
+          "name": "不带回调地址",
+          "full_path": "跳转 > 天津 > 不带回调地址",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143305060_3796",
+          "type": "module",
+          "name": "带回调地址",
+          "full_path": "跳转 > 天津 > 带回调地址",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143305060_8954",
+              "type": "module",
+              "name": "税号为空",
+              "full_path": "跳转 > 天津 > 带回调地址 > 税号为空",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143305060_5023",
+              "type": "module",
+              "name": "税号不为空",
+              "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143305060_3850",
+                  "type": "module",
+                  "name": "税号不存在",
+                  "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号不存在",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_3847",
+                  "type": "module",
+                  "name": "税号已注销",
+                  "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号已注销",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_9400",
+                  "type": "module",
+                  "name": "税号正常",
+                  "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号正常",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143305060_6520",
+                      "type": "module",
+                      "name": "小规模纳税人",
+                      "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号正常 > 小规模纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305060_7489",
+                      "type": "module",
+                      "name": "一般纳税人",
+                      "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号正常 > 一般纳税人",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143305060_4682",
+                      "type": "module",
+                      "name": "个体户",
+                      "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 税号正常 > 个体户",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143305060_3913",
+                  "type": "module",
+                  "name": "15位税号",
+                  "full_path": "跳转 > 天津 > 带回调地址 > 税号不为空 > 15位税号",
+                  "description": "",
+                  "children": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:33:05.060441",
+  "updated_at": "2026-01-22T14:33:05.060447",
+  "filename": "跳转.xmind",
+  "id": "PROJECT_2026-01-22_143305_146",
+  "original_filename": "跳转.xmind"
+}

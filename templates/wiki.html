@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki 文档</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* 定义CSS全局变量（颜色、阴影等） */
+        :root {
+            /* 主色调 - 深灰色 */
+            --accent: #4a5568;
+            /* 浅色主色调 - 浅灰色 */
+            --accent-light: #7b8aa0;
+            /* 主要文字颜色 - 深灰色 */
+            --text: #1f2937;
+            /* 次要文字颜色 - 中灰色 */
+            --text-secondary: #6b7280;
+            /* 毛玻璃效果背景色 - 半透明白色 */
+            --glass: rgba(255, 255, 255, .4);
+            /* 阴影效果 */
+            --shadow: 0 8px 32px rgba(31, 38, 135, .1);
+            /* 渐变背景起始色 - 浅灰色 */
+            --bg-start: #e2e6eb;
+            /* 渐变背景结束色 - 中灰色 */
+            --bg-end: #c8cdd5;
+            /* 整体宽度 */
+            --max-width: 1600px;
+        }
+
+        /* 全局重置样式 */
+        * {
+            /* 移除所有元素的外边距 */
+            margin: 0;
+            /* 移除所有元素的内边距 */
+            padding: 0;
+            /* 设置盒模型为border-box，便于尺寸计算 */
+            box-sizing: border-box;
+        }
+
+        /* 主体样式 */
+        body {
+            /* 设置字体族，优先使用系统字体 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            /* 设置135度渐变背景 */
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            /* 设置文字颜色 */
+            color: var(--text);
+            /* 使用flex布局，垂直排列 */
+            display: flex;
+            flex-direction: column;
+            /* 最小高度为整个视口高度 */
+            min-height: 100vh;
+        }
+
+        /* 顶部导航栏样式 */
+        .header {position:fixed;top:0;left:0;right:0;height:56px;background:var(--accent);color:#fff;
+                display:flex;align-items:center;padding:0 24px;box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:1000}
+
+        /* 标题样式 */
+        .header h1 {
+            /* 设置字体大小 */
+            font-size: 18px;
+            /* 设置字体粗细 */
+            font-weight: 500;
+        }
+
+        /* 主内容区域样式 */
+        .main {
+            /* flex:1 让该区域占据剩余空间 */
+            flex: 1;
+            /* 上边距等于头部高度，避免内容被头部遮挡 */
+            margin-top: 56px;
+            /* 设置内边距 */
+            padding: 32px;
+            /* 设置最大宽度 */
+            max-width: var(--max-width);
+            /* 宽度100%自适应 */
+            width: 100%;
+            /* 水平居中 */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 毛玻璃卡片样式 - 修改：去除背景板 */
+        .glass-card {
+            /* 改为透明背景 */
+            background: transparent;
+            /* 去除边框 */
+            border: none;
+            /* 去除阴影 */
+            box-shadow: none;
+            /* 设置内边距 */
+            padding: 0;
+            /* 设置底部外边距 */
+            margin-bottom: 24px;
+        }
+
+        /* Wiki头部区域样式 */
+        .wiki-header {
+            /* 使用flex布局，允许换行 */
+            display: flex;
+            flex-wrap: wrap;
+            /* 垂直居中 */
+            align-items: center;
+            /* 两端对齐 */
+            justify-content: space-between;
+            /* 设置元素间距 */
+            gap: 12px;
+            /* 设置底部外边距 */
+            margin-bottom: 24px;
+            /* 添加玻璃效果 */
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 16px 20px;
+        }
+
+        /* 按钮基础样式 */
+        .btn {
+            /* 设置内边距 */
+            padding: 10px 18px;
+            /* 设置字体大小 */
+            font-size: 14px;
+            /* 设置字体粗细 */
+            font-weight: 500;
+            /* 移除边框 */
+            border: none;
+            /* 圆角边框 */
+            border-radius: 8px;
+            /* 半透明背景 */
+            background: rgba(255, 255, 255, .7);
+            /* 文字颜色 */
+            color: var(--text);
+            /* 鼠标指针样式 */
+            cursor: pointer;
+            /* 背景色过渡动画 */
+            transition: all .25s;
+            /* 添加轻微阴影 */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+        }
+
+        /* 按钮悬停效果 */
+        .btn:hover {
+            /* 悬停时背景更不透明 */
+            background: rgba(255, 255, 255, .9);
+            /* 悬停时阴影加深 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+        }
+
+        /* Wiki内容容器 - 使用网格布局 */
+        .wiki-content-container {
+            /* 网格布局：左侧260px，右侧自适应 */
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            /* 列间距 */
+            gap: 24px;
+        }
+
+        /* 文档列表样式 */
+        .wiki-documents-list {
+            /* 毛玻璃背景 */
+            background: rgba(255, 255, 255, .3);
+            /* 圆角 */
+            border-radius: 12px;
+            /* 内边距 */
+            padding: 20px;
+            /* 阴影 */
+            box-shadow: var(--shadow);
+            /* 最小高度为视口高度的75% */
+            min-height: 75vh;
+            /* 最大高度为视口高度的75% */
+            max-height: 75vh;
+            /* 垂直方向溢出时显示滚动条 */
+            overflow-y: auto;
+            /* 固定宽度 */
+            width: 100%;
+            /* 禁止收缩 */
+            flex-shrink: 0;
+            /* 边框 */
+            border: 1px solid rgba(255, 255, 255, .4);
+        }
+
+        /* 文档列表无序列表样式 */
+        .wiki-documents-list ul {
+            /* 移除列表样式 */
+            list-style: none;
+        }
+
+        /* 文档列表项样式 */
+        .wiki-documents-list li {
+            /* 内边距 */
+            padding: 10px 14px;
+            /* 底部外边距 */
+            margin-bottom: 8px;
+            /* 圆角 */
+            border-radius: 8px;
+            /* 鼠标指针样式 */
+            cursor: pointer;
+            /* 背景色过渡动画 */
+            transition: background .25s;
+            /* 禁止文字换行 */
+            white-space: nowrap;
+            /* 溢出隐藏 */
+            overflow: hidden;
+            /* 文字溢出显示省略号 */
+            text-overflow: ellipsis;
+            /* 边框 */
+            border: 1px solid transparent;
+        }
+
+        /* 列表项悬停效果 */
+        .wiki-documents-list li:hover {
+            /* 悬停时背景变亮 */
+            background: rgba(255, 255, 255, .5);
+            /* 添加边框 */
+            border: 1px solid rgba(255, 255, 255, .5);
+        }
+
+        /* 激活状态的列表项 */
+        .wiki-documents-list li.active {
+            /* 更明显的背景色 */
+            background: rgba(255, 255, 255, .7);
+            /* 加粗字体 */
+            font-weight: 500;
+            /* 边框 */
+            border: 1px solid rgba(255, 255, 255, .6);
+        }
+
+        /* 编辑器容器样式 */
+        .wiki-editor-container {
+            /* 垂直flex布局 */
+            display: flex;
+            flex-direction: column;
+            /* 子元素间距 */
+            gap: 16px;
+            /* 最小高度为视口高度的75% */
+            min-height: 75vh;
+        }
+
+        /* 编辑器头部样式 */
+        .wiki-editor-header {
+            /* flex布局，水平排列 */
+            display: flex;
+            /* 垂直居中 */
+            align-items: center;
+            /* 两端对齐 */
+            justify-content: space-between;
+            /* 背景 */
+            background: rgba(255, 255, 255, .3);
+            /* 圆角 */
+            border-radius: 10px;
+            /* 内边距 */
+            padding: 16px 20px;
+            /* 边框 */
+            border: 1px solid rgba(255, 255, 255, .4);
+        }
+
+        /* 编辑器工具栏样式 */
+        .wiki-editor-toolbar {
+            /* flex布局，允许换行 */
+            display: flex;
+            flex-wrap: wrap;
+            /* 按钮间距 */
+            gap: 8px;
+            /* 背景 */
+            background: rgba(255, 255, 255, .3);
+            /* 圆角 */
+            border-radius: 10px;
+            /* 内边距 */
+            padding: 16px;
+            /* 边框 */
+            border: 1px solid rgba(255, 255, 255, .4);
+        }
+
+        /* 工具栏按钮样式 */
+        .wiki-editor-toolbar button {
+            /* 内边距 */
+            padding: 8px 12px;
+            /* 字体大小 */
+            font-size: 14px;
+            /* 移除边框 */
+            border: none;
+            /* 圆角 */
+            border-radius: 6px;
+            /* 半透明背景 */
+            background: rgba(255, 255, 255, .6);
+            /* 鼠标指针样式 */
+            cursor: pointer;
+            /* 背景色过渡动画 */
+            transition: background .25s;
+        }
+
+        /* 工具栏按钮悬停效果 */
+        .wiki-editor-toolbar button:hover {
+            /* 悬停时背景更不透明 */
+            background: rgba(255, 255, 255, .9);
+        }
+
+        /* 编辑器主体样式 */
+        .wiki-editor {
+            /* 最小高度 */
+            min-height: 300px;
+            /* 内边距 */
+            padding: 20px;
+            /* 圆角 */
+            border-radius: 12px;
+            /* 半透明白色背景 */
+            background: rgba(255, 255, 255, .5);
+            /* 半透明边框 */
+            border: 1px solid rgba(255, 255, 255, .6);
+            /* 字体大小 */
+            font-size: 14px;
+            /* 行高 */
+            line-height: 1.6;
+            /* 移除默认轮廓线 */
+            outline: none;
+            /* 弹性布局 */
+            flex: 1;
+        }
+
+        /* ===== 背景飘带动画效果 ===== */
+        .bg-ribbons {
+            /* 固定定位，覆盖整个视口 */
+            position: fixed;
+            /* 上下左右都为0 */
+            inset: 0;
+            /* 禁止鼠标事件 */
+            pointer-events: none;
+            /* 置于底层 */
+            z-index: -1;
+            /* 溢出隐藏 */
+            overflow: hidden;
+        }
+
+        /* 单个飘带样式 */
+        .ribbon {
+            /* 绝对定位 */
+            position: absolute;
+            /* 宽度120%，制造溢出效果 */
+            width: 120%;
+            /* 高度120% */
+            height: 120%;
+            /* 向上偏移10% */
+            top: -10%;
+            /* 向左偏移10% */
+            left: -10%;
+            /* 飘移动画：18秒，缓动函数，无限循环，交替反向 */
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        /* 第二个飘带样式 */
+        .ribbon-2 {
+            /* 使用不同的动画名称 */
+            animation-name: drift-2;
+            /* 动画时长22秒 */
+            animation-duration: 22s;
+            /* 动画延迟-5秒（提前开始） */
+            animation-delay: -5s;
+        }
+
+        /* 第一个飘带的动画关键帧 */
+        @keyframes drift {
+            /* 起始状态：向左上偏移，轻微旋转 */
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            /* 结束状态：向右下偏移，反向旋转 */
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+
+        /* 第二个飘带的动画关键帧 */
+        @keyframes drift-2 {
+            /* 起始状态：向右下偏移，轻微旋转 */
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            /* 结束状态：向左上偏移，反向旋转 */
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        /* ===== 自定义滚动条样式 ===== */
+
+        /* Webkit浏览器（Chrome, Safari等）滚动条样式 */
+        ::-webkit-scrollbar {
+            /* 滚动条宽度 */
+            width: 10px;
+            /* 滚动条高度（水平滚动条） */
+            height: 10px;
+        }
+
+        /* 滚动条轨道样式 */
+        ::-webkit-scrollbar-track {
+            /* 渐变背景 */
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            /* 圆角 */
+            border-radius: 6px;
+        }
+
+        /* 滚动条滑块样式 */
+        ::-webkit-scrollbar-thumb {
+            /* 背景色 */
+            background: #f1f3f5;
+            /* 边框 */
+            border: 1px solid #d1d6db;
+            /* 圆角 */
+            border-radius: 6px;
+        }
+
+        /* 滚动条滑块悬停效果 */
+        ::-webkit-scrollbar-thumb:hover {
+            /* 悬停时背景色变深 */
+            background: #ebedf0;
+        }
+
+        /* Firefox浏览器滚动条样式 */
+        * {
+            /* 滚动条宽度为thin */
+            scrollbar-width: thin;
+            /* 滑块颜色和轨道颜色 */
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* ===== 响应式设计 - 移动端适配 ===== */
+        @media (max-width: 768px) {
+            .wiki-content-container {
+                /* 在移动端改为单列布局 */
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 16px;
+            }
+
+            .wiki-documents-list {
+                min-height: 200px;
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 固定顶栏 -->
+    <header class="header">
+        <h1>WIKI文档</h1>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main">
+        <div class="glass-card">
+            <div class="wiki-header">
+                <h2>文档管理</h2>
+                <div>
+                    <button id="newDocBtn" class="btn"><i class="fas fa-file-alt"></i> 新建文档</button>
+                    <button id="editModeBtn" class="btn"><i class="fas fa-edit"></i> 编辑</button>
+                    <button id="saveDocBtn" class="btn"><i class="fas fa-save"></i> 保存</button>
+                </div>
+            </div>
+
+            <div class="wiki-content-container">
+                <div class="wiki-documents-list">
+                    <ul id="fileList">
+                    </ul>
+                </div>
+
+                <div class="wiki-editor-container">
+                    <div class="wiki-editor-header">
+                        <h3 class="wiki-editor-title" id="docTitle"></h3>
+                    </div>
+                    <div class="wiki-editor-toolbar" id="editorToolbar" style="display: none;">
+                        <button data-command="bold"><i class="fas fa-bold"></i> 粗体</button>
+                        <button data-command="italic"><i class="fas fa-italic"></i> 斜体</button>
+                        <button data-command="underline"><i class="fas fa-underline"></i> 下划线</button>
+                        <button data-command="insertUnorderedList"><i class="fas fa-list-ul"></i> 无序列表</button>
+                        <button data-command="insertOrderedList"><i class="fas fa-list-ol"></i> 有序列表</button>
+                        <button data-command="justifyLeft"><i class="fas fa-align-left"></i> 左对齐</button>
+                        <button data-command="justifyCenter"><i class="fas fa-align-center"></i> 居中对齐</button>
+                        <button data-command="justifyRight"><i class="fas fa-align-right"></i> 右对齐</button>
+                        <button data-command="justifyFull"><i class="fas fa-align-justify"></i> 两端对齐</button>
+                        <button data-command="formatBlock" data-value="h2"><i class="fas fa-heading"></i> 标题</button>
+                    </div>
+                    <div class="wiki-editor" id="wikiEditor" contenteditable="false"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 修复后的脚本 -->
+    <script>
+    let isEditMode = false;
+        const API_BASE_URL = 'http://10.58.12.85:5001';   // ← 确认无空格
+        let allDocs = [];                               // 缓存含 content 的完整文档
+
+        function qs(sel) { return document.querySelector(sel); }
+
+        function unescapeUnicode(str) {
+            if (typeof str === 'string' && str.includes('\\u')) {
+                return str.replace(/\\u[\dA-F]{4}/gi, m =>
+                    String.fromCharCode(parseInt(m.slice(2), 16)));
+            }
+            return str;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            bindEvents();
+            fetchDocuments();
+        });
+
+        function bindEvents() {
+            qs('#newDocBtn').addEventListener('click', createNewDoc);
+            qs('#editModeBtn').addEventListener('click', toggleEditMode);
+            qs('#saveDocBtn').addEventListener('click', saveCurrentDoc);
+
+            qs('#editorToolbar').addEventListener('click', e => {
+                const btn = e.target.closest('button');
+                if (btn && btn.dataset.command) {
+                    execCmd(btn.dataset.command, btn.dataset.value);
+                }
+            });
+
+            qs('#fileList').addEventListener('click', e => {
+                const li = e.target.closest('li');
+                if (li) loadDocument(li.dataset.id);
+            });
+        }
+
+        /* 1. 拉取全量文档（含 content）并缓存 */
+        function fetchDocuments() {
+            fetch(`${API_BASE_URL}/get_documents`)
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .then(j => {
+                    if (j.success) {
+                        allDocs = j.documents || [];
+                        renderDocList(allDocs);
+                    }
+                })
+                .catch(() => renderDocList([]));
+        }
+
+        /* 2. 渲染左侧列表 */
+        function renderDocList(docs) {
+            const ul = qs('#fileList');
+            ul.innerHTML = '';
+            docs.forEach(d => {
+                const li = document.createElement('li');
+                li.dataset.id = d.id;
+
+                // 使用缓存中的标题
+                const title = d.title;
+                li.textContent = title;
+                ul.appendChild(li);
+            });
+            if (docs.length) loadDocument(docs[0].id);
+        }
+
+        /* 3. 点击文档：纯前端读取缓存，不再发 HTTP */
+        function loadDocument(id) {
+            const doc = allDocs.find(d => d.id === id);
+            if (!doc) return;
+
+            // 从缓存中获取标题
+            const title = doc.title;
+            qs('#docTitle').textContent = title;
+            qs('#wikiEditor').innerHTML = unescapeUnicode(doc.content);
+
+            qs('#fileList').querySelectorAll('li').forEach(li => li.classList.remove('active'));
+            qs(`#fileList li[data-id="${id}"]`)?.classList.add('active');
+            exitEditMode();
+        }
+
+        /* 4. 新建文档 */
+        function createNewDoc() {
+            const id = 'tmp_' + Date.now();   // 前端生成的 id
+            const content = '<h1>新文档</h1><p>在这里开始编辑…</p>';
+            const title = '新文档';  // 默认标题
+
+            fetch(`${API_BASE_URL}/add_word`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id: id,
+                    title: title,
+                    content: content,
+                    lastEdited: new Date().toISOString()
+                })
+            })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(j => {
+                if (j.success) {
+                    allDocs.push({ id, title, content, lastEdited: new Date().toISOString() });
+                    renderDocList(allDocs);
+                    loadDocument(id);   // 用这个 id 加载
+                    enterEditMode();
+                }
+            })
+            .catch(() => alert('新建文档失败'));
+        }
+
+        /* 5. 编辑/阅读模式切换 */
+        function toggleEditMode() { isEditMode ? exitEditMode() : enterEditMode(); }
+
+        function enterEditMode() {
+            isEditMode = true;
+            qs('#wikiEditor').contentEditable = true;
+            qs('#docTitle').contentEditable = true;
+            qs('#editorToolbar').style.display = 'flex';
+            qs('#editModeBtn').innerHTML = '<i class="fas fa-eye"></i> 阅读';
+        }
+
+        function exitEditMode() {
+            isEditMode = false;
+            qs('#wikiEditor').contentEditable = false;
+            qs('#docTitle').contentEditable = false;
+            qs('#editorToolbar').style.display = 'none';
+            qs('#editModeBtn').innerHTML = '<i class="fas fa-edit"></i> 编辑';
+        }
+
+        /* 6. 保存（仍走 PUT） */
+        function saveCurrentDoc() {
+            const active = qs('#fileList li.active');
+            if (!active) return alert('请先选择文档');
+
+            // 从缓存里找真实 id
+            const doc = allDocs.find(d => d.id === active.dataset.id);
+            if (!doc) return alert('文档缓存异常，请刷新页面');
+
+            const id = doc.id;
+            const content = qs('#wikiEditor').innerHTML.trim();
+
+            // 从标题栏获取标题
+            const title = qs('#docTitle').textContent.trim();
+            if (!title) return alert('标题不能为空');
+
+            fetch(`${API_BASE_URL}/api/document/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, title, content, lastEdited: new Date().toISOString() })
+            })
+            .then(r => r.ok ? r.json() : Promise.reject())
+            .then(j => {
+                if (j.success) {
+                    alert('已保存');
+                    doc.title = title;           // 更新缓存
+                    doc.content = content;
+                    active.textContent = title;  // 更新列表中的标题
+                    qs('#docTitle').textContent = title;  // 更新显示的标题
+                    exitEditMode();
+                } else alert('保存失败');
+            })
+            .catch(() => alert('保存失败'));
+        }
+
+        /* 7. 富文本工具栏 */
+        function execCmd(cmd, val) {
+            const editor = qs('#wikiEditor');
+            if (!editor || editor.contentEditable !== 'true') return;
+            document.execCommand(cmd, false, val);
+            editor.focus();
+        }
+</script>
+</body>
+</html>

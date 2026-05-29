@@ -1,0 +1,2100 @@
+{
+  "name": "百信浙江UI更新",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143012968_5282",
+      "type": "module",
+      "name": "前端检查",
+      "full_path": "百信浙江UI更新 > 前端检查",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143012968_3999",
+          "type": "module",
+          "name": "新增按钮检查",
+          "full_path": "百信浙江UI更新 > 前端检查 > 新增按钮检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012968_6641",
+              "type": "test_case",
+              "title": "忘记密码?",
+              "full_path": "百信浙江UI更新 > 前端检查 > 新增按钮检查 > 忘记密码?",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "1.按钮位于密码栏右侧",
+                "2.高亮显示，支持点击"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012969_2983",
+              "type": "test_case",
+              "title": "收不到验证码",
+              "full_path": "百信浙江UI更新 > 前端检查 > 新增按钮检查 > 收不到验证码",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "1.按钮位于验证码栏下方",
+                "2.短信发送后出现，常驻",
+                "3.高亮显示，支持点击"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143012969_6360",
+          "type": "module",
+          "name": "新增文案检查",
+          "full_path": "百信浙江UI更新 > 前端检查 > 新增文案检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012969_2910",
+              "type": "test_case",
+              "title": "常见问题",
+              "full_path": "百信浙江UI更新 > 前端检查 > 新增文案检查 > 常见问题",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "1.位于授权按钮下方区域",
+                "2.文案内容与UI一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143012969_1479",
+          "type": "module",
+          "name": "输入框提示检查",
+          "full_path": "百信浙江UI更新 > 前端检查 > 输入框提示检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012969_7800",
+              "type": "test_case",
+              "title": "身份证号",
+              "full_path": "百信浙江UI更新 > 前端检查 > 输入框提示检查 > 身份证号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "提示“输入证件号码”"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012969_2950",
+              "type": "test_case",
+              "title": "短信验证",
+              "full_path": "百信浙江UI更新 > 前端检查 > 输入框提示检查 > 短信验证",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "提示“输入验证码”"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012969_5299",
+              "type": "test_case",
+              "title": "设置新密码",
+              "full_path": "百信浙江UI更新 > 前端检查 > 输入框提示检查 > 设置新密码",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "1.提示“输入新密码”",
+                "2.提示“确认新密码”"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143012969_7237",
+          "type": "test_case",
+          "title": "前端页面样式检查",
+          "full_path": "百信浙江UI更新 > 前端检查 > 前端页面样式检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看前端展示"
+          ],
+          "expected_results": [
+            "样式与UI一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143012969_1461",
+      "type": "module",
+      "name": "忘记密码",
+      "full_path": "百信浙江UI更新 > 忘记密码",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143012969_7880",
+          "type": "module",
+          "name": "按钮点击",
+          "full_path": "百信浙江UI更新 > 忘记密码 > 按钮点击",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012969_1394",
+              "type": "test_case",
+              "title": "正常点击",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 按钮点击 > 正常点击",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【忘记密码】按钮"
+              ],
+              "expected_results": [
+                "1.支持点击",
+                "2.点击后跳转修改密码页面"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012969_4693",
+              "type": "test_case",
+              "title": "重复点击",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 按钮点击 > 重复点击",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【忘记密码】按钮"
+              ],
+              "expected_results": [
+                "1.不支持重复点击，只响应一次"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143012969_4709",
+          "type": "module",
+          "name": "修改流程",
+          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143012969_9846",
+              "type": "module",
+              "name": "账户信息",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143012969_4385",
+                  "type": "module",
+                  "name": "输入项",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122143012969_8042",
+                      "type": "test_case",
+                      "title": "证件类型",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 证件类型",
+                      "description": "",
+                      "preconditions": [
+                        "无"
+                      ],
+                      "steps": [
+                        "1.点击输入框"
+                      ],
+                      "expected_results": [
+                        "1.默认“居民身份证”",
+                        "2.不支持修改"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143012969_8990",
+                      "type": "module",
+                      "name": "身份证号",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012969_2201",
+                          "type": "test_case",
+                          "title": "输入小于18位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入小于18位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_5508",
+                          "type": "test_case",
+                          "title": "输入超过18位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入超过18位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "限制18位长度"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_8881",
+                          "type": "test_case",
+                          "title": "输入全数字",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入全数字",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "可以正常输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_1638",
+                          "type": "test_case",
+                          "title": "输入数字+英文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入数字+英文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "可以正常输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_3992",
+                          "type": "test_case",
+                          "title": "输入中文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入中文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入",
+                            "可以输入，提交时提示：您输入的身份证号长度或格式错误！"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_2664",
+                          "type": "test_case",
+                          "title": "输入空格",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入空格",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入",
+                            "可以输入，提交时提示：您输入的身份证号长度或格式错误！"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_1254",
+                          "type": "test_case",
+                          "title": "输入特殊符号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 输入项 > 身份证号 > 输入特殊符号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入",
+                            "可以输入，提交时提示：您输入的身份证号长度或格式错误！"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143012969_2742",
+                  "type": "module",
+                  "name": "下一步按钮",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143012969_2734",
+                      "type": "module",
+                      "name": "错误提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 错误提交",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012969_9972",
+                          "type": "test_case",
+                          "title": "未输入",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 错误提交 > 未输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.未输入内容",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示输入",
+                            "提示：请输入身份证件号码"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_3598",
+                          "type": "test_case",
+                          "title": "输入小于18位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 错误提交 > 输入小于18位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入17位",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“请输入正确的居民身份证件号码”",
+                            "提示：您输入的身份证号长度或格式错误！"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_7648",
+                          "type": "test_case",
+                          "title": "输入证件号不存在",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 错误提交 > 输入证件号不存在",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入错误证件号",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“该自然人未注册或已注销。”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_2656",
+                          "type": "test_case",
+                          "title": "输入证件号未注册",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 错误提交 > 输入证件号未注册",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入17位",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“该自然人未注册或已注销。”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122143012969_8642",
+                      "type": "test_case",
+                      "title": "正确提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 账户信息 > 下一步按钮 > 正确提交",
+                      "description": "",
+                      "preconditions": [
+                        "无"
+                      ],
+                      "steps": [
+                        "1.输入正确身份证号码",
+                        "2.点击“下一步”"
+                      ],
+                      "expected_results": [
+                        "跳转至身份验证页面"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143012969_4180",
+              "type": "module",
+              "name": "身份验证",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143012969_4954",
+                  "type": "module",
+                  "name": "输入项",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143012969_8584",
+                      "type": "module",
+                      "name": "手机号码",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 手机号码",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012969_8152",
+                          "type": "test_case",
+                          "title": "只存在一个手机号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 手机号码 > 只存在一个手机号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击输入框"
+                          ],
+                          "expected_results": [
+                            "1.带出绑定号码",
+                            "2.不支持修改及切换",
+                            "3.中间四位掩码",
+                            "1.浮层只有一个号码"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_5708",
+                          "type": "test_case",
+                          "title": "存在多个手机号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 手机号码 > 存在多个手机号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击输入框"
+                          ],
+                          "expected_results": [
+                            "1.带出绑定号码",
+                            "2.支持切换，点击后拉起浮层",
+                            "3.中间四位掩码"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_8579",
+                          "type": "test_case",
+                          "title": "手机号浮层",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 手机号码 > 手机号浮层",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击输入框"
+                          ],
+                          "expected_results": [
+                            "1.默认选择最后个号码，高亮显示",
+                            "2.支持按钮关闭浮层",
+                            "3.选择其他手机号后关闭浮层并反显至输入框",
+                            "1.默认选择第一个号码，高亮显示"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143012969_4120",
+                      "type": "module",
+                      "name": "短信验证",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012969_6413",
+                          "type": "test_case",
+                          "title": "输入小于6位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入小于6位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_2873",
+                          "type": "test_case",
+                          "title": "输入超过6位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入超过6位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "限制6位长度"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_3638",
+                          "type": "test_case",
+                          "title": "输入全数字",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入全数字",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "可以正常输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012969_7633",
+                          "type": "test_case",
+                          "title": "输入英文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入英文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_3444",
+                          "type": "test_case",
+                          "title": "输入中文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入中文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_3037",
+                          "type": "test_case",
+                          "title": "输入空格",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入空格",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_5154",
+                          "type": "test_case",
+                          "title": "输入特殊符号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 输入项 > 短信验证 > 输入特殊符号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143012970_6364",
+                  "type": "test_case",
+                  "title": "获取验证码",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 获取验证码",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.点击按钮"
+                  ],
+                  "expected_results": [
+                    "1.toast提示发送结果：“短信验证码成功发送到131****0424”",
+                    "2.按钮转为120秒倒计时",
+                    "3.倒计时结束后支持重新获取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143012970_7930",
+                  "type": "module",
+                  "name": "下一步按钮",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143012970_3156",
+                      "type": "module",
+                      "name": "错误提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012970_8431",
+                          "type": "test_case",
+                          "title": "未输入",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交 > 未输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.未输入内容",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“请输入短信验证码”",
+                            "提示：验证码不能为空"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_1891",
+                          "type": "test_case",
+                          "title": "输入小于6位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交 > 输入小于6位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入5位",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“验证码错误！”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_8656",
+                          "type": "test_case",
+                          "title": "验证码错误",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交 > 验证码错误",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“验证码错误！”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_1801",
+                          "type": "test_case",
+                          "title": "未获取验证码",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交 > 未获取验证码",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“请先获取短信验证码”",
+                            "提示：请先获取验证码"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_8266",
+                          "type": "test_case",
+                          "title": "验证码过期",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 错误提交 > 验证码过期",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“验证码已失效！”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122143012970_2568",
+                      "type": "test_case",
+                      "title": "正确提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 下一步按钮 > 正确提交",
+                      "description": "",
+                      "preconditions": [
+                        "无"
+                      ],
+                      "steps": [
+                        "1.输入验证码",
+                        "2.点击“下一步”"
+                      ],
+                      "expected_results": [
+                        "跳转至设置新密码页面"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143012970_5350",
+                  "type": "test_case",
+                  "title": "上一步按钮",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 身份验证 > 上一步按钮",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.点击“上一步”"
+                  ],
+                  "expected_results": [
+                    "1.跳转至账户信息页",
+                    "2.清除输入内容"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143012970_3842",
+              "type": "module",
+              "name": "设置新密码",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143012970_7237",
+                  "type": "module",
+                  "name": "输入项",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143012970_4078",
+                      "type": "module",
+                      "name": "新密码",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012970_9462",
+                          "type": "test_case",
+                          "title": "输入小于8位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入小于8位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "提示“密码不符合规则”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_6190",
+                          "type": "test_case",
+                          "title": "输入超过16位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入超过16位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "限制16位长度"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_9417",
+                          "type": "test_case",
+                          "title": "输入全数字",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入全数字",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "提示“密码不符合规则”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_8941",
+                          "type": "test_case",
+                          "title": "输入英文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入英文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_3340",
+                          "type": "test_case",
+                          "title": "输入中文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入中文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_1268",
+                          "type": "test_case",
+                          "title": "输入空格",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入空格",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_3213",
+                          "type": "test_case",
+                          "title": "输入特殊符号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 新密码 > 输入特殊符号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260122143012970_5880",
+                      "type": "module",
+                      "name": "确认密码",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012970_6818",
+                          "type": "test_case",
+                          "title": "输入小于8位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入小于8位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "提示“密码不符合规则”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_9320",
+                          "type": "test_case",
+                          "title": "输入超过16位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入超过16位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "限制16位长度"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_1144",
+                          "type": "test_case",
+                          "title": "输入全数字",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入全数字",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "提示“密码不符合规则”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_4017",
+                          "type": "test_case",
+                          "title": "输入英文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入英文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_3524",
+                          "type": "test_case",
+                          "title": "输入中文",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入中文",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_7460",
+                          "type": "test_case",
+                          "title": "输入空格",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入空格",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_4087",
+                          "type": "test_case",
+                          "title": "输入特殊符号",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 输入项 > 确认密码 > 输入特殊符号",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入内容"
+                          ],
+                          "expected_results": [
+                            "支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143012970_1231",
+                  "type": "test_case",
+                  "title": "查看密码",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 查看密码",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.点击按钮"
+                  ],
+                  "expected_results": [
+                    "1.点击后支持查看明文",
+                    "2.再次点击后显示掩码"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143012970_8846",
+                  "type": "test_case",
+                  "title": "清除",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 清除",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.点击按钮"
+                  ],
+                  "expected_results": [
+                    "1.输入内容后展示清除按钮",
+                    "2.点击后清除输入框内容"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143012970_8556",
+                  "type": "module",
+                  "name": "确认修改密码按钮",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143012970_1480",
+                      "type": "module",
+                      "name": "错误提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮 > 错误提交",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260122143012970_8660",
+                          "type": "test_case",
+                          "title": "未输入",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮 > 错误提交 > 未输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.未输入内容",
+                            "2.点击“下一步”"
+                          ],
+                          "expected_results": [
+                            "提示“密码不符合规则”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_5563",
+                          "type": "test_case",
+                          "title": "输入小于8位",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮 > 错误提交 > 输入小于8位",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入7位",
+                            "2.点击“确认修改密码”"
+                          ],
+                          "expected_results": [
+                            "提示“验证码错误！”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260122143012970_8543",
+                          "type": "test_case",
+                          "title": "两次密码不同",
+                          "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮 > 错误提交 > 两次密码不同",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.点击“确认修改密码”"
+                          ],
+                          "expected_results": [
+                            "提示“两次填写的密码不一致，请重新填写”"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122143012970_9289",
+                      "type": "test_case",
+                      "title": "正确提交",
+                      "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 确认修改密码按钮 > 正确提交",
+                      "description": "",
+                      "preconditions": [
+                        "无"
+                      ],
+                      "steps": [
+                        "1.输入验证码",
+                        "2.点击“下一步”"
+                      ],
+                      "expected_results": [
+                        "1.toast提示“密码已修改”",
+                        "2.返回授权页面"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143012970_7662",
+                  "type": "test_case",
+                  "title": "取消按钮",
+                  "full_path": "百信浙江UI更新 > 忘记密码 > 修改流程 > 设置新密码 > 取消按钮",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.点击“上一步”"
+                  ],
+                  "expected_results": [
+                    "1.关闭页面返回授权页",
+                    "2.清除输入内容不做提交"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143012970_2423",
+          "type": "module",
+          "name": "账号场景",
+          "full_path": "百信浙江UI更新 > 忘记密码 > 账号场景",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012971_4116",
+              "type": "test_case",
+              "title": "未注册账号",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 账号场景 > 未注册账号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "提示未注册"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012971_7973",
+              "type": "test_case",
+              "title": "账号被锁定修改",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 账号场景 > 账号被锁定修改",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "正常修改成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012971_8856",
+              "type": "test_case",
+              "title": "账号正常修改",
+              "full_path": "百信浙江UI更新 > 忘记密码 > 账号场景 > 账号正常修改",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前端展示"
+              ],
+              "expected_results": [
+                "正常修改成功"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143012971_1253",
+      "type": "module",
+      "name": "收不到验证码",
+      "full_path": "百信浙江UI更新 > 收不到验证码",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143012971_9628",
+          "type": "module",
+          "name": "按钮点击",
+          "full_path": "百信浙江UI更新 > 收不到验证码 > 按钮点击",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012971_4491",
+              "type": "test_case",
+              "title": "正常点击",
+              "full_path": "百信浙江UI更新 > 收不到验证码 > 按钮点击 > 正常点击",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【收不到验证码】按钮"
+              ],
+              "expected_results": [
+                "弹窗提示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012971_7921",
+              "type": "test_case",
+              "title": "重复点击",
+              "full_path": "百信浙江UI更新 > 收不到验证码 > 按钮点击 > 重复点击",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【收不到验证码】按钮"
+              ],
+              "expected_results": [
+                "1.不支持重复点击，只响应一次"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143012971_4894",
+          "type": "module",
+          "name": "提示弹窗",
+          "full_path": "百信浙江UI更新 > 收不到验证码 > 提示弹窗",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143012971_9533",
+              "type": "test_case",
+              "title": "弹窗文案",
+              "full_path": "百信浙江UI更新 > 收不到验证码 > 提示弹窗 > 弹窗文案",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【收不到验证码】按钮"
+              ],
+              "expected_results": [
+                "1.标题：收不到验证码",
+                "2.内容：请确认您的手机号填写正确，并把持网络畅通后点击重新发送"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012971_2198",
+              "type": "test_case",
+              "title": "按钮点击",
+              "full_path": "百信浙江UI更新 > 收不到验证码 > 提示弹窗 > 按钮点击",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击【知道了】按钮"
+              ],
+              "expected_results": [
+                "关闭弹窗"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143012971_1479",
+              "type": "test_case",
+              "title": "点击弹窗外区域不支持关闭",
+              "full_path": "百信浙江UI更新 > 收不到验证码 > 提示弹窗 > 点击弹窗外区域不支持关闭",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.点击弹窗外区域"
+              ],
+              "expected_results": [
+                "不关闭弹窗",
+                "关闭弹窗"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143012971_9952",
+      "type": "module",
+      "name": "常见问题",
+      "full_path": "百信浙江UI更新 > 常见问题",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143012971_1019",
+          "type": "test_case",
+          "title": "展开内容",
+          "full_path": "百信浙江UI更新 > 常见问题 > 展开内容",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.点击标题"
+          ],
+          "expected_results": [
+            "展开内容"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143012971_3433",
+          "type": "test_case",
+          "title": "折叠内容",
+          "full_path": "百信浙江UI更新 > 常见问题 > 折叠内容",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.点击标题"
+          ],
+          "expected_results": [
+            "折叠内容"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143012971_1191",
+          "type": "test_case",
+          "title": "忘记密码",
+          "full_path": "百信浙江UI更新 > 常见问题 > 忘记密码",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.点击“忘记密码”按钮"
+          ],
+          "expected_results": [
+            "点击后跳转修改密码页面"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:30:12.971466",
+  "updated_at": "2026-01-22T14:30:12.971473",
+  "filename": "百信浙江UI更新.xmind",
+  "id": "PROJECT_2026-01-22_143012_412",
+  "original_filename": "百信浙江UI更新.xmind"
+}

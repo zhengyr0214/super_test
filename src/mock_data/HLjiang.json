@@ -1,0 +1,3 @@
+{
+  "DZSWJ.YSHD.DK.FHDKJYEDFSS": {"text": "贷后接口","response": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><soapenv:Body><ns1:doServiceYhToSwDk soapenv:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\" xmlns:ns1=\"http://service.tax.com\"><ns1:out0 xsi:type=\"xsd:string\">&lt;content&gt;FVKFBlh8tr1lDuJ5Ex6M7mtUNmBhG9JxU%2FtNXDegPDEB39GUXFqw1XBB1RVw%2FRKN5hrV4jRgLaSQBeWUFlZVL3hVg5VxGxGVXDth2GhIrnHuIrs27vfaJzTmcGSwweqVzZeVwZu88rVVJlpET&lt;/content&gt;</ns1:out0></ns1:doServiceYhToSwDk></soapenv:Body></soapenv:Envelope>"}
+}

@@ -1,0 +1,62 @@
+{
+  "name": "贷后需求",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143754518_1999",
+      "type": "module",
+      "name": "贷后反馈",
+      "full_path": "贷后需求 > 贷后反馈",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143754518_2615",
+          "type": "module",
+          "name": "授信反馈",
+          "full_path": "贷后需求 > 贷后反馈 > 授信反馈",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143754518_8320",
+          "type": "module",
+          "name": "支用反馈",
+          "full_path": "贷后需求 > 贷后反馈 > 支用反馈",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143754518_1255",
+          "type": "module",
+          "name": "授信修改接口",
+          "full_path": "贷后需求 > 贷后反馈 > 授信修改接口",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143754518_5320",
+      "type": "module",
+      "name": "贷后取数",
+      "full_path": "贷后需求 > 贷后取数",
+      "description": "",
+      "children": [],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:37:54.518343",
+  "updated_at": "2026-01-22T14:37:54.518349",
+  "filename": "贷后需求.xmind",
+  "id": "PROJECT_2026-01-22_143754_418",
+  "original_filename": "贷后需求.xmind"
+}

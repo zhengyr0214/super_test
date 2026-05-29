@@ -1,0 +1,183 @@
+{
+  "name": "中心主题",
+  "description": "",
+  "modules": [
+    {
+      "id": "TC_20260122142852054_7865",
+      "type": "test_case",
+      "title": "先银税再RPA税务后RPA发票",
+      "full_path": "中心主题 > 先银税再RPA税务后RPA发票",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.使用银税数据生成PDF报告",
+        "2.使用银税数据生成xml",
+        "3.使用银税数据跑First文件",
+        "4.生成发票JSON",
+        "5.使用银税数据生成Second文件"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142852054_4438",
+      "type": "test_case",
+      "title": "先银税再RPA发票后RPA税务",
+      "full_path": "中心主题 > 先银税再RPA发票后RPA税务",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.使用银税数据生成PDF报告",
+        "2.使用银税数据生成xml",
+        "3.使用银税数据跑First文件",
+        "4.生成发票JSON",
+        "5.使用银税数据生成Second文件"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142852054_4232",
+      "type": "test_case",
+      "title": "先RPA税务再银税后RPA发票",
+      "full_path": "中心主题 > 先RPA税务再银税后RPA发票",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.使用RPA数据生成PDF报告",
+        "2.使用RPA数据生成xml",
+        "3.使用RPA数据跑First文件",
+        "4.银税数据进来不做处理",
+        "5.生成发票JSON",
+        "6.使用RPA数据生成Second文件"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142852054_4367",
+      "type": "test_case",
+      "title": "先RPA发票再银税后RPA税务",
+      "full_path": "中心主题 > 先RPA发票再银税后RPA税务",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.生成发票JSON",
+        "2.使用银税数据生成PDF报告",
+        "3.使用银税数据生成xml",
+        "4.使用银税数据跑First文件",
+        "5.使用银税数据生成Second文件",
+        "6.RPA税务进来后只做入库"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142852054_3467",
+      "type": "test_case",
+      "title": "先RPA发票再RPA税务后银税",
+      "full_path": "中心主题 > 先RPA发票再RPA税务后银税",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.生成发票JSON",
+        "2.使用RPA数据生成PDF报告",
+        "3.使用RPA数据生成xml",
+        "4.使用RPA数据跑First文件",
+        "5.使用RPA数据生成Second文件",
+        "6.银税数据进来不做处理"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "TC_20260122142852054_6753",
+      "type": "test_case",
+      "title": "先RPA税务再RPA发票后银税",
+      "full_path": "中心主题 > 先RPA税务再RPA发票后银税",
+      "description": "",
+      "preconditions": [
+        "无"
+      ],
+      "steps": [
+        "请补充操作步骤"
+      ],
+      "expected_results": [
+        "1.使用RPA数据生成PDF报告",
+        "2.使用RPA数据生成xml",
+        "3.使用RPA数据跑First文件",
+        "4.银税数据进来不做处理",
+        "5.生成发票JSON",
+        "6.使用RPA数据生成Second文件"
+      ],
+      "priority": "中",
+      "creator": "未知",
+      "status": "pending",
+      "execution_notes": "",
+      "last_executed": null,
+      "attachments": [],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:28:52.054785",
+  "updated_at": "2026-01-22T14:28:52.054791",
+  "filename": "江南农商银行银税.xmind",
+  "id": "PROJECT_2026-01-22_142852_542",
+  "original_filename": "江南农商银行银税.xmind"
+}

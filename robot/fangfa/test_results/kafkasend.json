@@ -1,0 +1,154 @@
+[
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/913401007773565326/TAXYWLSH175885396036500000022566/tax_20250926104521.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:08:21",
+    "message": "通过"
+  },
+  {
+    "title": "执行数据插入",
+    "duanyan": "执行成功！插入sql：\n        INSERT INTO zbx_boshu.xc_origin_rpa(nsrsbh, lsh, area_code, data_type, tax_data)\n        VALUES ('913401007773565326', 'TAXYWLSH175885396036500000022566', '3400', 'tax', 'xyun/preloan_data/20251016/913401007773565326/TAXYWLSH175885396036500000022566/tax_20250926104521.json') ",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:08:21",
+    "message": "通过"
+  },
+  {
+    "title": "发送kafka消息",
+    "duanyan": "发送成功！消息报文：{'body': {'area': '3400', 'cleanType': 'rpa', 'collectType': '0', 'lsh': 'TAXYWLSH175885396036500000022566', 'modeType': '02', 'nsrsbh': '913401007773565326', 'rpaChannel': '1', 'appId': '2d0d08b61b8540a0b3dc77523bbf0bb2'}, 'head': {'queueName': 'zbx.tdm.mock_data.clean', 'source': 'zbx.tdm.data.clean'}}",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:08:52",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/913401007773565326/TAXYWLSH175885396036500000022567/fp_20250926104559_2676529433018912.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:11:19",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/913401007773565326/TAXYWLSH175885396036500000022567/fp_20250926104559_2676529466311200.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:11:34",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/913401007773565326/TAXYWLSH175885396036500000022567/tax_20250926104521.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:11:49",
+    "message": "通过"
+  },
+  {
+    "title": "发送kafka消息",
+    "duanyan": "发送成功！消息报文：{'body': {'area': '3400', 'cleanType': 'rpa', 'collectType': '0', 'lsh': 'TAXYWLSH175885396036500000022567', 'modeType': '02', 'nsrsbh': '913401007773565326', 'rpaChannel': '1', 'appId': '2d0d08b61b8540a0b3dc77523bbf0bb2'}, 'head': {'queueName': 'zbx.tdm.mock_data.clean', 'source': 'zbx.tdm.data.clean'}}",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:11:55",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022823/fp_20250926153010_2676669128499744.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:12:49",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022823/fp_20250926153010_2676669188334112.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:13:13",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022823/fp_20250926153010_2676669200286240.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:13:27",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022823/tax_20250926152924.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:13:43",
+    "message": "通过"
+  },
+  {
+    "title": "发送kafka消息",
+    "duanyan": "发送成功！消息报文：{'body': {'area': '3400', 'cleanType': 'rpa', 'collectType': '0', 'lsh': 'TAXYWLSH175887120676700000022823', 'modeType': '02', 'nsrsbh': '91341000791883654Q', 'rpaChannel': '1', 'appId': '2d0d08b61b8540a0b3dc77523bbf0bb2'}, 'head': {'queueName': 'zbx.tdm.mock_data.clean', 'source': 'zbx.tdm.data.clean'}}",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:13:51",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022824/fp_20250926153010_2676669128499744.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:15:50",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022824/fp_20250926153010_2676669188334112.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:16:06",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022824/fp_20250926153010_2676669200286240.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:16:21",
+    "message": "通过"
+  },
+  {
+    "title": "执行S3文件上传",
+    "duanyan": "执行成功！上传路径：xyun/preloan_data/20251016/91341000791883654Q/TAXYWLSH175887120676700000022824/tax_20250926152924.json",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:16:27",
+    "message": "通过"
+  },
+  {
+    "title": "发送kafka消息",
+    "duanyan": "发送成功！消息报文：{'body': {'area': '3400', 'cleanType': 'rpa', 'collectType': '0', 'lsh': 'TAXYWLSH175887120676700000022824', 'modeType': '02', 'nsrsbh': '91341000791883654Q', 'rpaChannel': '1', 'appId': '2d0d08b61b8540a0b3dc77523bbf0bb2'}, 'head': {'queueName': 'zbx.tdm.mock_data.clean', 'source': 'zbx.tdm.data.clean'}}",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:16:31",
+    "message": "通过"
+  },
+  {
+    "title": "执行数据查询",
+    "duanyan": "查询成功！查询结果：[{'lsh': 'TAXYWLSH176016114313600000028651', 'nsrsbh': '91370100MA3DQ33E8Q', 'code': '0', 'error_message': '发票数据清洗成功,开具发票信息：448,取得发票信息:3640', 'data_type': 'FP', 'create_time': '2025-10-11 16:14:55'}, {'lsh': 'TAXYWLSH176016114313600000028651', 'nsrsbh': '91370100MA3DQ33E8Q', 'code': '0', 'error_message': '税务数据清洗成功,基础信息:1,利润表信息:384,联系人信息:3,资产负债表信息:636,申报信息:46,申报征收信息:1,投资方信息:4,违法违章信息:3,一般纳税人信息:1435,小规模纳税人信息:0,申报月份信息:1,变更登记信息:0,纳税人资格类型信息:1,现金流量表信息:132,社会保险信息:289,授信反馈信息:0,稽查信息:3,欠税信息:1,高新技术企业优惠情况及明细:31,研发费用加计扣除优惠明细:55,纳税调整明细及资产折旧:56,纳税调整明细及职工薪酬支出:13,期间费用明细:26,税额抵免优惠明细:0,一般企业收入明细:26,一般企业成本支出明细:26,减免所得税优惠明细:55,免税、减计收入及加计扣除优惠明细:40,投资收益纳税调整明细:10,企业所得税弥补亏损明细:11,资产损失税前扣除及纳税调整明细:0,所得税基础信息:41,所得税股东分红:5,所得税年报:46,海关缴款书查询:0,海关缴款书信息:0,sds-未按权责发生制:0,sds-专项用途财政性:0', 'data_type': 'RPA_TAX', 'create_time': '2025-10-11 16:14:52'}]",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:19:43",
+    "message": "通过"
+  },
+  {
+    "title": "执行数据查询",
+    "duanyan": "查询成功！查询结果：[{'lsh': 'TAXYWLSH176016114313600000028651', 'nsrsbh': '91370100MA3DQ33E8Q', 'code': '0', 'error_message': '发票数据清洗成功,开具发票信息：448,取得发票信息:3640', 'data_type': 'FP', 'create_time': '2025-10-11 16:14:55'}, {'lsh': 'TAXYWLSH176016114313600000028651', 'nsrsbh': '91370100MA3DQ33E8Q', 'code': '0', 'error_message': '税务数据清洗成功,基础信息:1,利润表信息:384,联系人信息:3,资产负债表信息:636,申报信息:46,申报征收信息:1,投资方信息:4,违法违章信息:3,一般纳税人信息:1435,小规模纳税人信息:0,申报月份信息:1,变更登记信息:0,纳税人资格类型信息:1,现金流量表信息:132,社会保险信息:289,授信反馈信息:0,稽查信息:3,欠税信息:1,高新技术企业优惠情况及明细:31,研发费用加计扣除优惠明细:55,纳税调整明细及资产折旧:56,纳税调整明细及职工薪酬支出:13,期间费用明细:26,税额抵免优惠明细:0,一般企业收入明细:26,一般企业成本支出明细:26,减免所得税优惠明细:55,免税、减计收入及加计扣除优惠明细:40,投资收益纳税调整明细:10,企业所得税弥补亏损明细:11,资产损失税前扣除及纳税调整明细:0,所得税基础信息:41,所得税股东分红:5,所得税年报:46,海关缴款书查询:0,海关缴款书信息:0,sds-未按权责发生制:0,sds-专项用途财政性:0', 'data_type': 'RPA_TAX', 'create_time': '2025-10-11 16:14:52'}]",
+    "success": "true",
+    "oktime": "",
+    "datetime": "2025-10-16 18:19:45",
+    "message": "通过"
+  }
+]

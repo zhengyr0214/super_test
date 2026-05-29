@@ -1,0 +1,1046 @@
+{
+  "name": "数据清洗及推送优化",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143508711_9081",
+      "type": "module",
+      "name": "发票基础信息",
+      "full_path": "数据清洗及推送优化 > 发票基础信息",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143508711_9907",
+          "type": "module",
+          "name": "采集数据",
+          "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143508711_3900",
+              "type": "test_case",
+              "title": "无发票数据",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 无发票数据",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看组装报文"
+              ],
+              "expected_results": [
+                "1.正常生成发票json",
+                "2.包含发票各节点",
+                "不生成发票json"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508711_9135",
+              "type": "module",
+              "name": "有开具无取得发票",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有开具无取得发票",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508711_2545",
+                  "type": "test_case",
+                  "title": "有汇总无基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有开具无取得发票 > 有汇总无基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，开具发票节点不为空，开具发票基础节点为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508711_1485",
+                  "type": "test_case",
+                  "title": "无汇总有基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有开具无取得发票 > 无汇总有基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，开具发票节点为空，开具发票基础节点不为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508711_1421",
+                  "type": "test_case",
+                  "title": "有汇总有基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有开具无取得发票 > 有汇总有基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，开具发票节和开具发票基础节点不为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508711_3216",
+              "type": "module",
+              "name": "有取得无开具发票",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得无开具发票",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508711_3718",
+                  "type": "test_case",
+                  "title": "有汇总无基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得无开具发票 > 有汇总无基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，取得发票节点不为空，取得发票基础节点为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508711_3593",
+                  "type": "test_case",
+                  "title": "无汇总有基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得无开具发票 > 无汇总有基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，取得发票节点为空，取得发票基础节点不为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508711_4950",
+                  "type": "test_case",
+                  "title": "有汇总有基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得无开具发票 > 有汇总有基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，取得发票节和取得发票基础节点不为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508712_4984",
+              "type": "module",
+              "name": "有取得有开具发票",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得有开具发票",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_9025",
+                  "type": "test_case",
+                  "title": "无开具基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得有开具发票 > 无开具基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，开具基础为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_3057",
+                  "type": "test_case",
+                  "title": "无取得基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得有开具发票 > 无取得基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，取得基础为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_9968",
+                  "type": "test_case",
+                  "title": "有开具、取得基础",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 采集数据 > 有取得有开具发票 > 有开具、取得基础",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装报文"
+                  ],
+                  "expected_results": [
+                    "1.正常生成发票json",
+                    "2.包含发票各节点，取得基础和开具基础不为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143508712_9640",
+          "type": "module",
+          "name": "数据清洗",
+          "full_path": "数据清洗及推送优化 > 发票基础信息 > 数据清洗",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143508712_2430",
+              "type": "test_case",
+              "title": "发票数据为空",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 数据清洗 > 发票数据为空",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看清洗结果"
+              ],
+              "expected_results": [
+                "1.发票清洗成功",
+                "2.发票数据为空"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143508712_2738",
+              "type": "test_case",
+              "title": "有开具基础信息",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 数据清洗 > 有开具基础信息",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看清洗结果"
+              ],
+              "expected_results": [
+                "1.发票清洗成功",
+                "2.开具基础信息正常入库"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143508712_1797",
+              "type": "test_case",
+              "title": "有取得基础信息",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 数据清洗 > 有取得基础信息",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看清洗结果"
+              ],
+              "expected_results": [
+                "1.发票清洗成功",
+                "2.取得基础信息正常入库"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143508712_9620",
+              "type": "test_case",
+              "title": "有开具+取得基础信息",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 数据清洗 > 有开具+取得基础信息",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看清洗结果"
+              ],
+              "expected_results": [
+                "1.发票清洗成功",
+                "2.开具+取得基础信息正常入库"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143508712_7665",
+          "type": "module",
+          "name": "推送数据",
+          "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143508712_8625",
+              "type": "module",
+              "name": "江南农商银行",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 江南农商银行",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_3340",
+                  "type": "test_case",
+                  "title": "发票数据为空",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 江南农商银行 > 发票数据为空",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票节点数据为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_6477",
+                  "type": "test_case",
+                  "title": "有开具基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 江南农商银行 > 有开具基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票开具节点取基础信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_4962",
+                  "type": "test_case",
+                  "title": "有取得基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 江南农商银行 > 有取得基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票取得节点取基础信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_1197",
+                  "type": "test_case",
+                  "title": "有开具+取得基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 江南农商银行 > 有开具+取得基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票开具+取得节点取基础信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508712_3105",
+              "type": "module",
+              "name": "其他",
+              "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 其他",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_4287",
+                  "type": "test_case",
+                  "title": "发票数据为空",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 其他 > 发票数据为空",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票节点数据为空"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_7828",
+                  "type": "test_case",
+                  "title": "有开具基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 其他 > 有开具基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票开具节点取汇总信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_6281",
+                  "type": "test_case",
+                  "title": "有取得基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 其他 > 有取得基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票取得节点取汇总信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_8974",
+                  "type": "test_case",
+                  "title": "有开具+取得基础信息",
+                  "full_path": "数据清洗及推送优化 > 发票基础信息 > 推送数据 > 其他 > 有开具+取得基础信息",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.发票开具+取得节点取汇总信息"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143508712_9290",
+      "type": "module",
+      "name": "财务报表",
+      "full_path": "数据清洗及推送优化 > 财务报表",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143508712_6478",
+          "type": "module",
+          "name": "资产负债",
+          "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143508712_3305",
+              "type": "module",
+              "name": "数据入库",
+              "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 数据入库",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_5266",
+                  "type": "test_case",
+                  "title": "新表落库",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 数据入库 > 新表落库",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.数据清洗成功",
+                    "2.新入资产负债表新表"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_4523",
+                  "type": "test_case",
+                  "title": "数据条数比对",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 数据入库 > 数据条数比对",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "与原表数据条数一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_1054",
+                  "type": "test_case",
+                  "title": "科目名称检查",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 数据入库 > 科目名称检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "符合清洗后的规则"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508712_7063",
+              "type": "module",
+              "name": "推送数据",
+              "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 推送数据",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_3576",
+                  "type": "test_case",
+                  "title": "江南农商银行",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 推送数据 > 江南农商银行",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.资产负债表信息取新表数据",
+                    "3.推送征信平台取原表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_7982",
+                  "type": "test_case",
+                  "title": "苏州中行",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 推送数据 > 苏州中行",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.资产负债表信息取原表数据",
+                    "3.推送征信平台取原表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_9616",
+                  "type": "test_case",
+                  "title": "其他",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 资产负债 > 推送数据 > 其他",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.推送征信平台取原表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143508712_3447",
+          "type": "module",
+          "name": "利润表",
+          "full_path": "数据清洗及推送优化 > 财务报表 > 利润表",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143508712_4673",
+              "type": "module",
+              "name": "数据入库",
+              "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 数据入库",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508712_9745",
+                  "type": "test_case",
+                  "title": "新表落库",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 数据入库 > 新表落库",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.数据清洗成功",
+                    "2.新入利润表新表"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_1084",
+                  "type": "test_case",
+                  "title": "数据条数比对",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 数据入库 > 数据条数比对",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "与原表数据条数一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508712_7244",
+                  "type": "test_case",
+                  "title": "科目名称检查",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 数据入库 > 科目名称检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "符合清洗后的规则"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143508712_4458",
+              "type": "module",
+              "name": "推送数据",
+              "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 推送数据",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143508713_6656",
+                  "type": "test_case",
+                  "title": "江南农商银行",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 推送数据 > 江南农商银行",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.利润表信息取新表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508713_2568",
+                  "type": "test_case",
+                  "title": "苏州中行",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 推送数据 > 苏州中行",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.利润表信息取原表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143508713_3570",
+                  "type": "test_case",
+                  "title": "其他",
+                  "full_path": "数据清洗及推送优化 > 财务报表 > 利润表 > 推送数据 > 其他",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看清洗结果"
+                  ],
+                  "expected_results": [
+                    "1.报文组装成功",
+                    "2.利润表信息取原表数据"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143508713_6539",
+          "type": "module",
+          "name": "重新清洗",
+          "full_path": "数据清洗及推送优化 > 财务报表 > 重新清洗",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:35:08.713194",
+  "updated_at": "2026-01-22T14:35:08.713201",
+  "filename": "数据清洗及推送优化.xmind",
+  "id": "PROJECT_2026-01-22_143508_998",
+  "original_filename": "数据清洗及推送优化.xmind"
+}

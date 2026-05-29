@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>版本登记</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: var(--accent); color: #fff; display: flex;
+            align-items: center; padding: 0 24px; box-shadow: 0 2px 4px rgba(0, 0, 0, .1); z-index: 1000;
+        }
+        .header h1 { font-size: 18px; font-weight: 500; }
+        .api-status { margin-left: auto; font-size: 14px; }
+        .main {
+            flex: 1; margin-top: 56px; padding: 24px;
+            width: 100%; margin-left: auto; margin-right: auto;
+            /* 移除最大宽度限制，适应屏幕 */
+            max-width: none;
+        }
+        /* 修改：去除玻璃卡片背景，使内容直接展示在背景上 */
+        .glass-card {
+            background: transparent; /* 改为透明背景 */
+            border: none; /* 去除边框 */
+            box-shadow: none; /* 去除阴影 */
+            padding: 0; /* 去除内边距 */
+            margin-bottom: 24px;
+            width: 100%;
+        }
+        /* 为标题区域单独添加玻璃效果 */
+        .timeline-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+            background: var(--glass); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px; box-shadow: var(--shadow); padding: 16px 20px;
+        }
+        .btn {
+            padding: 8px 16px; font-size: 14px; font-weight: 500; border: none; border-radius: 8px;
+            background: rgba(255, 255, 255, .6); color: var(--text); cursor: pointer; transition: background .25s;
+        }
+        .btn:hover { background: rgba(255, 255, 255, .9); }
+        /* 修改：调整时间轴方向，使新增按钮在左边，版本从右到左排列 */
+        .timeline {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            position: relative;
+            /* 确保滚动条可见 */
+            min-height: 180px;
+            /* 重要：保持正常排列方向，但通过JS实现从右到左 */
+            flex-direction: row;
+        }
+        .timeline::before {
+            content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: rgba(255, 255, 255, .6); z-index: 1;
+        }
+        .version-item {
+            background: white; border-radius: 8px; padding: 16px; min-width: 220px;
+            box-shadow: var(--shadow); position: relative; z-index: 2;
+            min-height: 140px;
+            flex-shrink: 0; /* 防止项目被压缩 */
+        }
+        .version-title { font-weight: 600; color: var(--accent); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .version-date { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+        .version-content { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .version-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+        .version-action-btn {
+            background: rgba(255, 255, 255, .6); border-radius: 50%; width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; color: var(--text-secondary);
+        }
+        .add-version {
+            min-width: 120px; height: 120px; background: rgba(255, 255, 255, .4); border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer;
+            color: var(--text-secondary); border: 2px dashed rgba(255, 255, 255, .6); transition: all .25s;
+            flex-shrink: 0; /* 防止按钮被压缩 */
+        }
+        .add-version:hover { background: rgba(255, 255, 255, .6); color: var(--text); }
+        .bank-list { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+        .bank-item {
+            background: white; border-radius: 8px; padding: 16px;
+            /* 响应式宽度适应 */
+            width: calc(33.333% - 11px);
+            min-width: 280px;
+            box-shadow: var(--shadow); position: relative;
+            min-height: 140px;
+        }
+        .add-bank {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 16px; background: rgba(255, 255, 255, .4); border-radius: 8px; cursor: pointer;
+            color: var(--text-secondary); border: 2px dashed rgba(255, 255, 255, .6);
+            /* 响应式宽度适应 */
+            width: calc(33.333% - 11px);
+            min-width: 280px;
+            transition: all .25s;
+        }
+        .add-bank:hover { background: rgba(255, 255, 255, .6); color: var(--text); }
+        /* ----- 模态框 ----- */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--glass); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px; box-shadow: var(--shadow); width: 500px; max-width: 90vw; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-header {
+            padding: 16px 24px; border-bottom: 1px solid rgba(255, 255, 255, .5); display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, .5); display: flex; justify-content: flex-end; gap: 12px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+        .form-control {
+            width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: 8px; background: rgba(255, 255, 255, .5); color: var(--text);
+        }
+        .form-control:focus { outline: none; border-color: var(--accent); }
+        /* ===== 微灰白滑块 + 淡灰描边 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;           /* 微灰白 */
+            border: 1px solid #d1d6db;     /* 淡灰描边 */
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;           /* hover 再浅一点 */
+        }
+
+        /* Firefox 同款 */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .bank-item, .add-bank {
+                width: calc(50% - 8px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bank-item, .add-bank {
+                width: 100%;
+            }
+            .main {
+                padding: 16px;
+            }
+            .glass-card {
+                padding: 16px;
+            }
+        }
+        /* ===== 背景飘带动画效果 ===== */
+        .bg-ribbons {
+            /* 固定定位，覆盖整个视口 */
+            position: fixed;
+            /* 上下左右都为0 */
+            inset: 0;
+            /* 禁止鼠标事件 */
+            pointer-events: none;
+            /* 置于底层 */
+            z-index: -1;
+            /* 溢出隐藏 */
+            overflow: hidden;
+        }
+
+        /* 单个飘带样式 */
+        .ribbon {
+            /* 绝对定位 */
+            position: absolute;
+            /* 宽度120%，制造溢出效果 */
+            width: 120%;
+            /* 高度120% */
+            height: 120%;
+            /* 向上偏移10% */
+            top: -10%;
+            /* 向左偏移10% */
+            left: -10%;
+            /* 飘移动画：18秒，缓动函数，无限循环，交替反向 */
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        /* 第二个飘带样式 */
+        .ribbon-2 {
+            /* 使用不同的动画名称 */
+            animation-name: drift-2;
+            /* 动画时长22秒 */
+            animation-duration: 22s;
+            /* 动画延迟-5秒（提前开始） */
+            animation-delay: -5s;
+        }
+
+        /* 第一个飘带的动画关键帧 */
+        @keyframes drift {
+            /* 起始状态：向左上偏移，轻微旋转 */
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            /* 结束状态：向右下偏移，反向旋转 */
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+
+        /* 第二个飘带的动画关键帧 */
+        @keyframes drift-2 {
+            /* 起始状态：向右下偏移，轻微旋转 */
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            /* 结束状态：向左上偏移，反向旋转 */
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+    </style>
+</head>
+<body>
+<!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+<header class="header">
+    <h1>版本登记</h1>
+</header>
+
+<main class="main">
+    <div class="glass-card">
+        <div class="timeline-header">
+            <h2> 版本时间轴</h2>
+            <button class="btn" id="add-version-item"><i class="fas fa-plus-circle"></i> 添加新版本</button>
+        </div>
+        <div class="timeline" id="version-timeline"></div>
+        <br>
+        <br>
+        <div class="timeline-header">
+            <h2>银行版本登记</h2>
+            <button class="btn" id="add-bank-item"><i class="fas fa-plus-circle"></i> 添加新银行</button>
+        </div>
+        <div class="bank-list" id="bank-list"></div>
+    </div>
+</main>
+
+<!-- 版本登记模态框 -->
+<div class="modal" id="version-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="version-modal-title">版本登记</h3>
+            <button class="btn" id="close-version-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editing-version-id">
+            <div class="form-group">
+                <label>版本标题</label>
+                <input type="text" class="form-control" id="version-title" placeholder="输入版本标题">
+            </div>
+            <div class="form-group">
+                <label>上线日期</label>
+                <input type="date" class="form-control" id="version-date">
+            </div>
+            <div class="form-group">
+                <label>上线内容</label>
+                <textarea class="form-control" id="version-content" rows="3" placeholder="输入上线内容"></textarea>
+            </div>
+            <div class="form-group">
+                <label>涉及服务</label>
+                <textarea class="form-control" id="version-checklist" rows="3" placeholder="输入涉及服务"></textarea>
+            </div>
+            <div class="form-group">
+                <label>问题记录</label>
+                <textarea class="form-control" id="version-checklistadd" rows="3" placeholder="输入问题记录"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="save-version">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 银行登记模态框 -->
+<div class="modal" id="bank-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="bank-modal-title">银行版本登记</h3>
+            <button class="btn" id="close-bank-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editing-bank-id">
+            <div class="form-group">
+                <label>银行名称</label>
+                <input type="text" class="form-control" id="bank-name" placeholder="输入银行名称">
+            </div>
+            <div class="form-group">
+                <label>上线版本</label>
+                <input type="text" class="form-control" id="bank-version" placeholder="输入上线版本号">
+            </div>
+            <div class="form-group">
+                <label>上线日期</label>
+                <input type="date" class="form-control" id="bank-date">
+            </div>
+            <div class="form-group">
+                <label>上线内容</label>
+                <textarea class="form-control" id="bank-content" rows="3" placeholder="输入上线内容"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="save-bank">保存</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 模拟数据（后备）
+    const mockData = {
+        versions: [
+            { id: 1, title: 'V2.3.0 安全升级', date: '2023-05-28', content: '增强系统安全性', checklist: '多因素认证、API签名' },
+            { id: 2, title: 'V2.2.1 性能优化', date: '2023-05-15', content: '优化系统性能', checklist: '数据库查询、报表加速' }
+        ],
+        banks: [
+            { id: 1, name: '工商银行', version: 'V2.3.0', date: '2023-05-30', content: '已完成安全升级' },
+            { id: 2, name: '建设银行', version: 'V2.2.1', date: '2023-05-20', content: '已完成性能优化' }
+        ]
+    };
+
+    const API_BASE_URL = 'http://10.58.12.85:5001/api'; // 修正空格问题
+
+    // 全局数据存储
+    let currentData = {
+        versions: [],
+        banks: []
+    };
+
+    // 通用：安全设置 innerHTML
+    function safeInnerHTML(selector, html) {
+        const el = document.querySelector(selector);
+        if (el) el.innerHTML = html;
+    }
+
+    // 初始化版本时间轴
+    function initVersionTimeline() {
+        fetchVersions();
+    }
+
+    // 初始化银行列表
+    function initBankList() {
+        fetchBanks();
+    }
+
+    // 获取版本
+    function fetchVersions() {
+        safeInnerHTML('.api-status', '<i class="fas fa-spinner fa-spin"></i>');
+        fetch(`${API_BASE_URL}/versions`)
+            .then(res => res.ok ? res.json() : Promise.reject(new Error('fail')))
+            .then(data => {
+                safeInnerHTML('.api-status', '<i class="fas fa-check-circle"></i>');
+                currentData.versions = data.data || [];
+                renderVersions(currentData.versions);
+
+                // 检查URL中是否有版本参数，如果有则自动打开对应版本
+                checkAndOpenVersionFromUrl();
+            })
+            .catch(() => {
+                safeInnerHTML('.api-status', '<i class="fas fa-exclamation-triangle"></i> 使用模拟数据');
+                currentData.versions = mockData.versions;
+                renderVersions(currentData.versions);
+
+                // 检查URL中是否有版本参数，如果有则自动打开对应版本
+                checkAndOpenVersionFromUrl();
+            });
+    }
+
+    /* ===== 检查URL参数并打开对应版本 ===== */
+    function checkAndOpenVersionFromUrl() {
+        // 解析URL参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const versionTitle = urlParams.get('version');
+
+        if (versionTitle) {
+            // 解码版本标题
+            const decodedTitle = decodeURIComponent(versionTitle);
+
+            // 在当前版本数据中查找匹配的版本
+            const version = currentData.versions.find(v => v.title === decodedTitle);
+
+            if (version) {
+                // 延迟执行，确保DOM渲染完成
+                setTimeout(() => {
+                    openVersionModal(version.id);
+                }, 500);
+            } else {
+                console.log('未找到版本:', decodedTitle);
+                // 如果未找到，显示提示
+                alert(`未找到版本: ${decodedTitle}`);
+            }
+        }
+    }
+
+
+    // 获取银行
+    function fetchBanks() {
+        fetch(`${API_BASE_URL}/banks`)
+            .then(res => res.ok ? res.json() : Promise.reject(new Error('fail')))
+            .then(data => {
+                currentData.banks = data.data || [];
+                renderBanks(currentData.banks);
+            })
+            .catch(() => {
+                currentData.banks = mockData.banks;
+                renderBanks(currentData.banks);
+            });
+    }
+
+    // 渲染版本 - 修改：调整顺序，使新增按钮在左边，版本从右到左排列
+    function renderVersions(list) {
+        const box = document.getElementById('version-timeline');
+        box.innerHTML = '';
+
+        // 对版本列表进行排序，使最新的版本在前（这样会显示在新增按钮的右边）
+        const sortedVersions = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        // 添加版本项
+        sortedVersions.forEach(v => {
+            const div = document.createElement('div');
+            div.className = 'version-item';
+            div.innerHTML = `
+                <div class="version-title">${v.title}</div>
+                <div class="version-date">${v.date}</div>
+                <div class="version-content">${v.content}</div>
+                <div class="version-actions">
+                    <div class="version-action-btn edit-version" title="编辑"><i class="fas fa-edit"></i></div>
+                </div>
+            `;
+            div.querySelector('.edit-version').onclick = () => openVersionModal(v.id);
+            box.appendChild(div);
+        });
+
+        // 确保滚动条可见，并滚动到最左边
+        box.scrollLeft = 0;
+    }
+
+    // 渲染银行
+    function renderBanks(list) {
+        const box = document.getElementById('bank-list');
+        box.innerHTML = '';
+        list.forEach(b => {
+            const div = document.createElement('div');
+            div.className = 'bank-item';
+            div.innerHTML = `
+                <div><strong>${b.name}</strong></div>
+                <div>版本：${b.version}</div>
+                <div>上线日期：${b.date}</div>
+                <div class="bank-content">${b.content}</div>
+                <div class="bank-actions">
+                    <div class="version-action-btn edit-bank" title="编辑"><i class="fas fa-edit"></i></div>
+                </div>
+            `;
+            div.querySelector('.edit-bank').onclick = () => openBankModal(b.id);
+            box.appendChild(div);
+        });
+    }
+
+    // 打开版本模态框
+    function openVersionModal(id) {
+        const m = document.getElementById('version-modal');
+        m.style.display = 'flex';
+        document.getElementById('editing-version-id').value = id || '';
+        document.getElementById('version-modal-title').textContent = id ? '编辑版本' : '新建版本';
+        if (id) {
+            // 修复：使用当前显示的数据来查找版本
+            const v = currentData.versions.find(x => x.id === parseInt(id));
+            if (v) {
+                document.getElementById('version-title').value = v.title;
+                document.getElementById('version-date').value = v.date;
+                document.getElementById('version-content').value = v.content || '';
+                document.getElementById('version-checklist').value = v.checklist || '';
+                document.getElementById('version-checklistadd').value = v.checklistadd || '';
+            }
+        } else {
+            ['version-title', 'version-date', 'version-content', 'version-checklist', 'version-checklistadd'].forEach(i => {
+                document.getElementById(i).value = '';
+            });
+        }
+    }
+
+    // 打开银行模态框
+    function openBankModal(id) {
+        const m = document.getElementById('bank-modal');
+        m.style.display = 'flex';
+        document.getElementById('editing-bank-id').value = id || '';
+        document.getElementById('bank-modal-title').textContent = id ? '编辑银行登记' : '新建银行登记';
+        if (id) {
+            // 修复：使用当前显示的数据来查找银行
+            const b = currentData.banks.find(x => x.id === parseInt(id));
+            if (b) {
+                document.getElementById('bank-name').value = b.name;
+                document.getElementById('bank-version').value = b.version;
+                document.getElementById('bank-date').value = b.date;
+                document.getElementById('bank-content').value = b.content || '';
+            }
+        } else {
+            ['bank-name', 'bank-version', 'bank-date', 'bank-content'].forEach(i => {
+                document.getElementById(i).value = '';
+            });
+        }
+    }
+
+    // 保存版本
+    function saveVersion() {
+        const id = document.getElementById('editing-version-id').value;
+        const title = document.getElementById('version-title').value.trim();
+        const date = document.getElementById('version-date').value;
+        const content = document.getElementById('version-content').value.trim();
+        const checklist = document.getElementById('version-checklist').value.trim();
+        const checklistadd = document.getElementById('version-checklistadd').value.trim();
+        if (!title || !date) return alert('版本标题和上线日期为必填');
+
+        const url = id ? `${API_BASE_URL}/versions/${id}` : `${API_BASE_URL}/versions`;
+        const method = id ? 'PUT' : 'POST';
+        const body = JSON.stringify({ title, date, content, checklist, checklistadd });
+
+        fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body })
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(() => {
+                alert('保存成功');
+                document.getElementById('version-modal').style.display = 'none';
+                fetchVersions();
+            })
+            .catch(() => {
+                alert('接口失败，已更新本地模拟数据');
+                if (id) {
+                    const v = currentData.versions.find(x => x.id === parseInt(id));
+                    Object.assign(v, { title, date, content, checklist, checklistadd });
+                } else {
+                    const newId = currentData.versions.length ? Math.max(...currentData.versions.map(i => i.id)) + 1 : 1;
+                    currentData.versions.push({ id: newId, title, date, content, checklist, checklistadd });
+                }
+                document.getElementById('version-modal').style.display = 'none';
+                renderVersions(currentData.versions);
+            });
+    }
+
+    // 保存银行
+    function saveBank() {
+        const id = document.getElementById('editing-bank-id').value;
+        const name = document.getElementById('bank-name').value.trim();
+        const version = document.getElementById('bank-version').value.trim();
+        const date = document.getElementById('bank-date').value;
+        const content = document.getElementById('bank-content').value.trim();
+        if (!name || !version || !date) return alert('银行名称、版本号、上线日期为必填');
+
+        const url = id ? `${API_BASE_URL}/banks/${id}` : `${API_BASE_URL}/banks`;
+        const method = id ? 'PUT' : 'POST';
+        const body = JSON.stringify({ name, version, date, content });
+
+        fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body })
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(() => {
+                alert('保存成功');
+                document.getElementById('bank-modal').style.display = 'none';
+                fetchBanks();
+            })
+            .catch(() => {
+                alert('接口失败，已更新本地模拟数据');
+                if (id) {
+                    const b = currentData.banks.find(x => x.id === parseInt(id));
+                    Object.assign(b, { name, version, date, content });
+                } else {
+                    const newId = currentData.banks.length ? Math.max(...currentData.banks.map(i => i.id)) + 1 : 1;
+                    currentData.banks.push({ id: newId, name, version, date, content });
+                }
+                document.getElementById('bank-modal').style.display = 'none';
+                renderBanks(currentData.banks);
+            });
+    }
+
+    // 事件绑定
+    document.addEventListener('DOMContentLoaded', () => {
+        initVersionTimeline();
+        initBankList();
+
+        // 按钮事件 - 修复：添加银行按钮事件绑定
+        document.getElementById('add-version-item').onclick = () => openVersionModal();
+        document.getElementById('add-bank-item').onclick = () => openBankModal(); // 新增这行
+        document.getElementById('close-version-modal').onclick = () => {
+            document.getElementById('version-modal').style.display = 'none';
+        };
+        document.getElementById('close-bank-modal').onclick = () => {
+            document.getElementById('bank-modal').style.display = 'none';
+        };
+        document.getElementById('save-version').onclick = saveVersion;
+        document.getElementById('save-bank').onclick = saveBank;
+    });
+</script>
+</body>
+</html>

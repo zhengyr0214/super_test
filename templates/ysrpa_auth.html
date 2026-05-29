@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银税RPA-挡板配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 24px auto;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .scene-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            align-self: start;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* Go 按钮固定宽度 */
+        .execute-btn {
+            width: 70px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 0;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+        }
+
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            background-color: #fff;
+            vertical-align: middle;
+            margin-right: 5px;
+            position: relative;
+        }
+        input[type="radio"]:checked {
+            border-color: var(--accent);
+        }
+        input[type="radio"]:checked::before {
+            background-color: var(--accent);
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        input[type="radio"] + label {
+            vertical-align: middle;
+            margin-right: 20px;
+        }
+        label {
+            font-size: 16px;
+            color: var(--text);
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        .custom-input {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 15px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+        .custom-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 85, 104, 0.3);
+        }
+
+        /* 背景飘带 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+        @keyframes drift-2 {
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        /* C页面特有样式调整 */
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <header><h1>银税RPA-挡板配置</h1></header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 1. 总开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">总开关</div>
+                </div>
+                <div class="scene-description">开代表成功mock，关代表失败mock</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_zkg_true" name="ysrpa_zkg" value = "True" {% if ysrpa_zkg %}checked{% endif %}>
+                        <label for="ysrpa_zkg_true">成功</label>
+                        <input type="radio" id="ysrpa_zkg_false" name="ysrpa_zkg" value = "False" {% if ysrpa_zkg == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_zkg_false">失败</label>
+                        <br>
+                        <button type="submit" name="submit_ysrpa_zkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">提交要素开关</div>
+                </div>
+                <div class="scene-description">提交要素功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_submit_true" name="ysrpa_submit" value="True" {% if ysrpa_submit %}checked{% endif %}>
+                        <label for="ysrpa_submit_true">成功</label>
+                        <input type="radio" id="ysrpa_submit_false" name="ysrpa_submit" value="False" {% if ysrpa_submit == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_submit_false">失败</label>
+                        <input type="radio" id="ysrpa_submit_other" name="ysrpa_submit" value="other" {% if ysrpa_submit == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_submit_other">自定义</label>
+                        <textarea id="ysrpa_submit_custom_response" name="ysrpa_submit_custom_response" class="ysrpa_submit_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submit_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_submit" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">首次验证码获取开关</div>
+                </div>
+                <div class="scene-description">控制首次验证码获取功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_sendSmsCode_true" name="ysrpa_sendSmsCode" value="True" {% if ysrpa_sendSmsCode %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCode_true">成功</label>
+                        <input type="radio" id="ysrpa_sendSmsCode_false" name="ysrpa_sendSmsCode" value="False" {% if ysrpa_sendSmsCode == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCode_false">失败</label>
+                        <input type="radio" id="ysrpa_sendSmsCode_other" name="ysrpa_sendSmsCode" value="other" {% if ysrpa_sendSmsCode == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCode_other">自定义</label>
+                        <textarea id="ysrpa_sendSmsCode_custom_response" name="ysrpa_sendSmsCode_custom_response" class="ysrpa_sendSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_sendSmsCode" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">首次验证码提交开关</div>
+                </div>
+                <div class="scene-description">控制首次验证码提交功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_submitSmsCode_true" name="ysrpa_submitSmsCode" value="True" {% if ysrpa_submitSmsCode %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCode_true">成功</label>
+                        <input type="radio" id="ysrpa_submitSmsCode_false" name="ysrpa_submitSmsCode" value="False" {% if ysrpa_submitSmsCode == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCode_false">失败</label>
+                        <input type="radio" id="ysrpa_submitSmsCode_other" name="ysrpa_submitSmsCode" value="other" {% if ysrpa_submitSmsCode == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCode_other">自定义</label>
+                        <textarea id="ysrpa_submitSmsCode_custom_response" name="ysrpa_submitSmsCode_custom_response" class="ysrpa_submitSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_submitSmsCode" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">二次验证码的手机号获取开关</div>
+                </div>
+                <div class="scene-description">控制二次验证码的手机号获取功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_getPhoneNumberSecond_true" name="ysrpa_getPhoneNumberSecond" value="True" {% if ysrpa_getPhoneNumberSecond %}checked{% endif %}>
+                        <label for="ysrpa_getPhoneNumberSecond_true">成功</label>
+                        <input type="radio" id="ysrpa_getPhoneNumberSecond_false" name="ysrpa_getPhoneNumberSecond" value="False" {% if ysrpa_getPhoneNumberSecond == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_getPhoneNumberSecond_false">失败</label>
+                        <input type="radio" id="ysrpa_getPhoneNumberSecond_other" name="ysrpa_getPhoneNumberSecond" value="other" {% if ysrpa_getPhoneNumberSecond == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_getPhoneNumberSecond_other">自定义</label>
+                        <textarea id="ysrpa_getPhoneNumberSecond_custom_response" name="ysrpa_getPhoneNumberSecond_custom_response" class="ysrpa_getPhoneNumberSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_getPhoneNumberSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_getPhoneNumberSecond" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">二次验证码获取开关</div>
+                </div>
+                <div class="scene-description">控制二次验证码获取功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_sendSmsCodeSecond_true" name="ysrpa_sendSmsCodeSecond" value="True" {% if ysrpa_sendSmsCodeSecond %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCodeSecond_true">成功</label>
+                        <input type="radio" id="ysrpa_sendSmsCodeSecond_false" name="ysrpa_sendSmsCodeSecond" value="False" {% if ysrpa_sendSmsCodeSecond == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCodeSecond_false">失败</label>
+                        <input type="radio" id="ysrpa_sendSmsCodeSecond_other" name="ysrpa_sendSmsCodeSecond" value="other" {% if ysrpa_sendSmsCodeSecond == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_sendSmsCodeSecond_other">自定义</label>
+                        <textarea id="ysrpa_sendSmsCodeSecond_custom_response" name="ysrpa_sendSmsCodeSecond_custom_response" class="ysrpa_sendSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_sendSmsCodeSecond" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+      <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">二次验证码提交授权开关</div>
+                </div>
+                <div class="scene-description">控制二次验证码提交功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_submitSmsCodeSecond_true" name="ysrpa_submitSmsCodeSecond" value="True" {% if ysrpa_submitSmsCodeSecond %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCodeSecond_true">成功</label>
+                        <input type="radio" id="ysrpa_submitSmsCodeSecond_false" name="ysrpa_submitSmsCodeSecond" value="False" {% if ysrpa_submitSmsCodeSecond == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCodeSecond_false">失败</label>
+                        <input type="radio" id="ysrpa_submitSmsCodeSecond_other" name="ysrpa_submitSmsCodeSecond" value="other" {% if ysrpa_submitSmsCodeSecond == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_submitSmsCodeSecond_other">自定义</label>
+                        <textarea id="ysrpa_submitSmsCodeSecond_custom_response" name="ysrpa_submitSmsCodeSecond_custom_response" class="ysrpa_submitSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_submitSmsCodeSecond" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+             <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">银税授权动作开关</div>
+                </div>
+                <div class="scene-description">控制进行银税授权动作功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="ysrpa_confirmAuth_true" name="ysrpa_confirmAuth" value="True" {% if ysrpa_confirmAuth %}checked{% endif %}>
+                        <label for="ysrpa_confirmAuth_true">成功</label>
+                        <input type="radio" id="ysrpa_confirmAuth_false" name="ysrpa_confirmAuth" value="False" {% if ysrpa_confirmAuth == 'False' %}checked{% endif %}>
+                        <label for="ysrpa_confirmAuth_false">失败</label>
+                        <input type="radio" id="ysrpa_confirmAuth_other" name="ysrpa_confirmAuth" value="other" {% if ysrpa_confirmAuth == 'other' %}checked{% endif %}>
+                        <label for="ysrpa_confirmAuth_other">自定义</label>
+                        <textarea id="ysrpa_confirmAuth_custom_response" name="ysrpa_confirmAuth_custom_response" class="ysrpa_confirmAuth_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_confirmAuth_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_ysrpa_confirmAuth" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+    <script>
+        const ysrpa_submitTrue = document.getElementById('ysrpa_submit_true');
+        const ysrpa_submitFalse = document.getElementById('ysrpa_submit_false');
+        const ysrpa_submitOther = document.getElementById('ysrpa_submit_other');
+        const ysrpa_submitcustomInput = document.getElementById('ysrpa_submit_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_submitTrue.addEventListener('change', function() {
+            ysrpa_submitcustomInput.style.display = 'none';
+        });
+        ysrpa_submitFalse.addEventListener('change', function() {
+            ysrpa_submitcustomInput.style.display = 'none';
+        });
+        ysrpa_submitOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_submitcustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_sendSmsCodeOther.checked) {
+                ysrpa_sendSmsCodecustomInput.style.display = 'block';
+            } else {
+                ysrpa_sendSmsCodecustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_sendSmsCodeTrue = document.getElementById('ysrpa_sendSmsCode_true');
+        const ysrpa_sendSmsCodeFalse = document.getElementById('ysrpa_sendSmsCode_false');
+        const ysrpa_sendSmsCodeOther = document.getElementById('ysrpa_sendSmsCode_other');
+        const ysrpa_sendSmsCodecustomInput = document.getElementById('ysrpa_sendSmsCode_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_sendSmsCodeTrue.addEventListener('change', function() {
+            ysrpa_sendSmsCodecustomInput.style.display = 'none';
+        });
+        ysrpa_sendSmsCodeFalse.addEventListener('change', function() {
+            ysrpa_sendSmsCodecustomInput.style.display = 'none';
+        });
+        ysrpa_sendSmsCodeOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_sendSmsCodecustomInput.style.display = 'block';
+            } else {
+                ysrpa_sendSmsCodecustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_submitOther.checked) {
+                ysrpa_submitcustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitcustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_submitSmsCodeTrue = document.getElementById('ysrpa_submitSmsCode_true');
+        const ysrpa_submitSmsCodeFalse = document.getElementById('ysrpa_submitSmsCode_false');
+        const ysrpa_submitSmsCodeOther = document.getElementById('ysrpa_submitSmsCode_other');
+        const ysrpa_submitSmsCodecustomInput = document.getElementById('ysrpa_submitSmsCode_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_submitSmsCodeTrue.addEventListener('change', function() {
+            ysrpa_submitSmsCodecustomInput.style.display = 'none';
+        });
+        ysrpa_submitSmsCodeFalse.addEventListener('change', function() {
+            ysrpa_submitSmsCodecustomInput.style.display = 'none';
+        });
+        ysrpa_submitSmsCodeOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_submitSmsCodecustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitSmsCodecustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_submitSmsCodeOther.checked) {
+                ysrpa_submitSmsCodecustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitSmsCodecustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_getPhoneNumberSecondTrue = document.getElementById('ysrpa_getPhoneNumberSecond_true');
+        const ysrpa_getPhoneNumberSecondFalse = document.getElementById('ysrpa_getPhoneNumberSecond_false');
+        const ysrpa_getPhoneNumberSecondOther = document.getElementById('ysrpa_getPhoneNumberSecond_other');
+        const ysrpa_getPhoneNumberSecondcustomInput = document.getElementById('ysrpa_getPhoneNumberSecond_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_getPhoneNumberSecondTrue.addEventListener('change', function() {
+            ysrpa_getPhoneNumberSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_getPhoneNumberSecondFalse.addEventListener('change', function() {
+            ysrpa_getPhoneNumberSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_getPhoneNumberSecondOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_getPhoneNumberSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_getPhoneNumberSecondcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_getPhoneNumberSecondOther.checked) {
+                ysrpa_getPhoneNumberSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_getPhoneNumberSecondcustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_sendSmsCodeSecondTrue = document.getElementById('ysrpa_sendSmsCodeSecond_true');
+        const ysrpa_sendSmsCodeSecondFalse = document.getElementById('ysrpa_sendSmsCodeSecond_false');
+        const ysrpa_sendSmsCodeSecondOther = document.getElementById('ysrpa_sendSmsCodeSecond_other');
+        const ysrpa_sendSmsCodeSecondcustomInput = document.getElementById('ysrpa_sendSmsCodeSecond_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_sendSmsCodeSecondTrue.addEventListener('change', function() {
+            ysrpa_sendSmsCodeSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_sendSmsCodeSecondFalse.addEventListener('change', function() {
+            ysrpa_sendSmsCodeSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_sendSmsCodeSecondOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_sendSmsCodeSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_sendSmsCodeSecondcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_sendSmsCodeSecondOther.checked) {
+                ysrpa_sendSmsCodeSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_sendSmsCodeSecondcustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_submitSmsCodeSecondTrue = document.getElementById('ysrpa_submitSmsCodeSecond_true');
+        const ysrpa_submitSmsCodeSecondFalse = document.getElementById('ysrpa_submitSmsCodeSecond_false');
+        const ysrpa_submitSmsCodeSecondOther = document.getElementById('ysrpa_submitSmsCodeSecond_other');
+        const ysrpa_submitSmsCodeSecondcustomInput = document.getElementById('ysrpa_submitSmsCodeSecond_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_submitSmsCodeSecondTrue.addEventListener('change', function() {
+            ysrpa_submitSmsCodeSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_submitSmsCodeSecondFalse.addEventListener('change', function() {
+            ysrpa_submitSmsCodeSecondcustomInput.style.display = 'none';
+        });
+        ysrpa_submitSmsCodeSecondOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_submitSmsCodeSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitSmsCodeSecondcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_submitSmsCodeSecondOther.checked) {
+                ysrpa_submitSmsCodeSecondcustomInput.style.display = 'block';
+            } else {
+                ysrpa_submitSmsCodeSecondcustomInput.style.display = 'none';
+            }
+        });
+        const ysrpa_confirmAuthTrue = document.getElementById('ysrpa_confirmAuth_true');
+        const ysrpa_confirmAuthFalse = document.getElementById('ysrpa_confirmAuth_false');
+        const ysrpa_confirmAuthOther = document.getElementById('ysrpa_confirmAuth_other');
+        const ysrpa_confirmAuthcustomInput = document.getElementById('ysrpa_confirmAuth_custom_response');
+        // 为每个单选按钮添加事件监听器
+        ysrpa_confirmAuthTrue.addEventListener('change', function() {
+            ysrpa_confirmAuthcustomInput.style.display = 'none';
+        });
+        ysrpa_confirmAuthFalse.addEventListener('change', function() {
+            ysrpa_confirmAuthcustomInput.style.display = 'none';
+        });
+        ysrpa_confirmAuthOther.addEventListener('change', function() {
+            if (this.checked) {
+                ysrpa_confirmAuthcustomInput.style.display = 'block';
+            } else {
+                ysrpa_confirmAuthcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (ysrpa_confirmAuthOther.checked) {
+                ysrpa_confirmAuthcustomInput.style.display = 'block';
+            } else {
+                ysrpa_confirmAuthcustomInput.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

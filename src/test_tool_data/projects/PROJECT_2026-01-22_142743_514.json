@@ -1,0 +1,529 @@
+{
+  "name": "反向开票",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122142743059_8008",
+      "type": "module",
+      "name": "开具信息",
+      "full_path": "反向开票 > 开具信息",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142743059_3486",
+          "type": "test_case",
+          "title": "销方及购方为当前授权企业",
+          "full_path": "反向开票 > 开具信息 > 销方及购方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_4726",
+          "type": "test_case",
+          "title": "销方为当前授权企业，购方为其他企业",
+          "full_path": "反向开票 > 开具信息 > 销方为当前授权企业，购方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_2355",
+          "type": "test_case",
+          "title": "销方为其他企业，购方为当前授权企业",
+          "full_path": "反向开票 > 开具信息 > 销方为其他企业，购方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表",
+            "2.查看xc_qdfp_xxxx表"
+          ],
+          "expected_results": [
+            "写入xc_qdfp_xxxx表",
+            "清洗记录中取得信息条数增加"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_4286",
+          "type": "test_case",
+          "title": "销方为其他企业，购方为其他企业",
+          "full_path": "反向开票 > 开具信息 > 销方为其他企业，购方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142743059_8121",
+      "type": "module",
+      "name": "开具基本信息",
+      "full_path": "反向开票 > 开具基本信息",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142743059_7449",
+          "type": "test_case",
+          "title": "销方及购方为当前授权企业",
+          "full_path": "反向开票 > 开具基本信息 > 销方及购方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_8331",
+          "type": "test_case",
+          "title": "销方为当前授权企业，购方为其他企业",
+          "full_path": "反向开票 > 开具基本信息 > 销方为当前授权企业，购方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_8212",
+          "type": "test_case",
+          "title": "销方为其他企业，购方为当前授权企业",
+          "full_path": "反向开票 > 开具基本信息 > 销方为其他企业，购方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfpjbxx_xxxx表",
+            "2.查看xc_qdfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "写入xc_qdfpjbxx_xxxx表",
+            "不写入xc_kjfpjbxx_xxxx表"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_2136",
+          "type": "test_case",
+          "title": "销方为其他企业，购方为其他企业",
+          "full_path": "反向开票 > 开具基本信息 > 销方为其他企业，购方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142743059_8622",
+      "type": "module",
+      "name": "取得",
+      "full_path": "反向开票 > 取得",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142743059_3570",
+          "type": "test_case",
+          "title": "购方及销方为当前授权企业",
+          "full_path": "反向开票 > 取得 > 购方及销方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_5670",
+          "type": "test_case",
+          "title": "购方为当前授权企业，销方为其他企业",
+          "full_path": "反向开票 > 取得 > 购方为当前授权企业，销方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_9991",
+          "type": "test_case",
+          "title": "购方为其他企业，销方为当前授权企业",
+          "full_path": "反向开票 > 取得 > 购方为其他企业，销方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_kjfp_xxxx表",
+            "2.查看xc_qdfp_xxxx表"
+          ],
+          "expected_results": [
+            "写入xc_kjfp_xxxx表",
+            "清洗记录中开具信息条数增加"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_2824",
+          "type": "test_case",
+          "title": "购方为其他企业，销方为其他企业",
+          "full_path": "反向开票 > 取得 > 购方为其他企业，销方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfp_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142743059_2667",
+      "type": "module",
+      "name": "取得基本信息",
+      "full_path": "反向开票 > 取得基本信息",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142743059_8040",
+          "type": "test_case",
+          "title": "购方及销方为当前授权企业",
+          "full_path": "反向开票 > 取得基本信息 > 购方及销方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_8487",
+          "type": "test_case",
+          "title": "购方为当前授权企业，销方为其他企业",
+          "full_path": "反向开票 > 取得基本信息 > 购方为当前授权企业，销方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_3656",
+          "type": "test_case",
+          "title": "购方为其他企业，销方为当前授权企业",
+          "full_path": "反向开票 > 取得基本信息 > 购方为其他企业，销方为当前授权企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfpjbxx_xxxx表",
+            "2.查看xc_kjfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "写入xc_kjfpjbxx_xxxx表",
+            "不写入xc_qdfpjbxx_xxxx表"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142743059_2723",
+          "type": "test_case",
+          "title": "购方为其他企业，销方为其他企业",
+          "full_path": "反向开票 > 取得基本信息 > 购方为其他企业，销方为其他企业",
+          "description": "",
+          "preconditions": [
+            "存在发票数据"
+          ],
+          "steps": [
+            "1.查看xc_qdfpjbxx_xxxx表"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142743059_2986",
+      "type": "module",
+      "name": "去重",
+      "full_path": "反向开票 > 去重",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142743059_3564",
+          "type": "module",
+          "name": "取得发票明细存在重复的",
+          "full_path": "反向开票 > 去重 > 取得发票明细存在重复的",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142743059_4126",
+          "type": "module",
+          "name": "开具发票明细存在重复的",
+          "full_path": "反向开票 > 去重 > 开具发票明细存在重复的",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142743059_5217",
+          "type": "module",
+          "name": "取得发票汇总存在重复的",
+          "full_path": "反向开票 > 去重 > 取得发票汇总存在重复的",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142743059_5287",
+          "type": "module",
+          "name": "开具发票汇总存在重复的",
+          "full_path": "反向开票 > 去重 > 开具发票汇总存在重复的",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142743059_7042",
+      "type": "module",
+      "name": "异常情况提示",
+      "full_path": "反向开票 > 异常情况提示",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142743059_7643",
+          "type": "module",
+          "name": "纳税人识别号 = 购方税号 = 销方税号",
+          "full_path": "反向开票 > 异常情况提示 > 纳税人识别号 = 购方税号 = 销方税号",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142743060_8207",
+          "type": "module",
+          "name": "纳税人识别号 != 购方税号 = 销方税号",
+          "full_path": "反向开票 > 异常情况提示 > 纳税人识别号 != 购方税号 = 销方税号",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:27:43.060028",
+  "updated_at": "2026-01-22T14:27:43.060035",
+  "filename": "反向开票.xmind",
+  "id": "PROJECT_2026-01-22_142743_514",
+  "original_filename": "反向开票.xmind"
+}

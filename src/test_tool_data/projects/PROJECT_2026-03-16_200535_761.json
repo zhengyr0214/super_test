@@ -1,0 +1,511 @@
+{
+  "name": "微众银行0318版本",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260316200535502_3731",
+      "type": "module",
+      "name": "江苏地区",
+      "full_path": "微众银行0318版本 > 江苏地区",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260316200535502_4860",
+          "type": "test_case",
+          "title": "带税号、证件号、手机号跳转后反显",
+          "full_path": "微众银行0318版本 > 江苏地区 > 带税号、证件号、手机号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显税号、证件号、手机号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_3726",
+          "type": "test_case",
+          "title": "不带税号、带证件号、手机号跳转后反显",
+          "full_path": "微众银行0318版本 > 江苏地区 > 不带税号、带证件号、手机号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显证件号、手机号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_3371",
+          "type": "test_case",
+          "title": "不带税号、证件号、手机号跳转后不反显",
+          "full_path": "微众银行0318版本 > 江苏地区 > 不带税号、证件号、手机号跳转后不反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "不反显"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_7018",
+          "type": "test_case",
+          "title": "正确信息授权成功",
+          "full_path": "微众银行0318版本 > 江苏地区 > 正确信息授权成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "授权成功回调行内"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_6452",
+          "type": "test_case",
+          "title": "错误信息授权失败",
+          "full_path": "微众银行0318版本 > 江苏地区 > 错误信息授权失败",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "页面提示失败原因"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260316200535502_2116",
+      "type": "module",
+      "name": "安徽地区",
+      "full_path": "微众银行0318版本 > 安徽地区",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260316200535502_8252",
+          "type": "test_case",
+          "title": "有效信息接口授权成功",
+          "full_path": "微众银行0318版本 > 安徽地区 > 有效信息接口授权成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看授权结果"
+          ],
+          "expected_results": [
+            "授权成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_5167",
+          "type": "test_case",
+          "title": "错误信息跳转页面提示",
+          "full_path": "微众银行0318版本 > 安徽地区 > 错误信息跳转页面提示",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "页面提示失败原因"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_4194",
+          "type": "test_case",
+          "title": "错误信息提交授权失败",
+          "full_path": "微众银行0318版本 > 安徽地区 > 错误信息提交授权失败",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "页面提示失败原因"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_9957",
+          "type": "test_case",
+          "title": "修改信息正确后授权成功",
+          "full_path": "微众银行0318版本 > 安徽地区 > 修改信息正确后授权成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "授权成功回调行内"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260316200535502_2484",
+      "type": "module",
+      "name": "湖北地区",
+      "full_path": "微众银行0318版本 > 湖北地区",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260316200535502_9191",
+          "type": "test_case",
+          "title": "带税号、证件号跳转后反显",
+          "full_path": "微众银行0318版本 > 湖北地区 > 带税号、证件号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显税号、证件号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_4791",
+          "type": "test_case",
+          "title": "带税号、不带证件号跳转后反显",
+          "full_path": "微众银行0318版本 > 湖北地区 > 带税号、不带证件号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显税号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_2291",
+          "type": "test_case",
+          "title": "不带税号、带证件号跳转后反显",
+          "full_path": "微众银行0318版本 > 湖北地区 > 不带税号、带证件号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显证件号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_1543",
+          "type": "test_case",
+          "title": "不带税号、证件号跳转后不反显",
+          "full_path": "微众银行0318版本 > 湖北地区 > 不带税号、证件号跳转后不反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "不反显"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_4852",
+          "type": "test_case",
+          "title": "正确信息授权成功",
+          "full_path": "微众银行0318版本 > 湖北地区 > 正确信息授权成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "授权成功回调行内"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_1370",
+          "type": "test_case",
+          "title": "错误信息授权失败",
+          "full_path": "微众银行0318版本 > 湖北地区 > 错误信息授权失败",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "页面提示失败原因"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260316200535502_3081",
+      "type": "module",
+      "name": "四川地区",
+      "full_path": "微众银行0318版本 > 四川地区",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260316200535502_9378",
+          "type": "test_case",
+          "title": "带税号跳转后反显",
+          "full_path": "微众银行0318版本 > 四川地区 > 带税号跳转后反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "正常反显税号"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535502_9670",
+          "type": "test_case",
+          "title": "不带税号跳转后不反显",
+          "full_path": "微众银行0318版本 > 四川地区 > 不带税号跳转后不反显",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "不反显"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535503_3044",
+          "type": "test_case",
+          "title": "正确信息授权成功",
+          "full_path": "微众银行0318版本 > 四川地区 > 正确信息授权成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "授权成功回调行内"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260316200535503_7771",
+          "type": "test_case",
+          "title": "错误信息授权失败",
+          "full_path": "微众银行0318版本 > 四川地区 > 错误信息授权失败",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看页面"
+          ],
+          "expected_results": [
+            "页面提示失败原因"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-03-16T20:05:35.503071",
+  "updated_at": "2026-03-16T20:05:35.503078",
+  "filename": "微众银行318版本测试.xmind",
+  "id": "PROJECT_2026-03-16_200535_761",
+  "original_filename": "微众银行318版本测试.xmind"
+}

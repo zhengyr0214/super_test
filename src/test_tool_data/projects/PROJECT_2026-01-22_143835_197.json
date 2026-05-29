@@ -1,0 +1,428 @@
+{
+  "name": "性能测试",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143835534_1623",
+      "type": "module",
+      "name": "并发",
+      "full_path": "性能测试 > 并发",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143835534_4811",
+          "type": "module",
+          "name": "场景1",
+          "full_path": "性能测试 > 并发 > 场景1",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_5169",
+              "type": "module",
+              "name": "访问授权页面",
+              "full_path": "性能测试 > 并发 > 场景1 > 访问授权页面",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_8184",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 并发 > 场景1 > 访问授权页面 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_9705",
+                      "type": "module",
+                      "name": "10s",
+                      "full_path": "性能测试 > 并发 > 场景1 > 访问授权页面 > 测试时间 > 10s",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_2277",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 并发 > 场景1 > 访问授权页面 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_6528",
+                      "type": "module",
+                      "name": "500",
+                      "full_path": "性能测试 > 并发 > 场景1 > 访问授权页面 > 线程数 > 500",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143835534_5669",
+          "type": "module",
+          "name": "场景2",
+          "full_path": "性能测试 > 并发 > 场景2",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_5753",
+              "type": "module",
+              "name": "提交登录",
+              "full_path": "性能测试 > 并发 > 场景2 > 提交登录",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_3248",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 并发 > 场景2 > 提交登录 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_3589",
+                      "type": "module",
+                      "name": "10s",
+                      "full_path": "性能测试 > 并发 > 场景2 > 提交登录 > 测试时间 > 10s",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_4926",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 并发 > 场景2 > 提交登录 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_1074",
+                      "type": "module",
+                      "name": "200",
+                      "full_path": "性能测试 > 并发 > 场景2 > 提交登录 > 线程数 > 200",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143835534_1257",
+          "type": "module",
+          "name": "场景3",
+          "full_path": "性能测试 > 并发 > 场景3",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_1465",
+              "type": "module",
+              "name": "接收数据",
+              "full_path": "性能测试 > 并发 > 场景3 > 接收数据",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_7165",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 并发 > 场景3 > 接收数据 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_6345",
+                      "type": "module",
+                      "name": "10s",
+                      "full_path": "性能测试 > 并发 > 场景3 > 接收数据 > 测试时间 > 10s",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_5731",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 并发 > 场景3 > 接收数据 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_2622",
+                      "type": "module",
+                      "name": "200",
+                      "full_path": "性能测试 > 并发 > 场景3 > 接收数据 > 线程数 > 200",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143835534_3767",
+          "type": "module",
+          "name": "场景4",
+          "full_path": "性能测试 > 并发 > 场景4",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_4002",
+              "type": "module",
+              "name": "混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败",
+              "full_path": "性能测试 > 并发 > 场景4 > 混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_8577",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 并发 > 场景4 > 混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_1082",
+                      "type": "module",
+                      "name": "20s",
+                      "full_path": "性能测试 > 并发 > 场景4 > 混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败 > 测试时间 > 20s",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_8296",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 并发 > 场景4 > 混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_9237",
+                      "type": "module",
+                      "name": "300",
+                      "full_path": "性能测试 > 并发 > 场景4 > 混合场景：用户跳转并提交登录，包括发呆及操作登录成功、失败 > 线程数 > 300",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143835534_5492",
+      "type": "module",
+      "name": "负载",
+      "full_path": "性能测试 > 负载",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143835534_6304",
+          "type": "module",
+          "name": "场景1",
+          "full_path": "性能测试 > 负载 > 场景1",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_4183",
+              "type": "module",
+              "name": "全流程：用户登录到数据加工完成",
+              "full_path": "性能测试 > 负载 > 场景1 > 全流程：用户登录到数据加工完成",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_6983",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 负载 > 场景1 > 全流程：用户登录到数据加工完成 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_4631",
+                      "type": "module",
+                      "name": "24小时",
+                      "full_path": "性能测试 > 负载 > 场景1 > 全流程：用户登录到数据加工完成 > 测试时间 > 24小时",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_9856",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 负载 > 场景1 > 全流程：用户登录到数据加工完成 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_3548",
+                      "type": "module",
+                      "name": "1000",
+                      "full_path": "性能测试 > 负载 > 场景1 > 全流程：用户登录到数据加工完成 > 线程数 > 1000",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143835534_7855",
+      "type": "module",
+      "name": "压力",
+      "full_path": "性能测试 > 压力",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143835534_2943",
+          "type": "module",
+          "name": "场景1",
+          "full_path": "性能测试 > 压力 > 场景1",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143835534_1089",
+              "type": "module",
+              "name": "全流程：用户登录到数据加工完成",
+              "full_path": "性能测试 > 压力 > 场景1 > 全流程：用户登录到数据加工完成",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122143835534_6041",
+                  "type": "module",
+                  "name": "测试时间",
+                  "full_path": "性能测试 > 压力 > 场景1 > 全流程：用户登录到数据加工完成 > 测试时间",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_3122",
+                      "type": "module",
+                      "name": "1-3小时",
+                      "full_path": "性能测试 > 压力 > 场景1 > 全流程：用户登录到数据加工完成 > 测试时间 > 1-3小时",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122143835534_2110",
+                  "type": "module",
+                  "name": "线程数",
+                  "full_path": "性能测试 > 压力 > 场景1 > 全流程：用户登录到数据加工完成 > 线程数",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260122143835534_1178",
+                      "type": "module",
+                      "name": "20+逐步提升",
+                      "full_path": "性能测试 > 压力 > 场景1 > 全流程：用户登录到数据加工完成 > 线程数 > 20+逐步提升",
+                      "description": "",
+                      "children": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:38:35.534875",
+  "updated_at": "2026-01-22T14:38:35.534881",
+  "filename": "性能测试.xmind",
+  "id": "PROJECT_2026-01-22_143835_197",
+  "original_filename": "性能测试.xmind"
+}

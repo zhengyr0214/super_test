@@ -1,0 +1,90 @@
+[
+  {
+    "title": "WEB_百信银行_浙江忘记密码",
+    "duanyan": "①跳转页面断言通过,响应结果：正确跳转地址 ②短信发送断言通过,响应结果：密码已修改 ③回调地址断言通过,响应结果：正确完成回调",
+    "success": "true",
+    "oktime": "67.36",
+    "datetime": "2025-10-24 16:23:10",
+    "message": "通过"
+  },
+  {
+    "title": "WEB_百信银行_江苏银税RPA授权",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-11 11:38:27",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_百信银行_江苏银税RPA授权",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-11 11:45:03",
+    "message": "不通过"
+  },
+  {
+    "title": "接口_江南农商银行_全部授权列表",
+    "duanyan": "提交授权断言不通过,响应结果：Unsupported format, or corrupt file: Expected BOF record; found b'<html>\\r\\n'",
+    "success": "false",
+    "oktime": "0.12",
+    "datetime": "2025-11-11 11:48:29",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_江南农商银行_集成授权",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-11 11:58:11",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_百信银行_江苏银税RPA授权",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-12 11:40:56",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_RPA授权_有验证码",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-12 13:55:13",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_百信银行_江苏银税RPA授权",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-11-21 16:10:26",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_RPA授权_有验证码",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2025-12-24 18:04:30",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_百信银行_银税RPA测试",
+    "duanyan": "提交授权断言不通过,响应结果：",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2026-01-23 16:31:55",
+    "message": "不通过"
+  },
+  {
+    "title": "WEB_百信银行_浙江忘记密码",
+    "duanyan": "提交授权断言不通过,响应结果：短信发送超时",
+    "success": "false",
+    "oktime": "0.00",
+    "datetime": "2026-01-23 16:32:13",
+    "message": "不通过"
+  }
+]

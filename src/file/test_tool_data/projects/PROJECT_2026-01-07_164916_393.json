@@ -1,0 +1,2130 @@
+{
+  "name": "贷后反馈",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260107164916146_8010",
+      "type": "module",
+      "name": "冒烟",
+      "full_path": "贷后反馈 > 冒烟",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260107164916146_2307",
+          "type": "test_case",
+          "title": "文件读取成功",
+          "full_path": "贷后反馈 > 冒烟 > 文件读取成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.执行读取文件job"
+          ],
+          "expected_results": [
+            "正常下载"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pass",
+          "execution_notes": "",
+          "last_executed": "2026-01-07T16:49:33.068311",
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260107164916146_3091",
+          "type": "test_case",
+          "title": "贷后反馈成功",
+          "full_path": "贷后反馈 > 冒烟 > 贷后反馈成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.执行贷后反馈job"
+          ],
+          "expected_results": [
+            "上传反馈成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pass",
+          "execution_notes": "",
+          "last_executed": "2026-01-07T16:49:35.416358",
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260107164916146_4284",
+          "type": "test_case",
+          "title": "生成贷后名单",
+          "full_path": "贷后反馈 > 冒烟 > 生成贷后名单",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.执行生成贷后名单job"
+          ],
+          "expected_results": [
+            "生成贷后名单"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pass",
+          "execution_notes": "",
+          "last_executed": "2026-01-07T16:49:37.175507",
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260107164916146_8224",
+          "type": "test_case",
+          "title": "贷后采集成功",
+          "full_path": "贷后反馈 > 冒烟 > 贷后采集成功",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.执行贷后采集job"
+          ],
+          "expected_results": [
+            "采集成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pass",
+          "execution_notes": "",
+          "last_executed": "2026-01-07T16:49:39.229007",
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260107164916146_4117",
+      "type": "module",
+      "name": "功能",
+      "full_path": "贷后反馈 > 功能",
+      "description": "",
+      "children": [
+        {
+          "id": "20260107164916146_5974",
+          "type": "module",
+          "name": "贷后反馈",
+          "full_path": "贷后反馈 > 功能 > 贷后反馈",
+          "description": "",
+          "children": [
+            {
+              "id": "20260107164916146_9411",
+              "type": "module",
+              "name": "原始文件下载Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916146_2737",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3009",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_5486",
+                  "type": "test_case",
+                  "title": "存在T-1日原始文件及OK文件正常读取",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 存在T-1日原始文件及OK文件正常读取",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常读取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_9551",
+                  "type": "test_case",
+                  "title": "存在T-2日原始文件及OK文件不读取",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 存在T-2日原始文件及OK文件不读取",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "不读取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3793",
+                  "type": "test_case",
+                  "title": "存在T-1日原始文件无OK文件不读取",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 存在T-1日原始文件无OK文件不读取",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "不读取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3105",
+                  "type": "test_case",
+                  "title": "存在T-1日OK文件无原始文件不读取",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 存在T-1日OK文件无原始文件不读取",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "不读取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3722",
+                  "type": "test_case",
+                  "title": "不存在文件不读取",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 不存在文件不读取",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "不读取"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_5578",
+                  "type": "test_case",
+                  "title": "根据地区编码拆分文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 根据地区编码拆分文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "拆分江苏、四川等标准文件"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3224",
+                  "type": "test_case",
+                  "title": "全量文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 全量文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "进行全量数据的解析，生成全量的标准文件"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_2941",
+                  "type": "test_case",
+                  "title": "增量文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 增量文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "进行增量数据的解析，生成增量的标准文件"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_3682",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 原始文件下载Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常下载"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916146_5670",
+              "type": "module",
+              "name": "江苏反馈文件下载Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916146_4966",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_1140",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_9712",
+                  "type": "test_case",
+                  "title": "不存在反馈文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 不存在反馈文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束流程"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_1787",
+                  "type": "test_case",
+                  "title": "反馈文件存在必须项为空",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 反馈文件存在必须项为空",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常下载，记录xc_fb_fb_data表fb_status为9、xc_fb_tax_data表"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_7710",
+                  "type": "test_case",
+                  "title": "反馈文件内容格式正确",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 反馈文件内容格式正确",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常下载，记录xc_fb_fb_data表fb_status为0、xc_fb_tax_data表"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916146_2579",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 江苏反馈文件下载Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常下载"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916146_9768",
+              "type": "module",
+              "name": "推送江苏反馈Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916146_6618",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_1705",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_9567",
+                  "type": "test_case",
+                  "title": "传参日期不存在待反馈记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 传参日期不存在待反馈记录",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束流程"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260107164916147_1561",
+                  "type": "module",
+                  "name": "传参日期存在待反馈记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 传参日期存在待反馈记录",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260107164916147_1497",
+                      "type": "test_case",
+                      "title": "存在单条通知采集反馈",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 传参日期存在待反馈记录 > 存在单条通知采集反馈",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及表"
+                      ],
+                      "expected_results": [
+                        "1.生成报文通知采集",
+                        "2.更新xc_fb_fb_data表，成功的更新fb_status为1，失败的更新fb_status为9"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_7547",
+                      "type": "test_case",
+                      "title": "存在多条通知采集反馈",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 传参日期存在待反馈记录 > 存在多条通知采集反馈",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及表"
+                      ],
+                      "expected_results": [
+                        "1.生成报文通知采集",
+                        "2.更新xc_fb_fb_data表，成功的更新fb_status为1，失败的更新fb_status为9"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_4776",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 推送江苏反馈Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常上传"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916147_9180",
+              "type": "module",
+              "name": "生成贷后原始名单Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916147_3923",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_1221",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_8640",
+                  "type": "test_case",
+                  "title": "不存在反馈成功记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 不存在反馈成功记录",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "结束流程"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260107164916147_8625",
+                  "type": "module",
+                  "name": "存在反馈成功记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260107164916147_5547",
+                      "type": "test_case",
+                      "title": "授信拒绝",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录 > 授信拒绝",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志"
+                      ],
+                      "expected_results": [
+                        "不写入贷后原始名单表xc_fb_afterloan_source"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_5910",
+                      "type": "test_case",
+                      "title": "授信通过多笔",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录 > 授信通过多笔",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志"
+                      ],
+                      "expected_results": [
+                        "1.写入贷后原始名单表xc_fb_afterloan_source",
+                        "2.只写入最近一笔"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_6084",
+                      "type": "test_case",
+                      "title": "授信通过只有一笔",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录 > 授信通过只有一笔",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志"
+                      ],
+                      "expected_results": [
+                        "1.写入贷后原始名单表xc_fb_afterloan_source"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_7143",
+                      "type": "test_case",
+                      "title": "存在授权拒绝及通过，最近笔为通过",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录 > 存在授权拒绝及通过，最近笔为通过",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志"
+                      ],
+                      "expected_results": [
+                        "1.写入贷后原始名单表xc_fb_afterloan_source",
+                        "2.写入最近一笔通过"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_2513",
+                      "type": "test_case",
+                      "title": "存在授权拒绝及通过，最近笔为拒绝",
+                      "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 存在反馈成功记录 > 存在授权拒绝及通过，最近笔为拒绝",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志"
+                      ],
+                      "expected_results": [
+                        "1.写入贷后原始名单表xc_fb_afterloan_source",
+                        "2.写入前面一笔通过"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_9429",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后原始名单Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常生成"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916147_7076",
+              "type": "module",
+              "name": "生成贷后名单Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916147_1616",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_1726",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_3427",
+                  "type": "test_case",
+                  "title": "贷后原始表不存在记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 贷后原始表不存在记录",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "结束流程"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_4981",
+                  "type": "test_case",
+                  "title": "贷后原始表存在记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 贷后原始表存在记录",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "写入xc_fb_afterloan_roster表，fetch_status为1111，batch_num为当前月份-1（yyyy-mm）"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_5484",
+                  "type": "test_case",
+                  "title": "贷后名单表已生成",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 贷后名单表已生成",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "覆盖写入xc_fb_afterloan_roster表，fetch_status为1111，batch_num为当前月份-1（yyyy-mm）"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_9804",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 生成贷后名单Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "正常生成"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916147_2309",
+              "type": "module",
+              "name": "贷后取数Job",
+              "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916147_5981",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_4857",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_5808",
+                  "type": "test_case",
+                  "title": "不存在待取数记录",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job > 不存在待取数记录",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "结束流程"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_8348",
+                  "type": "test_case",
+                  "title": "存在待取数记录发送采集",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job > 存在待取数记录发送采集",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "1.发送采集",
+                    "2.更新xc_fb_afterloan_roster表fetch_status为3333"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_4526",
+                  "type": "test_case",
+                  "title": "大批量贷后文件",
+                  "full_path": "贷后反馈 > 功能 > 贷后反馈 > 贷后取数Job > 大批量贷后文件",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "批量发送采集"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260107164916147_3286",
+          "type": "module",
+          "name": "银税采集",
+          "full_path": "贷后反馈 > 功能 > 银税采集",
+          "description": "",
+          "children": [
+            {
+              "id": "20260107164916147_6966",
+              "type": "module",
+              "name": "接收贷后反馈通知",
+              "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916147_8418",
+                  "type": "test_case",
+                  "title": "税号均不在重取表不进行反馈",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 税号均不在重取表不进行反馈",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束流程，返回失败结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260107164916147_4829",
+                  "type": "module",
+                  "name": "存在税号不在重取表",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 存在税号不在重取表",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260107164916147_3598",
+                      "type": "test_case",
+                      "title": "不在的返回失败",
+                      "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 存在税号不在重取表 > 不在的返回失败",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及响应结果"
+                      ],
+                      "expected_results": [
+                        "1.响应失败结果",
+                        "2.请求税局参数正确"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_2426",
+                      "type": "test_case",
+                      "title": "存在的反馈成功",
+                      "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 存在税号不在重取表 > 存在的反馈成功",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及响应结果"
+                      ],
+                      "expected_results": [
+                        "1.响应成功结果",
+                        "2.请求税局参数正确"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_6284",
+                      "type": "test_case",
+                      "title": "存在的反馈失败",
+                      "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 存在税号不在重取表 > 存在的反馈失败",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及响应结果"
+                      ],
+                      "expected_results": [
+                        "1.响应失败结果",
+                        "2.请求税局参数正确"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260107164916147_6331",
+                  "type": "module",
+                  "name": "税号均在重取表",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 税号均在重取表",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260107164916147_8692",
+                      "type": "test_case",
+                      "title": "反馈成功",
+                      "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 税号均在重取表 > 反馈成功",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及响应结果"
+                      ],
+                      "expected_results": [
+                        "1.响应成功结果",
+                        "2.请求税局参数正确"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260107164916147_4708",
+                      "type": "test_case",
+                      "title": "反馈失败",
+                      "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 税号均在重取表 > 反馈失败",
+                      "description": "",
+                      "preconditions": [
+                        "服务正常"
+                      ],
+                      "steps": [
+                        "1.查看日志及响应结果"
+                      ],
+                      "expected_results": [
+                        "1.响应失败结果",
+                        "2.请求税局参数正确"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_5649",
+                  "type": "test_case",
+                  "title": "大批量反馈通知",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后反馈通知 > 大批量反馈通知",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看sftp上传文件内容"
+                  ],
+                  "expected_results": [
+                    "均正常生成并上传"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916147_6543",
+              "type": "module",
+              "name": "接收贷后取数通知",
+              "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后取数通知",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916147_3343",
+                  "type": "test_case",
+                  "title": "税号均不在重取表",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后取数通知 > 税号均不在重取表",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "结束流程，返回失败结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916147_3007",
+                  "type": "test_case",
+                  "title": "存在税号不在重取表",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后取数通知 > 存在税号不在重取表",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "1.不在重取表记录返回失败结果，在重取表返回成功结果",
+                    "2.记录xc_ystdc_afterloan_record表，code为11111111，message为初始化"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_9467",
+                  "type": "test_case",
+                  "title": "税号均在重取表",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后取数通知 > 税号均在重取表",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "1.均返回成功结果",
+                    "2.记录xc_ystdc_afterloan_record表，code为11111111，message为初始化"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_4056",
+                  "type": "test_case",
+                  "title": "大批量贷后取数",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 接收贷后取数通知 > 大批量贷后取数",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "1.均返回成功结果",
+                    "2.记录xc_ystdc_afterloan_record表，code为11111111，message为初始化"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916148_8878",
+              "type": "module",
+              "name": "贷后数据申请job",
+              "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916148_3798",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_3428",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_3368",
+                  "type": "test_case",
+                  "title": "不存在待申请记录",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 不存在待申请记录",
+                  "description": "",
+                  "preconditions": [
+                    "不存在状态11111111记录"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "均正常发送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_1478",
+                  "type": "test_case",
+                  "title": "存在待申请记录",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 存在待申请记录",
+                  "description": "",
+                  "preconditions": [
+                    "存在状态11111111记录"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "均正常发送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_5838",
+                  "type": "test_case",
+                  "title": "无反馈记录申请失败",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 无反馈记录申请失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为99999999，message为失败原因"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_2061",
+                  "type": "test_case",
+                  "title": "无贷前授权记录申请失败",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 无贷前授权记录申请失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为99999999，message为失败原因"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_1745",
+                  "type": "test_case",
+                  "title": "存在反馈记录申请成功",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 存在反馈记录申请成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为33333333，message为成功"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_1433",
+                  "type": "test_case",
+                  "title": "大批量贷后名单",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据申请job > 大批量贷后名单",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看表及日志"
+                  ],
+                  "expected_results": [
+                    "均正常发送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260107164916148_9544",
+              "type": "module",
+              "name": "贷后数据取数job",
+              "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260107164916148_8154",
+                  "type": "test_case",
+                  "title": "手动执行",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 手动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.点击执行",
+                    "2.查看日志"
+                  ],
+                  "expected_results": [
+                    "立即执行任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_4739",
+                  "type": "test_case",
+                  "title": "自动执行",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 自动执行",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "根据配置的时间自动执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_3463",
+                  "type": "test_case",
+                  "title": "存在待取数记录发送取数",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 存在待取数记录发送取数",
+                  "description": "",
+                  "preconditions": [
+                    "存在状态22222222记录"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "发送取数"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_9376",
+                  "type": "test_case",
+                  "title": "不存在待取数记录不发送取数",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 不存在待取数记录不发送取数",
+                  "description": "",
+                  "preconditions": [
+                    "无状态22222222记录"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "不发送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_5871",
+                  "type": "test_case",
+                  "title": "无申请记录取数失败",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 无申请记录取数失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为99999999，message为失败原因"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_2659",
+                  "type": "test_case",
+                  "title": "无贷前授权记录取数失败",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 无贷前授权记录取数失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为99999999，message为失败原因"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_8233",
+                  "type": "test_case",
+                  "title": "存在申请记录取数成功",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 存在申请记录取数成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志及表"
+                  ],
+                  "expected_results": [
+                    "2.记录xc_ystdc_afterloan_record表，code为00000000，message为成功"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260107164916148_5715",
+                  "type": "test_case",
+                  "title": "大批量贷后名单",
+                  "full_path": "贷后反馈 > 功能 > 银税采集 > 贷后数据取数job > 大批量贷后名单",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看sftp上传文件内容"
+                  ],
+                  "expected_results": [
+                    "均正常发送"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260107164916148_2866",
+          "type": "module",
+          "name": "银税清洗",
+          "full_path": "贷后反馈 > 功能 > 银税清洗",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260107164916148_4818",
+              "type": "test_case",
+              "title": "接收贷后清洗通知",
+              "full_path": "贷后反馈 > 功能 > 银税清洗 > 接收贷后清洗通知",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "1.清洗成功",
+                "2.记录xc_tdm_clean_result_records表stage为POSTLOAN",
+                "3.发送数据质量检查",
+                "4.记录xc_tdm_data_check_results表"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260107164916148_9692",
+              "type": "test_case",
+              "title": "完成数据清洗推送企业域",
+              "full_path": "贷后反馈 > 功能 > 银税清洗 > 完成数据清洗推送企业域",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志"
+              ],
+              "expected_results": [
+                "发送MQ消息通知企业域"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260107164916148_5217",
+      "type": "module",
+      "name": "回归",
+      "full_path": "贷后反馈 > 回归",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260107164916148_1869",
+          "type": "test_case",
+          "title": "贷前数据采集",
+          "full_path": "贷后反馈 > 回归 > 贷前数据采集",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "1.贷前数据采集成功",
+            "2.通知数据清洗"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260107164916148_6414",
+          "type": "test_case",
+          "title": "贷前数据清洗",
+          "full_path": "贷后反馈 > 回归 > 贷前数据清洗",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.查看日志及表"
+          ],
+          "expected_results": [
+            "1.贷前数据清洗成功",
+            "2.通知下游企业域"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-07T16:49:16.148944",
+  "updated_at": "2026-01-07T16:49:39.229024",
+  "filename": "贷后反馈 - 百信银行.xmind",
+  "id": "PROJECT_2026-01-07_164916_393",
+  "original_filename": "贷后反馈 - 百信银行.xmind"
+}

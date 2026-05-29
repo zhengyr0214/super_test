@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>智能客服助手</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 背景飘带 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .chat-container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 0;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-top: 56px;
+            margin-left: 0;
+            margin-right: 0;
+            margin-bottom: 0;
+            height: calc(100vh - 56px);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, .05);
+            border-radius: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, .2);
+            border-radius: 4px;
+        }
+
+        .message {
+            display: flex;
+            gap: .75rem;
+            max-width: 85%;
+            animation: messageAppear .3s ease-out;
+            align-items: flex-start;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user .avatar {
+            order: 2;
+        }
+
+        .message.user .content {
+            order: 1;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            object-fit: cover;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            border: 2px solid rgba(255, 255, 255, .5);
+        }
+
+        .content {
+            padding: .75rem 1rem;
+            border-radius: 16px;
+            line-height: 1.5;
+            word-break: break-word;
+            box-shadow: var(--shadow);
+            max-width: min(75vw, 600px);
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(255, 255, 255, .5);
+        }
+
+        .user-message .content {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 16px 4px 16px 16px;
+        }
+
+        .bot-message .content {
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 4px 16px 16px 16px;
+        }
+
+        .timestamp {
+            font-size: .75rem;
+            color: var(--text-secondary);
+            margin-top: .25rem;
+            display: block;
+            text-align: right;
+        }
+
+        .input-area {
+            display: flex;
+            gap: .75rem;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, .3);
+            background: rgba(255, 255, 255, .2);
+            flex-direction: column;
+        }
+
+        .input-area > div:last-child {
+            display: flex;
+            gap: .75rem;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        #message-input {
+            flex: 1;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            resize: none;
+            font: inherit;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            transition: all 0.25s;
+        }
+
+        #message-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 2px rgba(74, 85, 104, 0.1);
+        }
+
+        .quick-questions {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: .5rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-question-btn {
+            padding: .5rem 1rem;
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .3);
+            color: var(--text);
+            font-size: .875rem;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .quick-question-btn:hover {
+            background: rgba(255, 255, 255, .4);
+            color: var(--accent);
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: #fff;
+            padding: .75rem 1.25rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s;
+            font-weight: 500;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 120px;
+        }
+
+        button.primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        button.secondary {
+            background: rgba(255, 255, 255, 0.3);
+            color: var(--text);
+            padding: .75rem 1.25rem;
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.25s;
+            white-space: nowrap;
+            flex-shrink: 0;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button.secondary:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .modal-content h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        /* 加载动画 */
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 思考中动画样式 */
+        .thinking-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thinking-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .thinking-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--text-secondary);
+            animation: thinking-bounce 1.4s ease-in-out infinite both;
+        }
+
+        .thinking-dot:nth-child(1) { animation-delay: -0.32s; }
+        .thinking-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes thinking-bounce {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .chat-container {
+                margin-left: 12px;
+                margin-right: 12px;
+                margin-bottom: 12px;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .content {
+                max-width: 85vw;
+            }
+
+            .quick-questions {
+                justify-content: center;
+            }
+
+            .input-area > div:last-child {
+                flex-direction: column;
+            }
+
+            button.primary {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <div class="header"><h1>智能客服助手</h1></div>
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <!-- 初始欢迎消息 -->
+            <div class="message bot">
+                <img class="avatar" src="{{ bot_avatar }}" alt="机器人头像">
+                <div class="content bot-message">
+                    您好！我是智能客服助手，有什么可以帮助您的吗？
+                    <span class="timestamp" id="welcome-time"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="quick-questions">
+                <button class="quick-question-btn" onclick="sendQuickQuestion('我想查询企业信息')">我想查询企业信息</button>
+                <button class="quick-question-btn" onclick="sendQuickQuestion('授权失败怎么办？')">授权失败怎么办？</button>
+            </div>
+            <div style="display:flex;flex:1;gap:.75rem;align-items:center">
+                <button class="secondary" onclick="showQrDialog()" style="margin-right:8px;white-space:nowrap;flex-shrink:0">转人工</button>
+                <textarea id="message-input" placeholder="输入消息..." rows="1"></textarea>
+                <button class="primary" onclick="sendMessage()">
+                    <span class="send-text">发送</span>
+                    <div class="loader" id="send-loader"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">×</button>
+            <h3>扫码联系人工客服</h3>
+            <img id="qrImage" src="{{ qr_image }}">
+            <p style="color:var(--text-secondary);margin-top:1rem;font-size:.875rem">微信扫码即可联系客服人员</p>
+        </div>
+    </div>
+
+    <script>
+        // 设置初始欢迎消息的时间
+        document.getElementById('welcome-time').textContent = new Date().toLocaleTimeString();
+
+        // 配置后端API地址 - 修改为您的实际后端地址
+        const API_BASE_URL = 'http://10.58.12.85:5001'; // 默认地址，请根据实际情况修改
+
+        /* ========= 通用 ========= */
+        function addMessage(text, isUser, ts) {
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = isUser ? 'message user' : 'message bot';
+
+            const ava = document.createElement('img');
+            ava.className = 'avatar';
+            ava.src = isUser ? '{{ user_avatar }}' : '{{ bot_avatar }}';
+            ava.alt = isUser ? '用户头像' : '机器人头像';
+
+            const cnt = document.createElement('div');
+            cnt.className = isUser ? 'content user-message' : 'content bot-message';
+            cnt.innerHTML = text.replace(/\n/g, '<br>');
+
+            const tm = document.createElement('span');
+            tm.className = 'timestamp';
+            tm.textContent = ts || new Date().toLocaleTimeString();
+
+            cnt.appendChild(tm);
+
+            if (isUser) {
+                div.appendChild(cnt);
+                div.appendChild(ava);
+            } else {
+                div.appendChild(ava);
+                div.appendChild(cnt);
+            }
+
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return cnt;
+        }
+
+        /* ========= 流式发送 ========= */
+        async function streamReply(msg) {
+            const box = document.getElementById('chat-messages');
+
+            /* 1. 创建思考中消息 */
+            const bot = document.createElement('div');
+            bot.className = 'message bot';
+
+            const ava = document.createElement('img');
+            ava.className = 'avatar';
+            ava.src = '{{ bot_avatar }}';
+            ava.alt = '机器人头像';
+
+            const cnt = document.createElement('div');
+            cnt.className = 'content bot-message';
+            cnt.id = 'temp-bot-message';
+
+            // 创建转圈动画容器
+            const thinkingContainer = document.createElement('div');
+            thinkingContainer.className = 'thinking-container';
+            thinkingContainer.id = 'thinking-container';
+
+            // 创建三个跳动的点
+            const dotsContainer = document.createElement('div');
+            dotsContainer.className = 'thinking-dots';
+
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'thinking-dot';
+                dotsContainer.appendChild(dot);
+            }
+
+            thinkingContainer.appendChild(dotsContainer);
+
+            const tm = document.createElement('span');
+            tm.className = 'timestamp';
+            tm.textContent = new Date().toLocaleTimeString();
+
+            cnt.appendChild(thinkingContainer);
+            cnt.appendChild(tm);
+            bot.appendChild(ava);
+            bot.appendChild(cnt);
+            box.appendChild(bot);
+            box.scrollTop = box.scrollHeight;
+
+            try {
+                /* 3. 调接口 */
+                console.log('发送请求到后端:', `${API_BASE_URL}/run_aichat`);
+
+                const res = await fetch(`${API_BASE_URL}/run_aichat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+
+                console.log('收到响应状态:', res.status);
+
+                if (!res.ok) {
+                    throw new Error(`网络响应异常: ${res.status} ${res.statusText}`);
+                }
+
+                /* 4. 流式输出 - 修复空白期问题 */
+                const reader = res.body.getReader();
+                const dec = new TextDecoder();
+                let buf = '';
+                let fullContent = '';
+                let hasStartedTyping = false;
+                let accumulatedContent = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    buf += dec.decode(value, { stream: true });
+                    const lines = buf.split('\n');
+                    buf = lines.pop() || '';
+
+                    for (const ln of lines) {
+                        const l = ln.trim();
+                        if (!l.startsWith('data:')) continue;
+
+                        const p = l.slice(5).trim();
+                        if (p === '[DONE]') {
+                            console.log('流式输出完成');
+                            return;
+                        }
+
+                        try {
+                            const data = JSON.parse(p);
+                            if (data.content != null) {
+                                accumulatedContent += data.content;
+
+                                // 只有当积累到一定内容或收到完整句子时才开始显示
+                                if (!hasStartedTyping && (accumulatedContent.length >= 5 || accumulatedContent.includes('。') || accumulatedContent.includes('！') || accumulatedContent.includes('？'))) {
+                                    hasStartedTyping = true;
+                                    // 移除转圈动画
+                                    const thinkingContainer = document.getElementById('thinking-container');
+                                    if (thinkingContainer) {
+                                        thinkingContainer.remove();
+                                    }
+
+                                    // 开始逐字显示积累的内容
+                                    [...accumulatedContent].forEach((ch, i) => {
+                                        setTimeout(() => {
+                                            fullContent += ch;
+                                            cnt.innerHTML = fullContent.replace(/\n/g, '<br>') +
+                                                '<span class="timestamp">' + new Date().toLocaleTimeString() + '</span>';
+                                            box.scrollTop = box.scrollHeight;
+                                        }, i * 30);
+                                    });
+                                } else if (hasStartedTyping) {
+                                    // 继续逐字显示后续内容
+                                    const currentLength = fullContent.length;
+                                    [...data.content].forEach((ch, i) => {
+                                        setTimeout(() => {
+                                            fullContent += ch;
+                                            cnt.innerHTML = fullContent.replace(/\n/g, '<br>') +
+                                                '<span class="timestamp">' + new Date().toLocaleTimeString() + '</span>';
+                                            box.scrollTop = box.scrollHeight;
+                                        }, (currentLength + i) * 30);
+                                    });
+                                }
+                            }
+                        } catch(e) {
+                            console.error('解析错误:', e, '原始数据:', p);
+                        }
+                    }
+                }
+
+                // 如果流结束但还没有开始显示，则强制显示积累的内容
+                if (!hasStartedTyping && accumulatedContent.length > 0) {
+                    hasStartedTyping = true;
+                    // 移除转圈动画
+                    const thinkingContainer = document.getElementById('thinking-container');
+                    if (thinkingContainer) {
+                        thinkingContainer.remove();
+                    }
+
+                    // 开始逐字显示积累的内容
+                    [...accumulatedContent].forEach((ch, i) => {
+                        setTimeout(() => {
+                            fullContent += ch;
+                            cnt.innerHTML = fullContent.replace(/\n/g, '<br>') +
+                                '<span class="timestamp">' + new Date().toLocaleTimeString() + '</span>';
+                            box.scrollTop = box.scrollHeight;
+                        }, i * 30);
+                    });
+                }
+
+                console.log('流式输出完成');
+
+            } catch (error) {
+                console.error('请求失败:', error);
+                // 移除转圈动画
+                const thinkingContainer = document.getElementById('thinking-container');
+                if (thinkingContainer) {
+                    thinkingContainer.remove();
+                }
+                // 显示错误消息
+                cnt.innerHTML = `抱歉，无法连接到服务器。请检查:
+                1. 后端服务是否运行在 ${API_BASE_URL}
+                2. 网络连接是否正常
+                3. 是否存在跨域问题
+
+                错误详情: ${error.message}<span class="timestamp">${new Date().toLocaleTimeString()}</span>`;
+            }
+        }
+
+        /* ========= 发送入口 ========= */
+        function sendMessage() {
+            const ta = document.getElementById('message-input');
+            const txt = ta.value.trim();
+            if (!txt) return;
+
+            // 显示加载状态
+            const sendBtn = document.querySelector('.primary');
+            const sendText = sendBtn.querySelector('.send-text');
+            const loader = document.getElementById('send-loader');
+
+            sendText.style.display = 'none';
+            loader.style.display = 'block';
+            sendBtn.disabled = true;
+
+            addMessage(txt, true);
+            ta.value = '';
+            ta.style.height = 'auto';
+
+            // 发送消息
+            streamReply(txt).finally(() => {
+                // 恢复按钮状态
+                sendText.style.display = 'block';
+                loader.style.display = 'none';
+                sendBtn.disabled = false;
+            });
+        }
+
+        function sendQuickQuestion(txt) {
+            addMessage(txt, true);
+            streamReply(txt);
+        }
+
+        /* 回车 / 自适应高度 / 弹窗 */
+        document.getElementById('message-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        document.getElementById('message-input').addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        /* 模态框控制 */
+        function showQrDialog() {
+            document.getElementById('qrModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('qrModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // 测试后端连接
+        async function testBackendConnection() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/`, { method: 'GET' });
+                if (response.ok) {
+                    console.log('后端连接正常');
+                } else {
+                    console.warn('后端连接异常:', response.status);
+                }
+            } catch (error) {
+                console.error('无法连接到后端:', error);
+                // 添加一条系统消息提示用户
+                addMessage(`系统提示: 无法连接到后端服务 (${API_BASE_URL})。请确保后端服务正在运行。`, false);
+            }
+        }
+
+        // 页面加载时测试后端连接
+        window.addEventListener('load', () => {
+            testBackendConnection();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLYH-挡板配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 24px auto;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .scene-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            align-self: start;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* Go 按钮固定宽度 */
+        .execute-btn {
+            width: 70px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 0;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+        }
+
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            background-color: #fff;
+            vertical-align: middle;
+            margin-right: 5px;
+            position: relative;
+        }
+        input[type="radio"]:checked {
+            border-color: var(--accent);
+        }
+        input[type="radio"]:checked::before {
+            background-color: var(--accent);
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        input[type="radio"] + label {
+            vertical-align: middle;
+            margin-right: 20px;
+        }
+        label {
+            font-size: 16px;
+            color: var(--text);
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        .custom-input {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 15px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+        .custom-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 85, 104, 0.3);
+        }
+
+        /* 背景飘带 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+        @keyframes drift-2 {
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        /* D页面特有样式调整 */
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <header><h1>QLYH-挡板配置</h1></header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 1. 总开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">总开关</div>
+                </div>
+                <div class="scene-description">开代表成功mock，关代表失败mock</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_zkg_true" name="qlyh_zkg" value = "True" {% if qlyh_zkg %}checked{% endif %}>
+                        <label for="qlyh_zkg_true">成功</label>
+                        <input type="radio" id="qlyh_zkg_false" name="qlyh_zkg" value = "False" {% if qlyh_zkg == 'False' %}checked{% endif %}>
+                        <label for="qlyh_zkg_false">失败</label>
+                        <br>
+                        <button type="submit" name="submit_qlyh_zkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. 山东授权结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">山东授权结果</div>
+                </div>
+                <div class="scene-description">控制山东授权结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_sdsq_true" name="qlyh_sdsq" value="True" {% if qlyh_sdsq %}checked{% endif %}>
+                        <label for="qlyh_sdsq_true">成功</label>
+                        <input type="radio" id="qlyh_sdsq_false" name="qlyh_sdsq" value="False" {% if qlyh_sdsq == 'False' %}checked{% endif %}>
+                        <label for="qlyh_sdsq_false">失败</label>
+                        <input type="radio" id="qlyh_sdsq_other" name="qlyh_sdsq" value="other" {% if qlyh_sdsq == 'other' %}checked{% endif %}>
+                        <label for="qlyh_sdsq_other">自定义</label>
+                        <textarea id="qlyh_sdsq_custom_response" name="qlyh_sdsq_custom_response" class="qlyh_sdsq_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_sdsq_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_sdsq" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 3. 青岛授权结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">青岛授权结果</div>
+                </div>
+                <div class="scene-description">控制青岛授权结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_qdsq_true" name="qlyh_qdsq" value="True" {% if qlyh_qdsq %}checked{% endif %}>
+                        <label for="qlyh_qdsq_true">成功</label>
+                        <input type="radio" id="qlyh_qdsq_false" name="qlyh_qdsq" value="False" {% if qlyh_qdsq == 'False' %}checked{% endif %}>
+                        <label for="qlyh_qdsq_false">失败</label>
+                        <input type="radio" id="qlyh_qdsq_other" name="qlyh_qdsq" value="other" {% if qlyh_qdsq == 'other' %}checked{% endif %}>
+                        <label for="qlyh_qdsq_other">自定义</label>
+                        <textarea id="qlyh_qdsq_custom_response" name="qlyh_qdsq_custom_response" class="qlyh_qdsq_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_qdsq_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_qdsq" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 4. 天津授权结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">天津授权结果</div>
+                </div>
+                <div class="scene-description">控制天津授权结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_tjsq_true" name="qlyh_tjsq" value="True" {% if qlyh_tjsq %}checked{% endif %}>
+                        <label for="qlyh_tjsq_true">成功</label>
+                        <input type="radio" id="qlyh_tjsq_false" name="qlyh_tjsq" value="False" {% if qlyh_tjsq == 'False' %}checked{% endif %}>
+                        <label for="qlyh_tjsq_false">失败</label>
+                        <input type="radio" id="qlyh_tjsq_other" name="qlyh_tjsq" value="other" {% if qlyh_tjsq == 'other' %}checked{% endif %}>
+                        <label for="qlyh_tjsq_other">自定义</label>
+                        <textarea id="qlyh_tjsq_custom_response" name="qlyh_tjsq_custom_response" class="qlyh_tjsq_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_tjsq_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_tjsq" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 5. 青岛发送验证码结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">青岛发送验证码结果</div>
+                </div>
+                <div class="scene-description">控制青岛发送验证码结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_qdyzm_true" name="qlyh_qdyzm" value="True" {% if qlyh_qdyzm %}checked{% endif %}>
+                        <label for="qlyh_qdyzm_true">成功</label>
+                        <input type="radio" id="qlyh_qdyzm_false" name="qlyh_qdyzm" value="False" {% if qlyh_qdyzm == 'False' %}checked{% endif %}>
+                        <label for="qlyh_qdyzm_false">失败</label>
+                        <input type="radio" id="qlyh_qdyzm_other" name="qlyh_qdyzm" value="other" {% if qlyh_qdyzm == 'other' %}checked{% endif %}>
+                        <label for="qlyh_qdyzm_other">自定义</label>
+                        <textarea id="qlyh_qdyzm_custom_response" name="qlyh_qdyzm_custom_response" class="qlyh_qdyzm_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_qdyzm_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_qdyzm" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 6. 山东清洗结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">山东清洗结果</div>
+                </div>
+                <div class="scene-description">控制山东清洗结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_sdqx_true" name="qlyh_sdqx" value="True" {% if qlyh_sdqx %}checked{% endif %}>
+                        <label for="qlyh_sdqx_true">成功</label>
+                        <input type="radio" id="qlyh_sdqx_false" name="qlyh_sdqx" value="False" {% if qlyh_sdqx == 'False' %}checked{% endif %}>
+                        <label for="qlyh_sdqx_false">失败</label>
+                        <input type="radio" id="qlyh_sdqx_other" name="qlyh_sdqx" value="other" {% if qlyh_sdqx == 'other' %}checked{% endif %}>
+                        <label for="qlyh_sdqx_other">自定义</label>
+                        <textarea id="qlyh_sdqx_custom_response" name="qlyh_sdqx_custom_response" class="qlyh_sdqx_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_sdqx_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_sdqx" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 7. 青岛清洗结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">青岛清洗结果</div>
+                </div>
+                <div class="scene-description">控制青岛清洗结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_qdqx_true" name="qlyh_qdqx" value="True" {% if qlyh_qdqx %}checked{% endif %}>
+                        <label for="qlyh_qdqx_true">成功</label>
+                        <input type="radio" id="qlyh_qdqx_false" name="qlyh_qdqx" value="False" {% if qlyh_qdqx == 'False' %}checked{% endif %}>
+                        <label for="qlyh_qdqx_false">失败</label>
+                        <input type="radio" id="qlyh_qdqx_other" name="qlyh_qdqx" value="other" {% if qlyh_qdqx == 'other' %}checked{% endif %}>
+                        <label for="qlyh_qdqx_other">自定义</label>
+                        <textarea id="qlyh_qdqx_custom_response" name="qlyh_qdqx_custom_response" class="qlyh_qdqx_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_qdqx_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_qdqx" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 8. 天津清洗结果 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">天津清洗结果</div>
+                </div>
+                <div class="scene-description">控制天津清洗结果</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="qlyh_tjqx_true" name="qlyh_tjqx" value="True" {% if qlyh_tjqx %}checked{% endif %}>
+                        <label for="qlyh_tjqx_true">成功</label>
+                        <input type="radio" id="qlyh_tjqx_false" name="qlyh_tjqx" value="False" {% if qlyh_tjqx == 'False' %}checked{% endif %}>
+                        <label for="qlyh_tjqx_false">失败</label>
+                        <input type="radio" id="qlyh_tjqx_other" name="qlyh_tjqx" value="other" {% if qlyh_tjqx == 'other' %}checked{% endif %}>
+                        <label for="qlyh_tjqx_other">自定义</label>
+                        <textarea id="qlyh_tjqx_custom_response" name="qlyh_tjqx_custom_response" class="qlyh_tjqx_custom-input custom-input" placeholder="请输入自定义响应报文" {% if qlyh_tjqx_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_qlyh_tjqx" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 获取所有的单选按钮和输入框
+        const qlyh_sdsqTrue = document.getElementById('qlyh_sdsq_true');
+        const qlyh_sdsqFalse = document.getElementById('qlyh_sdsq_false');
+        const qlyh_sdsqOther = document.getElementById('qlyh_sdsq_other');
+        const customInput = document.getElementById('qlyh_sdsq_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_sdsqTrue.addEventListener('change', function() {
+            customInput.style.display = 'none';
+        });
+        qlyh_sdsqFalse.addEventListener('change', function() {
+            customInput.style.display = 'none';
+        });
+        qlyh_sdsqOther.addEventListener('change', function() {
+            if (this.checked) {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+            }
+        });
+        const qlyh_qdsqTrue = document.getElementById('qlyh_qdsq_true');
+        const qlyh_qdsqFalse = document.getElementById('qlyh_qdsq_false');
+        const qlyh_qdsqOther = document.getElementById('qlyh_qdsq_other');
+        const qlyh_qdsqcustomInput = document.getElementById('qlyh_qdsq_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_qdsqTrue.addEventListener('change', function() {
+            qlyh_qdsqcustomInput.style.display = 'none';
+        });
+        qlyh_qdsqFalse.addEventListener('change', function() {
+            qlyh_qdsqcustomInput.style.display = 'none';
+        });
+        qlyh_qdsqOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_qdsqcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdsqcustomInput.style.display = 'none';
+            }
+        });
+        const qlyh_tjsqTrue = document.getElementById('qlyh_tjsq_true');
+        const qlyh_tjsqFalse = document.getElementById('qlyh_tjsq_false');
+        const qlyh_tjsqOther = document.getElementById('qlyh_tjsq_other');
+        const qlyh_tjsqcustomInput = document.getElementById('qlyh_tjsq_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_tjsqTrue.addEventListener('change', function() {
+            qlyh_tjsqcustomInput.style.display = 'none';
+        });
+        qlyh_tjsqFalse.addEventListener('change', function() {
+            qlyh_tjsqcustomInput.style.display = 'none';
+        });
+        qlyh_tjsqOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_tjsqcustomInput.style.display = 'block';
+            } else {
+                qlyh_tjsqcustomInput.style.display = 'none';
+            }
+        });
+        const qlyh_qdyzmTrue = document.getElementById('qlyh_qdyzm_true');
+        const qlyh_qdyzmFalse = document.getElementById('qlyh_qdyzm_false');
+        const qlyh_qdyzmOther = document.getElementById('qlyh_qdyzm_other');
+        const qlyh_qdyzmcustomInput = document.getElementById('qlyh_qdyzm_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_qdyzmTrue.addEventListener('change', function() {
+            qlyh_qdyzmcustomInput.style.display = 'none';
+        });
+        qlyh_qdyzmFalse.addEventListener('change', function() {
+            qlyh_qdyzmcustomInput.style.display = 'none';
+        });
+        qlyh_qdyzmOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_qdyzmcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdyzmcustomInput.style.display = 'none';
+            }
+        });
+        const qlyh_sdqxTrue = document.getElementById('qlyh_sdqx_true');
+        const qlyh_sdqxFalse = document.getElementById('qlyh_sdqx_false');
+        const qlyh_sdqxOther = document.getElementById('qlyh_sdqx_other');
+        const qlyh_sdqxcustomInput = document.getElementById('qlyh_sdqx_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_sdqxTrue.addEventListener('change', function() {
+            qlyh_sdqxcustomInput.style.display = 'none';
+        });
+        qlyh_sdqxFalse.addEventListener('change', function() {
+            qlyh_sdqxcustomInput.style.display = 'none';
+        });
+        qlyh_sdqxOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_sdqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_sdqxcustomInput.style.display = 'none';
+            }
+        });
+        const qlyh_qdqxTrue = document.getElementById('qlyh_qdqx_true');
+        const qlyh_qdqxFalse = document.getElementById('qlyh_qdqx_false');
+        const qlyh_qdqxOther = document.getElementById('qlyh_qdqx_other');
+        const qlyh_qdqxcustomInput = document.getElementById('qlyh_qdqx_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_qdqxTrue.addEventListener('change', function() {
+            qlyh_qdqxcustomInput.style.display = 'none';
+        });
+        qlyh_qdqxFalse.addEventListener('change', function() {
+            qlyh_qdqxcustomInput.style.display = 'none';
+        });
+        qlyh_qdqxOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_qdqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdqxcustomInput.style.display = 'none';
+            }
+        });
+        const qlyh_tjqxTrue = document.getElementById('qlyh_tjqx_true');
+        const qlyh_tjqxFalse = document.getElementById('qlyh_tjqx_false');
+        const qlyh_tjqxOther = document.getElementById('qlyh_tjqx_other');
+        const qlyh_tjqxcustomInput = document.getElementById('qlyh_tjqx_custom_response');
+        // 为每个单选按钮添加事件监听器
+        qlyh_tjqxTrue.addEventListener('change', function() {
+            qlyh_tjqxcustomInput.style.display = 'none';
+        });
+        qlyh_tjqxFalse.addEventListener('change', function() {
+            qlyh_tjqxcustomInput.style.display = 'none';
+        });
+        qlyh_tjqxOther.addEventListener('change', function() {
+            if (this.checked) {
+                qlyh_tjqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_tjqxcustomInput.style.display = 'none';
+            }
+        });
+        // 初始检查，根据默认选项设置输入框的显示状态
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_sdsqOther.checked) {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_qdsqOther.checked) {
+                qlyh_qdsqcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdsqcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_tjsqOther.checked) {
+                qlyh_tjsqcustomInput.style.display = 'block';
+            } else {
+                qlyh_tjsqcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_qdyzmOther.checked) {
+                qlyh_qdyzmcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdyzmcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_sdqxOther.checked) {
+                qlyh_sdqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_sdqxcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_qdqxOther.checked) {
+                qlyh_qdqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_qdqxcustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (qlyh_tjqxOther.checked) {
+                qlyh_tjqxcustomInput.style.display = 'block';
+            } else {
+                qlyh_tjqxcustomInput.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

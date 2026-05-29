@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "title": "字节-金城-吉林",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766458792548&version=1.0&content=3JVVvrb0BAiCp7KDmXePwOACJg8HvmjmT5vU9MPMqXjSCCOtCQClI0HJ3Yg4wKpxTVQkpLZwcqHDJq1fLy9XAW%2F84jz0TOOXp%2FPOB8THFZ1xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=d7f1c20eca45be89b590772b2d57e151ef50100d7937e479c2cb321afa5f9ed2",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 3,
+        "title": "字节-金城-四川",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766566993437&version=1.0&content=l7klEDCX9kGC9H0eCn%2B6c7yJR2xU9JvyfmxGqfPcOm4tNxt9DqSIQUFAy5tuh%2FhfvXxTF6ALaovU3uvXFsTomhbM6xXQI1hV5CupQskq6s9xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=678837d46b30cafdfadc3b54efa4e6d64fa89407ab16f242fabd2fbd8da24340",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 4,
+        "title": "字节-金城-山东",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766566952764&version=1.0&content=f32aiflO5oUPyTXzacREAQGUHnSHWESeVQyYu1oAZacnySpdVzjdQIBjaQwYJufrrT9AnnZrLmZ%2BeDuw5M6CFkEm3ISH9l8EeCcs8TP0Af5xhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=1d19344f06b3b27db8980293bd8cd226ee4d8dd19c3599eb9bc583f05de03752",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 5,
+        "title": "字节-金城-广东（双采）",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987664018&version=1.0&content=AbVgJEDdBqj4ryFRMqao3sBA6xHTxc%2Bdpoi89%2FmBm6Al3Ynov9NjDgp5PJqFLWkxQZru8hN4zsLErqSgDSavy2sLGabbip6ArsL4XKns34Rxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=4524ac1729cfe8ca8fceab06815f39c139e5f43a14f95914b7c8ad0da8dab205",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 7,
+        "title": "字节-金城-河北",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987756370&version=1.0&content=qz8C6nXLoh%2FoPxKYbBM941TOSLKSW8OYAqhM7D%2B95Qc%2Bp34dUHeR9JzAdS15Bfs%2BGP7g%2B9Dng9uH01I6BPBzo3B0bYeeno%2FDhIVjZ05AYtdxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=88e5e43febfb15b629a72d815f5c52945f3e31faf30b0fc5613471ef66457126",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 8,
+        "title": "字节-金城-重庆",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=934bb268661248ee8afe18bf19a530e7&timestamp=1766987861854&version=1.0&content=X%2F1OzlgYtKzzmcd858GG%2Fn5gDN%2FW8p2d%2BepYZ8C%2B0LoJeUCiEPuY2%2FxEtGkdNEwrX%2B0sa03B2usPjDtieN8v6cas%2BBV0z5Ahi2ypbkYcsbNxhx0cL2pjsl6oispzcHIr3e8b%2FOeHioY9521ZvgWGhw%3D%3D&sign=0d6f6888b0ee7818cbd61d452ec215a4e7fbeaa05c8b63d01b38eceda483a6b5",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 9,
+        "title": "金城-江苏",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369280248&version=1.0&content=EvYkYkBvVyua6pcshFtq2yHrrqSD6REgQ3a5O2d9xAHP5X5HJPvygCkdW2M1lHHmihJsbwZe6ez1l7xmH10FDEfCUdYpjg8O2DI2DgD6KJWIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=6846d8db5d19c849f7374b95185b28d7e78456eadf2900954a0c2a1875f7ef84",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 10,
+        "title": "金城-北京",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369353639&version=1.0&content=47sXYv35vj8ojm%2Bb2pOt9YE1%2FlyJ484LfMnn%2BkpiWMNTk4G6VcCC9RCQObeAj0nfqlPE20HG8C5vdZh95%2BuKnx1UQOXAfDWxEdZg0VhZ4x6IBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=89a6e44ee2f04a8186a8ac32f2a1198e2ceafa2f211fcb48e708aab79da60c1c",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 11,
+        "title": "金城-江西",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369373551&version=1.0&content=k1Jpi5afDxmlU3goYZfoShd55xv9Ga4Eg5Cju34y6WYbf1V9Se0VpJ%2F%2BYfACAYruaK18Tud9bXPCQdryOB%2BGTOW%2BXg0GXw6DVyRL84oKWeKIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=07d85239e778f6d70d61f168342ba925fe1bfe7cb79a89df0956e98eb67c1aaf",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 12,
+        "title": "金城-辽宁",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369395456&version=1.0&content=rZgInrVhQlvudhxAVlUS5SvYq6spQ2VT6ePMQpAx6g3fRIxEMiCl6QJM%2B7de32Y6ddsV2nF0oKgIBTmVw0XpwImDtNP5bWUqKA%2FmN47HtPiIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=ab2fd8d93b227d2939563e816f57518b3b54cf34cf97229fd2843460dabbdf7b",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 13,
+        "title": "金城-浙江",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369414314&version=1.0&content=Wm2X%2BUuRrif5t5zWbh2MD5TMNXn9JPf2c8VMkljeN8gZsUd7SyBpZGeFGhwG2C%2BYLuxOrNC0XDJnSQmhg7Ce%2F3%2BA1SC0YpHOaXfiPsuTFnKIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=a5b1bfb0b90e264fe62040b06ef0c8ea665062e8b3ee53136facea61f1840bd9",
+        "ratio": "19.5:9"
+    },
+    {
+        "id": 14,
+        "title": "金城-湖北",
+        "url": "http://test.shujiankeji.cn/xjian-tas-ui/pages/index/skipPageTwo?appId=1ef3001fddf14055aae1d898ea448d37&timestamp=1768369434122&version=1.0&content=OWzsr4OZBM75bs2gqTeOHcqe7uL7C1OOga%2FfZXH%2B81wkozd%2B9zlgURX7gB7rWM%2BqWRh3pussoQX48MS1thni2Bp8Yaho%2F9UOFK376zcyHfiIBTisq8fOLrDyEKtSlxrIs3cylh1eIMnZd%2FgJ6VyGjQ%3D%3D&sign=360a9e0b73ac3da25c1596f5beba6353f680e167c817b5b2d9fd66760c3d287f",
+        "ratio": "19.5:9"
+    }
+]

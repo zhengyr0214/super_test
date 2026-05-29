@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+
+# 二进制文件
+geckodriver
+*.exe
+*.dll
+
+# 日志
+*.log
+*.txt.log
+logs/
+nohup.out
+
+# 业务数据
+src/attachments/
+sendkafka/file-S3/
+src/file/江南农商银行_接口_全部授权列表.xlsx
+
+# 虚拟环境
+venv/
+.env
+.venv/
+
+# pytest
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 数据库
+*.db
+*.sqlite
+
+# 测试截图
+robot/img/
+*.png
+*.jpg
+*.jpeg

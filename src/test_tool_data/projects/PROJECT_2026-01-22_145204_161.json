@@ -1,0 +1,384 @@
+{
+  "name": "百信查询认证结果内部接口",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122145204104_9423",
+      "type": "module",
+      "name": "五要素表存在记录",
+      "full_path": "百信查询认证结果内部接口 > 五要素表存在记录",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122145204104_9644",
+          "type": "test_case",
+          "title": "存在多笔",
+          "full_path": "百信查询认证结果内部接口 > 五要素表存在记录 > 存在多笔",
+          "description": "",
+          "preconditions": [
+            "已清洗成功"
+          ],
+          "steps": [
+            "调用接口"
+          ],
+          "expected_results": [
+            "1.返回状态码 00000000",
+            "2.返回最新笔记录"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122145204104_5225",
+          "type": "test_case",
+          "title": "存在单笔",
+          "full_path": "百信查询认证结果内部接口 > 五要素表存在记录 > 存在单笔",
+          "description": "",
+          "preconditions": [
+            "已清洗成功"
+          ],
+          "steps": [
+            "调用接口"
+          ],
+          "expected_results": [
+            "1.返回状态码 00000000",
+            "2.返回该笔记录"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122145204104_9236",
+      "type": "module",
+      "name": "五要素表不存在记录",
+      "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122145204104_9683",
+          "type": "module",
+          "name": "清洗记录表存在记录",
+          "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122145204104_6467",
+              "type": "module",
+              "name": "存在多笔",
+              "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在多笔",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122145204104_9422",
+                  "type": "test_case",
+                  "title": "最近笔为清洗成功",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在多笔 > 最近笔为清洗成功",
+                  "description": "",
+                  "preconditions": [
+                    "已清洗成功"
+                  ],
+                  "steps": [
+                    "调用接口"
+                  ],
+                  "expected_results": [
+                    "1.返回状态码 00000000",
+                    "2.返回该笔记录"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122145204104_9346",
+                  "type": "test_case",
+                  "title": "最近笔为清洗失败",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在多笔 > 最近笔为清洗失败",
+                  "description": "",
+                  "preconditions": [
+                    "已清洗成功"
+                  ],
+                  "steps": [
+                    "调用接口"
+                  ],
+                  "expected_results": [
+                    "1.返回状态码 99999999",
+                    "2.返回该笔记录"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122145204104_4259",
+              "type": "module",
+              "name": "存在单笔",
+              "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在单笔",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122145204104_9595",
+                  "type": "test_case",
+                  "title": "结果为清洗成功",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在单笔 > 结果为清洗成功",
+                  "description": "",
+                  "preconditions": [
+                    "已清洗成功"
+                  ],
+                  "steps": [
+                    "调用接口"
+                  ],
+                  "expected_results": [
+                    "1.返回状态码 00000000",
+                    "2.返回该笔记录"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122145204104_6465",
+                  "type": "test_case",
+                  "title": "结果为清洗失败",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表存在记录 > 存在单笔 > 结果为清洗失败",
+                  "description": "",
+                  "preconditions": [
+                    "已清洗成功"
+                  ],
+                  "steps": [
+                    "调用接口"
+                  ],
+                  "expected_results": [
+                    "1.返回状态码 99999999",
+                    "2.返回该笔记录"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122145204104_4572",
+          "type": "module",
+          "name": "清洗记录表不存在记录",
+          "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122145204104_4488",
+              "type": "module",
+              "name": "重取表存在记录",
+              "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260122145204104_8429",
+                  "type": "module",
+                  "name": "存在多笔",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在多笔",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122145204104_2790",
+                      "type": "test_case",
+                      "title": "最近笔为取数成功",
+                      "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在多笔 > 最近笔为取数成功",
+                      "description": "",
+                      "preconditions": [
+                        "无"
+                      ],
+                      "steps": [
+                        "调用接口"
+                      ],
+                      "expected_results": [
+                        "1.返回状态码 11111111",
+                        "2.返回该笔记录"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122145204104_4654",
+                      "type": "test_case",
+                      "title": "最近笔为取数失败",
+                      "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在多笔 > 最近笔为取数失败",
+                      "description": "",
+                      "preconditions": [
+                        "已清洗成功"
+                      ],
+                      "steps": [
+                        "调用接口"
+                      ],
+                      "expected_results": [
+                        "1.返回状态码 99999999",
+                        "2.返回该笔记录"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260122145204104_5494",
+                  "type": "module",
+                  "name": "存在单笔",
+                  "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在单笔",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "TC_20260122145204104_5333",
+                      "type": "test_case",
+                      "title": "结果为取数成功",
+                      "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在单笔 > 结果为取数成功",
+                      "description": "",
+                      "preconditions": [
+                        "已清洗成功"
+                      ],
+                      "steps": [
+                        "调用接口"
+                      ],
+                      "expected_results": [
+                        "1.返回状态码 11111111",
+                        "2.返回该笔记录"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260122145204104_7534",
+                      "type": "test_case",
+                      "title": "结果为取数失败",
+                      "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表存在记录 > 存在单笔 > 结果为取数失败",
+                      "description": "",
+                      "preconditions": [
+                        "已清洗成功"
+                      ],
+                      "steps": [
+                        "调用接口"
+                      ],
+                      "expected_results": [
+                        "1.返回状态码 99999999",
+                        "2.返回该笔记录"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122145204105_5005",
+              "type": "test_case",
+              "title": "重取表不存在记录",
+              "full_path": "百信查询认证结果内部接口 > 五要素表不存在记录 > 清洗记录表不存在记录 > 重取表不存在记录",
+              "description": "",
+              "preconditions": [
+                "已清洗成功"
+              ],
+              "steps": [
+                "调用接口"
+              ],
+              "expected_results": [
+                "1.返回状态码 11111111"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:52:04.105032",
+  "updated_at": "2026-01-22T14:52:04.105046",
+  "filename": "百信查询认证结果内部接口.xmind",
+  "id": "PROJECT_2026-01-22_145204_161",
+  "original_filename": "百信查询认证结果内部接口.xmind"
+}

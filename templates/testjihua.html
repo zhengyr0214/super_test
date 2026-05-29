@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试计划</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+            --danger: #e53e3e;
+            --danger-light: #fc8181;
+            --success: #10b981;
+            --success-light: #059669;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .main {
+            flex: 1;
+            margin-top: 56px;
+            padding: 24px;
+            display: flex;
+            gap: 24px;
+            max-width: 1400px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .plan-list {
+            width: 260px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .plan-list h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .new-plan-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .new-plan-btn:hover {
+            background: var(--accent-light);
+        }
+
+        .plan-item {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .25s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .plan-item:hover {
+            background: rgba(255, 255, 255, .3);
+        }
+
+        .plan-item.active {
+            background: rgba(255, 255, 255, .6);
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* 步骤卡片样式 */
+        .steps-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .step-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+
+        .step-card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-card h2 .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, .3);
+            border: 1px solid rgba(255, 255, 255, .6);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--text);
+            transition: border-color .25s;
+            cursor: not-allowed;
+        }
+
+        .form-control.editable {
+            background: rgba(255, 255, 255, .6);
+            cursor: text;
+            border-color: var(--accent-light);
+        }
+
+        .error-text {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: rgba(255, 255, 255, .5);
+            z-index: 1;
+        }
+
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .5);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: background .25s, color .25s;
+        }
+
+        .progress-item.active .progress-dot {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .progress-item.completed .progress-dot {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .progress-item.active .progress-label {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .form-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 150px;
+        }
+
+        .form-card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background .25s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, .6);
+            color: var(--text);
+            margin-left: 0px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, .8);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-light);
+        }
+
+        /* 新增：执行用例按钮样式 */
+        .btn-execute {
+            background: var(--success);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            margin-top: 8px;
+            width: auto;
+            align-self: flex-start;
+        }
+
+        .btn-execute:hover {
+            background: var(--success-light);
+        }
+
+        /* 新增：完成按钮样式 */
+        .btn-complete {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-complete:hover {
+            background: var(--success-light);
+        }
+
+        .button-container {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+
+        .readonly .form-control {
+            background: rgba(255, 255, 255, .3);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* 新增：详情操作按钮样式 */
+        .detail-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .detail-actions .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                flex-direction: column;
+            }
+            .plan-list {
+                width: 100%;
+            }
+            .detail-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar{width:10px;height:10px;}
+        ::-webkit-scrollbar-track{
+            background:linear-gradient(180deg,var(--bg-start) 0,var(--bg-end) 100%);
+            border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background:#f1f3f5;border:1px solid #d1d6db;border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb:hover{background:#ebedf0;}
+        *{scrollbar-width:thin;scrollbar-color:#f1f3f5 var(--bg-start);}
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <h1>测试计划</h1>
+    </header>
+
+    <!-- 主容器 -->
+    <main class="main">
+        <!-- 左侧：已建计划列表 -->
+        <aside class="plan-list">
+            <h2>已有计划
+                <button class="new-plan-btn" id="newPlanBtn">新建计划</button>
+            </h2>
+            <ul id="planList">
+                <!-- 动态填充 -->
+            </ul>
+        </aside>
+
+        <!-- 右侧：内容区域 -->
+        <section class="content">
+            <!-- 步骤卡片容器（查看计划详情时显示） -->
+            <div class="steps-cards" id="stepsCards" style="display: none;">
+                <!-- 动态填充 -->
+            </div>
+
+            <!-- 表单卡片容器（新建计划时显示） -->
+            <div id="formContainer" style="display: block;">
+                <!-- 进度条 -->
+                <div class="progress-bar">
+                    <div class="progress-item active" data-step="1">
+                        <div class="progress-dot">1</div>
+                        <span class="progress-label">新建计划</span>
+                    </div>
+                    <div class="progress-item" data-step="2">
+                        <div class="progress-dot">2</div>
+                        <span class="progress-label">关联版本</span>
+                    </div>
+                    <div class="progress-item" data-step="3">
+                        <div class="progress-dot">3</div>
+                        <span class="progress-label">关联需求</span>
+                    </div>
+                    <div class="progress-item" data-step="4">
+                        <div class="progress-dot">4</div>
+                        <span class="progress-label">关联用例</span>
+                    </div>
+                    <div class="progress-item" data-step="5">
+                        <div class="progress-dot">5</div>
+                        <span class="progress-label">分配人员</span>
+                    </div>
+                </div>
+
+                <!-- 表单卡片 -->
+                <div class="form-card" id="stepCard">
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript 代码 -->
+    <script>
+        /* ===== 步骤数据 ===== */
+        const steps = [
+            { id: 1, title: '测试计划', fields: [
+                { type: 'text', id: 'planName', label: '测试计划名称', required: true },
+                { type: 'text', id: 'creator', label: '创建人', required: true },
+                { type: 'date', id: 'createTime', label: '创建时间', required: true }
+            ]},
+            { id: 2, title: '关联版本', fields: [
+                { type: 'select', id: 'version', label: '选择版本', required: true, optionsType: 'banben' }
+            ]},
+            { id: 3, title: '关联需求', fields: [
+                { type: 'select', id: 'demand', label: '选择需求', required: true, optionsType: 'xuqiu' }
+            ]},
+            { id: 4, title: '关联用例', fields: [
+                { type: 'select', id: 'case', label: '选择用例', required: true, optionsType: 'anli' }
+            ]},
+            { id: 5, title: '分配人员', fields: [
+                { type: 'select', id: 'user', label: '选择人员', required: true, optionsType: 'renyuan' }
+            ]}
+        ];
+
+        let currentStep = 1;
+        let planData = {
+            id: null,
+            planName: '',
+            creator: '',
+            createTime: '',
+            version: '',
+            demand: '',
+            case: '',
+            user: ''
+        };
+        let isEditMode = false;
+        let isEditingPlan = false; // 标记是否正在编辑现有计划
+
+        /* ===== 生成唯一随机数ID ===== */
+        function generateUniqueId() {
+            return 'plan_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        /* ===== 初始化 ===== */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProgress();
+            renderStep(currentStep);
+            loadPlanList();
+
+            document.getElementById('newPlanBtn').addEventListener('click', startNewPlan);
+        });
+
+        /* ===== 渲染进度条 ===== */
+        function renderProgress() {
+            document.querySelectorAll('.progress-item').forEach((item, idx) => {
+                const step = idx + 1;
+                item.classList.remove('active', 'completed');
+                if (step < currentStep) item.classList.add('completed');
+                if (step === currentStep) item.classList.add('active');
+            });
+        }
+
+        /* ===== 渲染当前步骤 ===== */
+        function renderStep(step) {
+            const data = steps[step - 1];
+            const card = document.getElementById('stepCard');
+
+            card.className = isEditMode ? 'form-card readonly' : 'form-card';
+
+            let formHTML = `<h2>${data.title}</h2>`;
+
+            // 生成表单字段
+            data.fields.forEach(field => {
+                const isEditable = isEditingPlan && !isEditMode; // 编辑模式下且不是查看详情
+                const inputClass = isEditable ? 'form-control editable' : 'form-control';
+
+                formHTML += `
+                    <div class="form-group">
+                        <label>${field.label}${field.required ? '<span style="color:#e53e3e;">*</span>' : ''}</label>
+                        ${field.type === 'select' ?
+                            `<select class="${inputClass}" id="${field.id}" ${isEditMode ? 'disabled' : ''}>
+                                <option value="">请选择</option>
+                            </select>` :
+                            `<input type="${field.type}" class="${inputClass}" id="${field.id}" ${isEditMode ? 'readonly' : ''} placeholder="请输入" value="${planData[field.id] || ''}">`
+                        }
+                        <div class="error-text" id="error-${field.id}" style="display:none;"></div>
+                    </div>
+                `;
+            });
+
+            // 只有在查看详情模式(非编辑模式)下才显示查看和执行按钮
+            if (isEditMode && !isEditingPlan) {
+                // 在步骤2（关联版本）添加查看版本按钮
+                if (step === 2 && planData.version) {
+                    formHTML += `
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="viewVersion()">查看版本</button>
+                        </div>
+                    `;
+                }
+
+                // 在步骤3（关联需求）添加查看需求按钮
+                if (step === 3 && planData.demand) {
+                    formHTML += `
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="viewRequirement()">查看需求</button>
+                        </div>
+                    `;
+                }
+
+                // 在步骤4（关联用例）添加执行用例按钮
+                if (step === 4 && planData.case) {
+                    formHTML += `
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="executeTestCase()">执行用例</button>
+                        </div>
+                    `;
+                }
+            }
+
+            // 生成按钮区域 - 使用专门的按钮容器
+            formHTML += `
+                <div class="button-container">
+                    ${step > 1 ? `<button class="btn btn-secondary" onclick="prevStep()">上一步</button>` : ''}
+                    ${step < 5 ? `<button class="btn btn-primary" onclick="nextStep()">下一步</button>` :
+                        (isEditingPlan ? `<button class="btn btn-primary" onclick="updatePlan()">更新计划</button>` :
+                        `<button class="btn btn-primary" onclick="finishPlan()">完成</button>`)
+                    }
+                </div>
+            `;
+
+            card.innerHTML = formHTML;
+
+            // 如果是编辑模式，填充数据
+            if (isEditMode || isEditingPlan) {
+                fillFormData();
+            } else if (step === 1) {
+                // 新增模式下，第一步自动填充当前日期
+                const createTimeElement = document.getElementById('createTime');
+                if (createTimeElement && !planData.createTime) {
+                    createTimeElement.valueAsDate = new Date();
+                    planData.createTime = formatDate(new Date());
+                }
+            }
+
+            // 加载下拉选项
+            if (step > 1) {
+                loadOptionsForStep(step);
+            }
+        }
+
+        /* ===== 查看版本按钮功能 ===== */
+        function viewVersion() {
+            if (!planData.version || planData.version.trim() === '') {
+                alert('请先选择版本');
+                return;
+            }
+
+            // 跳转到版本管理页面，传递版本标题作为参数
+            const versionTitle = encodeURIComponent(planData.version);
+            window.location.href = `http://10.58.12.85:5001/banben.html?version=${versionTitle}`;
+        }
+
+        /* ===== 查看需求按钮功能 ===== */
+        function viewRequirement() {
+            if (!planData.demand || planData.demand.trim() === '') {
+                alert('请先选择需求');
+                return;
+            }
+
+            // 跳转到需求管理页面，传递需求标题作为参数
+            const demandTitle = encodeURIComponent(planData.demand);
+            window.location.href = `http://10.58.12.85:5001/xuqiu.html?requirement=${demandTitle}`;
+        }
+
+        /* ===== 执行用例按钮功能 ===== */
+        function executeTestCase() {
+            if (!planData.case || planData.case.trim() === '') {
+                alert('请先选择用例');
+                return;
+            }
+
+            // 跳转到案例执行页面，传递用例标题作为参数
+            const projectName = encodeURIComponent(planData.case);
+            window.location.href = `http://10.58.12.85:5001/xmind.html?project=${projectName}`;
+        }
+
+        /* ===== 完成按钮功能 - 使用GET请求传递测试案例名称 ===== */
+        async function completePlan() {
+            if (!planData.case || planData.case.trim() === '') {
+                alert('请先关联测试用例');
+                return;
+            }
+
+            try {
+                console.log('调用接口，测试案例名称:', planData.case);
+
+                // 调用接口检查项目状态，使用GET请求传递测试案例名称作为查询参数
+                // 注意：后端期望的参数名是 'name'
+                const encodedName = encodeURIComponent(planData.case);
+                const url = `http://10.58.12.85:5001/api/project_stats_by_name?name=${encodedName}`;
+
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const result = await response.json();
+
+                // 注意：根据您的后端代码，返回数据在 result.data.all_executed 中
+                if (result.success) {
+                    if (result.data.all_executed === false) {
+                        alert('存在未执行案例');
+                    } else if (result.data.all_executed === true) {
+                        alert('计划已完成');
+                    } else {
+                        alert('返回数据格式异常');
+                    }
+                } else {
+                    alert('接口调用失败: ' + (result.message || '未知错误'));
+                }
+            } catch (error) {
+                console.error('调用接口出错:', error);
+                alert('调用接口出错，请检查网络连接或服务器状态');
+            }
+        }
+
+        /* ===== 填充表单数据 ===== */
+        function fillFormData() {
+            const currentStepData = steps[currentStep - 1];
+
+            currentStepData.fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (element) {
+                    if (field.type === 'select') {
+                        // 对于下拉框，我们会在 loadOptions 中设置选中值
+                    } else {
+                        element.value = planData[field.id] || '';
+                    }
+                }
+            });
+        }
+
+        /* ===== 加载下拉选项 ===== */
+        async function loadOptionsForStep(step) {
+            const stepData = steps[step - 1];
+
+            for (const field of stepData.fields) {
+                if (field.type === 'select') {
+                    await loadOptions(field.optionsType, field.id);
+                }
+            }
+        }
+
+        /* ===== 加载下拉选项 ===== */
+        async function loadOptions(type, selectId) {
+            const select = document.getElementById(selectId);
+            if (!select) return;
+
+            // 保存当前需要选中的值
+            const selectedValue = (isEditMode || isEditingPlan) ? planData[selectId] : '';
+
+            // 如果已经加载过选项，直接设置选中值
+            if (select.children.length > 1) {
+                if ((isEditMode || isEditingPlan) && selectedValue) {
+                    select.value = selectedValue;
+                }
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/options', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type })
+                });
+                const data = await res.json();
+
+                // 清空现有选项（保留第一个）
+                while (select.children.length > 1) {
+                    select.removeChild(select.lastChild);
+                }
+
+                if (data.success && Array.isArray(data.list)) {
+                    data.list.forEach(item => {
+                        const opt = document.createElement('option');
+                        opt.value = item.name;
+                        opt.textContent = item.name;
+                        select.appendChild(opt);
+                    });
+
+                    // 在选项加载完成后设置选中值
+                    if ((isEditMode || isEditingPlan) && selectedValue) {
+                        // 添加一个小延迟确保DOM更新完成
+                        setTimeout(() => {
+                            select.value = selectedValue;
+                            // 如果设置失败，尝试在选项中查找匹配项
+                            if (select.value !== selectedValue) {
+                                for (let i = 0; i < select.options.length; i++) {
+                                    if (select.options[i].value === selectedValue) {
+                                        select.selectedIndex = i;
+                                        break;
+                                    }
+                                }
+                            }
+                        }, 10);
+                    }
+                } else {
+                    // 如果API返回空数据，但在编辑模式下有值，添加当前值作为选项
+                    if ((isEditMode || isEditingPlan) && selectedValue) {
+                        const opt = document.createElement('option');
+                        opt.value = selectedValue;
+                        opt.textContent = selectedValue;
+                        select.appendChild(opt);
+                        select.value = selectedValue;
+                    } else {
+                        select.innerHTML = '<option value="">默认值</option>';
+                    }
+                }
+            } catch (e) {
+                console.error('加载选项失败:', e);
+                // 出错时也尝试设置选中值
+                if ((isEditMode || isEditingPlan) && selectedValue) {
+                    const opt = document.createElement('option');
+                    opt.value = selectedValue;
+                    opt.textContent = selectedValue;
+                    select.appendChild(opt);
+                    select.value = selectedValue;
+                } else {
+                    select.innerHTML = '<option value="">默认值</option>';
+                }
+            }
+        }
+
+        /* ===== 上一步 ===== */
+        function prevStep() {
+            if (currentStep > 1) {
+                saveCurrentData();
+                currentStep--;
+                renderProgress();
+                renderStep(currentStep);
+            }
+        }
+
+        /* ===== 下一步 ===== */
+        function nextStep() {
+            if (validateCurrentStep()) {
+                saveCurrentData();
+                if (currentStep < 5) {
+                    currentStep++;
+                    renderProgress();
+                    renderStep(currentStep);
+                }
+            }
+        }
+
+        /* ===== 验证当前步骤 ===== */
+        function validateCurrentStep() {
+            const stepData = steps[currentStep - 1];
+            let isValid = true;
+
+            // 清除之前的错误提示
+            stepData.fields.forEach(field => {
+                const errorElement = document.getElementById(`error-${field.id}`);
+                const formControl = document.getElementById(field.id);
+
+                if (errorElement) errorElement.style.display = 'none';
+                if (formControl) formControl.classList.remove('error');
+            });
+
+            // 验证必填字段
+            stepData.fields.forEach(field => {
+                if (field.required) {
+                    const element = document.getElementById(field.id);
+                    const value = element ? element.value.trim() : '';
+
+                    if (!value) {
+                        isValid = false;
+                        element.classList.add('error');
+                        const errorElement = document.getElementById(`error-${field.id}`);
+                        if (errorElement) {
+                            errorElement.textContent = `${field.label}不能为空`;
+                            errorElement.style.display = 'block';
+                        }
+                    }
+                }
+            });
+
+            return isValid;
+        }
+
+        /* ===== 保存当前数据 ===== */
+        function saveCurrentData() {
+            const currentStepData = steps[currentStep - 1];
+
+            currentStepData.fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (element) {
+                    planData[field.id] = element.value;
+                     // 如果更新了版本选择，重新渲染步骤以显示/隐藏查看按钮
+                    if (field.id === 'version' && currentStep === 2) {
+                        renderStep(2);
+                    }
+
+                    // 如果更新了需求选择，重新渲染步骤以显示/隐藏查看按钮
+                    if (field.id === 'demand' && currentStep === 3) {
+                        renderStep(3);
+                    }
+
+                    // 如果更新了用例选择，重新渲染步骤以显示/隐藏执行按钮
+                    if (field.id === 'case' && currentStep === 4) {
+                        renderStep(4);
+                    }
+                }
+            });
+        }
+
+        /* ===== 完成 ===== */
+        async function finishPlan() {
+            // 先保存当前步骤数据
+            saveCurrentData();
+
+            // 验证所有必填字段
+            let hasError = false;
+            let firstErrorStep = 1;
+
+            for (let i = 1; i <= 5; i++) {
+                const stepData = steps[i - 1];
+                for (const field of stepData.fields) {
+                    if (field.required) {
+                        const value = planData[field.id];
+                        if (!value || value.trim() === '') {
+                            hasError = true;
+                            firstErrorStep = i;
+                            break;
+                        }
+                    }
+                }
+                if (hasError) break;
+            }
+
+            if (hasError) {
+                currentStep = firstErrorStep;
+                renderProgress();
+                renderStep(currentStep);
+                validateCurrentStep();
+                alert('请完成所有必填项');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/add_plan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(planData)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('测试计划创建成功！');
+                    resetForm();
+                    loadPlanList();
+                } else {
+                    alert('创建失败：' + data.message);
+                }
+            } catch (e) {
+                alert('接口异常');
+            }
+        }
+
+        /* ===== 更新计划 ===== */
+        async function updatePlan() {
+            // 先保存当前步骤数据
+            saveCurrentData();
+
+            // 验证所有必填字段
+            let hasError = false;
+            let firstErrorStep = 1;
+
+            for (let i = 1; i <= 5; i++) {
+                const stepData = steps[i - 1];
+                for (const field of stepData.fields) {
+                    if (field.required) {
+                        const value = planData[field.id];
+                        if (!value || value.trim() === '') {
+                            hasError = true;
+                            firstErrorStep = i;
+                            break;
+                        }
+                    }
+                }
+                if (hasError) break;
+            }
+
+            if (hasError) {
+                currentStep = firstErrorStep;
+                renderProgress();
+                renderStep(currentStep);
+                validateCurrentStep();
+                alert('请完成所有必填项');
+                return;
+            }
+
+            if (!planData.id) {
+                alert('计划ID不存在，无法更新');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/update_plan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(planData)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('测试计划更新成功！');
+                    // 重置编辑状态，回到查看模式
+                    isEditingPlan = false;
+                    isEditMode = true;
+                    loadPlanList();
+                    // 重新渲染查看模式
+                    renderStepCards();
+                } else {
+                    alert('更新失败：' + data.message);
+                }
+            } catch (e) {
+                alert('接口异常');
+            }
+        }
+
+        /* ===== 删除计划 ===== */
+        async function deletePlan() {
+            if (!planData.id) {
+                alert('计划ID不存在，无法删除');
+                return;
+            }
+
+            if (!confirm('确定要删除这个测试计划吗？此操作不可恢复。')) {
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/delete_plan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: planData.id })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('测试计划删除成功！');
+                    resetForm();
+                    loadPlanList();
+                    // 切换到新建表单模式
+                    document.getElementById('formContainer').style.display = 'block';
+                    document.getElementById('stepsCards').style.display = 'none';
+                } else {
+                    alert('删除失败：' + data.message);
+                }
+            } catch (e) {
+                alert('接口异常');
+            }
+        }
+
+        /* ===== 日期格式化辅助函数 ===== */
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        /* ===== 重置表单 ===== */
+        function resetForm() {
+            planData = {
+                id: null,
+                planName: '',
+                creator: '',
+                createTime: '',
+                version: '',
+                demand: '',
+                case: '',
+                user: ''
+            };
+            currentStep = 1;
+            isEditMode = false;
+            isEditingPlan = false;
+            renderProgress();
+            renderStep(currentStep);
+        }
+
+        /* ===== 开始新建计划 ===== */
+        function startNewPlan() {
+            resetForm();
+            // 为新建计划生成唯一ID
+            planData.id = generateUniqueId();
+            document.querySelectorAll('.plan-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // 切换到表单模式
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('stepsCards').style.display = 'none';
+        }
+
+        /* ===== 加载已建计划 ===== */
+        async function loadPlanList() {
+            const ul = document.getElementById('planList');
+            ul.innerHTML = '<li class="plan-item">加载中...</li>';
+
+            try {
+                const res = await fetch('/api/get_planlist');
+                const result = await res.json();
+
+                if (result.success && Array.isArray(result.data?.list)) {
+                    const planListArray = result.data.list;
+
+                    if (planListArray.length === 0) {
+                        ul.innerHTML = '<li class="plan-item">暂无计划</li>';
+                        return;
+                    }
+
+                    ul.innerHTML = '';
+                    planListArray.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'plan-item';
+                        li.textContent = item.planName;
+                        li.onclick = () => viewPlan(item);
+                        ul.appendChild(li);
+                    });
+                } else {
+                    console.error('API返回数据格式不符或请求失败:', result);
+                    ul.innerHTML = '<li class="plan-item">加载失败或数据异常</li>';
+                }
+            } catch (e) {
+                console.error('加载计划列表时发生网络错误:', e);
+                ul.innerHTML = '<li class="plan-item">加载失败</li>';
+            }
+        }
+
+        /* ===== 查看计划详情 ===== */
+        function viewPlan(plan) {
+            document.querySelectorAll('.plan-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // 设置编辑模式和计划数据
+            isEditMode = true;
+            isEditingPlan = false;
+            planData = { ...plan };
+
+            console.log('查看计划详情:', planData);
+
+            // 切换到步骤卡片模式
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('stepsCards').style.display = 'flex';
+
+            // 渲染步骤卡片
+            renderStepCards();
+        }
+
+        /* ===== 渲染步骤卡片 ===== */
+        function renderStepCards() {
+            const cardsContainer = document.getElementById('stepsCards');
+            let cardsHTML = '';
+
+            steps.forEach((step, index) => {
+                cardsHTML += `
+                    <div class="step-card">
+                        <h2><span class="step-number">${index + 1}</span>${step.title}</h2>
+                        <div class="form-row">
+                `;
+
+                step.fields.forEach(field => {
+                    cardsHTML += `
+                        <div class="form-group">
+                            <label>${field.label}</label>
+                            <input type="text" class="form-control" value="${planData[field.id] || ''}" readonly>
+                        </div>
+                    `;
+                });
+
+                // 在步骤2的卡片中添加查看版本按钮
+                if (index === 1 && planData.version) {
+                    cardsHTML += `
+                        <div class="form-group" style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="viewVersion()">查看版本</button>
+                        </div>
+                    `;
+                }
+
+                // 在步骤3的卡片中添加查看需求按钮
+                if (index === 2 && planData.demand) {
+                    cardsHTML += `
+                        <div class="form-group" style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="viewRequirement()">查看需求</button>
+                        </div>
+                    `;
+                }
+
+                // 在步骤4的卡片中添加执行用例按钮
+                if (index === 3 && planData.case) {
+                    cardsHTML += `
+                        <div class="form-group" style="margin-top: 10px;">
+                            <button class="btn btn-execute" onclick="executeTestCase()">执行用例</button>
+                        </div>
+                    `;
+                }
+
+                cardsHTML += `</div></div>`;
+            });
+
+            // 添加操作按钮 - 新增"完成"按钮
+            cardsHTML += `
+                <div class="step-card">
+                    <div class="detail-actions">
+                        <button class="btn btn-secondary" onclick="editCurrentPlan()">编辑</button>
+                        <button class="btn btn-danger" onclick="deletePlan()">删除</button>
+                        <button class="btn btn-complete" onclick="completePlan()">完成</button>
+                    </div>
+                </div>
+            `;
+
+            cardsContainer.innerHTML = cardsHTML;
+        }
+
+        /* ===== 编辑当前计划 ===== */
+        function editCurrentPlan() {
+            // 切换到编辑模式
+            isEditMode = false;
+            isEditingPlan = true;
+            currentStep = 1;
+
+            // 切换到表单模式
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('stepsCards').style.display = 'none';
+
+            // 渲染第一步
+            renderProgress();
+            renderStep(currentStep);
+        }
+    </script>
+</body>
+</html>

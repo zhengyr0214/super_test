@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QXY-挡板配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 24px auto;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .scene-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            align-self: start;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* Go 按钮固定宽度 */
+        .execute-btn {
+            width: 70px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 0;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+        }
+
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            background-color: #fff;
+            vertical-align: middle;
+            margin-right: 5px;
+            position: relative;
+        }
+        input[type="radio"]:checked {
+            border-color: var(--accent);
+        }
+        input[type="radio"]:checked::before {
+            background-color: var(--accent);
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        input[type="radio"] + label {
+            vertical-align: middle;
+            margin-right: 20px;
+        }
+        label {
+            font-size: 16px;
+            color: var(--text);
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        .custom-input {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 15px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+        .custom-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 85, 104, 0.3);
+        }
+
+        /* 背景飘带 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+        @keyframes drift-2 {
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        /* C页面特有样式调整 */
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <header><h1>QXY-挡板配置</h1></header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 1. 总开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">总开关</div>
+                </div>
+                <div class="scene-description">开代表成功mock，关代表失败mock</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="rpa_qxy_zkg_true" name="rpa_qxy_zkg" value = "True" {% if rpa_qxy_zkg %}checked{% endif %}>
+                        <label for="rpa_qxy_zkg_true">成功</label>
+                        <input type="radio" id="rpa_qxy_zkg_false" name="rpa_qxy_zkg" value = "False" {% if rpa_qxy_zkg == 'False' %}checked{% endif %}>
+                        <label for="rpa_qxy_zkg_false">失败</label>
+                        <br>
+                        <button type="submit" name="submit_rpa_qxy_zkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">登录开关</div>
+                </div>
+                <div class="scene-description">提交登录功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="login_qxy_true" name="login_qxy" value="True" {% if login_qxy %}checked{% endif %}>
+                        <label for="login_qxy_true">成功</label>
+                        <input type="radio" id="login_qxy_false" name="login_qxy" value="False" {% if login_qxy == 'False' %}checked{% endif %}>
+                        <label for="login_qxy_false">失败</label>
+                        <input type="radio" id="login_qxy_other" name="login_qxy" value="other" {% if login_qxy == 'other' %}checked{% endif %}>
+                        <label for="login_qxy_other">自定义</label>
+                        <textarea id="login_qxy_custom_response" name="login_qxy_custom_response" class="login_qxy_custom-input custom-input" placeholder="请输入自定义响应报文" {% if login_qxy_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_login_qxy" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">提交验证码开关</div>
+                </div>
+                <div class="scene-description">控制提交验证码功能</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="submitValidCode_qxy_true" name="submitValidCode_qxy" value="True" {% if submitValidCode_qxy %}checked{% endif %}>
+                        <label for="submitValidCode_qxy_true">成功</label>
+                        <input type="radio" id="submitValidCode_qxy_false" name="submitValidCode_qxy" value="False" {% if submitValidCode_qxy == 'False' %}checked{% endif %}>
+                        <label for="submitValidCode_qxy_false">失败</label>
+                        <input type="radio" id="submitValidCode_qxy_other" name="submitValidCode_qxy" value="other" {% if submitValidCode_qxy == 'other' %}checked{% endif %}>
+                        <label for="submitValidCode_qxy_other">自定义</label>
+                        <textarea id="submitValidCode_qxy_custom_response" name="submitValidCode_qxy_custom_response" class="submitValidCode_qxy_custom-input custom-input" placeholder="请输入自定义响应报文" {% if submitValidCode_qxy_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <button type="submit" name="submit_submitValidCode_qxy" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+    <script>
+        const login_qxyTrue = document.getElementById('login_qxy_true');
+        const login_qxyFalse = document.getElementById('login_qxy_false');
+        const login_qxyOther = document.getElementById('login_qxy_other');
+        const login_qxycustomInput = document.getElementById('login_qxy_custom_response');
+        // 为每个单选按钮添加事件监听器
+        login_qxyTrue.addEventListener('change', function() {
+            login_qxycustomInput.style.display = 'none';
+        });
+        login_qxyFalse.addEventListener('change', function() {
+            login_qxycustomInput.style.display = 'none';
+        });
+        login_qxyOther.addEventListener('change', function() {
+            if (this.checked) {
+                login_qxycustomInput.style.display = 'block';
+            } else {
+                login_qxycustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (submitValidCode_qxyOther.checked) {
+                submitValidCode_qxycustomInput.style.display = 'block';
+            } else {
+                submitValidCode_qxycustomInput.style.display = 'none';
+            }
+        });
+        const submitValidCode_qxyTrue = document.getElementById('submitValidCode_qxy_true');
+        const submitValidCode_qxyFalse = document.getElementById('submitValidCode_qxy_false');
+        const submitValidCode_qxyOther = document.getElementById('submitValidCode_qxy_other');
+        const submitValidCode_qxycustomInput = document.getElementById('submitValidCode_qxy_custom_response');
+        // 为每个单选按钮添加事件监听器
+        submitValidCode_qxyTrue.addEventListener('change', function() {
+            submitValidCode_qxycustomInput.style.display = 'none';
+        });
+        submitValidCode_qxyFalse.addEventListener('change', function() {
+            submitValidCode_qxycustomInput.style.display = 'none';
+        });
+        submitValidCode_qxyOther.addEventListener('change', function() {
+            if (this.checked) {
+                submitValidCode_qxycustomInput.style.display = 'block';
+            } else {
+                submitValidCode_qxycustomInput.style.display = 'none';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (login_qxyOther.checked) {
+                login_qxycustomInput.style.display = 'block';
+            } else {
+                login_qxycustomInput.style.display = 'none';
+            }
+        });
+
+    </script>
+</body>
+</html>

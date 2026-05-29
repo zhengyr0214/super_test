@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动化测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== 与 A 页面完全一致的主题变量 ===== */
+        :root {
+            --accent: #4a5568;               /* 石墨蓝灰本体 */
+            --accent-light: #7b8aa0;         /* 浅一级 */
+            --text: #1f2937;                 /* 主文本 */
+            --text-secondary: #6b7280;       /* 副文本 */
+            --glass: rgba(255, 255, 255, 0.35);/* 毛玻璃底色 */
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15); /* 卡片阴影 */
+
+            /* 统一渐变背景 */
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== 顶部标题栏（A 样式） ===== */
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== 主容器：玻璃卡片 ===== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 24px auto;
+            /* 去掉玻璃和边框 */
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;          /* 仅保留内间距 */
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        /* ===== 横排卡片网格 ===== */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .scene-card {
+            background: var(--glass);          /* ← 已自带 rgba(255,255,255,.35) */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-status {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            transition: background 0.25s;
+        }
+
+        .scene-status.success {
+            background: #4caf50;
+        }
+
+        .scene-status.error {
+            background: #f44336;
+        }
+
+        .scene-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .execute-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+        }
+
+        .execute-btn.disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .scene-details {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ===== 日志区域：玻璃卡片 ===== */
+        .logs-container {
+            margin-top: 32px;
+        }
+
+        .logs-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .logs {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+        }
+
+        .log-status.success {
+            background: #4caf50;
+        }
+
+        .log-status.error {
+            background: #f44336;
+        }
+
+        .log-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            min-width: 100px;
+        }
+
+        .log-message {
+            flex: 1;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        /* ===== 滚动条：微灰白 + 淡灰描边 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;
+            border: 1px solid #d1d6db;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* ===== 背景飘带（同 A） ===== */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶部标题栏 -->
+    <header>
+        <h1>自动化测试</h1>
+    </header>
+
+    <!-- 主容器：玻璃卡片 -->
+    <div class="container">
+        <!-- 横排卡片网格 -->
+        <div class="dashboard">
+            <!-- 1. 有验证码 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_RPA授权_验证码</div>
+                    <div class="scene-status" id="status-login_yzm"></div>
+                </div>
+                <div class="scene-description">测试用户授权认证成功场景。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('login_yzm',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-login_yzm">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-login_yzm">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-login_yzm">-</span></div>
+                </div>
+            </div>
+
+            <!-- 2. 百信浙江 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_百信银行_浙江银税RPA</div>
+                    <div class="scene-status" id="status-bxyh_ysrpa"></div>
+                </div>
+                <div class="scene-description">测试浙江银税RPA登录场景。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('bxyh_ysrpa',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-bxyh_ysrpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-bxyh_ysrpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-bxyh_ysrpa">-</span></div>
+                </div>
+            </div>
+
+            <!-- 3. 百信江苏 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_百信银行_江苏银税RPA</div>
+                    <div class="scene-status" id="status-bxyh_jiangsu_ysrpa"></div>
+                </div>
+                <div class="scene-description">测试江苏银税RPA登录场景。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('bxyh_jiangsu_ysrpa',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-bxyh_jiangsu_ysrpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-bxyh_jiangsu_ysrpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-bxyh_jiangsu_ysrpa">-</span></div>
+                </div>
+            </div>
+
+            <!-- 4. 江南农商 RPA -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_江南农商银行_RPA</div>
+                    <div class="scene-status" id="status-jnnsyh_rpa"></div>
+                </div>
+                <div class="scene-description">测试RPA授权流程。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('jnnsyh_rpa',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-jnnsyh_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-jnnsyh_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-jnnsyh_rpa">-</span></div>
+                </div>
+            </div>
+
+            <!-- 5. 集成授权 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_江南农商银行_集成授权</div>
+                    <div class="scene-status" id="status-jnnsyh_tax_rpa"></div>
+                </div>
+                <div class="scene-description">测试集成授权流程。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('jnnsyh_tax_rpa',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-jnnsyh_tax_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-jnnsyh_tax_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-jnnsyh_tax_rpa">-</span></div>
+                </div>
+            </div>
+
+            <!-- 6. 苏州中行 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_苏州中行_集成授权</div>
+                    <div class="scene-status" id="status-szzgyh_tax_rpa"></div>
+                </div>
+                <div class="scene-description">测试集成授权流程。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('szzgyh_tax_rpa',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-szzgyh_tax_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-szzgyh_tax_rpa">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-szzgyh_tax_rpa">-</span></div>
+                </div>
+            </div>
+
+            <!-- 7. 订单状态接口 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">接口_江南农商银行_订单状态查询</div>
+                    <div class="scene-status" id="status-jk_jnnsyh_orderstatus"></div>
+                </div>
+                <div class="scene-description">测试订单状态查询接口。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('jk_jnnsyh_orderstatus',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-jk_jnnsyh_orderstatus">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-jk_jnnsyh_orderstatus">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-jk_jnnsyh_orderstatus">-</span></div>
+                </div>
+            </div>
+
+            <!-- 8. 授权列表接口 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">接口_江南农商银行_授权列表查询</div>
+                    <div class="scene-status" id="status-jk_jnnsyh_sqlist"></div>
+                </div>
+                <div class="scene-description">测试订单状态查询接口。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('jk_jnnsyh_sqlist',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-jk_jnnsyh_sqlist">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-jk_jnnsyh_sqlist">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-jk_jnnsyh_sqlist">-</span></div>
+                </div>
+            </div>
+
+            <!-- 9. 浙江忘记密码 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">WEB_百信银行_浙江忘记密码</div>
+                    <div class="scene-status" id="status-bxyh_zhejiang_password"></div>
+                </div>
+                <div class="scene-description">浙江忘记密码。</div>
+                <div class="scene-actions">
+                    <button class="execute-btn" onclick="executeTest('bxyh_zhejiang_password',this)"><i class="fas fa-play"></i> 执行</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-bxyh_zhejiang_password">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-bxyh_zhejiang_password">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-bxyh_zhejiang_password">-</span></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 日志区域：玻璃卡片 -->
+        <div class="logs-container">
+            <h2 class="logs-title">测试日志</h2>
+            <div class="logs" id="logs">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 背景飘带（同 A） -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 原有 JS 不变 -->
+    <script>
+        /* 你的完整原逻辑（未改动） */
+        function parseLogArray(arr) {
+            if (!Array.isArray(arr) || arr.length === 0) return [];
+            let raw = arr.join('');
+            raw = raw.replace(/\s+/g, ' ').trim();
+            raw = raw.replace(/}\s*{/g, '},{');
+            const chunks = raw.split('}"');
+            const objs = [];
+            chunks.forEach(chunk => {
+                let jsonStr = chunk.trim();
+                if (!jsonStr) return;
+                if (jsonStr.startsWith('{')) {
+                    jsonStr = jsonStr.replace(/\\"/g, '"');
+                    try {
+                        const obj = JSON.parse(jsonStr);
+                        objs.push(obj);
+                    } catch (e) {
+                        console.warn('解析失败：', jsonStr, e);
+                    }
+                }
+            });
+            return objs;
+        }
+
+        /* ========== 日志渲染：适配标准 JSON 数组 ========== */
+        function renderLogs(list) {
+            const logs = document.getElementById('logs');
+            logs.innerHTML = '';
+            if (!Array.isArray(list) || list.length === 0) {
+                logs.innerHTML = '<div class="log-entry">暂无记录</div>';
+                return;
+            }
+            list.forEach(item => {
+                const ok = String(item.success).toLowerCase() === 'true';
+                const entry = document.createElement('div');
+                entry.className = 'log-entry';
+                entry.innerHTML = `
+                    <div class="log-status ${ok ? 'success' : 'error'}"></div>
+                    <div class="log-time">${item.datetime || '--'}</div>
+                    <div class="log-message">${item.title || ''} ${item.duanyan || ''}</div>
+                `;
+                logs.prepend(entry);
+            });
+        }
+
+        /* ========== 拉取日志：直接当数组用 ========== */
+        function loadRobotLogs() {
+            fetch('http://10.58.12.85:5001/robot_logs')
+                .then(r => r.json())
+                .then(res => {
+                    console.log('收到响应:', res); // 调试用
+                    if (res.success && Array.isArray(res.mock_data)) {
+                        console.log('找到日志数据，数量:', res.mock_data.length);
+                        renderLogs(res.mock_data);
+                    } else {
+                        console.log('无数据或格式错误:', res);
+                        renderLogs([]);
+                    }
+                })
+                .catch(error => {
+                    console.error('请求失败:', error);
+                    renderLogs([]);
+                });
+        }
+
+        /* ========== 页面加载完成后调用 ========== */
+        window.addEventListener('DOMContentLoaded', loadRobotLogs);
+
+        function executeTest(type, btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 执行中...';
+            const statusDot = document.getElementById(`status-${type}`);
+            statusDot.classList.remove('success', 'error');
+            statusDot.style.background = 'var(--warning-color)';
+
+            fetch('http://10.58.12.85:5001/execute-test', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ test_type: type, parameters: {} })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    const ok = String(data.success).toLowerCase() === 'true';
+                    statusDot.classList.add(ok ? 'success' : 'error');
+                    statusDot.style.background = ok ? '#4caf50' : '#f44336';
+                    const fix = (id, v) => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = v || '-';
+                    };
+                    fix(`last-execution-${type}`, data.datetime);
+                    fix(`execution-time-${type}`, (data.oktime || '-') + ' 秒');
+                    fix(`jieguo-${type}`, data.message);
+                    loadRobotLogs();
+                })
+                .catch(() => {
+                    statusDot.classList.add('error');
+                    statusDot.style.background = '#f44336';
+                    loadRobotLogs();
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-play"></i> 执行';
+                });
+        }
+    </script>
+</body>
+</html>

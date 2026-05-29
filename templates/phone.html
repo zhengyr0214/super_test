@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机窗口管理</title>
+    <style>
+    /* ===== 与B页面一致的变量和背景 ===== */
+    :root {
+        --accent: #4a5568;
+        --accent-light: #7b8aa0;
+        --text: #1f2937;
+        --text-secondary: #6b7280;
+        --glass: rgba(255, 255, 255, .35);
+        --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+        --bg-start: #e2e6eb;
+        --bg-end: #c8cdd5;
+        --phone-bg: #f8f9fa;
+        --phone-frame: #1a1a1a;
+        --folder-bg: rgba(255, 255, 255, 0.2);
+        --folder-hover: rgba(255, 255, 255, 0.3);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+        color: var(--text);
+        overflow: hidden; /* 防止整体滚动 */
+    }
+
+    /* 保持 header 的 fixed 定位 */
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+        z-index: 1000;
+    }
+
+
+
+    .header h1 {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .header-controls {
+        display: flex;
+        gap: 10px;
+    }
+
+    /* 修改 main 的样式 */
+    .main {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px;
+        margin-top: 56px; /* 为固定标题栏留出空间 */
+        height: calc(100vh - 56px);
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1800px;
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+    }
+
+    /* ===== 玻璃卡片效果（同B页面）===== */
+    .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+        margin-bottom: 24px;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(31, 38, 135, .2);
+    }
+
+    /* ===== 分区标题（同B页面）===== */
+    .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent);
+        margin: 16px 0 12px 8px;
+    }
+
+    /* ===== 文件夹区域样式调整为玻璃卡片 ===== */
+    .folders-section {
+        margin-bottom: 30px;
+    }
+
+    .folders-header {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+    }
+
+    .folders-title i {
+        font-size: 20px;
+    }
+
+    .folders-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        height: 100%;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .folder-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .folder-item {
+        background: var(--folder-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 12px;
+        padding: 12px 15px;
+        min-width: 200px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        margin-bottom: 5px;
+        width: 100%;
+        box-shadow: var(--shadow);
+    }
+
+    .folder-item:hover {
+        background: var(--folder-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .folder-item.expanded {
+        margin-bottom: 10px;
+    }
+
+    /* 修复问题1：防止按钮遮挡标题 */
+    .folder-item .folder-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 24px;
+        position: relative;
+    }
+
+    .folder-item .folder-name {
+        flex: 1;
+        min-width: 0;
+        padding-right: 80px;
+    }
+
+    /* 修复问题2：确保按钮始终显示 */
+    .folder-item .folder-actions {
+        display: flex;
+        gap: 4px;
+        opacity: 1 !important;
+        visibility: visible !important;
+        position: static;
+        transform: none;
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .folder-action-btn {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(74, 85, 104, 0.2);
+        color: var(--text);
+        cursor: pointer;
+        padding: 3px 6px;
+        border-radius: 4px;
+        transition: all 0.2s;
+        font-size: 12px;
+        min-width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .folder-action-btn:hover {
+        background: rgba(74, 85, 104, 0.1);
+        border-color: var(--accent);
+    }
+
+    /* 子文件夹容器在展开时才显示 */
+    .folder-item.expanded .subfolders {
+        display: block;
+        margin-left: 15px;
+        margin-top: 8px;
+        padding-left: 12px;
+        border-left: 1px dashed rgba(74, 85, 104, 0.2);
+    }
+
+    /* 子文件夹容器在未展开时应该完全隐藏 */
+    .folder-item:not(.expanded) .subfolders {
+        display: none !important;
+    }
+
+    .folder-item:not(.expanded) .folder-windows {
+        display: none !important;
+    }
+
+    /* 子文件夹容器应该在有内容时才显示 */
+    .subfolders:empty {
+        display: none;
+    }
+
+    /* 修改子文件夹的边距，使其更紧凑 */
+    .subfolders {
+        margin-left: 20px;
+        margin-top: 5px;
+        padding-left: 15px;
+        border-left: 1px dashed rgba(74, 85, 104, 0.2);
+    }
+
+    /* 调整文件夹窗口容器 */
+    .folder-windows {
+        margin-top: 10px;
+        display: none;
+    }
+
+    /* 文件夹名称的间距调整 */
+    .folder-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    /* 修复问题3：正确的图标逻辑 */
+    .folder-icon {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        text-align: center;
+        line-height: 12px;
+        font-size: 10px;
+        transition: transform 0.3s ease;
+        color: var(--text-secondary);
+        flex-shrink: 0;
+    }
+
+    /* 所有文件夹默认向右箭头 */
+    .folder-icon::before {
+        content: "▶";
+    }
+
+    /* 只有展开状态的文件夹显示向下箭头 */
+    .folder-item.expanded .folder-icon::before {
+        content: "▼";
+    }
+
+    /* 未展开的子文件夹保持向右箭头 */
+    .folder-item .folder-item:not(.expanded) .folder-icon::before {
+        content: "▶" !important;
+    }
+
+    .folder-windows-count {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-left: 6px;
+        white-space: nowrap;
+    }
+
+    .folder-windows {
+        margin-top: 15px;
+        display: none;
+    }
+
+    .folder-item.expanded .folder-windows {
+        display: block;
+    }
+
+    /* 首页窗口区域 */
+    .home-section {
+        margin-top: 30px;
+    }
+
+    .home-section .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .home-section .section-title i {
+        color: #4a5568;
+    }
+
+    /* 手机网格 - 改为横向滚动 */
+    .phone-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 30px;
+        margin-top: 20px;
+        padding: 20px 10px 30px;
+        width: 100%;
+        min-height: 550px;
+        scrollbar-width: thin;
+        scrollbar-color: #f1f3f5 var(--bg-start);
+    }
+
+    .phone-grid::-webkit-scrollbar {
+        height: 12px;
+    }
+
+    .phone-grid::-webkit-scrollbar-track {
+        background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+        border-radius: 6px;
+        margin: 0 10px;
+    }
+
+    .phone-grid::-webkit-scrollbar-thumb {
+        background: #f1f3f5;
+        border: 1px solid #d1d6db;
+        border-radius: 6px;
+        border: 3px solid var(--bg-start);
+    }
+
+    .phone-grid::-webkit-scrollbar-thumb:hover {
+        background: #ebedf0;
+    }
+
+    .phone-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: move;
+        transition: transform 0.2s ease;
+        position: relative;
+        flex-shrink: 0;
+        /* 修改这里：根据实际尺寸可能需要更大的最小宽度 */
+        min-width: 430px; /* 或者使用 min-width: fit-content; */
+    }
+
+    .phone-container.dragging {
+        opacity: 0.5;
+        transform: scale(0.95);
+        z-index: 100;
+    }
+
+    .phone-container.drag-over {
+        border: 2px dashed var(--accent);
+        border-radius: 12px;
+    }
+
+    /* 固定尺寸样式 - 添加在现有的比例样式之后（大约第330行附近） */
+    .phone-frame.size-882x933 {
+        width: 882px;
+        height: 933px;
+    }
+
+    .phone-frame.size-375x667 {
+        width: 375px;
+        height: 667px;
+    }
+
+    .phone-frame.size-414x896 {
+        width: 414px;
+        height: 896px;
+    }
+
+    .phone-frame.size-390x844 {
+        width: 390px;
+        height: 844px;
+    }
+
+    .phone-frame.size-430x932 {
+        width: 430px;
+        height: 932px;
+    }
+
+    .phone-frame.size-412x915 {
+        width: 412px;
+        height: 915px;
+    }
+
+    /* 窗口操作菜单 */
+    .window-actions-menu {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        padding: 8px;
+        z-index: 100;
+        display: none;
+        min-width: 150px;
+    }
+
+    .window-actions-menu.show {
+        display: block;
+    }
+
+    .window-action-item {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .window-action-item:hover {
+        background: rgba(74, 85, 104, 0.1);
+    }
+
+    /* 移动窗口模态框 */
+    .move-window-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    .move-window-content {
+        background: var(--glass);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 12px;
+        padding: 30px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: var(--shadow);
+    }
+
+    .folder-select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 6px;
+        font-size: 14px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        background: rgba(255, 255, 255, .5);
+        color: var(--text);
+    }
+
+    /* 新增窗口按钮容器 - 移动到文件夹中，不在首页显示 */
+    .add-phone-container {
+        display: none;
+    }
+
+    .phone-title-bar {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 12px;
+        padding: 15px 20px;
+        width: 100%;
+        max-width: 400px;
+        font-weight: 500;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        cursor: move;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 10;
+        gap: 10px;
+        box-shadow: var(--shadow);
+    }
+
+    .phone-title-bar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 标题行 */
+    .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .phone-title {
+        font-size: 16px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 10px;
+    }
+
+    .drag-handle {
+        cursor: move;
+        color: var(--text-secondary);
+        font-size: 18px;
+        padding: 4px;
+        margin-right: 8px;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+        flex-shrink: 0;
+    }
+
+    .drag-handle:hover {
+        opacity: 1;
+    }
+
+    /* 设置行 */
+    .settings-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .phone-settings {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex: 1;
+    }
+
+    .phone-setting-select {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        min-width: 80px;
+        color: var(--text);
+        font-weight: 500;
+        transition: all 0.2s;
+        flex: 1;
+    }
+
+    .phone-setting-select:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: var(--accent-light);
+    }
+
+    /* 移动到文件夹按钮 */
+    .move-to-folder-btn {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        color: var(--text);
+        font-weight: 500;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    .move-to-folder-btn:hover {
+        background: rgba(74, 85, 104, 0.1);
+        border-color: var(--accent);
+    }
+
+    /* 缩放选择器样式 */
+    .scale-select {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        min-width: 70px;
+        color: var(--text);
+        font-weight: 500;
+        transition: all 0.2s;
+        flex: 1;
+    }
+
+    .scale-select:hover {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: var(--accent-light);
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+        padding: 0;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+    .btn-delete:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* 修改现有的 .phone-frame 样式（大约第300行） */
+    .phone-frame {
+        background: var(--phone-frame);
+        border-radius: 24px;
+        padding: 12px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        width: 340px; /* 保留默认宽度 */
+    }
+
+    /* 比例样式 - 保持原有，只设置高度 */
+    .phone-frame.ratio-16-9 {
+        height: 612px;
+    }
+
+    .phone-frame.ratio-18-9 {
+        height: 680px;
+    }
+
+    .phone-frame.ratio-19-5-9 {
+        height: 714px;
+    }
+
+    .phone-frame.ratio-20-9 {
+        height: 756px;
+    }
+
+    .phone-frame.ratio-21-9 {
+        height: 793px;
+    }
+
+    /* 缩放相关的样式 */
+    .phone-frame.scale-50 {
+        transform: scale(0.5);
+        transform-origin: top center;
+    }
+
+    .phone-frame.scale-75 {
+        transform: scale(0.75);
+        transform-origin: top center;
+    }
+
+    .phone-frame.scale-100 {
+        transform: scale(1);
+        transform-origin: top center;
+    }
+
+    .phone-frame.scale-125 {
+        transform: scale(1.25);
+        transform-origin: top center;
+    }
+
+    .phone-frame.scale-150 {
+        transform: scale(1.5);
+        transform-origin: top center;
+    }
+
+    .phone-frame.scale-200 {
+        transform: scale(2);
+        transform-origin: top center;
+    }
+
+    /* 手机屏幕容器 - 确保缩放时内容居中 */
+    .phone-screen-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .phone-screen {
+        flex: 1;
+        background: var(--phone-bg);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* 地址栏 - 优化样式 */
+    .address-bar {
+        background: var(--accent);
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        z-index: 10;
+        position: relative;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .address-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow: hidden;
+    }
+
+    .url-display {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        color: white;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: text;
+        user-select: text;
+        transition: all 0.2s;
+    }
+
+    .url-display:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .copy-btn {
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--accent);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .copy-btn:hover {
+        background: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .copy-btn.copied {
+        background: #10b981;
+        color: white;
+    }
+
+    .copy-btn .copy-icon {
+        font-size: 14px;
+    }
+
+    /* 简约的导航控制栏 */
+    .phone-controls {
+        display: flex;
+        justify-content: space-around;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1px 0;
+        border-radius: 0 0 16px 16px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        min-height: 2px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .phone-frame:hover .phone-controls {
+        opacity: 1;
+    }
+
+    .phone-btn {
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 20px;
+        padding: 6px 16px;
+        border-radius: 8px;
+        transition: all 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 60px;
+        position: relative;
+    }
+
+    .phone-btn:hover {
+        background-color: rgba(74, 85, 104, 0.1);
+        color: var(--accent);
+        transform: translateY(-2px);
+    }
+
+    .phone-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .phone-btn-text {
+        font-size: 10px;
+        margin-top: 4px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .phone-content {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .phone-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .phone-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: white;
+        pointer-events: auto;
+        overflow: hidden;
+    }
+
+    .phone-iframe::-webkit-scrollbar {
+        display: none;
+    }
+
+    .loading-indicator {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--text-secondary);
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background .25s;
+    }
+
+    .btn:hover {
+        background: var(--accent-light);
+    }
+
+    .btn-add {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-add:hover {
+        background: var(--accent-light);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(74, 85, 104, 0.3);
+    }
+
+    /* 控制信息区域样式更新 - 隐藏 */
+    .controls-info {
+        display: none;
+    }
+
+    /* 新增窗口模态框 */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+
+    .modal-content {
+        background: var(--glass);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 12px;
+        padding: 30px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text-secondary);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 6px;
+        font-size: 14px;
+        background: rgba(255, 255, 255, .5);
+        color: var(--text);
+    }
+
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+        .phone-container,
+        .add-phone-container {
+            min-width: 320px;
+        }
+
+        .phone-grid {
+            padding: 15px 5px;
+            gap: 20px;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* 在小屏幕上调整标题栏布局 */
+        .settings-row {
+            flex-wrap: wrap;
+        }
+
+        .phone-setting-select,
+        .scale-select,
+        .move-to-folder-btn {
+            min-width: 60px;
+            font-size: 11px;
+            padding: 5px 8px;
+        }
+
+        /* 文件夹区域响应式调整 */
+        .folders-header {
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .folders-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+        .folders-actions .btn {
+            padding: 12px 20px;
+            height: 40px;
+            font-size: 14px;
+        }
+
+        .folders-actions .btn-add {
+            padding: 12px 24px;
+            height: 40px;
+            font-size: 14px;
+        }
+
+        .folder-list {
+            flex-direction: column;
+        }
+
+        /* 移动端调整文件夹按钮 */
+        .folder-item .folder-actions {
+            gap: 2px;
+        }
+
+        .folder-action-btn {
+            padding: 2px 4px;
+            min-width: 22px;
+            height: 22px;
+            font-size: 11px;
+        }
+    }
+
+    /* ===== 滚动条样式（同B页面）===== */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #f1f3f5;
+        border: 1px solid #d1d6db;
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ebedf0;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #f1f3f5 var(--bg-start);
+    }
+
+    /* ===== 背景飘带（同B页面）===== */
+    .bg-ribbons {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .ribbon {
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        top: -10%;
+        left: -10%;
+        animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .ribbon-2 {
+        animation-name: drift-2;
+        animation-duration: 22s;
+        animation-delay: -5s;
+    }
+
+    @keyframes drift {
+        0% { transform: translate(-3%, -2%) rotate(-2deg); }
+        100% { transform: translate(3%, 2%) rotate(2deg); }
+    }
+
+    @keyframes drift-2 {
+        0% { transform: translate(2%, 3%) rotate(3deg); }
+        100% { transform: translate(-2%, -3%) rotate(-3deg); }
+    }
+    </style>
+</head>
+<body>
+   <header class="header">
+        <h1>手机窗口管理</h1>
+        <div class="header-controls">
+            <!-- 这里可以留空或添加其他控制按钮 -->
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- 文件夹区域 -->
+            <div class="folders-section">
+                <div class="glass-card">
+                    <div class="folders-actions">
+                        <button class="btn" id="addFolderBtn">添加文件夹</button>
+                    </div>
+                    <div class="folder-list" id="folderList">
+                        <!-- 文件夹将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 首页窗口区域 -->
+            <div class="home-section">
+                <div class="glass-card">
+                    <div class="section-title">未分类窗口</div>
+                    <div class="phone-grid" id="homeWindowsGrid">
+                        <!-- 不在文件夹中的窗口将在这里展示 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 新增窗口模态框 -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">添加新窗口</div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="addWindowForm">
+                <div class="form-group">
+                    <label class="form-label" for="windowTitle">窗口标题</label>
+                    <input type="text" class="form-input" id="windowTitle" placeholder="例如：Google搜索" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="windowUrl">网址URL</label>
+                    <input type="url" class="form-input" id="windowUrl" placeholder="https://example.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="windowRatio">屏幕比例</label>
+                        <select class="form-input" id="windowRatio">
+                            <option value="16:9">16:9 (传统比例)</option>
+                            <option value="18:9">18:9 (常见全面屏)</option>
+                            <option value="19.5:9">19.5:9 (iPhone主流)</option>
+                            <option value="20:9">20:9 (Android旗舰)</option>
+                            <option value="21:9">21:9 (超宽屏)</option>
+                            <!-- 添加固定尺寸选项 -->
+                            <option value="882x933">882x933 固定尺寸</option>
+                            <option value="375x667">375x667 (iPhone 6/7/8)</option>
+                            <option value="414x896">414x896 (iPhone XR/11)</option>
+                            <option value="390x844">390x844 (iPhone 12/13/14)</option>
+                            <option value="430x932">430x932 (iPhone 14 Pro Max)</option>
+                            <option value="412x915" selected>412x915 (Android标准)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="windowFolder">所属文件夹</label>
+                        <select class="form-input" id="windowFolder">
+                            <option value="">首页（不在文件夹中）</option>
+                            <!-- 文件夹选项将通过JavaScript动态生成 -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancelModal">取消</button>
+                    <button type="submit" class="btn btn-add">添加窗口</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新增文件夹模态框 -->
+    <div class="modal-overlay" id="addFolderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="folderModalTitle">添加文件夹</div>
+                <button class="modal-close" id="closeFolderModal">&times;</button>
+            </div>
+            <form id="addFolderForm">
+                <div class="form-group">
+                    <label class="form-label" for="folderName">文件夹名称</label>
+                    <input type="text" class="form-input" id="folderName" placeholder="例如：测试文件夹" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="parentFolder">父文件夹</label>
+                    <select class="form-input" id="parentFolder">
+                        <option value="">一级目录（无父文件夹）</option>
+                        <!-- 文件夹选项将通过JavaScript动态生成 -->
+                    </select>
+                </div>
+                <input type="hidden" id="folderId" value="">
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancelFolderModal">取消</button>
+                    <button type="submit" class="btn btn-add" id="saveFolderBtn">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 移动窗口模态框 -->
+    <div class="modal-overlay move-window-modal" id="moveWindowModal">
+        <div class="modal-content move-window-content">
+            <div class="modal-header">
+                <div class="modal-title">移动窗口</div>
+                <button class="modal-close" id="closeMoveModal">&times;</button>
+            </div>
+            <form id="moveWindowForm">
+                <div class="form-group">
+                    <label class="form-label">选择目标文件夹</label>
+                    <select class="folder-select" id="targetFolder">
+                        <option value="">首页（不在文件夹中）</option>
+                        <!-- 文件夹选项将通过JavaScript动态生成 -->
+                    </select>
+                </div>
+                <input type="hidden" id="movingWindowId" value="">
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancelMoveModal">取消</button>
+                    <button type="submit" class="btn btn-add">移动</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 背景飘带（同B页面） -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <script>
+    // API接口地址
+    const API_BASE = 'http://10.58.12.85:5001';
+    const API_LIST = `${API_BASE}/httplist`;
+    const API_ADD = `${API_BASE}/httpadd`;
+    const API_DELETE = `${API_BASE}/httpdele`;
+    const API_UPDATE = `${API_BASE}/httpupdate`;
+
+    // 新增的文件夹API
+    const API_FOLDER_LIST = `${API_BASE}/folderlist`;
+    const API_FOLDER_ADD = `${API_BASE}/folderadd`;
+    const API_FOLDER_UPDATE = `${API_BASE}/folderupdate`;
+    const API_FOLDER_DELETE = `${API_BASE}/folderdele`;
+    const API_WINDOW_MOVE = `${API_BASE}/windowmove`;
+
+    // 存储所有数据
+    let folders = [];
+    let windows = [];
+    let dragSrcEl = null;
+    let draggingIndex = -1;
+    let dropIndex = -1;
+    let currentMovingWindowId = null;
+
+    // 本地存储键名
+    const STORAGE_KEY = 'phone_manager_windows_order';
+    const STORAGE_SCALE_KEY = 'phone_manager_windows_scale';
+
+    // 初始化函数
+    async function init() {
+        try {
+            // 从后端API获取完整数据
+            await loadDataFromServer();
+
+            // 应用本地存储的顺序
+            applySavedOrder();
+
+            // 应用本地存储的缩放比例
+            applySavedScale();
+
+            // 渲染界面
+            renderFolders();
+            renderHomeWindows();
+
+            // 初始化拖拽功能
+            initDragAndDrop();
+
+            // 绑定事件
+            bindEvents();
+        } catch (error) {
+            console.error("加载配置失败:", error);
+            alert('加载失败，请检查后端服务');
+        }
+    }
+
+    // 从服务器加载数据
+    async function loadDataFromServer() {
+        try {
+            const response = await fetch(API_LIST);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+
+            // 更新数据
+            folders = data.folders || [];
+            windows = (data.windows || []).map((window, index) => ({
+                id: window.id || window._id || `window-${Date.now()}-${index}`,
+                title: window.title,
+                url: window.url,
+                ratio: window.ratio || '412x915', // 修改默认比例为 412x915
+                folderId: window.folderId || null,
+                scale: 100, // 默认缩放比例
+                history: [window.url],
+                currentIndex: 0,
+                order: index // 添加排序字段
+            }));
+        } catch (error) {
+            console.error("从服务器加载数据失败:", error);
+            throw error;
+        }
+    }
+
+    // 应用本地保存的顺序
+    function applySavedOrder() {
+        try {
+            const savedOrder = localStorage.getItem(STORAGE_KEY);
+            if (savedOrder) {
+                const orderMap = JSON.parse(savedOrder);
+
+                // 按保存的顺序排序窗口
+                windows.sort((a, b) => {
+                    const orderA = orderMap[a.id] || a.order;
+                    const orderB = orderMap[b.id] || b.order;
+                    return orderA - orderB;
+                });
+
+                // 更新每个窗口的order字段
+                windows.forEach((window, index) => {
+                    window.order = index;
+                });
+            }
+        } catch (error) {
+            console.error("应用保存的顺序失败:", error);
+        }
+    }
+
+    // 应用本地保存的缩放比例
+    function applySavedScale() {
+        try {
+            const savedScale = localStorage.getItem(STORAGE_SCALE_KEY);
+            if (savedScale) {
+                const scaleMap = JSON.parse(savedScale);
+
+                // 为每个窗口应用保存的缩放比例
+                windows.forEach((window) => {
+                    if (scaleMap[window.id] && [50, 75, 100, 125, 150, 200].includes(scaleMap[window.id])) {
+                        window.scale = scaleMap[window.id];
+                    }
+                });
+            }
+        } catch (error) {
+            console.error("应用保存的缩放比例失败:", error);
+        }
+    }
+
+    // 保存窗口顺序到本地存储
+    function saveWindowOrder() {
+        try {
+            const orderMap = {};
+            windows.forEach((window, index) => {
+                orderMap[window.id] = index;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orderMap));
+        } catch (error) {
+            console.error("保存窗口顺序失败:", error);
+        }
+    }
+
+    // 保存窗口缩放比例到本地存储
+    function saveWindowScale() {
+        try {
+            const scaleMap = {};
+            windows.forEach((window) => {
+                scaleMap[window.id] = window.scale;
+            });
+            localStorage.setItem(STORAGE_SCALE_KEY, JSON.stringify(scaleMap));
+        } catch (error) {
+            console.error("保存窗口缩放比例失败:", error);
+        }
+    }
+
+    // 获取文件夹树形结构
+    function getFolderTree() {
+        const folderMap = {};
+        const rootFolders = [];
+
+        // 创建文件夹映射
+        folders.forEach(folder => {
+            folderMap[folder.id] = {
+                ...folder,
+                children: [],
+                windows: [],
+                expanded: false
+            };
+        });
+
+        // 构建树形结构
+        folders.forEach(folder => {
+            if (folder.parentId && folderMap[folder.parentId]) {
+                folderMap[folder.parentId].children.push(folderMap[folder.id]);
+            } else {
+                rootFolders.push(folderMap[folder.id]);
+            }
+        });
+
+        // 为每个文件夹添加窗口
+        windows.forEach(window => {
+            if (window.folderId && folderMap[window.folderId]) {
+                folderMap[window.folderId].windows.push(window);
+            }
+        });
+
+        return rootFolders;
+    }
+
+    // 渲染文件夹列表
+    function renderFolders() {
+        const folderList = document.getElementById('folderList');
+        folderList.innerHTML = '';
+
+        const folderTree = getFolderTree();
+
+        if (folderTree.length === 0) {
+            folderList.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-secondary);">暂无文件夹，点击上方按钮添加</div>';
+            return;
+        }
+
+        folderTree.forEach(folder => {
+            folderList.appendChild(createFolderElement(folder));
+        });
+    }
+
+    // 创建文件夹元素
+    function createFolderElement(folder, level = 0) {
+        const folderElement = document.createElement('div');
+        folderElement.className = 'folder-item';
+        folderElement.dataset.id = folder.id;
+        folderElement.dataset.level = level;
+
+        // 根据展开状态设置类
+        if (folder.expanded) {
+            folderElement.classList.add('expanded');
+        }
+
+        // 计算子窗口数量
+        let totalWindows = folder.windows.length;
+        folder.children.forEach(child => {
+            totalWindows += child.windows.length;
+        });
+
+        // 修复问题1和2：确保按钮始终可见且不遮挡标题
+        folderElement.innerHTML = `
+            <div class="folder-header">
+                <div class="folder-name" data-folder-id="${folder.id}">
+                    <span class="folder-icon"></span>
+                    <span class="folder-name-text">${folder.name}</span>
+                    <span class="folder-windows-count">(${totalWindows})</span>
+                </div>
+                <div class="folder-actions">
+                    <button class="folder-action-btn add-window-btn" title="添加窗口" data-id="${folder.id}">+</button>
+                    <button class="folder-action-btn edit-folder-btn" title="编辑文件夹" data-id="${folder.id}">✎</button>
+                    <button class="folder-action-btn delete-folder-btn" title="删除文件夹" data-id="${folder.id}">×</button>
+                </div>
+            </div>
+            <div class="folder-windows">
+                ${folder.windows.length > 0 ? '<div class="phone-grid" id="folder-windows-' + folder.id + '"></div>' : ''}
+            </div>
+            ${folder.children.length > 0 ? '<div class="subfolders"></div>' : ''}
+        `;
+
+        // 添加子文件夹
+        if (folder.children.length > 0) {
+            const subfoldersContainer = folderElement.querySelector('.subfolders');
+            folder.children.forEach(child => {
+                subfoldersContainer.appendChild(createFolderElement(child, level + 1));
+            });
+        }
+
+        // 添加点击事件 - 修复问题3：只切换当前文件夹的展开状态
+        const folderName = folderElement.querySelector('.folder-name');
+        folderName.addEventListener('click', (e) => {
+            // 防止点击按钮时触发展开/折叠
+            if (e.target.closest('.folder-action-btn')) {
+                return;
+            }
+
+            e.stopPropagation();
+
+            // 切换展开状态
+            folderElement.classList.toggle('expanded');
+            folder.expanded = !folder.expanded;
+
+            // 渲染文件夹内的窗口
+            if (folder.windows.length > 0) {
+                const folderWindowsGrid = folderElement.querySelector(`#folder-windows-${folder.id}`);
+                if (folderWindowsGrid) {
+                    if (folderElement.classList.contains('expanded')) {
+                        renderWindowsInFolder(folder.id, folderWindowsGrid);
+                    } else {
+                        folderWindowsGrid.innerHTML = '';
+                    }
+                }
+            }
+        });
+
+        // 初始渲染文件夹内的窗口
+        if (folder.expanded && folder.windows.length > 0) {
+            const folderWindowsGrid = folderElement.querySelector(`#folder-windows-${folder.id}`);
+            if (folderWindowsGrid) {
+                renderWindowsInFolder(folder.id, folderWindowsGrid);
+            }
+        }
+
+        return folderElement;
+    }
+
+    // 在文件夹树中查找文件夹
+    function findFolderInTree(folder, folderId) {
+        if (folder.id == folderId) {
+            return folder;
+        }
+
+        for (const child of folder.children) {
+            const found = findFolderInTree(child, folderId);
+            if (found) {
+                return found;
+            }
+        }
+
+        return null;
+    }
+
+    // 渲染文件夹内的窗口
+    function renderWindowsInFolder(folderId, container) {
+        const folderWindows = windows.filter(w => w.folderId === folderId);
+
+        if (folderWindows.length === 0) {
+            container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-secondary);"></div>';
+            return;
+        }
+
+        // 按order排序
+        folderWindows.sort((a, b) => a.order - b.order);
+
+        container.innerHTML = '';
+        folderWindows.forEach(window => {
+            const phoneElement = createPhoneElement(window);
+            container.appendChild(phoneElement);
+        });
+
+        // 绑定按钮事件
+        bindButtonEvents();
+    }
+
+    // 渲染首页窗口
+    function renderHomeWindows() {
+        const homeGrid = document.getElementById('homeWindowsGrid');
+        homeGrid.innerHTML = '';
+
+        const homeWindows = windows.filter(w => !w.folderId);
+
+        if (homeWindows.length === 0) {
+            homeGrid.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-secondary); grid-column: 1 / -1;"></div>';
+            return;
+        }
+
+        // 按order排序
+        homeWindows.sort((a, b) => a.order - b.order);
+
+        homeWindows.forEach(window => {
+            const phoneElement = createPhoneElement(window);
+            homeGrid.appendChild(phoneElement);
+        });
+
+        // 绑定按钮事件
+        bindButtonEvents();
+    }
+
+    // 创建手机窗口元素
+    function createPhoneElement(window) {
+        const ratioClass = getRatioClass(window.ratio);
+        const scaleClass = getScaleClass(window.scale);
+
+        const phoneContainer = document.createElement('div');
+        phoneContainer.className = 'phone-container';
+        phoneContainer.id = `phone-container-${window.id}`;
+        phoneContainer.dataset.id = window.id;
+
+        phoneContainer.innerHTML = `
+            <div class="phone-title-bar" draggable="true">
+                <div class="title-row">
+                    <div class="phone-title">
+                        <span class="drag-handle">☰</span>
+                        ${window.title}
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <div class="phone-settings">
+                        <select class="phone-setting-select phone-ratio-select" data-id="${window.id}">
+                            <option value="16:9" ${window.ratio === '16:9' ? 'selected' : ''}>16:9</option>
+                            <option value="18:9" ${window.ratio === '18:9' ? 'selected' : ''}>18:9</option>
+                            <option value="19.5:9" ${window.ratio === '19.5:9' ? 'selected' : ''}>19.5:9</option>
+                            <option value="20:9" ${window.ratio === '20:9' ? 'selected' : ''}>20:9</option>
+                            <option value="21:9" ${window.ratio === '21:9' ? 'selected' : ''}>21:9</option>
+                            <!-- 添加固定尺寸选项 -->
+                            <option value="882x933" ${window.ratio === '882x933' ? 'selected' : ''}>882x933</option>
+                            <option value="375x667" ${window.ratio === '375x667' ? 'selected' : ''}>375x667</option>
+                            <option value="414x896" ${window.ratio === '414x896' ? 'selected' : ''}>414x896</option>
+                            <option value="390x844" ${window.ratio === '390x844' ? 'selected' : ''}>390x844</option>
+                            <option value="430x932" ${window.ratio === '430x932' ? 'selected' : ''}>430x932</option>
+                            <option value="412x915" ${window.ratio === '412x915' ? 'selected' : ''}>412x915</option>
+                        </select>
+                        <select class="scale-select scale-ratio-select" data-id="${window.id}">
+                            <option value="50" ${window.scale === 50 ? 'selected' : ''}>50%</option>
+                            <option value="75" ${window.scale === 75 ? 'selected' : ''}>75%</option>
+                            <option value="100" ${window.scale === 100 ? 'selected' : ''}>100%</option>
+                            <option value="125" ${window.scale === 125 ? 'selected' : ''}>125%</option>
+                            <option value="150" ${window.scale === 150 ? 'selected' : ''}>150%</option>
+                            <option value="200" ${window.scale === 200 ? 'selected' : ''}>200%</option>
+                        </select>
+                        <button class="move-to-folder-btn" data-id="${window.id}">移动到...</button>
+                    </div>
+                    <button class="btn-delete delete-window-btn" data-id="${window.id}" title="删除窗口">×</button>
+                </div>
+            </div>
+            <div class="phone-frame ${ratioClass} ${scaleClass}" id="phone-frame-${window.id}">
+                <div class="phone-screen-container">
+                    <div class="phone-screen">
+                        <div class="address-bar">
+                            <div class="address-container">
+                                <div class="url-display" id="url-display-${window.id}" title="${window.history[window.currentIndex]}">
+                                    ${window.history[window.currentIndex]}
+                                </div>
+                                <button class="copy-btn" data-id="${window.id}">
+                                    <span class="copy-icon"></span>
+                                    复制
+                                </button>
+                            </div>
+                        </div>
+                        <div class="phone-content">
+                            <iframe
+                                class="phone-iframe"
+                                src="${window.history[window.currentIndex]}"
+                                data-id="${window.id}"
+                                sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                                referrerpolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                            <div class="loading-indicator">加载中...</div>
+                        </div>
+                        <div class="phone-controls">
+                            <button class="phone-btn btn-back" data-id="${window.id}" title="后退" ${window.currentIndex <= 0 ? 'disabled' : ''}>
+                                ←
+                                <span class="phone-btn-text">后退</span>
+                            </button>
+                            <button class="phone-btn btn-forward" data-id="${window.id}" title="前进" ${window.currentIndex >= window.history.length - 1 ? 'disabled' : ''}>
+                                →
+                                <span class="phone-btn-text">前进</span>
+                            </button>
+                            <button class="phone-btn btn-refresh" data-id="${window.id}" title="刷新">
+                                ↻
+                                <span class="phone-btn-text">刷新</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // 添加iframe加载完成事件
+        const iframe = phoneContainer.querySelector('.phone-iframe');
+        const loadingIndicator = phoneContainer.querySelector('.loading-indicator');
+        const urlDisplay = phoneContainer.querySelector('.url-display');
+
+        iframe.onload = () => {
+            loadingIndicator.style.display = 'none';
+            updateNavigationState(window.id);
+
+            // 更新地址栏显示
+            try {
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                const currentUrl = iframe.contentWindow.location.href;
+
+                // 更新窗口对象中的当前URL
+                const win = windows.find(w => w.id === window.id);
+                if (win && win.history[win.currentIndex] !== currentUrl) {
+                    win.history[win.currentIndex] = currentUrl;
+                    urlDisplay.textContent = currentUrl;
+                    urlDisplay.title = currentUrl;
+                }
+            } catch (e) {
+                // 跨域限制，无法获取iframe信息
+                urlDisplay.textContent = window.history[window.currentIndex];
+                urlDisplay.title = window.history[window.currentIndex];
+            }
+        };
+
+        iframe.onerror = () => {
+            loadingIndicator.style.display = 'none';
+            console.error(`窗口 ${window.id} 加载失败`);
+        };
+
+        return phoneContainer;
+    }
+
+    // 创建添加窗口按钮元素 - 不再在首页显示
+    function createAddWindowElement() {
+        // 返回空的div，因为添加窗口功能已移动到文件夹中
+        return document.createElement('div');
+    }
+
+    // 填充文件夹选择框
+    function populateFolderSelects() {
+        // 填充添加窗口模态框的文件夹选择
+        const windowFolderSelect = document.getElementById('windowFolder');
+        windowFolderSelect.innerHTML = '<option value="">首页（不在文件夹中）</option>';
+
+        folders.forEach(folder => {
+            const option = document.createElement('option');
+            option.value = folder.id;
+            option.textContent = folder.name;
+            windowFolderSelect.appendChild(option);
+        });
+
+        // 填充移动窗口模态框的文件夹选择
+        const targetFolderSelect = document.getElementById('targetFolder');
+        targetFolderSelect.innerHTML = '<option value="">首页（不在文件夹中）</option>';
+
+        folders.forEach(folder => {
+            const option = document.createElement('option');
+            option.value = folder.id;
+            option.textContent = folder.name;
+            targetFolderSelect.appendChild(option);
+        });
+
+        // 填充添加文件夹模态框的父文件夹选择
+        const parentFolderSelect = document.getElementById('parentFolder');
+        parentFolderSelect.innerHTML = '<option value="">一级目录（无父文件夹）</option>';
+
+        folders.forEach(folder => {
+            const option = document.createElement('option');
+            option.value = folder.id;
+            option.textContent = folder.name;
+            parentFolderSelect.appendChild(option);
+        });
+    }
+
+    // 绑定所有事件
+    function bindEvents() {
+        // 添加文件夹按钮
+        document.getElementById('addFolderBtn').addEventListener('click', () => {
+            document.getElementById('folderModalTitle').textContent = '添加文件夹';
+            document.getElementById('folderId').value = '';
+            document.getElementById('folderName').value = '';
+            document.getElementById('parentFolder').value = '';
+            populateFolderSelects();
+            document.getElementById('addFolderModal').style.display = 'flex';
+        });
+
+        // 模态框关闭按钮
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('addModal').style.display = 'none';
+        });
+
+        document.getElementById('closeFolderModal').addEventListener('click', () => {
+            document.getElementById('addFolderModal').style.display = 'none';
+        });
+
+        document.getElementById('closeMoveModal').addEventListener('click', () => {
+            document.getElementById('moveWindowModal').style.display = 'none';
+        });
+
+        // 取消按钮
+        document.getElementById('cancelModal').addEventListener('click', () => {
+            document.getElementById('addModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelFolderModal').addEventListener('click', () => {
+            document.getElementById('addFolderModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelMoveModal').addEventListener('click', () => {
+            document.getElementById('moveWindowModal').style.display = 'none';
+        });
+
+        // 表单提交
+        document.getElementById('addWindowForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleAddWindow();
+        });
+
+        document.getElementById('addFolderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleSaveFolder();
+        });
+
+        document.getElementById('moveWindowForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleMoveWindow();
+        });
+
+        // 委托事件处理文件夹操作
+        document.getElementById('folderList').addEventListener('click', (e) => {
+            const addWindowBtn = e.target.closest('.add-window-btn');
+            const editFolderBtn = e.target.closest('.edit-folder-btn');
+            const deleteFolderBtn = e.target.closest('.delete-folder-btn');
+
+            if (addWindowBtn) {
+                const folderId = addWindowBtn.dataset.id;
+                openAddWindowToFolder(folderId);
+            } else if (editFolderBtn) {
+                const folderId = editFolderBtn.dataset.id;
+                editFolder(folderId);
+            } else if (deleteFolderBtn) {
+                const folderId = deleteFolderBtn.dataset.id;
+                deleteFolder(folderId);
+            }
+        });
+
+        // 委托事件处理移动窗口按钮
+        document.addEventListener('click', (e) => {
+            const moveBtn = e.target.closest('.move-to-folder-btn');
+            if (moveBtn) {
+                const windowId = moveBtn.dataset.id;
+                openMoveWindowModal(windowId);
+            }
+        });
+    }
+
+    // 绑定按钮事件（与原有功能相同）
+    function bindButtonEvents() {
+        // 后退按钮
+        document.querySelectorAll('.btn-back').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                goBack(id);
+            });
+        });
+
+        // 前进按钮
+        document.querySelectorAll('.btn-forward').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                goForward(id);
+            });
+        });
+
+        // 刷新按钮
+        document.querySelectorAll('.btn-refresh').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                refreshWindow(id);
+            });
+        });
+
+        // 删除窗口按钮
+        document.querySelectorAll('.delete-window-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                deleteWindow(id);
+            });
+        });
+
+        // 比例选择器
+        document.querySelectorAll('.phone-ratio-select').forEach(select => {
+            select.addEventListener('change', function() {
+                const id = this.getAttribute('data-id');
+                const ratio = this.value;
+                updateWindowRatio(id, ratio);
+            });
+        });
+
+        // 缩放选择器
+        document.querySelectorAll('.scale-ratio-select').forEach(select => {
+            select.addEventListener('change', function() {
+                const id = this.getAttribute('data-id');
+                const scale = parseInt(this.value);
+                updateWindowScale(id, scale);
+            });
+        });
+
+        // 复制按钮
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const id = this.getAttribute('data-id');
+                const urlDisplay = document.querySelector(`#url-display-${id}`);
+                if (urlDisplay) {
+                    const url = urlDisplay.textContent;
+                    await copyText(url, this);
+                } else {
+                    const window = windows.find(w => w.id === id || w.id.toString() === id);
+                    if (window) {
+                        const url = window.history[window.currentIndex];
+                        await copyText(url, this);
+                    }
+                }
+            });
+        });
+
+        // 地址栏点击选择
+        document.querySelectorAll('.url-display').forEach(display => {
+            display.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.select();
+            });
+        });
+    }
+
+    // 初始化拖拽功能
+    function initDragAndDrop() {
+        const homeGrid = document.getElementById('homeWindowsGrid');
+
+        // 拖拽开始
+        homeGrid.addEventListener('dragstart', (e) => {
+            if (e.target.classList.contains('phone-title-bar') || e.target.classList.contains('drag-handle') || e.target.classList.contains('phone-title')) {
+                const phoneContainer = e.target.closest('.phone-container');
+                if (!phoneContainer || phoneContainer.classList.contains('add-phone-container')) return;
+
+                dragSrcEl = phoneContainer;
+                draggingIndex = Array.from(homeGrid.children)
+                    .filter(el => !el.classList.contains('add-phone-container'))
+                    .indexOf(phoneContainer);
+
+                phoneContainer.classList.add('dragging');
+
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', draggingIndex);
+                e.dataTransfer.setDragImage(phoneContainer, 20, 20);
+            }
+        });
+
+        // 拖拽结束
+        homeGrid.addEventListener('dragend', (e) => {
+            if (dragSrcEl) {
+                dragSrcEl.classList.remove('dragging');
+                dragSrcEl = null;
+                draggingIndex = -1;
+
+                document.querySelectorAll('.phone-container').forEach(el => {
+                    el.classList.remove('drag-over');
+                });
+            }
+        });
+
+        // 拖拽经过
+        homeGrid.addEventListener('dragover', (e) => {
+            e.preventDefault();
+
+            const phoneContainer = e.target.closest('.phone-container');
+            if (!phoneContainer || phoneContainer === dragSrcEl || phoneContainer.classList.contains('add-phone-container')) return;
+
+            dropIndex = Array.from(homeGrid.children)
+                .filter(el => !el.classList.contains('add-phone-container'))
+                .indexOf(phoneContainer);
+
+            document.querySelectorAll('.phone-container').forEach(el => {
+                el.classList.remove('drag-over');
+            });
+
+            phoneContainer.classList.add('drag-over');
+        });
+
+        // 放置
+        homeGrid.addEventListener('drop', (e) => {
+            e.preventDefault();
+
+            if (!dragSrcEl || draggingIndex === -1) return;
+
+            const phoneContainer = e.target.closest('.phone-container');
+            if (!phoneContainer || phoneContainer === dragSrcEl || phoneContainer.classList.contains('add-phone-container')) return;
+
+            dropIndex = Array.from(homeGrid.children)
+                .filter(el => !el.classList.contains('add-phone-container'))
+                .indexOf(phoneContainer);
+
+            reorderWindows(draggingIndex, dropIndex);
+
+            dragSrcEl.classList.remove('dragging');
+            phoneContainer.classList.remove('drag-over');
+
+            dragSrcEl = null;
+            draggingIndex = -1;
+            dropIndex = -1;
+        });
+    }
+
+    // 重新排序窗口
+    function reorderWindows(fromIndex, toIndex) {
+        if (fromIndex === toIndex) return;
+
+        // 获取首页窗口
+        const homeWindows = windows.filter(w => !w.folderId).sort((a, b) => a.order - b.order);
+
+        if (fromIndex >= homeWindows.length || toIndex >= homeWindows.length) return;
+
+        const [movedWindow] = homeWindows.splice(fromIndex, 1);
+        homeWindows.splice(toIndex, 0, movedWindow);
+
+        // 更新order
+        homeWindows.forEach((window, index) => {
+            window.order = index;
+        });
+
+        // 保存新的顺序
+        saveWindowOrder();
+
+        // 重新渲染
+        renderHomeWindows();
+    }
+
+    // 打开添加窗口到文件夹的模态框
+    function openAddWindowToFolder(folderId) {
+        populateFolderSelects();
+        document.getElementById('windowFolder').value = folderId;
+        document.getElementById('addModal').style.display = 'flex';
+    }
+
+    // 编辑文件夹
+    async function editFolder(folderId) {
+        const folder = folders.find(f => f.id === folderId);
+        if (!folder) return;
+
+        document.getElementById('folderModalTitle').textContent = '编辑文件夹';
+        document.getElementById('folderId').value = folder.id;
+        document.getElementById('folderName').value = folder.name;
+        document.getElementById('parentFolder').value = folder.parentId || '';
+        populateFolderSelects();
+        document.getElementById('addFolderModal').style.display = 'flex';
+    }
+
+    // 保存文件夹
+    async function handleSaveFolder() {
+        const folderId = document.getElementById('folderId').value;
+        const folderName = document.getElementById('folderName').value;
+        const parentId = document.getElementById('parentFolder').value || null;
+
+        if (!folderName.trim()) {
+            alert('文件夹名称不能为空');
+            return;
+        }
+
+        try {
+            let response;
+            if (folderId) {
+                // 更新现有文件夹
+                response = await fetch(API_FOLDER_UPDATE, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        id: parseInt(folderId),
+                        name: folderName
+                    })
+                });
+            } else {
+                // 添加新文件夹
+                response = await fetch(API_FOLDER_ADD, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: folderName,
+                        parentId: parentId ? parseInt(parentId) : null
+                    })
+                });
+            }
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success) {
+                // 重新加载数据
+                await loadDataFromServer();
+                renderFolders();
+                renderHomeWindows();
+                document.getElementById('addFolderModal').style.display = 'none';
+            } else {
+                alert(result.message || '操作失败');
+            }
+        } catch (error) {
+            console.error("保存文件夹失败:", error);
+            alert('操作失败，请检查后端服务');
+        }
+    }
+
+    // 删除文件夹
+    async function deleteFolder(folderId) {
+        if (!confirm('确定要删除这个文件夹吗？文件夹内的窗口将移动到首页。')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_FOLDER_DELETE}/${folderId}`, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success) {
+                // 重新加载数据
+                await loadDataFromServer();
+                renderFolders();
+                renderHomeWindows();
+            } else {
+                alert(result.message || '删除失败');
+            }
+        } catch (error) {
+            console.error("删除文件夹失败:", error);
+            alert('删除失败，请检查后端服务');
+            }
+    }
+
+    // 打开移动窗口模态框
+    function openMoveWindowModal(windowId) {
+        currentMovingWindowId = windowId;
+        document.getElementById('movingWindowId').value = windowId;
+        populateFolderSelects();
+
+        // 设置当前文件夹
+        const window = windows.find(w => w.id === windowId || w.id.toString() === windowId);
+        if (window) {
+            document.getElementById('targetFolder').value = window.folderId || '';
+        }
+
+        document.getElementById('moveWindowModal').style.display = 'flex';
+    }
+
+    // 处理移动窗口
+    async function handleMoveWindow() {
+        const windowId = document.getElementById('movingWindowId').value;
+        const targetFolderId = document.getElementById('targetFolder').value || null;
+
+        if (!windowId) {
+            alert('窗口ID不能为空');
+            return;
+        }
+
+        try {
+            const response = await fetch(API_WINDOW_MOVE, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    windowId: parseInt(windowId),
+                    folderId: targetFolderId ? parseInt(targetFolderId) : null
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success) {
+                // 更新本地数据
+                const windowIndex = windows.findIndex(w => w.id === parseInt(windowId) || w.id.toString() === windowId);
+                if (windowIndex !== -1) {
+                    windows[windowIndex].folderId = targetFolderId;
+                }
+
+                // 重新渲染
+                renderFolders();
+                renderHomeWindows();
+                document.getElementById('moveWindowModal').style.display = 'none';
+            } else {
+                alert(result.message || '移动失败');
+            }
+        } catch (error) {
+            console.error("移动窗口失败:", error);
+            alert('移动失败，请检查后端服务');
+        }
+    }
+
+    // 处理添加窗口
+    async function handleAddWindow() {
+        const title = document.getElementById('windowTitle').value;
+        const url = document.getElementById('windowUrl').value;
+        const ratioSelect = document.getElementById('windowRatio');
+        const ratio = ratioSelect.value || '412x915'; // 使用默认值
+        const folderId = document.getElementById('windowFolder').value || null;
+
+        // 验证URL格式
+        let finalUrl = url;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+            finalUrl = 'https://' + url;
+        }
+
+        try {
+            const response = await fetch(API_ADD, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    title: title,
+                    url: finalUrl,
+                    ratio: ratio,
+                    folderId: folderId ? parseInt(folderId) : null
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.success) {
+                // 重新加载数据
+                await loadDataFromServer();
+                renderFolders();
+                renderHomeWindows();
+
+                document.getElementById('addModal').style.display = 'none';
+                document.getElementById('addWindowForm').reset();
+            } else {
+                alert('添加窗口失败');
+            }
+        } catch (error) {
+            console.error("添加窗口失败:", error);
+            alert('添加窗口失败，请检查后端服务');
+        }
+    }
+
+    // 获取比例对应的CSS类名
+    function getRatioClass(ratio) {
+        switch(ratio) {
+            case '16:9': return 'ratio-16-9';
+            case '18:9': return 'ratio-18-9';
+            case '19.5:9': return 'ratio-19-5-9';
+            case '20:9': return 'ratio-20-9';
+            case '21:9': return 'ratio-21-9';
+            // 固定尺寸使用 size- 前缀
+            case '882x933': return 'size-882x933';
+            case '375x667': return 'size-375x667';
+            case '414x896': return 'size-414x896';
+            case '390x844': return 'size-390x844';
+            case '430x932': return 'size-430x932';
+            case '412x915': return 'size-412x915';
+            default: return 'size-412x915';
+        }
+    }
+
+    // 获取缩放对应的CSS类名
+    function getScaleClass(scale) {
+        switch(scale) {
+            case 50: return 'scale-50';
+            case 75: return 'scale-75';
+            case 100: return 'scale-100';
+            case 125: return 'scale-125';
+            case 150: return 'scale-150';
+            case 200: return 'scale-200';
+            default: return 'scale-100';
+        }
+    }
+
+    // 复制文本功能
+    async function copyText(text, button) {
+        // 尝试使用现代API
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showCopyFeedback(button, true);
+                return true;
+            } catch (err) {
+                console.error('复制失败:', err);
+            }
+        }
+
+        // 降级方案
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        textArea.style.opacity = '0';
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        let success = false;
+        try {
+            success = document.execCommand('copy');
+        } catch (err) {
+            console.error('降级复制失败:', err);
+        }
+
+        document.body.removeChild(textArea);
+
+        // 显示反馈
+        showCopyFeedback(button, success);
+        return success;
+    }
+
+    // 显示复制反馈
+    function showCopyFeedback(button, success) {
+        const originalText = button.innerHTML;
+
+        if (success) {
+            button.innerHTML = '<span class="copy-icon">✓</span> 已复制';
+            button.classList.add('copied');
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        } else {
+            button.innerHTML = '<span class="copy-icon">✗</span> 失败';
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 2000);
+        }
+    }
+
+    // 后退功能
+    function goBack(id) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window || window.currentIndex <= 0) return;
+
+        window.currentIndex--;
+        updateWindowIframe(id);
+        updateNavigationState(id);
+    }
+
+    // 前进功能
+    function goForward(id) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window || window.currentIndex >= window.history.length - 1) return;
+
+        window.currentIndex++;
+        updateWindowIframe(id);
+        updateNavigationState(id);
+    }
+
+    // 刷新窗口
+    function refreshWindow(id) {
+        const iframe = document.querySelector(`#phone-container-${id} .phone-iframe`);
+        if (iframe) {
+            // 显示加载指示器
+            const loadingIndicator = document.querySelector(`#phone-container-${id} .loading-indicator`);
+            if (loadingIndicator) loadingIndicator.style.display = 'block';
+
+            // 重新加载iframe
+            iframe.src = iframe.src;
+        }
+    }
+
+    // 更新iframe显示
+    function updateWindowIframe(id) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window) return;
+
+        const iframe = document.querySelector(`#phone-container-${id} .phone-iframe`);
+        const loadingIndicator = document.querySelector(`#phone-container-${id} .loading-indicator`);
+        const urlDisplay = document.querySelector(`#url-display-${id}`);
+
+        if (iframe && loadingIndicator) {
+            loadingIndicator.style.display = 'block';
+            iframe.src = window.history[window.currentIndex];
+
+            // 更新地址栏显示
+            if (urlDisplay) {
+                urlDisplay.textContent = window.history[window.currentIndex];
+                urlDisplay.title = window.history[window.currentIndex];
+            }
+        }
+    }
+
+    // 更新导航按钮状态
+    function updateNavigationState(id) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window) return;
+
+        const backBtn = document.querySelector(`#phone-container-${id} .btn-back`);
+        const forwardBtn = document.querySelector(`#phone-container-${id} .btn-forward`);
+
+        if (backBtn) {
+            backBtn.disabled = window.currentIndex <= 0;
+        }
+
+        if (forwardBtn) {
+            forwardBtn.disabled = window.currentIndex >= window.history.length - 1;
+        }
+    }
+
+    // 更新窗口比例
+    async function updateWindowRatio(id, ratio) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window) return;
+
+        // 更新本地数据
+        window.ratio = ratio;
+
+        // 更新到服务器
+        try {
+            await fetch(API_UPDATE, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    id: id,
+                    title: window.title,
+                    url: window.url,
+                    ratio: ratio
+                })
+            });
+        } catch (error) {
+            console.error("更新比例到服务器失败:", error);
+        }
+
+        // 更新UI
+        const phoneFrame = document.querySelector(`#phone-frame-${id}`);
+        if (phoneFrame) {
+            // 移除所有可能存在的比例类和尺寸类
+            const classesToRemove = [
+                'ratio-16-9', 'ratio-18-9', 'ratio-19-5-9', 'ratio-20-9', 'ratio-21-9',
+                'size-882x933', 'size-375x667', 'size-414x896', 'size-390x844', 'size-430x932', 'size-412x915'
+            ];
+
+            phoneFrame.classList.remove(...classesToRemove);
+
+            // 添加新类
+            phoneFrame.classList.add(getRatioClass(ratio));
+        }
+    }
+
+    // 更新窗口缩放比例
+    async function updateWindowScale(id, scale) {
+        const window = windows.find(w => w.id === id || w.id.toString() === id);
+        if (!window) return;
+
+        // 更新本地数据
+        window.scale = scale;
+
+        // 保存缩放比例到本地存储
+        saveWindowScale();
+
+        // 更新UI
+        const phoneFrame = document.querySelector(`#phone-frame-${id}`);
+        if (phoneFrame) {
+            // 移除所有缩放类
+            phoneFrame.classList.remove('scale-50', 'scale-75', 'scale-100', 'scale-125', 'scale-150', 'scale-200');
+            // 添加新缩放类
+            phoneFrame.classList.add(getScaleClass(scale));
+        }
+    }
+
+    // 删除窗口
+    async function deleteWindow(id) {
+        if (windows.length <= 1) {
+            alert('至少需要保留一个窗口');
+            return;
+        }
+
+        if (confirm('确定要删除这个窗口吗？')) {
+            try {
+                // 从服务器删除
+                const response = await fetch(`${API_DELETE}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (!result.success) {
+                    throw new Error(result.message || '删除失败');
+                }
+
+                // 从本地状态删除
+                const windowIndex = windows.findIndex(w => w.id === id || w.id.toString() === id);
+                windows.splice(windowIndex, 1);
+
+                // 重新排序
+                windows.forEach((window, index) => {
+                    window.order = index;
+                });
+
+                // 保存新顺序
+                saveWindowOrder();
+
+                // 重新渲染
+                renderFolders();
+                renderHomeWindows();
+            } catch (error) {
+                console.error("删除窗口失败:", error);
+                alert('删除窗口失败，请检查后端服务');
+            }
+        }
+    }
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

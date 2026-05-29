@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>案例管理平台 - 文件列表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== 与 A 页面完全一致的主题变量 ===== */
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== 顶部标题栏 ===== */
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 24px;
+            gap: 24px;
+        }
+
+        /* ===== 文件列表玻璃卡片 ===== */
+        .file-list-container {
+            flex: 1;
+            background: transparent;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            margin: 0 -12px 12px -12px;
+            border-radius: 8px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .file-list {
+            list-style: none;
+            overflow-y: auto;
+            padding-right: 4px;
+            flex: 1;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            transition: background 0.25s;
+        }
+
+        .file-item:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .file-icon {
+            margin-right: 8px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .file-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ===== 只保留下载按钮 ===== */
+        .file-actions button {
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            border-radius: 4px;
+            padding: 4px 6px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--accent);
+            transition: background 0.25s;
+            flex-shrink: 0;
+        }
+
+        .file-actions button:hover {
+            background: #fff;
+        }
+
+        /* ===== 滚动条优化 ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, var(--bg-start) 0, var(--bg-end) 100%);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f1f3f5;
+            border: 1px solid #d1d6db;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ebedf0;
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #f1f3f5 var(--bg-start);
+        }
+
+        /* ===== 加载更多按钮 - 修复样式 ===== */
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 0 12px;
+        }
+
+        .load-more {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: var(--accent);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s;
+            font-weight: 500;
+            min-width: 200px;
+        }
+
+        .load-more:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* ===== 搜索和筛选区域 ===== */
+        .search-filter {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .category-filter {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            min-width: 150px;
+        }
+
+        /* ===== 文件列表区域 - 确保正确滚动 ===== */
+        .file-list-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .files-scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* ===== 背景飘带（同 A） ===== */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* 子分类标题样式 */
+        .subcategory-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 16px 0 8px 0;
+            padding-left: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 顶部标题栏 -->
+    <header>
+        <h1>文件列表</h1>
+    </header>
+
+    <div class="container">
+        <!-- 文件列表 -->
+        <div class="file-list-container">
+            <!-- 搜索和筛选区域 -->
+            <div class="search-filter">
+                <input type="text" class="search-box" id="searchBox" placeholder="搜索文件...">
+                <select class="category-filter" id="categoryFilter">
+                    <option value="">所有分类</option>
+                </select>
+            </div>
+
+            <!-- 文件列表内容区域 -->
+            <div class="file-list-content">
+                <div class="files-scroll-container" id="filesScrollContainer">
+                    <div id="fileListContainer"></div>
+                </div>
+            </div>
+
+            <!-- 文件预览浮层（已隐藏，仅保留DOM） -->
+            <div class="file-preview" id="filePreview" style="display:none;">
+                <div class="preview-header">
+                    <h3 class="preview-title" id="previewTitle">文件预览</h3>
+                    <div class="preview-actions">
+                        <button id="downloadBtn"><i class="fas fa-download"></i> 下载</button>
+                        <button id="closePreviewBtn"><i class="fas fa-times"></i> 关闭</button>
+                    </div>
+                </div>
+                <div class="preview-content" id="previewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileListContainer = document.getElementById('fileListContainer');
+        const filesScrollContainer = document.getElementById('filesScrollContainer');
+        const searchBox = document.getElementById('searchBox');
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        let allFiles = [];
+        let displayedFiles = [];
+        let currentPage = 0;
+        const ITEMS_PER_PAGE = 20; // 每页显示的文件数量
+        let currentSearchTerm = '';
+        let currentCategory = '';
+
+        // 防抖函数，减少搜索频率
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function initFileList() {
+            fetch('http://10.58.12.85:5001/api/files')
+                .then(response => response.json())
+                .then(data => {
+                    allFiles = data;
+                    displayedFiles = [...allFiles];
+
+                    // 初始化分类筛选器
+                    initCategoryFilter();
+
+                    // 渲染第一页文件
+                    renderFileList();
+
+                    // 绑定搜索事件（防抖处理）
+                    searchBox.addEventListener('input', debounce(handleSearch, 300));
+
+                    // 绑定分类筛选事件
+                    categoryFilter.addEventListener('change', handleCategoryFilter);
+                })
+                .catch(error => {
+                    console.error('获取文件列表失败:', error);
+                    fileListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-secondary);">获取文件列表失败，请重试</div>';
+                });
+        }
+
+        function initCategoryFilter() {
+            const categories = [...new Set(allFiles.map(file => file.category))];
+            categoryFilter.innerHTML = '<option value="">所有分类</option>';
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+        }
+
+        function handleSearch() {
+            currentSearchTerm = searchBox.value.toLowerCase().trim();
+            filterFiles();
+        }
+
+        function handleCategoryFilter() {
+            currentCategory = categoryFilter.value;
+            filterFiles();
+        }
+
+        function filterFiles() {
+            displayedFiles = allFiles.filter(file => {
+                const matchesSearch = !currentSearchTerm ||
+                    file.name.toLowerCase().includes(currentSearchTerm) ||
+                    file.category.toLowerCase().includes(currentSearchTerm) ||
+                    (file.subcategory && file.subcategory.toLowerCase().includes(currentSearchTerm));
+
+                const matchesCategory = !currentCategory || file.category === currentCategory;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            currentPage = 0;
+            renderFileList();
+        }
+
+        function renderFileList() {
+            const startIndex = 0;
+            const endIndex = (currentPage + 1) * ITEMS_PER_PAGE;
+            const filesToShow = displayedFiles.slice(startIndex, endIndex);
+
+            const categorizedFiles = {};
+            filesToShow.forEach(file => {
+                if (!categorizedFiles[file.category]) categorizedFiles[file.category] = {};
+                if (!categorizedFiles[file.category][file.subcategory]) categorizedFiles[file.category][file.subcategory] = [];
+                categorizedFiles[file.category][file.subcategory].push(file);
+            });
+
+            fileListContainer.innerHTML = '';
+
+            if (displayedFiles.length === 0) {
+                fileListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--text-secondary);">未找到匹配的文件</div>';
+                return;
+            }
+
+            for (const category in categorizedFiles) {
+                const categorySection = document.createElement('div');
+                categorySection.className = 'category-section';
+
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.className = 'category-title';
+                categoryTitle.textContent = category;
+                categorySection.appendChild(categoryTitle);
+
+                for (const subcategory in categorizedFiles[category]) {
+                    const subCategoryDiv = document.createElement('div');
+                    subCategoryDiv.className = 'sub-category';
+
+                    // 只在有子分类名称时显示子分类标题
+                    if (subcategory && subcategory !== 'null' && subcategory !== 'undefined') {
+                        const subCategoryTitle = document.createElement('h4');
+                        subCategoryTitle.className = 'subcategory-title';
+                        subCategoryTitle.textContent = subcategory;
+                        subCategoryDiv.appendChild(subCategoryTitle);
+                    }
+
+                    const fileList = document.createElement('ul');
+                    fileList.className = 'file-list';
+
+                    categorizedFiles[category][subcategory].forEach(file => {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'file-item';
+                        listItem.dataset.path = file.path;
+
+                        listItem.innerHTML = `
+                            <div class="file-name">
+                                <span class="file-icon"><i class="fas fa-file"></i></span>
+                                <span>${file.name}</span>
+                            </div>
+                            <div class="file-actions">
+                                <button class="download-file"><i class="fas fa-download"></i></button>
+                            </div>
+                        `;
+
+                        fileList.appendChild(listItem);
+                    });
+
+                    subCategoryDiv.appendChild(fileList);
+                    categorySection.appendChild(subCategoryDiv);
+                }
+                fileListContainer.appendChild(categorySection);
+            }
+
+            // 如果还有更多文件要显示，添加"加载更多"按钮
+            if (endIndex < displayedFiles.length) {
+                const loadMoreContainer = document.createElement('div');
+                loadMoreContainer.className = 'load-more-container';
+
+                const loadMoreBtn = document.createElement('button');
+                loadMoreBtn.className = 'load-more';
+                loadMoreBtn.innerHTML = `<i class="fas fa-chevron-down"></i> 加载更多 (${Math.min(displayedFiles.length - endIndex, ITEMS_PER_PAGE)} 个文件)`;
+                loadMoreBtn.addEventListener('click', loadMoreFiles);
+
+                loadMoreContainer.appendChild(loadMoreBtn);
+                fileListContainer.appendChild(loadMoreContainer);
+            }
+
+            initFileListEvents();
+        }
+
+        function loadMoreFiles() {
+            currentPage++;
+            const startIndex = 0;
+            const endIndex = (currentPage + 1) * ITEMS_PER_PAGE;
+            const filesToShow = displayedFiles.slice(startIndex, endIndex);
+
+            const categorizedFiles = {};
+            filesToShow.forEach(file => {
+                if (!categorizedFiles[file.category]) categorizedFiles[file.category] = {};
+                if (!categorizedFiles[file.category][file.subcategory]) categorizedFiles[file.category][file.subcategory] = [];
+                categorizedFiles[file.category][file.subcategory].push(file);
+            });
+
+            fileListContainer.innerHTML = '';
+
+            for (const category in categorizedFiles) {
+                const categorySection = document.createElement('div');
+                categorySection.className = 'category-section';
+
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.className = 'category-title';
+                categoryTitle.textContent = category;
+                categorySection.appendChild(categoryTitle);
+
+                for (const subcategory in categorizedFiles[category]) {
+                    const subCategoryDiv = document.createElement('div');
+                    subCategoryDiv.className = 'sub-category';
+
+                    if (subcategory && subcategory !== 'null' && subcategory !== 'undefined') {
+                        const subCategoryTitle = document.createElement('h4');
+                        subCategoryTitle.className = 'subcategory-title';
+                        subCategoryTitle.textContent = subcategory;
+                        subCategoryDiv.appendChild(subCategoryTitle);
+                    }
+
+                    const fileList = document.createElement('ul');
+                    fileList.className = 'file-list';
+
+                    categorizedFiles[category][subcategory].forEach(file => {
+                        const listItem = document.createElement('li');
+                        listItem.className = 'file-item';
+                        listItem.dataset.path = file.path;
+
+                        listItem.innerHTML = `
+                            <div class="file-name">
+                                <span class="file-icon"><i class="fas fa-file"></i></span>
+                                <span>${file.name}</span>
+                            </div>
+                            <div class="file-actions">
+                                <button class="download-file"><i class="fas fa-download"></i></button>
+                            </div>
+                        `;
+
+                        fileList.appendChild(listItem);
+                    });
+
+                    subCategoryDiv.appendChild(fileList);
+                    categorySection.appendChild(subCategoryDiv);
+                }
+                fileListContainer.appendChild(categorySection);
+            }
+
+            // 更新加载更多按钮
+            if (endIndex < displayedFiles.length) {
+                const loadMoreContainer = document.createElement('div');
+                loadMoreContainer.className = 'load-more-container';
+
+                const loadMoreBtn = document.createElement('button');
+                loadMoreBtn.className = 'load-more';
+                loadMoreBtn.innerHTML = `<i class="fas fa-chevron-down"></i> 加载更多 (${Math.min(displayedFiles.length - endIndex, ITEMS_PER_PAGE)} 个文件)`;
+                loadMoreBtn.addEventListener('click', loadMoreFiles);
+
+                loadMoreContainer.appendChild(loadMoreBtn);
+                fileListContainer.appendChild(loadMoreContainer);
+            }
+
+            initFileListEvents();
+        }
+
+        function downloadFile(filePath) {
+            window.location.href = `http://10.58.12.85:5001/api/download?path=${encodeURIComponent(filePath)}`;
+        }
+
+        function initFileListEvents() {
+            document.querySelectorAll('.download-file').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    downloadFile(btn.closest('.file-item').dataset.path);
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initFileList);
+    </script>
+</body>
+</html>

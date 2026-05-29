@@ -1,0 +1,419 @@
+{
+  "name": "江南农商银行开关",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122142731867_5744",
+      "type": "module",
+      "name": "当前开关状态：tax",
+      "full_path": "江南农商银行开关 > 当前开关状态：tax",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142731867_1819",
+          "type": "test_case",
+          "title": "银税数据通知后续通知RPA税务、发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 银税数据通知后续通知RPA税务、发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件，包含企金贷指标",
+            "2.生成xml文件",
+            "3.发票通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "4.生成发票json文件",
+            "5.RPA税务只做入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_9838",
+          "type": "test_case",
+          "title": "银税数据通知后续通知RPA税务，不通知发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 银税数据通知后续通知RPA税务，不通知发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件，包含企金贷指标",
+            "2.生成xml文件",
+            "3.RPA税务只做入库",
+            "4.无发票不生成Second文件"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_3324",
+          "type": "test_case",
+          "title": "通知RPA税务+发票，完成后通知银税数据",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 通知RPA税务+发票，完成后通知银税数据",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.生成发票json文件",
+            "2.RPA税务只做入库",
+            "3.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "4.生成xml文件,使用银税数据",
+            "5.生成Second文件，包含所有指标，税务数据使用银税数据"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_1116",
+          "type": "test_case",
+          "title": "通知RPA税务，完成后通知银税数据，再通知RPA发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 通知RPA税务，完成后通知银税数据，再通知RPA发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.RPA税务只做入库",
+            "2.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "3.生成xml文件,使用银税数据",
+            "4.发票通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "5.生成发票json文件"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_9251",
+          "type": "test_case",
+          "title": "通知RPA发票，完成后通知银税数据，再通知RPA税务",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 通知RPA发票，完成后通知银税数据，再通知RPA税务",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.生成发票json文件",
+            "2.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "3.生成xml文件,使用银税数据",
+            "4.RPA税务通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "5.RPA税务只做入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_7453",
+          "type": "test_case",
+          "title": "银税数据通知后切换状态，再通知RPA税务+发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 银税数据通知后切换状态，再通知RPA税务+发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "2.生成xml文件,使用银税数据",
+            "3.发票通知后生成发票json文件",
+            "4.税务通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "5.RPA税务只做入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_4869",
+          "type": "test_case",
+          "title": "通知RPA税务+发票后切换状态再通知银税数据",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 通知RPA税务+发票后切换状态再通知银税数据",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.生成发票json文件",
+            "2.RPA税务只做入库",
+            "3.不生成xml文件",
+            "4.不生成First文件",
+            "5.银税通知后生成First文件，包含企金贷指标，税务数据使用RPA数据",
+            "6.生成xml文件使用RPA数据",
+            "6.生成Second文件，包含所有指标，税务数据使用RPA数据"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_4260",
+          "type": "test_case",
+          "title": "纯银税授权",
+          "full_path": "江南农商银行开关 > 当前开关状态：tax > 纯银税授权",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "2.生成xml文件,使用银税数据",
+            "3.生成PDF报告"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142731867_6773",
+      "type": "module",
+      "name": "当前开关状态：random",
+      "full_path": "江南农商银行开关 > 当前开关状态：random",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142731867_1211",
+          "type": "test_case",
+          "title": "银税数据通知后续通知RPA税务后再通知发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 银税数据通知后续通知RPA税务后再通知发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件",
+            "2.生成xml文件",
+            "3.RPA税务只做入库",
+            "4.发票通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "5.生成发票json文件"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_6188",
+          "type": "test_case",
+          "title": "通知RPA税务+发票，完成后通知银税数据",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 通知RPA税务+发票，完成后通知银税数据",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.发票+税务通知后生成First文件，生成Second文件，包含所有指标，税务数据使用RPA数据",
+            "2.生成xml文件,使用RPA数据",
+            "3.银税通知后不生成First文件",
+            "4.不生成xml文件"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_3679",
+          "type": "test_case",
+          "title": "通知RPA税务，完成后通知银税数据，再通知RPA发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 通知RPA税务，完成后通知银税数据，再通知RPA发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.税务通知后RPA税务入库，生成First文件包含企金标签，税务数据使用RPA数据",
+            "2.生成xml文件",
+            "3.银税通知后不处理",
+            "4.发票通知后生成发票json文件，生成Second文件，包含所有指标，税务数据使用RPA数据"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_8264",
+          "type": "test_case",
+          "title": "通知RPA发票，完成后通知银税数据，再通知RPA税务",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 通知RPA发票，完成后通知银税数据，再通知RPA税务",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.发票通知后生成发票json文件",
+            "2.银税通知后生成xml，生成First文件，",
+            "3.税务通知生成Second文件，包含所有指标，使用银税数据",
+            "4.RPA税务只做入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_8727",
+          "type": "test_case",
+          "title": "银税数据通知后切换状态，再通知RPA税务+发票",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 银税数据通知后切换状态，再通知RPA税务+发票",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件",
+            "2.生成xml文件,使用银税数据",
+            "3.税务+发票通知后生成Second文件，包含所有指标，税务数据使用银税数据",
+            "4.生成发票json文件",
+            "5.RPA税务只做入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142731867_9205",
+          "type": "test_case",
+          "title": "纯银税授权",
+          "full_path": "江南农商银行开关 > 当前开关状态：random > 纯银税授权",
+          "description": "",
+          "preconditions": [
+            "完成授权"
+          ],
+          "steps": [
+            "1.查看日志及生成文件"
+          ],
+          "expected_results": [
+            "1.银税通知后生成First文件，包含企金贷指标，税务数据使用银税数据",
+            "2.生成xml文件,使用银税数据",
+            "3.生成PDF报告"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:27:31.867552",
+  "updated_at": "2026-01-22T14:27:31.867560",
+  "filename": "江南农商银行开关.xmind",
+  "id": "PROJECT_2026-01-22_142731_705",
+  "original_filename": "江南农商银行开关.xmind"
+}

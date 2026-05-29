@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银行项目登记</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root{--accent:#4a5568;--accent-light:#7b8aa0;--text:#1f2937;--text-secondary:#6b7280;
+               --glass:rgba(255,255,255,.35);--shadow:0 8px 32px rgba(31,38,135,.15);
+               --bg-start:#e2e6eb;--bg-end:#c8cdd5;}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+             background:linear-gradient(135deg,var(--bg-start) 0,var(--bg-end) 100%);color:var(--text);
+             display:flex;flex-direction:column;min-height:100vh}
+        .header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--accent);color:#fff;
+                display:flex;align-items:center;padding:0 24px;box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:1000}
+        .header h1{font-size:18px;font-weight:500}
+        /* 修改主容器，使其占满屏幕宽度 */
+        .main {
+            flex: 1;
+            margin-top: 56px;
+            padding: 24px;
+            max-width: 100%; /* 改为100%占满屏幕 */
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* 完全移除玻璃卡片容器样式 */
+        .glass-card {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 24px 0; /* 只保留上下内边距 */
+            margin-bottom: 24px;
+            width: 100%;
+        }
+        /* 调整表格头部，使其融入表格容器 */
+        .table-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 0 0 16px 0; /* 添加底部内边距 */
+            border-bottom: 1px solid rgba(255,255,255,.3); /* 添加分割线 */
+        }
+        .btn{padding:8px 16px;font-size:14px;font-weight:500;border:none;border-radius:8px;
+             background:rgba(255,255,255,.6);color:var(--text);cursor:pointer;transition:background .25s}
+        .btn:hover{background:rgba(255,255,255,.9)}
+        /* 增强表格容器的视觉效果，使其成为主要视觉元素 */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.5);
+            box-shadow: var(--shadow);
+            width: 100%;
+            padding: 20px; /* 为表格容器添加内边距 */
+        }
+        /* 调整表格样式，使其与容器更协调 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: transparent; /* 确保表格背景透明 */
+        }
+        /* 调整单元格样式 */
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255,255,255,.3); /* 调整分割线透明度 */
+            white-space: nowrap;
+        }
+        /* 调整表头样式，使其与整体风格一致 */
+        th {
+            background: rgba(255,255,255,.2); /* 更透明的表头背景 */
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255,255,255,.4); /* 增强表头底部分割线 */
+            text-align: left; /* 表头字段左对齐 */
+        }
+        tr:hover{background:rgba(255,255,255,.2)}
+        .pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+        .pagination-btn{padding:6px 12px;font-size:14px;border:none;border-radius:8px;
+                        background:rgba(255,255,255,.6);cursor:pointer;transition:background .25s}
+        .pagination-btn:disabled{opacity:.5;cursor:not-allowed}
+        .pagination-btn:hover:not(:disabled){background:rgba(255,255,255,.9)}
+        .bg-ribbons{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+        .ribbon{position:absolute;width:120%;height:120%;top:-10%;left:-10%;animation:drift 18s ease-in-out infinite alternate}
+        .ribbon-2{animation-name:drift-2;animation-duration:22s;animation-delay:-5s}
+        @keyframes drift{0%{transform:translate(-3%,-2%) rotate(-2deg)}100%{transform:translate(3%,2%) rotate(2deg)}}
+        @keyframes drift-2{0%{transform:translate(2%,3%) rotate(3deg)}100%{transform:translate(-2%,-3%) rotate(-3deg)}}
+        ::-webkit-scrollbar{width:10px;height:10px}
+        ::-webkit-scrollbar-track{background:linear-gradient(180deg,var(--bg-start) 0,var(--bg-end) 100%);border-radius:6px}
+        ::-webkit-scrollbar-thumb{background:#f1f3f5;border:1px solid #d1d6db;border-radius:6px}
+        ::-webkit-scrollbar-thumb:hover{background:#ebedf0}
+        *{scrollbar-width:thin;scrollbar-color:#f1f3f5 var(--bg-start)}
+        /* 设置具体列宽 */
+        th:nth-child(2), td:nth-child(2) { width: 150px; min-width: 150px; } /* 机构名称 */
+        th:nth-child(3), td:nth-child(3) { width: 150px; min-width: 150px; } /* 产品名称 */
+        th:nth-child(4), td:nth-child(4) { width: 120px; min-width: 120px; } /* 授权类型 */
+        th:nth-child(5), td:nth-child(5) { width: 100px; min-width: 100px; } /* 是否保活 */
+        th:nth-child(6), td:nth-child(6) { width: 140px; min-width: 140px; } /* 采集数据时长 */
+        th:nth-child(7), td:nth-child(7) { width: 120px; min-width: 120px; } /* 开通地区 */
+        th:nth-child(8), td:nth-child(8) { width: 120px; min-width: 120px; } /* 上线时间 */
+        th:nth-child(9), td:nth-child(9) { width: 120px; min-width: 120px; } /* 项目负责人 */
+        th:nth-child(10), td:nth-child(10) { width: 120px; min-width: 120px; } /* RPA渠道 */
+        th:nth-child(11), td:nth-child(11) { width: 130px; min-width: 130px; } /* 分配APPID */
+        th:nth-child(12), td:nth-child(12) { width: 130px; min-width: 130px; } /* 分配密钥 */
+        th:nth-child(13), td:nth-child(13) { width: 120px; min-width: 120px; } /* 配置时间 */
+    </style>
+</head>
+<body>
+<div class="bg-ribbons">
+    <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/></svg>
+    <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/></svg>
+</div>
+<header class="header"><h1>登记列表</h1></header>
+<main class="main">
+    <div class="glass-card">
+        <div class="table-header">
+            <div>
+                <button id="addRowBtn" class="btn"><i class="fas fa-plus"></i> 添加行</button>
+                <button id="saveTableBtn" class="btn"><i class="fas fa-save"></i> 保存表格</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="projectTable">
+                <thead>
+                <tr>
+                    <th>机构名称</th>
+                    <th>产品名称</th>
+                    <th>授权类型</th>
+                    <th>是否保活</th>
+                    <th>采集数据时长(月)</th>
+                    <th>开通地区</th>
+                    <th>上线时间</th>
+                    <th>项目负责人</th>
+                    <th>RPA渠道</th>
+                    <th>分配APPID</th>
+                    <th>分配密钥</th>
+                    <th>配置时间</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <button id="prevPageBtn" class="pagination-btn" disabled><i class="fas fa-chevron-left"></i> 上一页</button>
+            <span id="currentPageInfo">第 1 页，共 1 页</span>
+            <button id="nextPageBtn" class="pagination-btn" disabled>下一页 <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</main>
+
+<script>
+    /* ========== 全局配置 ========== */
+    const API_BASE_URL = 'http://10.58.12.85:5001';
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let totalPages = 1;
+    let allProjects = [];
+
+    /* ========== 字段映射：后端中文 -> 前端英文 ========== */
+    function mapBackendToFrontend(list) {
+        return (list || []).map(item => ({
+            name           : item['机构名称'] || '',
+            client         : item['产品名称'] || '',
+            startDate      : item['授权类型'] || '',
+            sfbh           : item['是否保活'] || '',
+            endDate        : item['采集数据时长(月)'] || '',
+            status         : item['开通地区'] || '',
+            responsible    : item['上线时间'] || '',
+            progress       : item['项目负责人'] || '',
+            rpaqd          : item['RPA渠道'] || '',
+            appid          : item['分配APPID'] || '',
+            cpmy           : item['分配密钥'] || '',
+            pzsj           : item['配置时间'] || ''
+        }));
+    }
+
+    /* ========== 初始化 ========== */
+    document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        fetchProjects();
+    });
+
+    /* ========== 事件绑定 ========== */
+    function bindEvents() {
+        document.querySelector('#addRowBtn').addEventListener('click', () => addEmptyRow());
+        document.querySelector('#saveTableBtn').addEventListener('click', () => saveTable());
+        document.querySelector('#prevPageBtn').addEventListener('click', () => changePage(-1));
+        document.querySelector('#nextPageBtn').addEventListener('click', () => changePage(1));
+    }
+
+    /* ========== 后端接口 ========== */
+    function fetchProjects() {
+        fetch(`${API_BASE_URL}/get_banklist`)
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(json => {
+                console.log('后端返回数据:', json);
+                const raw = json.data || json.projects || [];
+                allProjects = json.projects || json.data || [];
+                totalPages = Math.max(1, Math.ceil(allProjects.length / itemsPerPage));
+                currentPage = 1;
+                renderPage(currentPage);
+                updatePaginationBtn();
+            })
+            .catch(() => {
+                allProjects = [];
+                totalPages = 1;
+                currentPage = 1;
+                renderPage(1);
+                updatePaginationBtn();
+            });
+    }
+
+    function saveTable() {
+        // 修复：保存所有数据，而不仅仅是当前页的数据
+        // 先同步所有编辑过的数据到 allProjects
+        syncAllEditsToData();
+
+        fetch(`${API_BASE_URL}/add_banklist`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projects: allProjects })
+        })
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(json => {
+                alert(json.success ? '已保存' : '保存失败');
+            })
+            .catch(() => alert('保存失败'));
+    }
+
+    /* ========== 表格 & 分页 ========== */
+    function renderPage(page) {
+        const tbody = document.querySelector('#projectTable tbody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        const start = (page - 1) * itemsPerPage;
+        const end = Math.min(start + itemsPerPage, allProjects.length);
+        for (let i = start; i < end; i++) {
+            const p = allProjects[i];
+            const tr = document.createElement('tr');
+            // 添加data-index属性，用于标识在allProjects中的索引
+            tr.setAttribute('data-index', i);
+            tr.innerHTML = `
+                <td contenteditable="true">${p.name}</td>
+                <td contenteditable="true">${p.client}</td>
+                <td contenteditable="true">${p.startDate}</td>
+                <td contenteditable="true">${p.sfbh}</td>
+                <td contenteditable="true">${p.endDate}</td>
+                <td contenteditable="true">${p.status}</td>
+                <td contenteditable="true">${p.responsible}</td>
+                <td contenteditable="true">${p.progress}</td>
+                <td contenteditable="true">${p.rpaqd}</td>
+                <td contenteditable="true">${p.appid}</td>
+                <td contenteditable="true">${p.cpmy}</td>
+                <td contenteditable="true">${p.pzsj}</td>
+            `;
+            tbody.appendChild(tr);
+        }
+        document.querySelector('#currentPageInfo').textContent = `第 ${page} 页，共 ${totalPages} 页`;
+
+        // 为所有可编辑单元格添加输入事件监听
+        addInputListeners();
+    }
+
+    // 新增：为所有可编辑单元格添加输入事件监听
+    function addInputListeners() {
+        const cells = document.querySelectorAll('#projectTable td[contenteditable="true"]');
+        cells.forEach(cell => {
+            // 移除之前的事件监听器，避免重复添加
+            cell.removeEventListener('input', handleCellInput);
+            // 添加新的事件监听器
+            cell.addEventListener('input', handleCellInput);
+        });
+    }
+
+    // 新增：处理单元格输入事件
+    function handleCellInput(event) {
+        const cell = event.target;
+        const row = cell.closest('tr');
+        const rowIndex = parseInt(row.getAttribute('data-index'));
+        const cellIndex = Array.from(row.cells).indexOf(cell);
+
+        // 根据单元格索引更新对应的字段
+        const fieldNames = ['name', 'client', 'startDate', 'sfbh', 'endDate', 'status',
+                           'responsible', 'progress', 'rpaqd', 'appid', 'cpmy', 'pzsj'];
+
+        if (rowIndex >= 0 && rowIndex < allProjects.length && cellIndex >= 0 && cellIndex < fieldNames.length) {
+            allProjects[rowIndex][fieldNames[cellIndex]] = cell.textContent.trim();
+        }
+    }
+
+    // 新增：同步所有编辑到数据
+    function syncAllEditsToData() {
+        const rows = document.querySelectorAll('#projectTable tbody tr');
+        rows.forEach(row => {
+            const rowIndex = parseInt(row.getAttribute('data-index'));
+            if (rowIndex >= 0 && rowIndex < allProjects.length) {
+                const cells = row.querySelectorAll('td');
+                const fieldNames = ['name', 'client', 'startDate', 'sfbh', 'endDate', 'status',
+                                   'responsible', 'progress', 'rpaqd', 'appid', 'cpmy', 'pzsj'];
+
+                cells.forEach((cell, index) => {
+                    if (index < fieldNames.length) {
+                        allProjects[rowIndex][fieldNames[index]] = cell.textContent.trim();
+                    }
+                });
+            }
+        });
+    }
+
+    function addEmptyRow() {
+        // 直接插入到 allProjects 开头，并重新渲染当前页
+        allProjects.unshift({
+            name: '', client: '', startDate: '', sfbh: '', endDate: '',
+            status: '', responsible: '', progress: '', rpaqd: '', appid: '', cpmy: '', pzsj: ''
+        });
+        totalPages = Math.max(1, Math.ceil(allProjects.length / itemsPerPage));
+        currentPage = 1;   // 跳到第一页方便查看
+        renderPage(currentPage);
+        updatePaginationBtn();
+    }
+
+    function changePage(delta) {
+        const newPage = currentPage + delta;
+        if (newPage < 1 || newPage > totalPages) return;
+        currentPage = newPage;
+        renderPage(currentPage);
+        updatePaginationBtn();
+    }
+
+    function updatePaginationBtn() {
+        document.querySelector('#prevPageBtn').disabled = currentPage <= 1;
+        document.querySelector('#nextPageBtn').disabled = currentPage >= totalPages;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,2353 @@
+{
+  "name": "中心主题",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143913403_6379",
+      "type": "module",
+      "name": "KJFP_GMF开具发票（按购买方）",
+      "full_path": "中心主题 > KJFP_GMF开具发票（按购买方）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913403_8383",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+          ],
+          "expected_results": [
+            "与开具发票信息购买方数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913403_4103",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913403_6564",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_5845",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "与开具发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_9916",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间",
+                "格式：yyyy-mm-dd hh:mm:ss"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_6302",
+              "type": "test_case",
+              "title": "销方识别号",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 销方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息kj_xfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_5856",
+              "type": "test_case",
+              "title": "销方名称",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 销方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息kj_xfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_3862",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_3467",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_3404",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当前月份所有购方销售金额总计",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_9503",
+              "type": "test_case",
+              "title": "购方识别号",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 购方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息kj_gfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_2922",
+              "type": "test_case",
+              "title": "购方名称",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 购方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息kj_gfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913403_6175",
+              "type": "test_case",
+              "title": "销售金额汇总",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 销售金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息购买方kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_8943",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息购买方kj_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_8814",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息购买方kj_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_5393",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息kj_je占当期销售金额汇总的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_9486",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > KJFP_GMF开具发票（按购买方） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息kj_je在所有购买方的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143913404_6729",
+      "type": "module",
+      "name": "KJFP_HW开具发票（按货物）",
+      "full_path": "中心主题 > KJFP_HW开具发票（按货物）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913404_2235",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+          ],
+          "expected_results": [
+            "与开具发票信息货物数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913404_8295",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913404_8469",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6783",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "与开具发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_5734",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_8105",
+              "type": "test_case",
+              "title": "销方识别号",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 销方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "与开具发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_3520",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_3921",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_7350",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息所有货物kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_9440",
+              "type": "test_case",
+              "title": "货物或应税劳务名称",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 货物或应税劳务名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "取开票信息kj_hwhyslwmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_9794",
+              "type": "test_case",
+              "title": "该货物或应税劳务名称金额汇总",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 该货物或应税劳务名称金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当前货物当期开票信息货物kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_2309",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息货物kj_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_5396",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息货物kj_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_8489",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息当前货物汇总金额在所有货物汇总金额的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6578",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > KJFP_HW开具发票（按货物） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息当前货物汇总金额在所有货物的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143913404_3912",
+      "type": "module",
+      "name": "KJFP_SL开具发票（按税率）",
+      "full_path": "中心主题 > KJFP_SL开具发票（按税率）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913404_2018",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+          ],
+          "expected_results": [
+            "与开具发票信息税率数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913404_5405",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913404_4270",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_2072",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "与开具发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6558",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_2918",
+              "type": "test_case",
+              "title": "销方识别号",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 销方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "与开具发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6927",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_2639",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_3066",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息所有税率kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_1953",
+              "type": "test_case",
+              "title": "税率",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 税率",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "取开票信息kj_sl0"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_9582",
+              "type": "test_case",
+              "title": "该税率金额汇总",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 该税率金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息税率kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6929",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息税率kj_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_4962",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息税率kj_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6877",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息当前税率汇总金额在所有税率汇总金额的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_3247",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > KJFP_SL开具发票（按税率） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_kjfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息当前税率汇总金额在所有税率的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143913404_3118",
+      "type": "module",
+      "name": "QDFP_GMF取得发票信息（按开具方）",
+      "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913404_7967",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+          ],
+          "expected_results": [
+            "与取得发票信息购买方数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913404_1159",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913404_1595",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_4858",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "与取得发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6054",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间",
+                "格式：yyyy-mm-dd hh:mm:ss"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_5861",
+              "type": "test_case",
+              "title": "购方识别号",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 购方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_2124",
+              "type": "test_case",
+              "title": "购方名称",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 购方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913404_6434",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_2574",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_7814",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当前月份所有销方销售金额总计",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_6669",
+              "type": "test_case",
+              "title": "销方识别号",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 销方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息qd_xfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_6851",
+              "type": "test_case",
+              "title": "销方名称",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 销方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取开具发票信息qd_xfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_7714",
+              "type": "test_case",
+              "title": "销售金额汇总",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 销售金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息销售方qd_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_9051",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期开票信息销售方qd_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_1252",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息销售方qd_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_8821",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息qd_je占当期购买金额汇总的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_4871",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > QDFP_GMF取得发票信息（按开具方） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息qd_je在所有销售方的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143913405_6524",
+      "type": "module",
+      "name": "QDFP_HW取得发票信息（按货物）",
+      "full_path": "中心主题 > QDFP_HW取得发票信息（按货物）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913405_2378",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+          ],
+          "expected_results": [
+            "与取得发票信息货物数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913405_9680",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913405_6070",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_2680",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "与取得发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_3526",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_3789",
+              "type": "test_case",
+              "title": "购方识别号",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 购方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_5091",
+              "type": "test_case",
+              "title": "购方名称",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 购方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_3982",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_4307",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_8053",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息所有货物qd_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_1423",
+              "type": "test_case",
+              "title": "货物或应税劳务名称",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 货物或应税劳务名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "取取得信息qd_hwhyslwmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_5929",
+              "type": "test_case",
+              "title": "取得金额汇总",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 取得金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当前货物当期取得信息货物qd_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_1766",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息货物qd_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_3307",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息货物qd_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_6889",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息当前货物汇总金额在所有货物汇总金额的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_4281",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > QDFP_HW取得发票信息（按货物） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_hw_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息当前货物汇总金额在所有货物的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143913405_5071",
+      "type": "module",
+      "name": "QDFP_SL取得发票信息（按税率）",
+      "full_path": "中心主题 > QDFP_SL取得发票信息（按税率）",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143913405_2971",
+          "type": "test_case",
+          "title": "条数检查",
+          "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 条数检查",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+          ],
+          "expected_results": [
+            "与取得发票信息税率数量一致"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143913405_3795",
+          "type": "module",
+          "name": "字段检查",
+          "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143913405_1640",
+              "type": "test_case",
+              "title": "ID",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > ID",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "系统自生成"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_5314",
+              "type": "test_case",
+              "title": "流水号",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 流水号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "与取得发票信息一致"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_9038",
+              "type": "test_case",
+              "title": "录入时间",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 录入时间",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "系统录入时间"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_7149",
+              "type": "test_case",
+              "title": "购方识别号",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 购方识别号",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfsbh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_7033",
+              "type": "test_case",
+              "title": "购方名称",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 购方名称",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_gmf_XXXX表"
+              ],
+              "expected_results": [
+                "取取得发票信息qd_gfmc"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_4062",
+              "type": "test_case",
+              "title": "所属时间起",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 所属时间起",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "每个月首日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_2865",
+              "type": "test_case",
+              "title": "所属时间止",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 所属时间止",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "每个月最后日",
+                "格式：YYYY-MM-DD"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_6980",
+              "type": "test_case",
+              "title": "当期总销售金额",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 当期总销售金额",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息所有税率kj_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_9010",
+              "type": "test_case",
+              "title": "税率",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 税率",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "取取得信息kj_sl0"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_4643",
+              "type": "test_case",
+              "title": "该税率金额汇总",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 该税率金额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息税率qd_je汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_3555",
+              "type": "test_case",
+              "title": "税额汇总",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 税额汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息税率qd_se汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_1361",
+              "type": "test_case",
+              "title": "价税合计汇总",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 价税合计汇总",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息税率qd_jshj汇总",
+                "保留两位小数"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_9097",
+              "type": "test_case",
+              "title": "占比",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 占比",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息当前税率汇总金额在所有税率汇总金额的占比",
+                "百分比展示"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143913405_2775",
+              "type": "test_case",
+              "title": "排名",
+              "full_path": "中心主题 > QDFP_SL取得发票信息（按税率） > 字段检查 > 排名",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看xc_zj_dzsj_fp_qdfp_sl_XXXX表"
+              ],
+              "expected_results": [
+                "当期取得信息当前税率汇总金额在所有税率的排名",
+                "金额相同排名相同？"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:39:13.405959",
+  "updated_at": "2026-01-22T14:39:13.405966",
+  "filename": "发票信息.xmind",
+  "id": "PROJECT_2026-01-22_143913_700",
+  "original_filename": "发票信息.xmind"
+}

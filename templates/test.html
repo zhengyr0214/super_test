@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SZ-挡板配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, 0.35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 24px auto;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 32px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .scene-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            align-self: start;   /* 关键：不让 grid 把它拉伸到行高 */
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .scene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .scene-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scene-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* Go 按钮固定宽度 */
+        .execute-btn {
+            width: 70px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 0;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px; /* 添加上间距 */
+            /* margin-bottom: 12px;  添加下间距 */
+        }
+
+        .execute-btn:hover {
+            background: var(--accent-light);
+        }
+
+        input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            background-color: #fff;
+            vertical-align: middle;
+            margin-right: 5px;
+            position: relative;
+        }
+        input[type="radio"]:checked {
+            border-color: var(--accent);
+        }
+        input[type="radio"]:checked::before {
+            background-color: var(--accent);
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        input[type="radio"] + label {
+            vertical-align: middle;
+            margin-right: 20px;
+        }
+        label {
+            font-size: 16px;
+            color: var(--text);
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        .custom-input {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 15px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+        .custom-input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 85, 104, 0.3);
+        }
+
+        /* 背景飘带 */
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% { transform: translate(-3%, -2%) rotate(-2deg); }
+            100% { transform: translate(3%, 2%) rotate(2deg); }
+        }
+        @keyframes drift-2 {
+            0% { transform: translate(2%, 3%) rotate(3deg); }
+            100% { transform: translate(-2%, -3%) rotate(-3deg); }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <header><h1>SZ-挡板配置</h1></header>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 1. 总开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">总开关</div>
+                </div>
+                <div class="scene-description">代表响应的mock结果。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <!-- 默认选中"开" -->
+                        <input type="radio" id="sz_zkg_true" name="sz_zkg" value = "True" {% if sz_zkg %}checked{% endif %}>
+                        <label for="sz_zkg_true">成功</label>
+                        <input type="radio" id="sz_zkg_false" name="sz_zkg" value = "False" {% if sz_zkg == 'False' %}checked{% endif %}>
+                        <label for="sz_zkg_false">失败</label>
+                        <br>
+                        <button type="submit" name="submit_sz_zkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. 地区可用性开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">地区可用性开关</div>
+                </div>
+                <div class="scene-description">控制地区可用性。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_kyxkg_true" name="sz_kyxkg" value="True" {% if sz_kyxkg %}checked{% endif %}>
+                        <label for="sz_kyxkg_true">成功</label>
+                        <input type="radio" id="sz_kyxkg_false" name="sz_kyxkg" value="False" {% if sz_kyxkg == 'False' %}checked{% endif %}>
+                        <label for="sz_kyxkg_false">失败</label>
+                        <input type="radio" id="sz_kyxkg_other" name="sz_kyxkg" value="other" {% if sz_kyxkg == 'other' %}checked{% endif %}>
+                        <label for="sz_kyxkg_other">自定义</label>
+                        <textarea id="sz_kyxkg_custom_response" name="sz_kyxkg_custom_response" class="sz_kyxkg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_kyxkg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_kyxkg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_kyxkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 3. 下单开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">下单开关</div>
+                </div>
+                <div class="scene-description">控制下单功能。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_applykg_true" name="sz_applykg" value="True" {% if sz_applykg %}checked{% endif %}>
+                        <label for="sz_applykg_true">成功</label>
+                        <input type="radio" id="sz_applykg_false" name="sz_applykg" value="False" {% if sz_applykg == 'False' %}checked{% endif %}>
+                        <label for="sz_applykg_false">失败</label>
+                        <input type="radio" id="sz_applykg_other" name="sz_applykg" value="other" {% if sz_applykg == 'other' %}checked{% endif %}>
+                        <label for="sz_applykg_other">自定义</label>
+                        <textarea id="sz_applykg_custom_response" name="sz_applykg_custom_response" class="sz_applykg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_applykg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_applykg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_applykg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 4. 登录授权开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">登录授权开关</div>
+                </div>
+                <div class="scene-description">控制登录授权功能。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_submitkg_true" name="sz_submitkg" value="True" {% if sz_submitkg %}checked{% endif %}>
+                        <label for="sz_submitkg_true">成功</label>
+                        <input type="radio" id="sz_submitkg_false" name="sz_submitkg" value="False" {% if sz_submitkg == 'False' %}checked{% endif %}>
+                        <label for="sz_submitkg_false">失败</label>
+                        <input type="radio" id="sz_submitkg_other" name="sz_submitkg" value="other" {% if sz_submitkg == 'other' %}checked{% endif %}>
+                        <label for="sz_submitkg_other">自定义</label>
+                        <textarea id="sz_submitkg_custom_response" name="sz_submitkg_custom_response" class="sz_submitkg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_submitkg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_submitkg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_submitkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 5. 发送验证码开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">发送验证码开关</div>
+                </div>
+                <div class="scene-description">控制发送验证码功能。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_sendMobileCodekg_true" name="sz_sendMobileCodekg" value="True" {% if sz_sendMobileCodekg %}checked{% endif %}>
+                        <label for="sz_sendMobileCodekg_true">成功</label>
+                        <input type="radio" id="sz_sendMobileCodekg_false" name="sz_sendMobileCodekg" value="False" {% if sz_sendMobileCodekg == 'False' %}checked{% endif %}>
+                        <label for="sz_sendMobileCodekg_false">失败</label>
+                        <input type="radio" id="sz_sendMobileCodekg_other" name="sz_sendMobileCodekg" value="other" {% if sz_sendMobileCodekg == 'other' %}checked{% endif %}>
+                        <label for="sz_sendMobileCodekg_other">自定义</label>
+                        <textarea id="sz_sendMobileCodekg_custom_response" name="sz_sendMobileCodekg_custom_response" class="sz_sendMobileCodekg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_sendMobileCodekg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_sendMobileCodekg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_sendMobileCodekg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 6. 验证码提交开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">验证码提交开关</div>
+                </div>
+                <div class="scene-description">控制验证码提交功能。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_codesubmitkg_true" name="sz_codesubmitkg" value="True" {% if sz_codesubmitkg %}checked{% endif %}>
+                        <label for="sz_codesubmitkg_true">成功</label>
+                        <input type="radio" id="sz_codesubmitkg_false" name="sz_codesubmitkg" value="False" {% if sz_codesubmitkg == 'False' %}checked{% endif %}>
+                        <label for="sz_codesubmitkg_false">失败</label>
+                        <input type="radio" id="sz_codesubmitkg_other" name="sz_codesubmitkg" value="other" {% if sz_codesubmitkg == 'other' %}checked{% endif %}>
+                        <label for="sz_codesubmitkg_other">自定义</label>
+                        <textarea id="sz_codesubmitkg_custom_response" name="sz_codesubmitkg_custom_response" class="sz_codesubmitkg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_codesubmitkg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_codesubmitkg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_codesubmitkg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 7. 轮训结果开关 -->
+            <div class="scene-card">
+                <div class="scene-header">
+                    <div class="scene-title">轮训结果开关</div>
+                </div>
+                <div class="scene-description">控制轮训结果功能。</div>
+                <form method="post" style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <input type="radio" id="sz_querykg_true" name="sz_querykg" value="True" {% if sz_querykg %}checked{% endif %}>
+                        <label for="sz_querykg_true">成功</label>
+                        <input type="radio" id="sz_querykg_false" name="sz_querykg" value="False" {% if sz_querykg == 'False' %}checked{% endif %}>
+                        <label for="sz_querykg_false">失败</label>
+                        <input type="radio" id="sz_querykg_other" name="sz_querykg" value="other" {% if sz_querykg == 'other' %}checked{% endif %}>
+                        <label for="sz_querykg_other">自定义</label>
+                        <textarea id="sz_querykg_custom_response" name="sz_querykg_custom_response" class="sz_querykg_custom-input custom-input" placeholder="请输入自定义响应报文" {% if sz_querykg_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ sz_querykg_custom_response or '' }}</textarea>
+                        <button type="submit" name="submit_sz_querykg" class="execute-btn">GO</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取所有的单选按钮和输入框
+        const sz_querykgTrue = document.getElementById('sz_querykg_true');
+        const sz_querykgFalse = document.getElementById('sz_querykg_false');
+        const sz_querykgOther = document.getElementById('sz_querykg_other');
+        const customInput = document.getElementById('sz_querykg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_querykgTrue.addEventListener('change', function() {
+            customInput.style.display = 'none';
+        });
+        sz_querykgFalse.addEventListener('change', function() {
+            customInput.style.display = 'none';
+        });
+        sz_querykgOther.addEventListener('change', function() {
+            if (this.checked) {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+            }
+        });
+
+        const sz_codesubmitkgTrue = document.getElementById('sz_codesubmitkg_true');
+        const sz_codesubmitkgFalse = document.getElementById('sz_codesubmitkg_false');
+        const sz_codesubmitkgOther = document.getElementById('sz_codesubmitkg_other');
+        const sz_codesubmitkgcustomInput = document.getElementById('sz_codesubmitkg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_codesubmitkgTrue.addEventListener('change', function() {
+            sz_codesubmitkgcustomInput.style.display = 'none';
+        });
+        sz_codesubmitkgFalse.addEventListener('change', function() {
+            sz_codesubmitkgcustomInput.style.display = 'none';
+        });
+        sz_codesubmitkgOther.addEventListener('change', function() {
+            if (this.checked) {
+                sz_codesubmitkgcustomInput.style.display = 'block';
+            } else {
+                sz_codesubmitkgcustomInput.style.display = 'none';
+            }
+        });
+
+        const sz_sendMobileCodekgTrue = document.getElementById('sz_sendMobileCodekg_true');
+        const sz_sendMobileCodekgFalse = document.getElementById('sz_sendMobileCodekg_false');
+        const sz_sendMobileCodekgOther = document.getElementById('sz_sendMobileCodekg_other');
+        const sz_sendMobileCodekgcustomInput = document.getElementById('sz_sendMobileCodekg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_sendMobileCodekgTrue.addEventListener('change', function() {
+            sz_sendMobileCodekgcustomInput.style.display = 'none';
+        });
+        sz_sendMobileCodekgFalse.addEventListener('change', function() {
+            sz_sendMobileCodekgcustomInput.style.display = 'none';
+        });
+        sz_sendMobileCodekgOther.addEventListener('change', function() {
+            if (this.checked) {
+                sz_sendMobileCodekgcustomInput.style.display = 'block';
+            } else {
+                sz_sendMobileCodekgcustomInput.style.display = 'none';
+            }
+        });
+
+        const sz_submitkgTrue = document.getElementById('sz_submitkg_true');
+        const sz_submitkgFalse = document.getElementById('sz_submitkg_false');
+        const sz_submitkgOther = document.getElementById('sz_submitkg_other');
+        const sz_submitkgcustomInput = document.getElementById('sz_submitkg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_submitkgTrue.addEventListener('change', function() {
+            sz_submitkgcustomInput.style.display = 'none';
+        });
+        sz_submitkgFalse.addEventListener('change', function() {
+            sz_submitkgcustomInput.style.display = 'none';
+        });
+        sz_submitkgOther.addEventListener('change', function() {
+            if (this.checked) {
+                sz_submitkgcustomInput.style.display = 'block';
+            } else {
+                sz_submitkgcustomInput.style.display = 'none';
+            }
+        });
+
+        const sz_applykgTrue = document.getElementById('sz_applykg_true');
+        const sz_applykgFalse = document.getElementById('sz_applykg_false');
+        const sz_applykgOther = document.getElementById('sz_applykg_other');
+        const sz_applykgcustomInput = document.getElementById('sz_applykg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_applykgTrue.addEventListener('change', function() {
+            sz_applykgcustomInput.style.display = 'none';
+        });
+        sz_applykgFalse.addEventListener('change', function() {
+            sz_applykgcustomInput.style.display = 'none';
+        });
+        sz_applykgOther.addEventListener('change', function() {
+            if (this.checked) {
+                sz_applykgcustomInput.style.display = 'block';
+            } else {
+                sz_applykgcustomInput.style.display = 'none';
+            }
+        });
+
+        const sz_kyxkgTrue = document.getElementById('sz_kyxkg_true');
+        const sz_kyxkgFalse = document.getElementById('sz_kyxkg_false');
+        const sz_kyxkgOther = document.getElementById('sz_kyxkg_other');
+        const sz_kyxkgcustomInput = document.getElementById('sz_kyxkg_custom_response');
+        // 为每个单选按钮添加事件监听器
+        sz_kyxkgTrue.addEventListener('change', function() {
+            sz_kyxkgcustomInput.style.display = 'none';
+        });
+        sz_kyxkgFalse.addEventListener('change', function() {
+            sz_kyxkgcustomInput.style.display = 'none';
+        });
+        sz_kyxkgOther.addEventListener('change', function() {
+            if (this.checked) {
+                sz_kyxkgcustomInput.style.display = 'block';
+            } else {
+                sz_kyxkgcustomInput.style.display = 'none';
+            }
+        });
+
+        // 初始检查，根据默认选项设置输入框的显示状态
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sz_querykgOther.checked) {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+            }
+
+            if (sz_codesubmitkgOther.checked) {
+                sz_codesubmitkgcustomInput.style.display = 'block';
+            } else {
+                sz_codesubmitkgcustomInput.style.display = 'none';
+            }
+
+            if (sz_sendMobileCodekgOther.checked) {
+                sz_sendMobileCodekgcustomInput.style.display = 'block';
+            } else {
+                sz_sendMobileCodekgcustomInput.style.display = 'none';
+            }
+
+            if (sz_submitkgOther.checked) {
+                sz_submitkgcustomInput.style.display = 'block';
+            } else {
+                sz_submitkgcustomInput.style.display = 'none';
+            }
+
+            if (sz_applykgOther.checked) {
+                sz_applykgcustomInput.style.display = 'block';
+            } else {
+                sz_applykgcustomInput.style.display = 'none';
+            }
+
+            if (sz_kyxkgOther.checked) {
+                sz_kyxkgcustomInput.style.display = 'block';
+            } else {
+                sz_kyxkgcustomInput.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

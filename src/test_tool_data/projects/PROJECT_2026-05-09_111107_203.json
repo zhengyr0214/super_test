@@ -1,0 +1,1789 @@
+{
+  "name": "微众银行0511版本",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260509111107161_9705",
+      "type": "module",
+      "name": "冒烟",
+      "full_path": "微众银行0511版本 > 冒烟",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260509111107161_1807",
+          "type": "test_case",
+          "title": "授权页面正常访问",
+          "full_path": "微众银行0511版本 > 冒烟 > 授权页面正常访问",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.访问授权地址"
+          ],
+          "expected_results": [
+            "正常访问"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260509111107161_6077",
+          "type": "test_case",
+          "title": "授权成功正常回调",
+          "full_path": "微众银行0511版本 > 冒烟 > 授权成功正常回调",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.授权完成"
+          ],
+          "expected_results": [
+            "回调成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260509111107161_8193",
+      "type": "module",
+      "name": "功能",
+      "full_path": "微众银行0511版本 > 功能",
+      "description": "",
+      "children": [
+        {
+          "id": "20260509111107161_9713",
+          "type": "module",
+          "name": "河南",
+          "full_path": "微众银行0511版本 > 功能 > 河南",
+          "description": "",
+          "children": [
+            {
+              "id": "20260509111107161_8966",
+              "type": "module",
+              "name": "页面展示",
+              "full_path": "微众银行0511版本 > 功能 > 河南 > 页面展示",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260509111107161_1287",
+                  "type": "test_case",
+                  "title": "标题",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 页面展示 > 标题",
+                  "description": "",
+                  "preconditions": [
+                    "进入页面"
+                  ],
+                  "steps": [
+                    "查看页面标题"
+                  ],
+                  "expected_results": [
+                    "深圳税务数据授权"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260509111107161_2994",
+                  "type": "test_case",
+                  "title": "图片",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 页面展示 > 图片",
+                  "description": "",
+                  "preconditions": [
+                    "进入页面"
+                  ],
+                  "steps": [
+                    "查看页面图片"
+                  ],
+                  "expected_results": [
+                    "与UI一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260509111107161_4848",
+              "type": "module",
+              "name": "输入信息项检查",
+              "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260509111107161_4313",
+                  "type": "test_case",
+                  "title": "包含输入项",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 包含输入项",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看前端输入框"
+                  ],
+                  "expected_results": [
+                    "展示四项输入：\n1. 统一社会信用代码/纳税人识别号\n2. 姓名\n3. 证件号码\n4. 手机号"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "20260509111107161_2017",
+                  "type": "module",
+                  "name": "各项输入内容格式校验",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260509111107161_8784",
+                      "type": "module",
+                      "name": "统一社会信用代码/纳税人识别号",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107161_6949",
+                          "type": "test_case",
+                          "title": "支持传参带出",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 支持传参带出",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "自动带出"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_7305",
+                          "type": "test_case",
+                          "title": "无传参为空",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 无传参为空",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "为空展示"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_2264",
+                          "type": "test_case",
+                          "title": "输入14位提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入14位提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入91440112345678\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提示输入错误"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_3664",
+                          "type": "test_case",
+                          "title": "输入15位支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入15位支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_8319",
+                          "type": "test_case",
+                          "title": "输入18位支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入18位支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_5025",
+                          "type": "test_case",
+                          "title": "输入19位不支持输入",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入19位不支持输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789111\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "只支持最长输入18位"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_4888",
+                          "type": "test_case",
+                          "title": "输入空格不支持",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入空格不支持",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144   011234567891\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_1906",
+                          "type": "test_case",
+                          "title": "输入特殊符号提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入特殊符号提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144011234567891。、\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_2770",
+                          "type": "test_case",
+                          "title": "输入中文提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入中文提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入“阿瓦哇发发”\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_9794",
+                          "type": "test_case",
+                          "title": "输入纯数字支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入纯数字支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107161_8284",
+                          "type": "test_case",
+                          "title": "输入数字+大写字母组合支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 输入数字+大写字母组合支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_6557",
+                          "type": "test_case",
+                          "title": "支持复制",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 支持复制",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.长按复制"
+                          ],
+                          "expected_results": [
+                            "支持复制"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_8814",
+                          "type": "test_case",
+                          "title": "支持黏贴",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 统一社会信用代码/纳税人识别号 > 支持黏贴",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "长按黏贴914401123456789ABC"
+                          ],
+                          "expected_results": [
+                            "支持黏贴"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260509111107162_9560",
+                      "type": "module",
+                      "name": "姓名",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107162_1051",
+                          "type": "test_case",
+                          "title": "支持传参带出",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 支持传参带出",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "自动带出"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_7289",
+                          "type": "test_case",
+                          "title": "无传参为空",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 无传参为空",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "为空展示"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_8642",
+                          "type": "test_case",
+                          "title": "输入1位提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入1位提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入91440112345678\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提示输入错误"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_8395",
+                          "type": "test_case",
+                          "title": "输入18位支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入18位支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9312",
+                          "type": "test_case",
+                          "title": "输入19位不支持输入",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入19位不支持输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789111\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "只支持最长输入18位"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9936",
+                          "type": "test_case",
+                          "title": "输入特殊符号提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入特殊符号提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144011234567891。、\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_5434",
+                          "type": "test_case",
+                          "title": "输入空格提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入空格提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144   011234567891\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9752",
+                          "type": "test_case",
+                          "title": "输入数字提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 输入数字提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入“阿瓦哇发发”\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_8985",
+                          "type": "test_case",
+                          "title": "支持复制",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 支持复制",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.长按复制"
+                          ],
+                          "expected_results": [
+                            "支持复制"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_5396",
+                          "type": "test_case",
+                          "title": "支持黏贴",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 姓名 > 支持黏贴",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "长按黏贴914401123456789ABC"
+                          ],
+                          "expected_results": [
+                            "支持黏贴"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260509111107162_5567",
+                      "type": "module",
+                      "name": "身份证号码",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107162_4006",
+                          "type": "test_case",
+                          "title": "支持传参带出",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 支持传参带出",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "自动带出"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_4473",
+                          "type": "test_case",
+                          "title": "无传参为空",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 无传参为空",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "为空展示"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9719",
+                          "type": "test_case",
+                          "title": "输入17位提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入17位提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入91440112345678\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提示输入错误"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_7079",
+                          "type": "test_case",
+                          "title": "输入18位支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入18位支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_7236",
+                          "type": "test_case",
+                          "title": "输入19位不支持输入",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入19位不支持输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789111\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "只支持最长输入18位"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_1638",
+                          "type": "test_case",
+                          "title": "输入特殊符号不支持",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入特殊符号不支持",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144011234567891。、\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_5907",
+                          "type": "test_case",
+                          "title": "输入空格提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入空格提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144   011234567891\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_3258",
+                          "type": "test_case",
+                          "title": "输入中文提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入中文提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入“阿瓦哇发发”\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "不支持输入"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_2084",
+                          "type": "test_case",
+                          "title": "输入纯数字支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入纯数字支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9359",
+                          "type": "test_case",
+                          "title": "输入数字+大写字母组合支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 输入数字+大写字母组合支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_2899",
+                          "type": "test_case",
+                          "title": "支持复制",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 支持复制",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.长按复制"
+                          ],
+                          "expected_results": [
+                            "支持复制"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107162_9292",
+                          "type": "test_case",
+                          "title": "支持黏贴",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 身份证号码 > 支持黏贴",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "长按黏贴914401123456789ABC"
+                          ],
+                          "expected_results": [
+                            "支持黏贴"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260509111107163_1527",
+                      "type": "module",
+                      "name": "手机号",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107163_7866",
+                          "type": "test_case",
+                          "title": "支持传参带出",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 支持传参带出",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "自动带出"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_1316",
+                          "type": "test_case",
+                          "title": "无传参为空",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 无传参为空",
+                          "description": "",
+                          "preconditions": [
+                            "进入页面"
+                          ],
+                          "steps": [
+                            "1.查看税号"
+                          ],
+                          "expected_results": [
+                            "为空展示"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_8331",
+                          "type": "test_case",
+                          "title": "输入10位提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入10位提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入91440112345678\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提示输入错误"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_6492",
+                          "type": "test_case",
+                          "title": "输入11位支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入11位支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_7833",
+                          "type": "test_case",
+                          "title": "输入12位不支持输入",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入12位不支持输入",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789111\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "只支持最长输入18位"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_1577",
+                          "type": "test_case",
+                          "title": "输入特殊符号提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入特殊符号提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144011234567891。、\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_4403",
+                          "type": "test_case",
+                          "title": "输入空格提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入空格提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入9144   011234567891\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_7565",
+                          "type": "test_case",
+                          "title": "输入中文提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入中文提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入“阿瓦哇发发”\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_8199",
+                          "type": "test_case",
+                          "title": "输入英文提交报错",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入英文提交报错",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入“阿瓦哇发发”\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "提交报错"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_4356",
+                          "type": "test_case",
+                          "title": "输入纯数字支持提交",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 输入纯数字支持提交",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789101\n2.点击确定"
+                          ],
+                          "expected_results": [
+                            "支持提交"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_2530",
+                          "type": "test_case",
+                          "title": "支持复制",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 支持复制",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.输入914401123456789ABC\n2.长按复制"
+                          ],
+                          "expected_results": [
+                            "支持复制"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_5258",
+                          "type": "test_case",
+                          "title": "支持黏贴",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 输入信息项检查 > 各项输入内容格式校验 > 手机号 > 支持黏贴",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "长按黏贴914401123456789ABC"
+                          ],
+                          "expected_results": [
+                            "支持黏贴"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260509111107163_5235",
+              "type": "module",
+              "name": "接口调用",
+              "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用",
+              "description": "",
+              "children": [
+                {
+                  "id": "20260509111107163_9891",
+                  "type": "module",
+                  "name": "无验证码接口",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口",
+                  "description": "",
+                  "children": [
+                    {
+                      "id": "20260509111107163_6295",
+                      "type": "module",
+                      "name": "检查传参正确",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 检查传参正确",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107163_8670",
+                          "type": "test_case",
+                          "title": "请求地址",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 检查传参正确 > 请求地址",
+                          "description": "",
+                          "preconditions": [
+                            "验证码接口成功"
+                          ],
+                          "steps": [
+                            "查看请求内容"
+                          ],
+                          "expected_results": [
+                            "https://tsrj.henan.chinatax.gov.cn/ysztcjk/jkfw/sendXML.do"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_9127",
+                          "type": "test_case",
+                          "title": "请求方式",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 检查传参正确 > 请求方式",
+                          "description": "",
+                          "preconditions": [
+                            "验证码接口成功"
+                          ],
+                          "steps": [
+                            "查看请求内容"
+                          ],
+                          "expected_results": [
+                            "POST请求"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_9325",
+                          "type": "test_case",
+                          "title": "请求头",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 检查传参正确 > 请求头",
+                          "description": "",
+                          "preconditions": [
+                            "验证码接口成功"
+                          ],
+                          "steps": [
+                            "查看请求内容"
+                          ],
+                          "expected_results": [
+                            "Content-Type：applicatio/xml"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_8046",
+                          "type": "test_case",
+                          "title": "请求参数",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 检查传参正确 > 请求参数",
+                          "description": "",
+                          "preconditions": [
+                            "验证码接口成功"
+                          ],
+                          "steps": [
+                            "查看请求内容"
+                          ],
+                          "expected_results": [
+                            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<service xmlns=\"http://www.chinatax.gov.cn/spec/\"\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n<head>\n<!-- 接口标识 -->\n<tran_id>YSHD.YHJK.WYZM</tran_id>\n<!-- 交易发起方代码-->\n<channel_id>YSZTC.SDD.JKFW</channel_id>\n<!-- 接口调用凭证-->\n<access_token>xxxxxxxxx</access_token>\n<!-- 发起方交易流水号 -->\n<tran_seq>ea6ff7eded8842528a96749d986955e0</tran_seq>\n<!-- 发起方交易发起日期 4 位年，月、日均为 2 位 -->\n<tran_date>20180202</tran_date>\n<!-- 发起方交易发起时间 时、分、秒均为 2 位，毫秒为 3 位-->\n<tran_time>092047000</tran_time>\n</head>\n<body><taxML xmlns=\"http://www.chinatax.gov.cn/dataspec/\"\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n<SFZSYZ>Y</SFZSYZ>\n<CONTENT>111111</CONTENT>\n<SIGN>111111</SIGN>\n<NSRSBH>111111</NSRSBH>\n<FDDBRXM>11111</FDDBRXM>\n<FDDBRYDDH>1111111</FDDBRYDDH>\n<FDDBRSFZJHM>13112344321</FDDBRSFZJHM>\n</taxML></body>\n</service>"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "TC_20260509111107163_7393",
+                      "type": "test_case",
+                      "title": "成功",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 成功",
+                      "description": "",
+                      "preconditions": [
+                        "验证码接口成功"
+                      ],
+                      "steps": [
+                        "1.检查表"
+                      ],
+                      "expected_results": [
+                        "1. 回调行内页面，提示授权成功",
+                        "2.请求采集取数"
+                      ],
+                      "priority": "中",
+                      "creator": "未知",
+                      "status": "pending",
+                      "execution_notes": "",
+                      "last_executed": null,
+                      "attachments": [],
+                      "expanded": true,
+                      "depth": 4
+                    },
+                    {
+                      "id": "20260509111107163_2840",
+                      "type": "module",
+                      "name": "失败",
+                      "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败",
+                      "description": "",
+                      "children": [
+                        {
+                          "id": "TC_20260509111107163_8995",
+                          "type": "test_case",
+                          "title": "税号错误",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败 > 税号错误",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.查看返回结果"
+                          ],
+                          "expected_results": [
+                            "1. 停留页面，提示失败"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_7898",
+                          "type": "test_case",
+                          "title": "姓名错误",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败 > 姓名错误",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.查看返回结果"
+                          ],
+                          "expected_results": [
+                            "1. 停留页面，提示失败"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_3888",
+                          "type": "test_case",
+                          "title": "身份证错误",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败 > 身份证错误",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.查看返回结果"
+                          ],
+                          "expected_results": [
+                            "1. 停留页面，提示失败"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107163_3668",
+                          "type": "test_case",
+                          "title": "手机号错误",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败 > 手机号错误",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.查看返回结果"
+                          ],
+                          "expected_results": [
+                            "1. 停留页面，提示失败"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        },
+                        {
+                          "id": "TC_20260509111107164_3842",
+                          "type": "test_case",
+                          "title": "验证超限",
+                          "full_path": "微众银行0511版本 > 功能 > 河南 > 接口调用 > 无验证码接口 > 失败 > 验证超限",
+                          "description": "",
+                          "preconditions": [
+                            "无"
+                          ],
+                          "steps": [
+                            "1.查看返回结果"
+                          ],
+                          "expected_results": [
+                            "1. 停留页面，提示失败"
+                          ],
+                          "priority": "中",
+                          "creator": "未知",
+                          "status": "pending",
+                          "execution_notes": "",
+                          "last_executed": null,
+                          "attachments": [],
+                          "expanded": true,
+                          "depth": 5
+                        }
+                      ],
+                      "expanded": true,
+                      "depth": 4
+                    }
+                  ],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260509111107164_7208",
+              "type": "module",
+              "name": "授权场景",
+              "full_path": "微众银行0511版本 > 功能 > 河南 > 授权场景",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260509111107164_2978",
+                  "type": "test_case",
+                  "title": "首次授权",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 授权场景 > 首次授权",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.检查表"
+                  ],
+                  "expected_results": [
+                    "1. 回调行内页面，提示授权成功",
+                    "2.请求采集取数"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260509111107164_1726",
+                  "type": "test_case",
+                  "title": "当天非首次授权",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 授权场景 > 当天非首次授权",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.检查表"
+                  ],
+                  "expected_results": [
+                    "1. 回调行内页面，提示授权成功",
+                    "2.请求采集取数"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260509111107164_5582",
+                  "type": "test_case",
+                  "title": "法人身份授权",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 授权场景 > 法人身份授权",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.检查表"
+                  ],
+                  "expected_results": [
+                    "1. 回调行内页面，提示授权成功",
+                    "2.请求采集取数"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260509111107164_9117",
+                  "type": "test_case",
+                  "title": "非法人身份授权",
+                  "full_path": "微众银行0511版本 > 功能 > 河南 > 授权场景 > 非法人身份授权",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.检查表"
+                  ],
+                  "expected_results": [
+                    "1. 提示姓名错误",
+                    "2.请求采集取数"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260509111107164_9108",
+              "type": "test_case",
+              "title": "回调参数检查",
+              "full_path": "微众银行0511版本 > 功能 > 河南 > 回调参数检查",
+              "description": "",
+              "preconditions": [
+                "授权成功"
+              ],
+              "steps": [
+                "1.查看返回结果"
+              ],
+              "expected_results": [
+                "根据参数中的地址正常回调"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-05-09T11:11:07.164362",
+  "updated_at": "2026-05-09T11:11:07.164371",
+  "filename": "微众银行0511版本.xmind",
+  "id": "PROJECT_2026-05-09_111107_203",
+  "original_filename": "微众银行0511版本.xmind"
+}

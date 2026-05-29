@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用业务页面</title>
+    <style>
+        :root {
+            --accent: #4a5568;
+            --accent-light: #7b8aa0;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255, 255, 255, .35);
+            --shadow: 0 8px 32px rgba(31, 38, 135, .15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            z-index: 1000;
+        }
+        .header h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .main {
+            flex: 1;
+            margin-top: 56px;          /* 保留固定顶栏避让 */
+            display: flex;             /* 关键：flex 布局 */
+            justify-content: center;   /* 左右居中 */
+            align-items: center;       /* 上下居中 */
+            padding: 40px 24px;
+            overflow-y: auto;
+        }
+        /* 2. 卡片容器不再占满，而是自然宽高 */
+        .card {
+            background: none;
+            border: none;
+            box-shadow: none;
+            padding: 24px;
+            /* 去掉 width: 100% / max-width 限制，让内容自己撑开 */
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;        /* 水平居中 */
+            margin-top: 0;             /* 去掉上方空隙 */
+            align-self: flex-start;    /* 垂直靠上（父容器为 flex 时生效） */
+        }
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .25s;
+        }
+        .btn:hover {
+            background: var(--accent-light);
+        }
+        .placeholder {
+            border: 2px dashed var(--accent-light);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 20px;
+        }
+        .bg-ribbons {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .ribbon {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2 {
+            animation-name: drift-2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+        @keyframes drift {
+            0% {
+                transform: translate(-3%, -2%) rotate(-2deg);
+            }
+            100% {
+                transform: translate(3%, 2%) rotate(2deg);
+            }
+        }
+        @keyframes drift-2 {
+            0% {
+                transform: translate(2%, 3%) rotate(3deg);
+            }
+            100% {
+                transform: translate(-2%, -3%) rotate(-3deg);
+            }
+        }
+
+        /* ===== 放大版：6 张卡片居中布局 ===== */
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 260px);   /* ① 单列加宽 60px */
+            gap: 40px 48px;                            /* ② 间距同步放大 */
+            justify-content: center;
+            margin-bottom: 48px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 16px;                       /* ③ 圆角稍大，视觉更协调 */
+            box-shadow: var(--shadow);
+            padding: 40px 24px 36px;                   /* ④ 内边距放大 */
+            text-align: center;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(31, 38, 135, .25);
+        }
+
+        .stat-label {
+            font-size: 18px;                           /* ⑤ 标签字号+3 */
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .stat-value {
+            font-size: 48px;                           /* ⑥ 数字字号+12 */
+            font-weight: 600;
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>主页</h1>
+    </header>
+
+    <main class="main">
+        <div class="card">
+            <!-- 新增：6 张数字卡片（2 排 × 3 个） -->
+            <section class="stat-cards">
+                <div class="stat-card" data-type="dangban"><div class="stat-label">挡板数</div><div class="stat-value">—</div></div>
+                <div class="stat-card" data-type="anli"><div class="stat-label">案例数</div><div class="stat-value">—</div></div>
+                <div class="stat-card" data-type="bug"><div class="stat-label">BUG数</div><div class="stat-value">—</div></div>
+                <div class="stat-card" data-type="xuqiu"><div class="stat-label">需求数</div><div class="stat-value">—</div></div>
+                <div class="stat-card" data-type="banben"><div class="stat-label">版本数</div><div class="stat-value">—</div></div>
+                <div class="stat-card" data-type="wendang"><div class="stat-label">文档数</div><div class="stat-value">—</div></div>
+            </section>
+
+            <!-- 原占位区 -->
+        </div>
+    </main>
+
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <script>
+        /* ===== 统一请求：POST /api/count  type=qiuhe ===== */
+        async function loadStatCards(){
+            try{
+                const res=await fetch('http://10.58.12.85:5001/api/count',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({type:'qiuhe'})
+                });
+                const data=await res.json();   // {"dangban":"1","xuqiu":"2", ...}
+                document.querySelectorAll('.stat-card').forEach(card=>{
+                    const key=card.dataset.type;
+                    const sum=data[key]??0;
+                    card.querySelector('.stat-value').textContent=sum;   // 直接显示数字
+                });
+            }catch(e){
+                console.error('qiuhe 接口异常',e);
+                document.querySelectorAll('.stat-card').forEach(card=>{
+                    card.querySelector('.stat-value').textContent='0';   // 异常时显示 0
+                });
+            }
+        }
+
+        loadStatCards();
+    </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{
+  "name": "中心主题",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143418756_4219",
+      "type": "module",
+      "name": "错误税号",
+      "full_path": "中心主题 > 错误税号",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143418757_5710",
+          "type": "module",
+          "name": "提示：输入的统一社会信用代码或纳税人识别号错误，请重新输入",
+          "full_path": "中心主题 > 错误税号 > 提示：输入的统一社会信用代码或纳税人识别号错误，请重新输入",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143418757_1469",
+      "type": "module",
+      "name": "已注销税号",
+      "full_path": "中心主题 > 已注销税号",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143418757_6696",
+          "type": "module",
+          "name": "提示：输入的统一社会信用代码或纳税人识别号错误，请重新输入",
+          "full_path": "中心主题 > 已注销税号 > 提示：输入的统一社会信用代码或纳税人识别号错误，请重新输入",
+          "description": "",
+          "children": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143418757_7856",
+      "type": "module",
+      "name": "正确税号，错误用户名",
+      "full_path": "中心主题 > 正确税号，错误用户名",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143418757_2707",
+          "type": "module",
+          "name": "一般纳税人",
+          "full_path": "中心主题 > 正确税号，错误用户名 > 一般纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_7131",
+              "type": "module",
+              "name": "提示：该用户未注册,请在网页端电子税务局(或移动端对应省份税务app)登录页面的自然人业务入口进行用户注册",
+              "full_path": "中心主题 > 正确税号，错误用户名 > 一般纳税人 > 提示：该用户未注册,请在网页端电子税务局(或移动端对应省份税务app)登录页面的自然人业务入口进行用户注册",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143418757_7243",
+          "type": "module",
+          "name": "小规模纳税人",
+          "full_path": "中心主题 > 正确税号，错误用户名 > 小规模纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_6244",
+              "type": "module",
+              "name": "提示：该用户未注册,请在网页端电子税务局(或移动端对应省份税务app)登录页面的自然人业务入口进行用户注册",
+              "full_path": "中心主题 > 正确税号，错误用户名 > 小规模纳税人 > 提示：该用户未注册,请在网页端电子税务局(或移动端对应省份税务app)登录页面的自然人业务入口进行用户注册",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143418757_6025",
+      "type": "module",
+      "name": "正确税号，不匹配用户",
+      "full_path": "中心主题 > 正确税号，不匹配用户",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143418757_7704",
+          "type": "module",
+          "name": "一般纳税人",
+          "full_path": "中心主题 > 正确税号，不匹配用户 > 一般纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_2502",
+              "type": "module",
+              "name": "提示：未查询到您与该企业的关联关系信息，请确认录入的信息是否正确！",
+              "full_path": "中心主题 > 正确税号，不匹配用户 > 一般纳税人 > 提示：未查询到您与该企业的关联关系信息，请确认录入的信息是否正确！",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143418757_5857",
+          "type": "module",
+          "name": "小规模纳税人",
+          "full_path": "中心主题 > 正确税号，不匹配用户 > 小规模纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_7236",
+              "type": "module",
+              "name": "提示：未查询到您与该企业的关联关系信息，请确认录入的信息是否正确！",
+              "full_path": "中心主题 > 正确税号，不匹配用户 > 小规模纳税人 > 提示：未查询到您与该企业的关联关系信息，请确认录入的信息是否正确！",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143418757_2164",
+      "type": "module",
+      "name": "正确税号，正确用户名，错误密码",
+      "full_path": "中心主题 > 正确税号，正确用户名，错误密码",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143418757_7558",
+          "type": "module",
+          "name": "一般纳税人",
+          "full_path": "中心主题 > 正确税号，正确用户名，错误密码 > 一般纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_7474",
+              "type": "module",
+              "name": "提示：输入的个人账号或密码错误，请重新输入！",
+              "full_path": "中心主题 > 正确税号，正确用户名，错误密码 > 一般纳税人 > 提示：输入的个人账号或密码错误，请重新输入！",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143418757_1698",
+          "type": "module",
+          "name": "小规模纳税人",
+          "full_path": "中心主题 > 正确税号，正确用户名，错误密码 > 小规模纳税人",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143418757_8442",
+              "type": "module",
+              "name": "提示：输入的个人账号或密码错误，请重新输入！",
+              "full_path": "中心主题 > 正确税号，正确用户名，错误密码 > 小规模纳税人 > 提示：输入的个人账号或密码错误，请重新输入！",
+              "description": "",
+              "children": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:34:18.757323",
+  "updated_at": "2026-01-22T14:34:18.757333",
+  "filename": "0531银税RPA.xmind",
+  "id": "PROJECT_2026-01-22_143418_514",
+  "original_filename": "0531银税RPA.xmind"
+}

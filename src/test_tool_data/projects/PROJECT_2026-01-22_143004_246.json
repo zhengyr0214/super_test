@@ -1,0 +1,2188 @@
+{
+  "name": "百信银行",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122143004215_8155",
+      "type": "module",
+      "name": "冒烟",
+      "full_path": "百信银行 > 冒烟",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143004215_4833",
+          "type": "test_case",
+          "title": "提交正确信息授权成功",
+          "full_path": "百信银行 > 冒烟 > 提交正确信息授权成功",
+          "description": "",
+          "preconditions": [
+            "授权地址正常访问"
+          ],
+          "steps": [
+            "1.访问江苏授权页面\n2.输入正确信息\n3.提交授权"
+          ],
+          "expected_results": [
+            "授权成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004215_7227",
+          "type": "test_case",
+          "title": "采集接收到授权成功通知",
+          "full_path": "百信银行 > 冒烟 > 采集接收到授权成功通知",
+          "description": "",
+          "preconditions": [
+            "采集服务正常"
+          ],
+          "steps": [
+            "1.查看日志"
+          ],
+          "expected_results": [
+            "接收到通知"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004215_4708",
+          "type": "test_case",
+          "title": "清洗接收到采集成功通知",
+          "full_path": "百信银行 > 冒烟 > 清洗接收到采集成功通知",
+          "description": "",
+          "preconditions": [
+            "清洗服务正常"
+          ],
+          "steps": [
+            "1.查看日志"
+          ],
+          "expected_results": [
+            "接收到通知"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004215_5720",
+          "type": "test_case",
+          "title": "接收到数据质量检查通知",
+          "full_path": "百信银行 > 冒烟 > 接收到数据质量检查通知",
+          "description": "",
+          "preconditions": [
+            "数据检查正常"
+          ],
+          "steps": [
+            "1.查看日志"
+          ],
+          "expected_results": [
+            "接收到通知"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004215_2044",
+          "type": "test_case",
+          "title": "查看数据结果",
+          "full_path": "百信银行 > 冒烟 > 查看数据结果",
+          "description": "",
+          "preconditions": [
+            "完成数据检查"
+          ],
+          "steps": [
+            "1.查看日志"
+          ],
+          "expected_results": [
+            "正常入库"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143004215_6048",
+      "type": "module",
+      "name": "功能",
+      "full_path": "百信银行 > 功能",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143004215_8794",
+          "type": "module",
+          "name": "认证授权",
+          "full_path": "百信银行 > 功能 > 认证授权",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143004215_2511",
+              "type": "test_case",
+              "title": "使用错误账号信息授权失败",
+              "full_path": "百信银行 > 功能 > 认证授权 > 使用错误账号信息授权失败",
+              "description": "",
+              "preconditions": [
+                "授权地址正常访问"
+              ],
+              "steps": [
+                "1.查看前端提示"
+              ],
+              "expected_results": [
+                "1.前端提示失败原因",
+                "2.记录授权结果 xj_tas_auth_record",
+                "3.推送操作行为"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004215_3286",
+              "type": "test_case",
+              "title": "使用正确账号信息授权成功",
+              "full_path": "百信银行 > 功能 > 认证授权 > 使用正确账号信息授权成功",
+              "description": "",
+              "preconditions": [
+                "授权地址正常访问"
+              ],
+              "steps": [
+                "1.访问江苏授权页面\n2.输入正确信息\n3.提交授权"
+              ],
+              "expected_results": [
+                "1.通知前置",
+                "2.记录授权结果 xj_tas_auth_record 、xj_tas_temp_order",
+                "3.推送授权结果",
+                "4.推送操作行为结束"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004215_2060",
+              "type": "test_case",
+              "title": "支持回调",
+              "full_path": "百信银行 > 功能 > 认证授权 > 支持回调",
+              "description": "",
+              "preconditions": [
+                "授权地址正常访问"
+              ],
+              "steps": [
+                "1.访问江苏授权页面\n2.输入正确信息\n3.提交授权"
+              ],
+              "expected_results": [
+                "根据回调地址正确回调"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004215_1145",
+          "type": "module",
+          "name": "前置服务",
+          "full_path": "百信银行 > 功能 > 前置服务",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143004215_8541",
+              "type": "module",
+              "name": "接收采集通知并进行推送",
+              "full_path": "百信银行 > 功能 > 前置服务 > 接收采集通知并进行推送",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004215_1178",
+                  "type": "test_case",
+                  "title": "通知成功",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收采集通知并进行推送 > 通知成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004215_9335",
+                  "type": "test_case",
+                  "title": "通知失败",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收采集通知并进行推送 > 通知失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004215_9804",
+              "type": "module",
+              "name": "接收授权结果并进行推送",
+              "full_path": "百信银行 > 功能 > 前置服务 > 接收授权结果并进行推送",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004215_7322",
+                  "type": "test_case",
+                  "title": "通知成功",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收授权结果并进行推送 > 通知成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004215_9376",
+                  "type": "test_case",
+                  "title": "通知失败",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收授权结果并进行推送 > 通知失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004215_1176",
+              "type": "module",
+              "name": "接收认证结果并进行推送",
+              "full_path": "百信银行 > 功能 > 前置服务 > 接收认证结果并进行推送",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004215_1353",
+                  "type": "test_case",
+                  "title": "通知成功",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收认证结果并进行推送 > 通知成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004215_5568",
+                  "type": "test_case",
+                  "title": "通知失败",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收认证结果并进行推送 > 通知失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004215_8612",
+              "type": "module",
+              "name": "接收操作行为并进行推送",
+              "full_path": "百信银行 > 功能 > 前置服务 > 接收操作行为并进行推送",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004215_3310",
+                  "type": "test_case",
+                  "title": "通知成功",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收操作行为并进行推送 > 通知成功",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004215_1190",
+                  "type": "test_case",
+                  "title": "通知失败",
+                  "full_path": "百信银行 > 功能 > 前置服务 > 接收操作行为并进行推送 > 通知失败",
+                  "description": "",
+                  "preconditions": [
+                    "服务正常"
+                  ],
+                  "steps": [
+                    "1.查看日志"
+                  ],
+                  "expected_results": [
+                    "记录结果",
+                    "返回响应结果"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004215_4984",
+          "type": "module",
+          "name": "数据采集",
+          "full_path": "百信银行 > 功能 > 数据采集",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143004215_4439",
+              "type": "test_case",
+              "title": "接收取数通知进行记录",
+              "full_path": "百信银行 > 功能 > 数据采集 > 接收取数通知进行记录",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志及表"
+              ],
+              "expected_results": [
+                "1.记录取数表 xc_ystdc_refetch，初始化状态"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004215_3774",
+              "type": "module",
+              "name": "定时任务执行（江苏取数）",
+              "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数）",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004216_4895",
+                  "type": "test_case",
+                  "title": "支持手动触发",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 支持手动触发",
+                  "description": "",
+                  "preconditions": [
+                    "已配置"
+                  ],
+                  "steps": [
+                    "1.执行任务"
+                  ],
+                  "expected_results": [
+                    "1.支持立刻执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_4295",
+                  "type": "test_case",
+                  "title": "支持自动触发",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 支持自动触发",
+                  "description": "",
+                  "preconditions": [
+                    "已配置"
+                  ],
+                  "steps": [
+                    "1.查看任务"
+                  ],
+                  "expected_results": [
+                    "支持配置时间执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_9871",
+                  "type": "test_case",
+                  "title": "存在符合条件的记录",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 存在符合条件的记录",
+                  "description": "",
+                  "preconditions": [
+                    "xc_ystdc_refetch表存在初始化记录，且未达到重取次数上限"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "下载对应税号的sftp文件"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_8772",
+                  "type": "test_case",
+                  "title": "不存在符合条件的记录",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 不存在符合条件的记录",
+                  "description": "",
+                  "preconditions": [
+                    "xc_ystdc_refetch表不存在初始化记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_2754",
+                  "type": "test_case",
+                  "title": "文件为空",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 文件为空",
+                  "description": "",
+                  "preconditions": [
+                    "存在符合条件的记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务，取数次数+1，达到次数上限就不继续执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_9746",
+                  "type": "test_case",
+                  "title": "文件不为空，下载失败",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，下载失败",
+                  "description": "",
+                  "preconditions": [
+                    "存在符合条件的记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务，取数次数+1，达到次数上限就不继续执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_2240",
+                  "type": "test_case",
+                  "title": "文件不为空，文件个数不满足",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，文件个数不满足",
+                  "description": "",
+                  "preconditions": [
+                    "存在符合条件的记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务，取数次数+1，达到次数上限就不继续执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_5433",
+                  "type": "test_case",
+                  "title": "文件不为空，必须数据项不存在",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，必须数据项不存在",
+                  "description": "",
+                  "preconditions": [
+                    "存在符合条件的记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务，取数次数+1，达到次数上限就不继续执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_5958",
+                  "type": "test_case",
+                  "title": "文件不为空，个数及数据项均正确",
+                  "full_path": "百信银行 > 功能 > 数据采集 > 定时任务执行（江苏取数） > 文件不为空，个数及数据项均正确",
+                  "description": "",
+                  "preconditions": [
+                    "存在符合条件的记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "1.进行文件下载、解密",
+                    "2.原始数据入库 xc_origin_tax_jiangsu",
+                    "3.结束此次任务，状态更新为成功",
+                    "4.通知数据清洗"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004216_4537",
+          "type": "module",
+          "name": "数据清洗",
+          "full_path": "百信银行 > 功能 > 数据清洗",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143004216_8501",
+              "type": "test_case",
+              "title": "接收清洗通知进行记录",
+              "full_path": "百信银行 > 功能 > 数据清洗 > 接收清洗通知进行记录",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志及表"
+              ],
+              "expected_results": [
+                "记录表 xc_tdm_global_lsh"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_9708",
+              "type": "test_case",
+              "title": "原始数据不存在",
+              "full_path": "百信银行 > 功能 > 数据清洗 > 原始数据不存在",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志及表"
+              ],
+              "expected_results": [
+                "结束流程，记录清洗结果表 xc_tdm_clean_result_records"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_6779",
+              "type": "test_case",
+              "title": "原始数据存在",
+              "full_path": "百信银行 > 功能 > 数据清洗 > 原始数据存在",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志及表"
+              ],
+              "expected_results": [
+                "1.完成数据清洗，记录清洗结果表 xc_tdm_clean_result_records",
+                "2.记录五要素 xc_tdm_auth_info",
+                "3.通知质量检查"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004216_5583",
+              "type": "module",
+              "name": "定时任务执行（重新清洗及推送）",
+              "full_path": "百信银行 > 功能 > 数据清洗 > 定时任务执行（重新清洗及推送）",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004216_6478",
+                  "type": "test_case",
+                  "title": "支持手动触发",
+                  "full_path": "百信银行 > 功能 > 数据清洗 > 定时任务执行（重新清洗及推送） > 支持手动触发",
+                  "description": "",
+                  "preconditions": [
+                    "已配置"
+                  ],
+                  "steps": [
+                    "1.执行任务"
+                  ],
+                  "expected_results": [
+                    "1.支持立刻执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_5468",
+                  "type": "test_case",
+                  "title": "支持自动触发",
+                  "full_path": "百信银行 > 功能 > 数据清洗 > 定时任务执行（重新清洗及推送） > 支持自动触发",
+                  "description": "",
+                  "preconditions": [
+                    "已配置"
+                  ],
+                  "steps": [
+                    "1.查看任务"
+                  ],
+                  "expected_results": [
+                    "支持配置时间执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_2832",
+                  "type": "test_case",
+                  "title": "存在符合条件的记录",
+                  "full_path": "百信银行 > 功能 > 数据清洗 > 定时任务执行（重新清洗及推送） > 存在符合条件的记录",
+                  "description": "",
+                  "preconditions": [
+                    "xc_ystdc_refetch表存在初始化记录，且未达到重取次数上限"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "查询xc_origin_tax_jiangsu表进行数据清洗"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004216_1718",
+                  "type": "test_case",
+                  "title": "不存在符合条件的记录",
+                  "full_path": "百信银行 > 功能 > 数据清洗 > 定时任务执行（重新清洗及推送） > 不存在符合条件的记录",
+                  "description": "",
+                  "preconditions": [
+                    "xc_ystdc_refetch表不存在初始化记录"
+                  ],
+                  "steps": [
+                    "1.执行任务\n2.查看日志"
+                  ],
+                  "expected_results": [
+                    "结束此次任务",
+                    "取数次数+1，达到次数上限就不继续执行"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004216_7034",
+          "type": "module",
+          "name": "质量检查",
+          "full_path": "百信银行 > 功能 > 质量检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143004216_8663",
+              "type": "test_case",
+              "title": "接收检查通知并记录结果",
+              "full_path": "百信银行 > 功能 > 质量检查 > 接收检查通知并记录结果",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看日志及表"
+              ],
+              "expected_results": [
+                "接收并执行检查"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_7596",
+              "type": "test_case",
+              "title": "完成数据检查",
+              "full_path": "百信银行 > 功能 > 质量检查 > 完成数据检查",
+              "description": "",
+              "preconditions": [
+                "服务正常"
+              ],
+              "steps": [
+                "1.查看表"
+              ],
+              "expected_results": [
+                "1.记录表 xc_tdm_data_check_results",
+                "2.检查结果包含基础信息、申报信息、征收信息、利润表、资产负债",
+                "3.通知下游企业域"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004216_3067",
+          "type": "module",
+          "name": "数据项与入库条数及内容检查",
+          "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122143004216_1726",
+              "type": "test_case",
+              "title": "基础信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 基础信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_nsrjcxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_5230",
+              "type": "test_case",
+              "title": "联系人信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 联系人信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_lxrxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_1833",
+              "type": "test_case",
+              "title": "历史评级",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 历史评级",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_lspj表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_8117",
+              "type": "test_case",
+              "title": "纳税人资格",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 纳税人资格",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_nsrzglx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_7812",
+              "type": "test_case",
+              "title": "变更登记信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 变更登记信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_bgdjxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_7131",
+              "type": "test_case",
+              "title": "投资方信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 投资方信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_tzfxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_7082",
+              "type": "test_case",
+              "title": "申报信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 申报信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_sbxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_1262",
+              "type": "test_case",
+              "title": "征收信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 征收信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_sbzsxx_3200表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_3576",
+              "type": "test_case",
+              "title": "利润表信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 利润表信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_lrbxx_3200表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_8780",
+              "type": "test_case",
+              "title": "资产负债信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 资产负债信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_zcfzbxx_3200表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_5876",
+              "type": "test_case",
+              "title": "总支机构信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 总支机构信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_zjgb表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_3763",
+              "type": "test_case",
+              "title": "分支机构信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 分支机构信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_fzjgb表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_9947",
+              "type": "test_case",
+              "title": "违法违章信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 违法违章信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_wfwzxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122143004216_8958",
+              "type": "test_case",
+              "title": "稽查案件信息",
+              "full_path": "百信银行 > 功能 > 数据项与入库条数及内容检查 > 稽查案件信息",
+              "description": "",
+              "preconditions": [
+                "已完成数据清洗"
+              ],
+              "steps": [
+                "1.查询xc_ys_jcajxx表"
+              ],
+              "expected_results": [
+                "清洗正确"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143004216_1025",
+      "type": "module",
+      "name": "接口",
+      "full_path": "百信银行 > 接口",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122143004216_1561",
+          "type": "module",
+          "name": "授权结果查询接口",
+          "full_path": "百信银行 > 接口 > 授权结果查询接口",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143004217_4481",
+              "type": "module",
+              "name": "请求方式",
+              "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求方式",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_3355",
+                  "type": "test_case",
+                  "title": "使用POST请求",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求方式 > 使用POST请求",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.发起post请求"
+                  ],
+                  "expected_results": [
+                    "提示成功",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_6564",
+                  "type": "test_case",
+                  "title": "使用其他请求",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求方式 > 使用其他请求",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.发起get请求"
+                  ],
+                  "expected_results": [
+                    "提示错误",
+                    "{\n    \"data\": \"\",\n    \"code\": \"99999999\",\n    \"message\": \"系统异常\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_1371",
+              "type": "module",
+              "name": "请求类型",
+              "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求类型",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_8916",
+                  "type": "test_case",
+                  "title": "使用json格式",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求类型 > 使用json格式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.使用json报文请求"
+                  ],
+                  "expected_results": [
+                    "正常响应",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_1569",
+                  "type": "test_case",
+                  "title": "使用其他格式",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求类型 > 使用其他格式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.使用txt报文请求"
+                  ],
+                  "expected_results": [
+                    "提示错误",
+                    "{\n    \"data\": \"\",\n    \"code\": \"99999999\",\n    \"message\": \"接口请求失败\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_2052",
+              "type": "module",
+              "name": "请求地址",
+              "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求地址",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_9124",
+                  "type": "test_case",
+                  "title": "请求正确地址",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求地址 > 请求正确地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.请求地址：https://ip:port/xjian-tas/auth/get"
+                  ],
+                  "expected_results": [
+                    "正常响应",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_2873",
+                  "type": "test_case",
+                  "title": "请求错误地址",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求地址 > 请求错误地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.请求地址：https://ip:port/xjian-tas/taxAuth/authResult1"
+                  ],
+                  "expected_results": [
+                    "提示404错误"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_3838",
+              "type": "module",
+              "name": "请求参数",
+              "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_4242",
+                  "type": "test_case",
+                  "title": "nsrsbh无授权记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > nsrsbh无授权记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_4292",
+                  "type": "test_case",
+                  "title": "nsrsbh存在授权成功记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > nsrsbh存在授权成功记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权成功时间,\n        \"taxAuthCode\": \"00000000\",\n        \"taxAuthNote\":  \"授权成功”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_4638",
+                  "type": "test_case",
+                  "title": "nsrsbh存在授权失败记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > nsrsbh存在授权失败记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权时间,\n        \"taxAuthCode\": \"错误码\",\n        \"taxAuthNote\":  \"失败原因”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_1995",
+                  "type": "test_case",
+                  "title": "lsh无授权记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > lsh无授权记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_9389",
+                  "type": "test_case",
+                  "title": "lsh存在授权成功记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > lsh存在授权成功记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权成功时间,\n        \"taxAuthCode\": \"00000000\",\n        \"taxAuthNote\":  \"授权成功”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_3455",
+                  "type": "test_case",
+                  "title": "lsh存在授权失败记录",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > lsh存在授权失败记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权时间,\n        \"taxAuthCode\": \"错误码\",\n        \"taxAuthNote\":  \"失败原因”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_2912",
+                  "type": "test_case",
+                  "title": "nsrsbh与lsh不匹配",
+                  "full_path": "百信银行 > 接口 > 授权结果查询接口 > 请求参数 > nsrsbh与lsh不匹配",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122143004217_7176",
+          "type": "module",
+          "name": "认证结果查询接口",
+          "full_path": "百信银行 > 接口 > 认证结果查询接口",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122143004217_3552",
+              "type": "module",
+              "name": "请求方式",
+              "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求方式",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_2595",
+                  "type": "test_case",
+                  "title": "使用POST请求",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求方式 > 使用POST请求",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.发起post请求"
+                  ],
+                  "expected_results": [
+                    "提示成功",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_8168",
+                  "type": "test_case",
+                  "title": "使用其他请求",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求方式 > 使用其他请求",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.发起get请求"
+                  ],
+                  "expected_results": [
+                    "提示错误",
+                    "{\n    \"data\": \"\",\n    \"code\": \"99999999\",\n    \"message\": \"系统异常\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_9521",
+              "type": "module",
+              "name": "请求类型",
+              "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求类型",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_4721",
+                  "type": "test_case",
+                  "title": "使用json格式",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求类型 > 使用json格式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.使用json报文请求"
+                  ],
+                  "expected_results": [
+                    "正常响应",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_8371",
+                  "type": "test_case",
+                  "title": "使用其他格式",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求类型 > 使用其他格式",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.使用txt报文请求"
+                  ],
+                  "expected_results": [
+                    "提示错误",
+                    "{\n    \"data\": \"\",\n    \"code\": \"99999999\",\n    \"message\": \"接口请求失败\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_1702",
+              "type": "module",
+              "name": "请求地址",
+              "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求地址",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_9931",
+                  "type": "test_case",
+                  "title": "请求正确地址",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求地址 > 请求正确地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.请求地址：https://ip:port/xjian-tas/taxAuth/authResult"
+                  ],
+                  "expected_results": [
+                    "正常响应",
+                    "{\n    \"data\": \"\",\n    \"code\": \"00000000\",\n    \"message\": \"接口请求成功\"\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_3198",
+                  "type": "test_case",
+                  "title": "请求错误地址",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求地址 > 请求错误地址",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.请求地址：https://ip:port/xjian-tas/taxAuth/authResult1"
+                  ],
+                  "expected_results": [
+                    "提示404错误"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122143004217_5012",
+              "type": "module",
+              "name": "请求参数",
+              "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122143004217_2232",
+                  "type": "test_case",
+                  "title": "nsrsbh不成功清洗记录",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数 > nsrsbh不成功清洗记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_3380",
+                  "type": "test_case",
+                  "title": "nsrsbh存在清洗成功记录",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数 > nsrsbh存在清洗成功记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权成功时间,\n        \"taxAuthCode\": \"00000000\",\n        \"taxAuthNote\":  \"授权成功”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_2913",
+                  "type": "test_case",
+                  "title": "lsh不存在清洗记录",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数 > lsh不存在清洗记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_9920",
+                  "type": "test_case",
+                  "title": "lsh存在清洗成功记录",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数 > lsh存在清洗成功记录",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": {\n        \"lsh\": \"流水号\",\n        \"nsrsbh\": \"纳税人识别号\",\n        \"authCode\": \"外部流水号\",\n        \"authTime\":  授权成功时间,\n        \"taxAuthCode\": \"00000000\",\n        \"taxAuthNote\":  \"授权成功”,\n        \"rpaAuthCode\": null,\n        \"rpaAuthNote\": null\n    },\n    \"code\": \"00000000\",\n    \"message\": 接口请求成功\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122143004217_9773",
+                  "type": "test_case",
+                  "title": "nsrsbh与lsh不匹配",
+                  "full_path": "百信银行 > 接口 > 认证结果查询接口 > 请求参数 > nsrsbh与lsh不匹配",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "查看响应报文"
+                  ],
+                  "expected_results": [
+                    "{\n    \"data\": \"\",\n    \"code\": \"XJTAS015\",\n    \"message\": “授权记录不存在”\n}"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143004217_7716",
+      "type": "module",
+      "name": "性能",
+      "full_path": "百信银行 > 性能",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143004217_7737",
+          "type": "test_case",
+          "title": "支持10线程并发",
+          "full_path": "百信银行 > 性能 > 支持10线程并发",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.配置脚本\n2.执行\n3.查看结果"
+          ],
+          "expected_results": [
+            "均响应成功",
+            "单户执行时长≤15秒"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122143004217_3148",
+      "type": "module",
+      "name": "回归",
+      "full_path": "百信银行 > 回归",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122143004218_8609",
+          "type": "test_case",
+          "title": "浙江授权正常回调",
+          "full_path": "百信银行 > 回归 > 浙江授权正常回调",
+          "description": "",
+          "preconditions": [
+            "授权链接正常访问"
+          ],
+          "steps": [
+            "1.访问浙江授权页面\n2.输入正确信息\n3.提交授权"
+          ],
+          "expected_results": [
+            "回调正确"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004218_2706",
+          "type": "test_case",
+          "title": "前置推送浙江授权结果",
+          "full_path": "百信银行 > 回归 > 前置推送浙江授权结果",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.发起浙江授权\n2.查看日志"
+          ],
+          "expected_results": [
+            "正常推送，响应成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122143004218_1029",
+          "type": "test_case",
+          "title": "前置推送浙江操作行为",
+          "full_path": "百信银行 > 回归 > 前置推送浙江操作行为",
+          "description": "",
+          "preconditions": [
+            "服务正常"
+          ],
+          "steps": [
+            "1.发起浙江授权\n2.查看日志"
+          ],
+          "expected_results": [
+            "正常推送，响应成功"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:30:04.218224",
+  "updated_at": "2026-01-22T14:30:04.218231",
+  "filename": "百信银行一期.xmind",
+  "id": "PROJECT_2026-01-22_143004_246",
+  "original_filename": "百信银行一期.xmind"
+}

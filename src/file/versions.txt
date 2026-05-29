@@ -1,0 +1,47 @@
+[
+    {
+        "title": "5656",
+        "date": "2025-10-21",
+        "content": "11111111111111111111",
+        "checklist": "1111111111111111111111111",
+        "checklistadd": "111111111111111111111",
+        "id": 24,
+        "attachments": []
+    },
+    {
+        "title": "0123金城银行版本",
+        "date": "2026-01-23",
+        "content": "1.新增10个地区上线\n2.河北地区联调测试",
+        "checklist": "tas、yshd",
+        "checklistadd": "",
+        "id": 25,
+        "attachments": []
+    },
+    {
+        "title": "1230公司版本",
+        "date": "2025-12-30",
+        "content": "字节双采广东、重庆、河北、四川、纯银税吉林、山东",
+        "checklist": "tas",
+        "checklistadd": "",
+        "id": 26,
+        "attachments": []
+    },
+    {
+        "title": "1204金城银行版本",
+        "date": "2025-12-04",
+        "content": "RPA银税河北、广东授权",
+        "checklist": "tas、银税互动",
+        "checklistadd": "",
+        "id": 27,
+        "attachments": []
+    },
+    {
+        "title": "0128百信银行版本",
+        "date": "2026-01-28",
+        "content": "1.山东地区授权、采集、清洗",
+        "checklist": "tas、tcs、tdm",
+        "checklistadd": "",
+        "id": 28,
+        "attachments": []
+    }
+]

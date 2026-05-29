@@ -1,0 +1,520 @@
+{
+  "name": "浙江百信集成授权",
+  "description": "",
+  "modules": [
+    {
+      "id": "20260122142953883_9087",
+      "type": "module",
+      "name": "冒烟",
+      "full_path": "浙江百信集成授权 > 冒烟",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_20260122142953883_6693",
+          "type": "test_case",
+          "title": "银税授权成功",
+          "full_path": "浙江百信集成授权 > 冒烟 > 银税授权成功",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看前置接口推送"
+          ],
+          "expected_results": [
+            "1.自动完成RPA授权",
+            "2.推送授权结果至百信接口",
+            "3.推送授权结果至字节接口",
+            "4.推送操作行为至百信接口",
+            "5.推送认证结果至字节接口",
+            "6.推送数据至字节接口"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "TC_20260122142953883_4117",
+          "type": "test_case",
+          "title": "银税授权失败",
+          "full_path": "浙江百信集成授权 > 冒烟 > 银税授权失败",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "1.查看前置接口推送"
+          ],
+          "expected_results": [
+            "1.不触发推送授权结果",
+            "2.不进行RPA授权"
+          ],
+          "priority": "中",
+          "creator": "未知",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142953883_2283",
+      "type": "module",
+      "name": "功能",
+      "full_path": "浙江百信集成授权 > 功能",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142953883_7593",
+          "type": "module",
+          "name": "银税RPA",
+          "full_path": "浙江百信集成授权 > 功能 > 银税RPA",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122142953883_8149",
+              "type": "test_case",
+              "title": "授权成功",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA > 授权成功",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.推送授权结果至百信接口",
+                "2.不推送授权结果至字节接口",
+                "3.推送操作行为至百信接口"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_2616",
+              "type": "test_case",
+              "title": "授权失败",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA > 授权失败",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "不触发推送授权结果"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142953883_7101",
+          "type": "module",
+          "name": "银税RPA+RPA",
+          "full_path": "浙江百信集成授权 > 功能 > 银税RPA+RPA",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122142953883_7589",
+              "type": "test_case",
+              "title": "银税成功+RPA成功+清洗成功",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA+RPA > 银税成功+RPA成功+清洗成功",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.推送授权结果至百信接口",
+                "2.推送授权结果至字节接口",
+                "3.推送操作行为至百信接口",
+                "4.推送认证结果至字节接口",
+                "5.推送税务数据至字节接口通知下载",
+                "6.推送发票数据至字节接口通知下载",
+                "7.自动完成RPA授权，记录结果"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_4185",
+              "type": "test_case",
+              "title": "银税成功+RPA成功+清洗失败",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA+RPA > 银税成功+RPA成功+清洗失败",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.推送授权结果至百信接口",
+                "2.推送授权结果至字节接口",
+                "3.推送操作行为至百信接口",
+                "4.不推送认证结果至字节接口",
+                "5.自动完成RPA授权，记录结果"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_8636",
+              "type": "test_case",
+              "title": "银税失败",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA+RPA > 银税失败",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.前端提示失败原因",
+                "2.不触发推送授权结果"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_9468",
+              "type": "test_case",
+              "title": "银税成功 + RPA失败",
+              "full_path": "浙江百信集成授权 > 功能 > 银税RPA+RPA > 银税成功 + RPA失败",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.推送授权结果至百信接口",
+                "2.不推送授权结果至字节接口",
+                "3.推送操作行为至百信接口",
+                "4.记录rpa授权结果",
+                "5.不影响前端跳转"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        },
+        {
+          "id": "20260122142953883_4995",
+          "type": "module",
+          "name": "数据检查",
+          "full_path": "浙江百信集成授权 > 功能 > 数据检查",
+          "description": "",
+          "children": [
+            {
+              "id": "20260122142953883_6300",
+              "type": "module",
+              "name": "发票",
+              "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 发票",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142953883_5300",
+                  "type": "test_case",
+                  "title": "数据条对检查",
+                  "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 发票 > 数据条对检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装的报文"
+                  ],
+                  "expected_results": [
+                    "与表数据条数一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142953883_9785",
+                  "type": "test_case",
+                  "title": "数据内容检查",
+                  "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 发票 > 数据内容检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装的报文"
+                  ],
+                  "expected_results": [
+                    "与表数据内容一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "20260122142953883_4594",
+              "type": "module",
+              "name": "税务",
+              "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 税务",
+              "description": "",
+              "children": [
+                {
+                  "id": "TC_20260122142953883_9166",
+                  "type": "test_case",
+                  "title": "数据条对检查",
+                  "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 税务 > 数据条对检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装的报文"
+                  ],
+                  "expected_results": [
+                    "与表数据条数一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                },
+                {
+                  "id": "TC_20260122142953883_5938",
+                  "type": "test_case",
+                  "title": "数据内容检查",
+                  "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 税务 > 数据内容检查",
+                  "description": "",
+                  "preconditions": [
+                    "无"
+                  ],
+                  "steps": [
+                    "1.查看组装的报文"
+                  ],
+                  "expected_results": [
+                    "与表数据内容一致"
+                  ],
+                  "priority": "中",
+                  "creator": "未知",
+                  "status": "pending",
+                  "execution_notes": "",
+                  "last_executed": null,
+                  "attachments": [],
+                  "expanded": true,
+                  "depth": 3
+                }
+              ],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_8034",
+              "type": "test_case",
+              "title": "无发票",
+              "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 无发票",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看组装的报文"
+              ],
+              "expected_results": [
+                "空数据报文"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953883_1779",
+              "type": "test_case",
+              "title": "大发票",
+              "full_path": "浙江百信集成授权 > 功能 > 数据检查 > 大发票",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看组装的报文"
+              ],
+              "expected_results": [
+                "正常组装"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    },
+    {
+      "id": "20260122142953883_1171",
+      "type": "module",
+      "name": "回归",
+      "full_path": "浙江百信集成授权 > 回归",
+      "description": "",
+      "children": [
+        {
+          "id": "20260122142953883_3277",
+          "type": "module",
+          "name": "江苏",
+          "full_path": "浙江百信集成授权 > 回归 > 江苏",
+          "description": "",
+          "children": [
+            {
+              "id": "TC_20260122142953883_4881",
+              "type": "test_case",
+              "title": "授权成功",
+              "full_path": "浙江百信集成授权 > 回归 > 江苏 > 授权成功",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.推送授权结果至百信接口",
+                "2.推送操作行为至百信接口",
+                "3.推送采集通知至百信接口"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            },
+            {
+              "id": "TC_20260122142953884_4771",
+              "type": "test_case",
+              "title": "授权失败",
+              "full_path": "浙江百信集成授权 > 回归 > 江苏 > 授权失败",
+              "description": "",
+              "preconditions": [
+                "无"
+              ],
+              "steps": [
+                "1.查看前置接口推送"
+              ],
+              "expected_results": [
+                "1.前端提示失败原因",
+                "2.不触发推送授权结果"
+              ],
+              "priority": "中",
+              "creator": "未知",
+              "status": "pending",
+              "execution_notes": "",
+              "last_executed": null,
+              "attachments": [],
+              "expanded": true,
+              "depth": 2
+            }
+          ],
+          "expanded": true,
+          "depth": 1
+        }
+      ],
+      "expanded": true,
+      "depth": 0
+    }
+  ],
+  "created_at": "2026-01-22T14:29:53.884036",
+  "updated_at": "2026-01-22T14:29:53.884042",
+  "filename": "浙江百信集成授权.xmind",
+  "id": "PROJECT_2026-01-22_142953_921",
+  "original_filename": "浙江百信集成授权.xmind"
+}

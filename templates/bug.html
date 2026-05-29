@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUG登记</title>
+
+    <!-- 完全沿用 A 页面的设计变量与基础样式 -->
+    <style>
+        /* ===== 与 A 页面一致的变量 ===== */
+        :root{
+            --accent:#4a5568;
+            --accent-light:#7b8aa0;
+            --text:#1f2937;
+            --text-secondary:#6b7280;
+            --glass:rgba(255,255,255,.35);
+            --shadow:0 8px 32px rgba(31,38,135,.15);
+            --bg-start:#e2e6eb;
+            --bg-end:#c8cdd5;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+            background:linear-gradient(135deg,var(--bg-start) 0,var(--bg-end) 100%);
+            color:var(--text);
+            display:flex;flex-direction:column;min-height:100vh;
+        }
+
+        /* ===== 顶部标题栏（同 A）===== */
+        .header{
+            position:fixed;top:0;left:0;right:0;height:56px;
+            background:var(--accent);color:#fff;
+            display:flex;align-items:center;padding:0 24px;
+            box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:1000;
+        }
+        .header h1{font-size:18px;font-weight:500;}
+
+        /* ===== 主容器 ===== */
+        .main{
+            flex:1;
+            margin-top:56px;
+            padding:24px;
+            overflow-y:auto;
+            min-height:0;
+        }
+
+        /* ===== 玻璃卡片 ===== */
+        .glass-card{
+            background:var(--glass);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.5);
+            border-radius:12px;
+            box-shadow:var(--shadow);
+            padding:24px;
+            margin-bottom:24px;
+            transition:transform .25s,box-shadow .25s;
+        }
+        .glass-card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 12px 24px rgba(31,38,135,.2);
+        }
+
+        /* ===== 分区标题 ===== */
+        .section-title{
+            font-size:20px;font-weight:600;color:var(--accent);
+            margin:16px 0 12px 8px;
+        }
+
+        /* ===== 统计卡片网格 ===== */
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:16px;
+        }
+
+        /* ===== 统计卡片 ===== */
+        .stat-card{
+            text-align:center;
+        }
+        .stat-card h3{
+            font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:8px;
+        }
+        .stat-value{
+            font-size:32px;font-weight:600;color:var(--accent);
+        }
+
+        /* ===== 表单玻璃卡 ===== */
+        .form-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:16px;
+            margin-bottom:16px;
+        }
+        .form-group{
+            display:flex;flex-direction:column;
+        }
+        .form-group label{
+            font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:6px;
+        }
+        .form-control{
+            width:100%;
+            padding:10px 14px;
+            font-size:14px;
+            border:1px solid rgba(255,255,255,.6);
+            border-radius:8px;
+            background:rgba(255,255,255,.5);
+            color:var(--text);
+            transition:border-color .2s;
+        }
+        .form-control:focus{
+            outline:none;border-color:var(--accent-light);
+        }
+        textarea.form-control{resize:vertical;min-height:80px;}
+
+        /* ===== 按钮 ===== */
+        .btn{
+            padding:8px 20px;
+            font-size:14px;font-weight:500;
+            border:none;border-radius:8px;
+            cursor:pointer;transition:background .25s;
+        }
+        .btn-primary{
+            background:var(--accent);color:#fff;
+        }
+        .btn-primary:hover{
+            background:var(--accent-light);
+        }
+        .btn-reset{
+            background:rgba(255,255,255,.6);color:var(--text);
+            margin-left:12px;
+        }
+        .btn-reset:hover{
+            background:rgba(255,255,255,.8);
+        }
+        .btn-secondary {
+            background:var(--accent-light);color:#fff;
+        }
+        .btn-secondary:hover{
+            background:var(--accent);
+        }
+        .btn-success {
+            background:#28a745;color:#fff;
+        }
+        .btn-success:hover{
+            background:#218838;
+        }
+
+        /* ===== 搜索栏 ===== */
+        .list-header{
+            display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+            margin-bottom:16px;
+        }
+        .search-box{
+            flex:1 1 260px;
+            position:relative;
+        }
+        .search-box input{
+            width:100%;padding:10px 14px 10px 38px;
+            font-size:14px;
+            border:1px solid rgba(255,255,255,.6);
+            border-radius:8px;
+            background:rgba(255,255,255,.5);
+        }
+        .search-box::before{
+            content:"";
+            position:absolute;left:12px;top:50%;
+            transform:translateY(-50%);
+            color:var(--text-secondary);
+        }
+
+        /* ===== 表格玻璃卡 ===== */
+        .table-wrapper{
+            overflow-x:auto;
+        }
+        table{
+            width:100%;border-collapse:collapse;font-size:14px;
+            table-layout: fixed; /* 固定表格布局 */
+        }
+        th,td{
+            padding:12px 8px;text-align:left; /* 减少左右padding */
+            border-bottom:1px solid rgba(255,255,255,.5);
+            vertical-align: top; /* 顶部对齐 */
+            overflow: hidden; /* 隐藏溢出内容 */
+            text-overflow: ellipsis; /* 显示省略号 */
+            white-space: normal; /* 允许换行 */
+            word-wrap: break-word; /* 允许单词内换行 */
+            word-break: break-word; /* 中文换行 */
+            /* 修复行高问题：强制限制高度 */
+            height: 60px !important; /* 强制行高 */
+            max-height: 60px !important; /* 强制最大高度 */
+            line-height: 1.4; /* 行高设置 */
+        }
+        th{
+            background:rgba(255,255,255,.3);
+            color:var(--accent);font-weight:600;
+            height: 48px !important; /* 固定表头高度 */
+        }
+        tr{
+            height: 60px !important; /* 强制行高 */
+            max-height: 60px !important; /* 强制最大高度 */
+        }
+        /* 单元格内内容容器 */
+        td > span {
+            display: block;
+            width: 100%;
+            height: 36px; /* 固定内容区域高度 */
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; /* 限制显示2行 */
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+
+        /* ===== 状态标签 ===== */
+        .status-badge{
+            display:inline-block;
+            padding:4px 12px;
+            font-size:12px;font-weight:500;
+            border-radius:20px;
+            white-space: nowrap; /* 状态标签不换行 */
+        }
+        .status-pending{
+            background:rgba(255,152,0,.15);color:#e65100;
+        }
+        .status-fixing{
+            background:rgba(33,150,243,.15);color:#1565c0;
+        }
+        .status-verifying{
+            background:rgba(74,123,217,.15);color:var(--accent);
+        }
+        .status-closed{
+            background:rgba(76,175,80,.15);color:#2e7d32;
+        }
+
+        /* ===== 操作按钮 ===== */
+        .action-btn{
+            background:none;border:none;font-size:16px;cursor:pointer;
+            color:var(--accent);margin:0 4px;
+        }
+        .action-btn:hover{
+            color:var(--accent-light);
+        }
+
+        /* ===== 分页 ===== */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .pagination-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== 模态框 ===== */
+        .modal{
+            position:fixed;inset:0;
+            background:rgba(0,0,0,.4);
+            display:none;align-items:center;justify-content:center;
+            z-index:2000;
+        }
+        .modal-content{
+            width:90%;max-width:700px;
+            max-height:90vh;
+            background:var(--glass);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,.5);
+            border-radius:12px;
+            box-shadow:var(--shadow);
+            overflow:hidden;
+            display:flex;flex-direction:column;
+        }
+        .modal-header{
+            padding:16px 24px;
+            background:var(--accent);color:#fff;
+            display:flex;justify-content:space-between;align-items:center;
+            position: relative; /* 为关闭按钮定位 */
+        }
+        .modal-body{
+            padding:24px;
+            overflow-y:auto;
+            flex:1;
+        }
+        .modal-footer{
+            padding:12px 24px;
+            background:rgba(255,255,255,.3);
+            text-align:right;
+        }
+
+        /* ===== 图片上传区域 ===== */
+        .image-upload-area{
+            border:2px dashed rgba(255,255,255,.5);
+            border-radius:8px;
+            padding:20px;
+            text-align:center;
+            margin:16px 0;
+            cursor:pointer;
+            transition:border-color .25s;
+        }
+        .image-upload-area:hover{
+            border-color:var(--accent-light);
+        }
+        .image-preview-container{
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-top:16px;
+        }
+        .image-preview{
+            position:relative;
+            width:100px;
+            height:100px;
+            border-radius:8px;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,.5);
+        }
+        .image-preview img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .image-preview .delete-image{
+            position:absolute;
+            top:4px;
+            right:4px;
+            background:rgba(0,0,0,.7);
+            color:white;
+            border:none;
+            border-radius:50%;
+            width:24px;
+            height:24px;
+            cursor:pointer;
+            font-size:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .image-preview .delete-image:hover{
+            background:rgba(220,53,69,.9);
+        }
+        .file-input-wrapper{
+            position:relative;
+            overflow:hidden;
+            display:inline-block;
+        }
+        .file-input-wrapper input[type=file]{
+            position:absolute;
+            left:0;
+            top:0;
+            opacity:0;
+            width:100%;
+            height:100%;
+            cursor:pointer;
+        }
+
+        /* ===== 导入进度条 ===== */
+        .progress-container {
+            margin: 20px 0;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255,255,255,.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ===== 背景飘带 ===== */
+        .bg-ribbons{
+            position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;
+        }
+        .ribbon{
+            position:absolute;width:120%;height:120%;top:-10%;left:-10%;
+            animation:drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2{
+            animation-name:drift-2;animation-duration:22s;animation-delay:-5s;
+        }
+        @keyframes drift{
+            0%{transform:translate(-3%,-2%) rotate(-2deg);}
+            100%{transform:translate(3%,2%) rotate(2deg);}
+        }
+        @keyframes drift-2{
+            0%{transform:translate(2%,3%) rotate(3deg);}
+            100%{transform:translate(-2%,-3%) rotate(-3deg);}
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width:768px){
+            .form-grid{grid-template-columns:1fr;}
+            .stats-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+            .list-header{flex-direction:column;align-items:stretch;}
+            .pagination-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .pagination-info, .pagination-controls {
+                justify-content: center;
+            }
+        }
+
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar{width:10px;height:10px;}
+        ::-webkit-scrollbar-track{
+            background:linear-gradient(180deg,var(--bg-start) 0,var(--bg-end) 100%);
+            border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background:#f1f3f5;border:1px solid #d1d6db;border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb:hover{background:#ebedf0;}
+        *{scrollbar-width:thin;scrollbar-color:#f1f3f5 var(--bg-start);}
+
+        /* 添加文件上传输入框样式 */
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed rgba(255,255,255,.5);
+            border-radius: 8px;
+            background: rgba(255,255,255,.2);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .file-input:hover {
+            border-color: var(--accent-light);
+        }
+
+        /* 进度条样式 */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255,255,255,.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ===== 列宽设置 ===== */
+        .col-50 { width: 50px; min-width: 50px; max-width: 50px; }
+        .col-80 { width: 80px; min-width: 80px; max-width: 80px; }
+        .col-100 { width: 100px; min-width: 100px; max-width: 100px; }
+        .col-120 { width: 120px; min-width: 120px; max-width: 120px; }
+        .col-150 { width: 150px; min-width: 150px; max-width: 150px; }
+        .col-200 { width: 200px; min-width: 200px; max-width: 200px; }
+        .col-250 { width: 250px; min-width: 250px; max-width: 250px; }
+
+        /* 单元格内容样式 */
+        .cell-title {
+            display: block;
+            width: 100%;
+            height: 36px; /* 固定内容高度 */
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; /* 限制显示2行 */
+            word-wrap: break-word;
+            word-break: break-word;
+            cursor: default;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <h1>BUG登记</h1>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <!-- 统计卡片 -->
+        <section class="glass-card">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>当前BUG总数</h3>
+                    <div class="stat-value" id="total-bugs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>今日BUG总数</h3>
+                    <div class="stat-value" id="today-bugs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>待解决BUG</h3>
+                    <div class="stat-value" id="pending-bugs">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUG列表 -->
+        <section class="glass-card">
+            <div class="list-header">
+                <h2>BUG列表</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索BUG标题、处理人或模块...">
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <button class="btn btn-primary" id="addBugBtn">
+                        新增
+                    </button>
+                    <!-- 修改导入按钮样式 -->
+                    <button class="btn btn-import" id="importExcelBtn">
+                        导入
+                    </button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="bugTable">
+                    <thead>
+                        <tr>
+                            <th class="col-50">序号</th>
+                            <th class="col-150">所属模块</th>
+                            <th class="col-250">标题</th>
+                            <th class="col-80">状态</th>
+                            <th class="col-200">操作步骤</th>
+                            <th class="col-200">预期结果</th>
+                            <th class="col-100">反馈时间</th>
+                            <th class="col-100">处理人</th>
+                            <th class="col-80">图片</th>
+                            <th class="col-100">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bugTableBody"></tbody>
+                </table>
+            </div>
+            <!-- 修改后的分页区域 -->
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    <span>共 <span id="totalBugsCount">0</span> 条记录</span>
+                    <select id="pageSizeSelect" class="form-control" style="width:auto;">
+                        <option value="5" selected>5 条/页</option>
+                        <option value="10">10 条/页</option>
+                        <option value="20">20 条/页</option>
+                        <option value="50">50 条/页</option>
+                    </select>
+                </div>
+                <div class="pagination-controls">
+                    <button id="prevPage" class="btn btn-reset" disabled>上一页</button>
+                    <span style="font-size:14px">第 <span id="currentPage">1</span>/<span id="totalPages">1</span> 页</span>
+                    <button id="nextPage" class="btn btn-reset" disabled>下一页</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 新增/编辑BUG模态框 -->
+    <div class="modal" id="bugModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">新增BUG</h3>
+                <button class="close-modal action-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bugForm">
+                    <input type="hidden" id="bugId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>所属模块 *</label>
+                            <input type="text" id="module" class="form-control" placeholder="例如：用户管理、订单系统" required>
+                        </div>
+                        <div class="form-group">
+                            <label>标题 *</label>
+                            <input type="text" id="bugTitle" class="form-control" placeholder="简要描述问题" required>
+                        </div>
+                        <div class="form-group">
+                            <label>状态 *</label>
+                            <select id="bugStatus" class="form-control" required>
+                                <option value="待确认">待确认</option>
+                                <option value="修复中">修复中</option>
+                                <option value="验证中">验证中</option>
+                                <option value="关闭">关闭</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>操作步骤 *</label>
+                            <textarea id="operationSteps" class="form-control" rows="3" placeholder="详细描述操作步骤" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>预期结果 *</label>
+                            <textarea id="expectedResult" class="form-control" rows="3" placeholder="描述期望的结果" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>反馈时间 *</label>
+                            <input type="date" id="feedbackDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>处理人 *</label>
+                            <input type="text" id="handler" class="form-control" placeholder="负责处理的人员" required>
+                        </div>
+                    </div>
+
+                    <!-- 图片上传区域 -->
+                    <div class="form-group">
+                        <label>上传图片</label>
+                        <div class="image-upload-area" id="imageUploadArea">
+                            <div class="file-input-wrapper">
+                                <button type="button" class="btn btn-secondary">选择图片</button>
+                                <input type="file" id="imageUpload" accept="image/*" multiple>
+                            </div>
+                            <p style="margin-top:8px;color:var(--text-secondary);font-size:14px;">
+                                支持 JPG、PNG 格式，最多上传 5 张图片
+                            </p>
+                        </div>
+                        <div class="image-preview-container" id="imagePreviewContainer"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-reset" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="saveBugBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel导入模态框 -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>导入Excel文件</h3>
+                <button class="close-modal action-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="excelFile">选择Excel文件</label>
+                    <input type="file" id="excelFile" accept=".xlsx,.xls" class="file-input">
+                    <p style="margin-top:8px;color:var(--text-secondary);font-size:14px;">
+                        支持 .xlsx 和 .xls 格式，可以包含多个工作表
+                    </p>
+
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,.2); border-radius: 8px;">
+                        <h4 style="margin-bottom: 10px; color: var(--accent);">Excel文件要求：</h4>
+                        <ul style="font-size: 13px; line-height: 1.6; padding-left: 20px;">
+                            <li>文件必须包含以下列：所属模块、标题、状态、操作步骤、预期结果、反馈时间、处理人</li>
+                            <li>状态只能为：待确认、修复中、验证中、关闭</li>
+                            <li>反馈时间格式：YYYY-MM-DD（如：2023-10-01）</li>
+                            <li>支持多个工作表，所有工作表都会被导入</li>
+                            <li>第一行应为列标题</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 导入进度 -->
+                <div id="importProgress" style="display: none; margin-top: 20px;">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                        </div>
+                    </div>
+                    <div id="progressText" style="text-align: center; margin-top: 10px; font-size: 14px;">
+                        正在上传...
+                    </div>
+                </div>
+
+                <!-- 导入结果 -->
+                <div id="importResult" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-reset" id="cancelImportBtn">取消</button>
+                <!-- 修改开始导入按钮样式 -->
+                <button class="btn btn-secondary" id="startImportBtn" disabled>开始导入</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化数据
+        let currentPage = 1;
+        let pageSize = 5;
+        let totalPages = 1;
+        let bugs = [];
+        let currentEditId = null;
+        let filteredBugs = null;
+        let currentImages = []; // 当前编辑的图片列表
+        let imagesToDelete = []; // 标记要删除的图片
+
+        // 更新翻页插件
+        function updatePagination(needRenderBugTable = true) {
+            const paginationElement = document.querySelector('.pagination-container');
+            if (!paginationElement) return;
+
+            // 计算总页数 - 使用当前显示的数据（可能是过滤后的）
+            const currentData = filteredBugs || bugs;
+            totalPages = Math.ceil(currentData.length / pageSize);
+
+            // 更新页码显示
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('totalBugsCount').textContent = currentData.length;
+
+            // 更新翻页按钮状态
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages;
+
+            if (needRenderBugTable) {
+                renderBugTable();
+            }
+        }
+
+        function paginationBugs(page) {
+            // 使用当前显示的数据（可能是过滤后的）
+            const currentData = filteredBugs || bugs;
+            const startIndex = (page - 1) * pageSize;
+            return currentData.slice(startIndex, startIndex + pageSize);
+        }
+
+        document.getElementById('prevPage').addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', function() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+
+        document.getElementById('pageSizeSelect').addEventListener('change', function() {
+            pageSize = parseInt(this.value);
+            currentPage = 1;
+            updatePagination();
+        });
+
+        // DOM 加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM已加载，开始绑定事件...');
+
+            // 从后端加载数据
+            fetchBugs();
+
+            // 新增BUG按钮事件
+            document.getElementById('addBugBtn').addEventListener('click', openBugModal);
+
+            // 导入Excel按钮事件 - 修复：确保按钮存在
+            const importExcelBtn = document.getElementById('importExcelBtn');
+            if (importExcelBtn) {
+                importExcelBtn.addEventListener('click', openImportModal);
+                console.log('导入按钮事件绑定成功');
+            } else {
+                console.error('导入按钮不存在！');
+            }
+
+            // 搜索功能
+            document.getElementById('searchInput').addEventListener('input', function() {
+                filterBugs(this.value);
+            });
+
+            // 模态框事件
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+
+            document.getElementById('cancelBtn').addEventListener('click', closeBugModal);
+            document.getElementById('saveBugBtn').addEventListener('click', saveBug);
+
+            // 导入模态框事件 - 确保元素存在
+            const cancelImportBtn = document.getElementById('cancelImportBtn');
+            if (cancelImportBtn) {
+                cancelImportBtn.addEventListener('click', closeImportModal);
+            }
+
+            const excelFileInput = document.getElementById('excelFile');
+            if (excelFileInput) {
+                excelFileInput.addEventListener('change', handleFileSelect);
+            }
+
+            const startImportBtn = document.getElementById('startImportBtn');
+            if (startImportBtn) {
+                startImportBtn.addEventListener('click', importExcelFile);
+                console.log('开始导入按钮事件绑定成功');
+            }
+
+            // 图片上传事件
+            document.getElementById('imageUpload').addEventListener('change', handleImageUpload);
+
+            // 点击上传区域也可以触发文件选择
+            document.getElementById('imageUploadArea').addEventListener('click', function(e) {
+                if (e.target !== document.getElementById('imageUpload')) {
+                    document.getElementById('imageUpload').click();
+                }
+            });
+
+            console.log('所有事件绑定完成');
+        });
+
+        // 打开导入模态框 - 修复版本
+        function openImportModal() {
+            console.log('打开导入模态框');
+            const modal = document.getElementById('importModal');
+            if (!modal) {
+                console.error('导入模态框不存在！');
+                return;
+            }
+
+            const fileInput = document.getElementById('excelFile');
+            const startBtn = document.getElementById('startImportBtn');
+
+            // 重置导入状态
+            if (fileInput) fileInput.value = '';
+            if (startBtn) startBtn.disabled = true;
+
+            const importProgress = document.getElementById('importProgress');
+            const importResult = document.getElementById('importResult');
+            if (importProgress) importProgress.style.display = 'none';
+            if (importResult) {
+                importResult.style.display = 'none';
+                importResult.innerHTML = '';
+            }
+
+            modal.style.display = 'flex';
+            console.log('导入模态框已显示');
+        }
+
+        // 关闭导入模态框
+        function closeImportModal() {
+            const modal = document.getElementById('importModal');
+            if (modal) {
+                modal.style.display = 'none';
+                console.log('导入模态框已关闭');
+            }
+        }
+
+        // 处理文件选择
+        function handleFileSelect(event) {
+            console.log('处理文件选择事件');
+            const file = event.target.files[0];
+            const startBtn = document.getElementById('startImportBtn');
+
+            if (!startBtn) {
+                console.error('开始导入按钮不存在');
+                return;
+            }
+
+            if (file) {
+                console.log('选择的文件:', file.name, '大小:', file.size, '类型:', file.type);
+
+                // 检查文件格式
+                const validExtensions = ['.xlsx', '.xls'];
+                const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+
+                if (validExtensions.includes(fileExtension)) {
+                    startBtn.disabled = false;
+                    console.log('文件格式正确，启用开始导入按钮');
+                } else {
+                    alert('请选择Excel文件（.xlsx 或 .xls 格式）');
+                    event.target.value = '';
+                    startBtn.disabled = true;
+                    console.log('文件格式不正确');
+                }
+            } else {
+                startBtn.disabled = true;
+                console.log('没有选择文件');
+            }
+        }
+
+        // 导入Excel文件 - 修复版本
+        function importExcelFile() {
+            console.log('开始导入Excel文件');
+
+            const fileInput = document.getElementById('excelFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('请先选择Excel文件');
+                console.log('没有选择文件');
+                return;
+            }
+
+            console.log('开始处理文件:', file.name);
+
+            // 显示进度条
+            const importProgress = document.getElementById('importProgress');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+
+            if (importProgress) importProgress.style.display = 'block';
+            if (progressFill) {
+                progressFill.style.width = '0%';
+                progressFill.textContent = '0%';
+            }
+            if (progressText) progressText.textContent = '正在上传文件...';
+
+            // 禁用按钮防止重复点击
+            const startBtn = document.getElementById('startImportBtn');
+            const cancelBtn = document.getElementById('cancelImportBtn');
+            if (startBtn) startBtn.disabled = true;
+            if (cancelBtn) cancelBtn.disabled = false; // 保持取消按钮可用
+
+            // 创建FormData
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // 更新进度
+            if (progressFill) {
+                progressFill.style.width = '30%';
+                progressFill.textContent = '30%';
+            }
+            if (progressText) progressText.textContent = '文件上传中...';
+
+            console.log('准备发送请求到后端...');
+
+            // 发送到后端
+            fetch('http://10.58.12.85:5001/api/import_excel', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('收到响应，状态码:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态码: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('导入结果:', data);
+
+                // 更新进度
+                if (progressFill) {
+                    progressFill.style.width = '100%';
+                    progressFill.textContent = '100%';
+                }
+                if (progressText) progressText.textContent = '导入完成！';
+
+                // 显示导入结果
+                const resultDiv = document.getElementById('importResult');
+                if (resultDiv) {
+                    resultDiv.style.display = 'block';
+
+                    if (data.success) {
+                        resultDiv.className = 'import-success';
+
+                        let resultHtml = `<h4 style="margin-bottom: 10px;">导入成功！</h4>`;
+                        resultHtml += `<p>总工作表数: ${data.total_sheets || 0}</p>`;
+                        resultHtml += `<p>总记录数: ${data.total_records || 0}</p>`;
+                        resultHtml += `<p>成功导入: ${data.success_count || 0}</p>`;
+                        resultHtml += `<p>失败记录: ${data.failed_count || 0}</p>`;
+
+                        if (data.failed_records && data.failed_records.length > 0) {
+                            resultHtml += `<div style="margin-top: 10px; max-height: 150px; overflow-y: auto;">`;
+                            resultHtml += `<p style="font-weight: bold;">失败记录详情：</p>`;
+                            resultHtml += `<ul style="font-size: 12px; margin: 5px 0;">`;
+                            data.failed_records.forEach((record, index) => {
+                                resultHtml += `<li style="margin-bottom: 3px;">${record.sheet} - 第${record.row}行: ${record.error}</li>`;
+                            });
+                            resultHtml += `</ul></div>`;
+                        }
+
+                        resultDiv.innerHTML = resultHtml;
+
+                        // 重新加载数据（但不自动关闭窗口）
+                        fetchBugs();
+                    } else {
+                        resultDiv.className = 'import-error';
+                        resultDiv.innerHTML = `<h4 style="margin-bottom: 10px;">导入失败！</h4><p>${data.error || '未知错误'}</p>`;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('导入Excel失败:', error);
+
+                // 更新进度条
+                if (progressFill) {
+                    progressFill.style.width = '100%';
+                    progressFill.textContent = '100%';
+                }
+                if (progressText) progressText.textContent = '导入失败！';
+
+                // 显示错误结果
+                const resultDiv = document.getElementById('importResult');
+                if (resultDiv) {
+                    resultDiv.style.display = 'block';
+                    resultDiv.className = 'import-error';
+                    resultDiv.innerHTML = `<h4 style="margin-bottom: 10px;">导入失败！</h4><p>${error.message}</p>`;
+                }
+            });
+        }
+
+        // 获取BUG数据
+        function fetchBugs() {
+            fetch('http://10.58.12.85:5001/api/get_bug')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络响应不正常');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // 按反馈时间倒序排序
+                    bugs = data.sort((a, b) => {
+                        return new Date(b.feedbackDate) - new Date(a.feedbackDate);
+                    });
+                    filteredBugs = null;
+
+                    // 确保每个bug都有images数组
+                    bugs.forEach(bug => {
+                        if (!bug.images) bug.images = [];
+                    });
+
+                    updateStats();
+                    renderBugTable();
+                })
+                .catch(error => {
+                    console.error('获取BUG数据失败:', error);
+                    bugs = getSampleData();
+                    // 对示例数据也进行排序
+                    bugs.sort((a, b) => {
+                        return new Date(b.feedbackDate) - new Date(a.feedbackDate);
+                    });
+                    filteredBugs = null;
+                    updateStats();
+                    renderBugTable();
+                });
+        }
+
+        // 添加示例数据函数作为后备
+        function getSampleData() {
+            return [
+                {
+                    id: 1,
+                    module: "用户管理",
+                    title: "搜索功能不工作",
+                    status: "待确认",
+                    operationSteps: "在搜索框输入内容，点击搜索按钮",
+                    expectedResult: "应该显示匹配的结果",
+                    feedbackDate: "2023-10-01",
+                    handler: "张三",
+                    images: []
+                },
+                {
+                    id: 2,
+                    module: "订单系统",
+                    title: "页面加载缓慢",
+                    status: "修复中",
+                    operationSteps: "打开页面，观察加载时间",
+                    expectedResult: "页面应在3秒内加载完成",
+                    feedbackDate: "2023-10-02",
+                    handler: "李四",
+                    images: []
+                },
+                {
+                    id: 3,
+                    module: "支付模块",
+                    title: "表单提交失败",
+                    status: "验证中",
+                    operationSteps: "填写表单并点击提交按钮",
+                    expectedResult: "表单应成功提交并显示确认信息",
+                    feedbackDate: "2023-10-03",
+                    handler: "王五",
+                    images: []
+                }
+            ];
+        }
+
+        // 打开BUG模态框
+        function openBugModal(id = null) {
+            const modal = document.getElementById('bugModal');
+            const modalTitle = document.getElementById('modalTitle');
+
+            if (id) {
+                // 编辑模式
+                modalTitle.textContent = '编辑BUG';
+                const bug = bugs.find(b => b.id === id);
+                if (bug) {
+                    currentEditId = id;
+                    document.getElementById('bugId').value = bug.id;
+                    document.getElementById('module').value = bug.module || '';
+                    document.getElementById('bugTitle').value = bug.title;
+                    document.getElementById('bugStatus').value = bug.status;
+                    document.getElementById('operationSteps').value = bug.operationSteps;
+                    document.getElementById('expectedResult').value = bug.expectedResult;
+                    document.getElementById('feedbackDate').value = bug.feedbackDate;
+                    document.getElementById('handler').value = bug.handler;
+
+                    // 设置当前图片
+                    currentImages = [...(bug.images || [])];
+                    imagesToDelete = [];
+                    renderImagePreviews();
+                }
+            } else {
+                // 新增模式
+                modalTitle.textContent = '新增BUG';
+                currentEditId = null;
+                document.getElementById('bugForm').reset();
+                document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
+
+                // 清空图片
+                currentImages = [];
+                imagesToDelete = [];
+                renderImagePreviews();
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // 关闭BUG模态框
+        function closeBugModal() {
+            document.getElementById('bugModal').style.display = 'none';
+            currentEditId = null;
+        }
+
+        // 处理图片上传
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            if (currentImages.length + files.length > 5) {
+                alert('最多只能上传5张图片');
+                return;
+            }
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (file.size > 5 * 1024 * 1024) { // 5MB限制
+                    alert(`图片 ${file.name} 超过5MB限制`);
+                    continue;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = {
+                        id: Date.now() + i,
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        data: e.target.result // Base64数据
+                    };
+                    currentImages.push(imageData);
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // 清空文件输入
+            event.target.value = '';
+        }
+
+        // 渲染图片预览
+        function renderImagePreviews() {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = '';
+
+            currentImages.forEach((image, index) => {
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'image-preview';
+
+                previewDiv.innerHTML = `
+                    <img src="${image.data || image.url}" alt="${image.name}">
+                    <button type="button" class="delete-image" data-index="${index}">×</button>
+                `;
+
+                container.appendChild(previewDiv);
+            });
+
+            // 添加删除事件
+            container.querySelectorAll('.delete-image').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    if (currentImages[index].id) {
+                        imagesToDelete.push(currentImages[index].id);
+                    }
+                    currentImages.splice(index, 1);
+                    renderImagePreviews();
+                });
+            });
+        }
+
+        // 保存BUG（新增或编辑）
+        function saveBug() {
+            const form = document.getElementById('bugForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const bugData = {
+                module: document.getElementById('module').value,
+                title: document.getElementById('bugTitle').value,
+                status: document.getElementById('bugStatus').value,
+                operationSteps: document.getElementById('operationSteps').value,
+                expectedResult: document.getElementById('expectedResult').value,
+                feedbackDate: document.getElementById('feedbackDate').value,
+                handler: document.getElementById('handler').value,
+                images: currentImages.filter(img => img.data) // 只包含新上传的图片
+            };
+
+            // 如果有要删除的图片，添加到数据中
+            if (imagesToDelete.length > 0) {
+                bugData.imagesToDelete = imagesToDelete;
+            }
+
+            let apiUrl, method;
+            if (currentEditId) {
+                // 编辑
+                apiUrl = `http://10.58.12.85:5001/api/update_bug/${currentEditId}`;
+                method = 'PUT';
+            } else {
+                // 新增
+                apiUrl = 'http://10.58.12.85:5001/api/add_bug';
+                method = 'POST';
+            }
+
+            // 先上传图片（如果有的话）
+            const uploadPromises = currentImages
+                .filter(img => img.data && !img.uploaded)
+                .map(async (image) => {
+                    const formData = new FormData();
+                    // 将Base64转换为Blob
+                    const blob = dataURLtoBlob(image.data);
+                    formData.append('image', blob, image.name);
+
+                    try {
+                        const response = await fetch('http://10.58.12.85:5001/api/upload_image', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        if (response.ok) {
+                            const result = await response.json();
+                            return {
+                                ...image,
+                                url: result.url,
+                                filename: result.filename,
+                                uploaded: true
+                            };
+                        }
+                        return image;
+                    } catch (error) {
+                        console.error('图片上传失败:', error);
+                        return image;
+                    }
+                });
+
+            Promise.all(uploadPromises).then(uploadedImages => {
+                // 更新图片数据
+                bugData.images = uploadedImages.map(img => ({
+                    filename: img.filename,
+                    url: img.url
+                }));
+
+                // 发送BUG数据
+                fetch(apiUrl, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bugData),
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络响应不正常');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (currentEditId) {
+                        // 更新现有BUG
+                        const bugIndex = bugs.findIndex(b => b.id === currentEditId);
+                        if (bugIndex !== -1) {
+                            bugs[bugIndex] = {
+                                ...bugs[bugIndex],
+                                ...bugData,
+                                id: currentEditId
+                            };
+                        }
+                        alert('BUG信息已更新！');
+                    } else {
+                        // 添加新BUG
+                        const newBug = {
+                            ...bugData,
+                            id: data.id || Date.now()
+                        };
+                        bugs.push(newBug);
+                        alert(`BUG #${data.id} 已成功登记！`);
+                    }
+
+                    // 重新排序并更新UI
+                    bugs.sort((a, b) => {
+                        return new Date(b.feedbackDate) - new Date(a.feedbackDate);
+                    });
+
+                    const searchQuery = document.getElementById('searchInput').value;
+                    if (searchQuery) {
+                        filterBugs(searchQuery);
+                    } else {
+                        updateStats();
+                        renderBugTable();
+                    }
+
+                    closeBugModal();
+                })
+                .catch(error => {
+                    console.error('保存BUG失败:', error);
+
+                    // 本地保存作为后备
+                    if (currentEditId) {
+                        const bugIndex = bugs.findIndex(b => b.id === currentEditId);
+                        if (bugIndex !== -1) {
+                            bugs[bugIndex] = {
+                                ...bugs[bugIndex],
+                                ...bugData,
+                                id: currentEditId
+                            };
+                        }
+                        alert('BUG信息已更新（本地模式）！');
+                    } else {
+                        const newBug = {
+                            ...bugData,
+                            id: Date.now()
+                        };
+                        bugs.push(newBug);
+                        alert(`BUG #${newBug.id} 已成功登记（本地模式）！`);
+                    }
+
+                    // 重新排序并更新UI
+                    bugs.sort((a, b) => {
+                        return new Date(b.feedbackDate) - new Date(a.feedbackDate);
+                    });
+
+                    const searchQuery = document.getElementById('searchInput').value;
+                    if (searchQuery) {
+                        filterBugs(searchQuery);
+                    } else {
+                        updateStats();
+                        renderBugTable();
+                    }
+
+                    closeBugModal();
+                });
+            });
+        }
+
+        // Base64转Blob
+        function dataURLtoBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            const totalBugs = bugs.length;
+            const today = new Date().toISOString().split('T')[0];
+            const todayBugs = bugs.filter(bug => bug.feedbackDate === today).length;
+            const pendingBugs = bugs.filter(bug => bug.status !== '关闭').length;
+
+            document.getElementById('total-bugs').textContent = totalBugs;
+            document.getElementById('today-bugs').textContent = todayBugs;
+            document.getElementById('pending-bugs').textContent = pendingBugs;
+        }
+
+        // 渲染BUG表格
+        function renderBugTable(needUpdatePagination = true) {
+            const tableBody = document.getElementById('bugTableBody');
+            tableBody.innerHTML = '';
+
+            const currentBugs = paginationBugs(currentPage);
+
+            currentBugs.forEach(bug => {
+                const row = document.createElement('tr');
+
+                let statusClass = '';
+                switch(bug.status) {
+                    case '待确认': statusClass = 'status-pending'; break;
+                    case '修复中': statusClass = 'status-fixing'; break;
+                    case '验证中': statusClass = 'status-verifying'; break;
+                    case '关闭': statusClass = 'status-closed'; break;
+                }
+
+                const bugTitle = String(bug.title || '');
+                const moduleName = String(bug.module || '无');
+                const operationSteps = String(bug.operationSteps || '');
+                const expectedResult = String(bug.expectedResult || '');
+                const handler = String(bug.handler || '');
+                const images = bug.images || [];
+                const feedbackDate = formatDate(bug.feedbackDate);
+
+                // 使用B页面的简单方式：直接创建带title属性的span
+                row.innerHTML = `
+                    <td>${bug.id}</td>
+                    <td>
+                        <span class="cell-title" title="${moduleName}">
+                            ${moduleName.length > 10 ? moduleName.substring(0, 10) + '...' : moduleName}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="cell-title" title="${bugTitle}">
+                            ${bugTitle.length > 20 ? bugTitle.substring(0, 20) + '...' : bugTitle}
+                        </span>
+                    </td>
+                    <td><span class="status-badge ${statusClass}">${bug.status}</span></td>
+                    <td>
+                        <span class="cell-title" title="${operationSteps}">
+                            ${operationSteps.length > 30 ? operationSteps.substring(0, 30) + '...' : operationSteps}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="cell-title" title="${expectedResult}">
+                            ${expectedResult.length > 30 ? expectedResult.substring(0, 30) + '...' : expectedResult}
+                        </span>
+                    </td>
+                    <td>${feedbackDate}</td>
+                    <td>
+                        <span class="cell-title" title="${handler}">
+                            ${handler.length > 8 ? handler.substring(0, 8) + '...' : handler}
+                        </span>
+                    </td>
+                    <td>
+                        ${images.length > 0 ?
+                            `<span style="color: var(--accent); font-weight: 500;">${images.length} 张</span>` :
+                            '无'
+                        }
+                    </td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="${bug.id}">编辑</button>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            // 添加编辑事件
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openBugModal(parseInt(this.getAttribute('data-id')));
+                });
+            });
+
+            if (needUpdatePagination) {
+                updatePagination(false);
+            }
+        }
+
+        // 过滤BUG
+        function filterBugs(query) {
+            if (!query) {
+                filteredBugs = null;
+                currentPage = 1;
+                updateStats();
+                renderBugTable();
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            filteredBugs = bugs.filter(bug => {
+                const title = String(bug.title || '');
+                const handler = String(bug.handler || '');
+                const module = String(bug.module || '');
+                return title.toLowerCase().includes(lowerQuery) ||
+                       handler.toLowerCase().includes(lowerQuery) ||
+                       module.toLowerCase().includes(lowerQuery);
+            });
+
+            currentPage = 1;
+            renderBugTable();
+            document.getElementById('totalBugsCount').textContent = filteredBugs.length;
+        }
+
+        // 格式化日期
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>

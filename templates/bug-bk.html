@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUG登记</title>
+
+    <!--  完全沿用 A 页面的设计变量与基础样式  -->
+    <style>
+        /* ===== 与 A 页面一致的变量 ===== */
+        :root{
+            --accent:#4a5568;
+            --accent-light:#7b8aa0;
+            --text:#1f2937;
+            --text-secondary:#6b7280;
+            --glass:rgba(255,255,255,.35);
+            --shadow:0 8px 32px rgba(31,38,135,.15);
+            --bg-start:#e2e6eb;
+            --bg-end:#c8cdd5;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+            background:linear-gradient(135deg,var(--bg-start) 0,var(--bg-end) 100%);
+            color:var(--text);
+            display:flex;flex-direction:column;min-height:100vh;
+        }
+
+        /* ===== 顶部标题栏（同 A）===== */
+        .header{
+            position:fixed;top:0;left:0;right:0;height:56px;
+            background:var(--accent);color:#fff;
+            display:flex;align-items:center;padding:0 24px;
+            box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:1000;
+        }
+        .header h1{font-size:18px;font-weight:500;}
+
+        /* ===== 主容器 ===== */
+        .main{
+            flex:1;
+            margin-top:56px;
+            padding:24px;
+            overflow-y:auto;
+            min-height:0;
+        }
+
+        /* ===== 玻璃卡片 ===== */
+        .glass-card{
+            background:var(--glass);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,.5);
+            border-radius:12px;
+            box-shadow:var(--shadow);
+            padding:24px;
+            margin-bottom:24px;
+            transition:transform .25s,box-shadow .25s;
+        }
+        .glass-card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 12px 24px rgba(31,38,135,.2);
+        }
+
+        /* ===== 分区标题 ===== */
+        .section-title{
+            font-size:20px;font-weight:600;color:var(--accent);
+            margin:16px 0 12px 8px;
+        }
+
+        /* ===== 统计卡片网格 ===== */
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:16px;
+        }
+
+        /* ===== 统计卡片 ===== */
+        .stat-card{
+            text-align:center;
+        }
+        .stat-card h3{
+            font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:8px;
+        }
+        .stat-value{
+            font-size:32px;font-weight:600;color:var(--accent);
+        }
+
+        /* ===== 表单玻璃卡 ===== */
+        .form-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:16px;
+            margin-bottom:16px;
+        }
+        .form-group{
+            display:flex;flex-direction:column;
+        }
+        .form-group label{
+            font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:6px;
+        }
+        .form-control{
+            width:100%;
+            padding:10px 14px;
+            font-size:14px;
+            border:1px solid rgba(255,255,255,.6);
+            border-radius:8px;
+            background:rgba(255,255,255,.5);
+            color:var(--text);
+            transition:border-color .2s;
+        }
+        .form-control:focus{
+            outline:none;border-color:var(--accent-light);
+        }
+        textarea.form-control{resize:vertical;min-height:80px;}
+
+        /* ===== 按钮 ===== */
+        .btn{
+            padding:8px 20px;
+            font-size:14px;font-weight:500;
+            border:none;border-radius:8px;
+            cursor:pointer;transition:background .25s;
+        }
+        .btn-primary{
+            background:var(--accent);color:#fff;
+        }
+        .btn-primary:hover{
+            background:var(--accent-light);
+        }
+        .btn-reset{
+            background:rgba(255,255,255,.6);color:var(--text);
+            margin-left:12px;
+        }
+        .btn-reset:hover{
+            background:rgba(255,255,255,.8);
+        }
+
+        /* ===== 搜索栏 ===== */
+        .list-header{
+            display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+            margin-bottom:16px;
+        }
+        .search-box{
+            flex:1 1 260px;
+            position:relative;
+        }
+        .search-box input{
+            width:100%;padding:10px 14px 10px 38px;
+            font-size:14px;
+            border:1px solid rgba(255,255,255,.6);
+            border-radius:8px;
+            background:rgba(255,255,255,.5);
+        }
+        .search-box::before{
+            content:"🔍";
+            position:absolute;left:12px;top:50%;
+            transform:translateY(-50%);
+            color:var(--text-secondary);
+        }
+
+        /* ===== 表格玻璃卡 ===== */
+        .table-wrapper{
+            overflow-x:auto;
+        }
+        table{
+            width:100%;border-collapse:collapse;font-size:14px;
+        }
+        th,td{
+            padding:12px 16px;text-align:left;
+            border-bottom:1px solid rgba(255,255,255,.5);
+        }
+        th{
+            background:rgba(255,255,255,.3);
+            color:var(--accent);font-weight:600;
+        }
+        tr:hover{
+            background:rgba(255,255,255,.2);
+        }
+
+        /* ===== 状态标签 ===== */
+        .status-badge{
+            display:inline-block;
+            padding:4px 12px;
+            font-size:12px;font-weight:500;
+            border-radius:20px;
+        }
+        .status-pending{
+            background:rgba(255,152,0,.15);color:#e65100;
+        }
+        .status-fixing{
+            background:rgba(33,150,243,.15);color:#1565c0;
+        }
+        .status-verifying{
+            background:rgba(74,123,217,.15);color:var(--accent);
+        }
+        .status-closed{
+            background:rgba(76,175,80,.15);color:#2e7d32;
+        }
+
+        /* ===== 操作按钮 ===== */
+        .action-btn{
+            background:none;border:none;font-size:16px;cursor:pointer;
+            color:var(--accent);margin:0 4px;
+        }
+        .action-btn:hover{
+            color:var(--accent-light);
+        }
+
+        /* ===== 分页 ===== */
+        .pagination{
+            display:flex;justify-content:center;align-items:center;gap:12px;
+            margin-top:16px;
+        }
+
+        /* ===== 模态框 ===== */
+        .modal{
+            position:fixed;inset:0;
+            background:rgba(0,0,0,.4);
+            display:none;align-items:center;justify-content:center;
+            z-index:2000;
+        }
+        .modal-content{
+            width:90%;max-width:600px;
+            background:var(--glass);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,.5);
+            border-radius:12px;
+            box-shadow:var(--shadow);
+            overflow:hidden;
+        }
+        .modal-header{
+            padding:16px 24px;
+            background:var(--accent);color:#fff;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .modal-body{
+            padding:24px;
+        }
+        .modal-footer{
+            padding:12px 24px;
+            background:rgba(255,255,255,.3);
+            text-align:right;
+        }
+
+        /* ===== 背景飘带 ===== */
+        .bg-ribbons{
+            position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;
+        }
+        .ribbon{
+            position:absolute;width:120%;height:120%;top:-10%;left:-10%;
+            animation:drift 18s ease-in-out infinite alternate;
+        }
+        .ribbon-2{
+            animation-name:drift-2;animation-duration:22s;animation-delay:-5s;
+        }
+        @keyframes drift{
+            0%{transform:translate(-3%,-2%) rotate(-2deg);}
+            100%{transform:translate(3%,2%) rotate(2deg);}
+        }
+        @keyframes drift-2{
+            0%{transform:translate(2%,3%) rotate(3deg);}
+            100%{transform:translate(-2%,-3%) rotate(-3deg);}
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width:768px){
+            .form-grid{grid-template-columns:1fr;}
+            .stats-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+            .list-header{flex-direction:column;align-items:stretch;}
+        }
+
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar{width:10px;height:10px;}
+        ::-webkit-scrollbar-track{
+            background:linear-gradient(180deg,var(--bg-start) 0,var(--bg-end) 100%);
+            border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background:#f1f3f5;border:1px solid #d1d6db;border-radius:6px;
+        }
+        ::-webkit-scrollbar-thumb:hover{background:#ebedf0;}
+        *{scrollbar-width:thin;scrollbar-color:#f1f3f5 var(--bg-start);}
+    </style>
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <h1>BUG登记</h1>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <!-- 统计卡片 -->
+        <section class="glass-card">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>当前BUG总数</h3>
+                    <div class="stat-value" id="total-bugs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>今日BUG总数</h3>
+                    <div class="stat-value" id="today-bugs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>待解决BUG</h3>
+                    <div class="stat-value" id="pending-bugs">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 登记新BUG -->
+        <section class="glass-card">
+            <h2 class="section-title">登记新BUG</h2>
+            <form id="bugForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>标题 *</label>
+                        <input type="text" id="bugTitle" class="form-control" placeholder="简要描述问题" required>
+                    </div>
+                    <div class="form-group">
+                        <label>状态 *</label>
+                        <select id="bugStatus" class="form-control" required>
+                            <option value="待确认">待确认</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>操作步骤 *</label>
+                        <textarea id="operationSteps" class="form-control" rows="3" placeholder="详细描述操作步骤" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>预期结果 *</label>
+                        <textarea id="expectedResult" class="form-control" rows="3" placeholder="描述期望的结果" required></textarea>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>反馈时间 *</label>
+                        <input type="date" id="feedbackDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>处理人 *</label>
+                        <input type="text" id="handler" class="form-control" placeholder="负责处理的人员" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">提交BUG</button>
+                    <button type="reset" class="btn btn-reset">重置表单</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- BUG列表 -->
+        <section class="glass-card">
+            <div class="list-header">
+                <h2>BUG列表</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索BUG标题或处理人...">
+                </div>
+                <div style="font-size:14px;color:var(--text-secondary)">
+                    共 <span id="totalBugsCount">0</span> 条记录
+                    <select id="pageSizeSelect" class="form-control" style="width:auto;display:inline-block;margin-left:10px;">
+                        <option value="5">5 条/页</option>
+                        <option value="10" selected>10 条/页</option>
+                        <option value="20">20 条/页</option>
+                        <option value="50">50 条/页</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="bugTable">
+                    <thead>
+                        <tr>
+                            <th style="width:50px">序号</th>
+                            <th style="width:200px">标题</th>
+                            <th style="width:80px">状态</th>
+                            <th style="width:200px">操作步骤</th>
+                            <th style="width:200px">预期结果</th>
+                            <th style="width:80px">反馈时间</th>
+                            <th style="width:100px">处理人</th>
+                            <th style="width:100px">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bugTableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="prevPage" class="btn btn-reset" disabled>上一页</button>
+                <button id="nextPage" class="btn btn-reset" disabled>下一页</button>
+                <span style="font-size:14px">第 <span id="currentPage">1</span>/<span id="totalPages">1</span> 页</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 背景飘带 -->
+    <div class="bg-ribbons">
+        <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,250 C150,100 450,400 750,200" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/>
+        </svg>
+        <svg class="ribbon ribbon-2" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <path d="M-100,350 C300,500 500,50 750,400" stroke="rgba(255,255,255,.18)" stroke-width="4" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑BUG信息</h3>
+                <button class="close-modal action-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>标题 *</label>
+                            <input type="text" id="editTitle" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>状态 *</label>
+                            <select id="editStatus" class="form-control" required>
+                                <option value="待确认">待确认</option>
+                                <option value="修复中">修复中</option>
+                                <option value="验证中">验证中</option>
+                                <option value="关闭">关闭</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>操作步骤 *</label>
+                            <textarea id="editOperationSteps" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>预期结果 *</label>
+                            <textarea id="editExpectedResult" class="form-control" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>反馈时间 *</label>
+                            <input type="date" id="editFeedbackDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>处理人 *</label>
+                            <input type="text" id="editHandler" class="form-control" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-reset" id="cancelEdit">取消</button>
+                <button class="btn btn-primary" id="saveEdit">保存更改</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化数据
+        let currentPage = 1;
+        let pageSize = 10;
+        let totalPages = 1;
+        let bugs = [];
+        let currentEditId = null;
+        let filteredBugs = null; // 新增：存储过滤后的结果
+
+        // 更新翻页插件
+        function updatePagination(needRenderBugTable = true) {
+            const paginationElement = document.querySelector('.pagination');
+            if (!paginationElement) return;
+
+            // 计算总页数 - 使用当前显示的数据（可能是过滤后的）
+            const currentData = filteredBugs || bugs;
+            totalPages = Math.ceil(currentData.length / pageSize);
+
+            // 更新页码显示
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('totalBugsCount').textContent = currentData.length;
+
+            // 更新翻页按钮状态
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages;
+
+            if (needRenderBugTable) {
+                renderBugTable();
+            }
+        }
+
+        function paginationBugs(page) {
+            // 使用当前显示的数据（可能是过滤后的）
+            const currentData = filteredBugs || bugs;
+            const startIndex = (page - 1) * pageSize;
+            return currentData.slice(startIndex, startIndex + pageSize);
+        }
+
+        document.getElementById('prevPage').addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', function() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+
+        document.getElementById('pageSizeSelect').addEventListener('change', function() {
+            pageSize = parseInt(this.value);
+            currentPage = 1;
+            updatePagination();
+        });
+
+        // DOM 加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认日期为今天
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('feedbackDate').value = today;
+
+            // 从后端加载数据
+            fetchBugs();
+
+            // 表单提交事件
+            document.getElementById('bugForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewBug();
+            });
+
+            // 搜索功能
+            document.getElementById('searchInput').addEventListener('input', function() {
+                filterBugs(this.value);
+            });
+
+            // 编辑模态框事件
+            document.querySelector('.close-modal').addEventListener('click', closeEditModal);
+            document.getElementById('cancelEdit').addEventListener('click', closeEditModal);
+            document.getElementById('saveEdit').addEventListener('click', saveBugChanges);
+
+            // 初始化表格信息
+            document.getElementById('totalBugsCount').textContent = bugs.length;
+        });
+
+        // 获取BUG数据
+        function fetchBugs() {
+            // 使用fetch API从后端获取数据
+            fetch('http://10.58.12.85:5001/api/get_bug') // 替换为实际的API接口地址
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络响应不正常');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    bugs = data;
+                    filteredBugs = null; // 重置过滤状态
+
+                    // 更新统计信息
+                    updateStats();
+
+                    // 渲染表格
+                    renderBugTable();
+                })
+                .catch(error => {
+                    console.error('获取BUG数据失败:', error);
+                    // 如果后端不可用，使用示例数据
+                    console.log('使用示例数据作为后备方案');
+                    bugs = getSampleData();
+                    filteredBugs = null; // 重置过滤状态
+                    updateStats();
+                    renderBugTable();
+                });
+        }
+
+        // 添加示例数据函数作为后备
+        function getSampleData() {
+            return [
+                {
+                    id: 1,
+                    title: "搜索功能不工作",
+                    status: "待确认",
+                    operationSteps: "在搜索框输入内容，点击搜索按钮",
+                    expectedResult: "应该显示匹配的结果",
+                    feedbackDate: "2023-10-01",
+                    handler: "张三"
+                },
+                {
+                    id: 2,
+                    title: "页面加载缓慢",
+                    status: "修复中",
+                    operationSteps: "打开页面，观察加载时间",
+                    expectedResult: "页面应在3秒内加载完成",
+                    feedbackDate: "2023-10-02",
+                    handler: "李四"
+                },
+                {
+                    id: 3,
+                    title: "表单提交失败",
+                    status: "验证中",
+                    operationSteps: "填写表单并点击提交按钮",
+                    expectedResult: "表单应成功提交并显示确认信息",
+                    feedbackDate: "2023-10-03",
+                    handler: "王五"
+                }
+            ];
+        }
+
+        // 添加新BUG
+        function addNewBug() {
+            const title = document.getElementById('bugTitle').value;
+            const status = document.getElementById('bugStatus').value;
+            const operationSteps = document.getElementById('operationSteps').value;
+            const expectedResult = document.getElementById('expectedResult').value;
+            const feedbackDate = document.getElementById('feedbackDate').value;
+            const handler = document.getElementById('handler').value;
+
+            // 创建新BUG对象
+            const newBug = {
+                title,
+                status,
+                operationSteps,
+                expectedResult,
+                feedbackDate,
+                handler
+            };
+
+            // 使用fetch API将新BUG提交到后端
+            fetch('http://10.58.12.85:5001/api/add_bug', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(newBug),
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('网络响应不正常');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // 在前端添加新BUG到列表
+                const newBugWithId = {...newBug, id: data.id || Date.now()};
+                bugs.push(newBugWithId);
+
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    updateStats();
+                    renderBugTable();
+                }
+
+                // 重置表单
+                document.getElementById('bugForm').reset();
+                document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
+
+                // 显示成功消息
+                alert(`BUG #${data.id} 已成功登记！`);
+            })
+            .catch(error => {
+                console.error('添加BUG失败:', error);
+                // 如果后端不可用，在前端添加数据
+                const newBugWithId = {...newBug, id: Date.now()};
+                bugs.push(newBugWithId);
+
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    updateStats();
+                    renderBugTable();
+                }
+
+                document.getElementById('bugForm').reset();
+                document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
+                alert(`BUG #${newBugWithId.id} 已成功登记（本地模式）！`);
+            });
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            // 计算统计数据 - 总是使用所有BUG数据，而不是过滤后的
+            const totalBugs = bugs.length;
+            const today = new Date().toISOString().split('T')[0];
+            const todayBugs = bugs.filter(bug => bug.feedbackDate === today).length;
+            const pendingBugs = bugs.filter(bug => bug.status !== '关闭').length;
+
+            // 更新DOM
+            document.getElementById('total-bugs').textContent = totalBugs;
+            document.getElementById('today-bugs').textContent = todayBugs;
+            document.getElementById('pending-bugs').textContent = pendingBugs;
+        }
+
+        // 渲染BUG表格
+        function renderBugTable(needUpdatePagination = true) {
+            const tableBody = document.getElementById('bugTableBody');
+            tableBody.innerHTML = '';
+
+            // 获取当前页的数据
+            const currentBugs = paginationBugs(currentPage);
+
+            currentBugs.forEach(bug => {
+                const row = document.createElement('tr');
+
+                // 根据状态获取对应的CSS类
+                let statusClass = '';
+                switch(bug.status) {
+                    case '待确认': statusClass = 'status-pending'; break;
+                    case '修复中': statusClass = 'status-fixing'; break;
+                    case '验证中': statusClass = 'status-verifying'; break;
+                    case '关闭': statusClass = 'status-closed'; break;
+                }
+
+                // 确保所有字段都有值，避免undefined错误
+                const bugTitle = String(bug.title || '');
+                const operationSteps = String(bug.operationSteps || '');
+                const expectedResult = String(bug.expectedResult || '');
+                const handler = String(bug.handler || '');
+
+                row.innerHTML = `
+                    <td>${bug.id}</td>
+                    <td>
+                        <span class="bug-title" title="${bugTitle}">
+                            ${bugTitle.length > 20 ? bugTitle.substring(0, 20) + '...' : bugTitle}
+                        </span>
+                    </td>
+                    <td><span class="status-badge ${statusClass}">${bug.status}</span></td>
+                    <td>${operationSteps.substring(0, 30)}${operationSteps.length > 30 ? '...' : ''}</td>
+                    <td>${expectedResult.substring(0, 30)}${expectedResult.length > 30 ? '...' : ''}</td>
+                    <td>${formatDate(bug.feedbackDate)}</td>
+                    <td>${handler}</td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="${bug.id}">编辑</button>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            // 添加编辑事件
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openEditModal(parseInt(this.getAttribute('data-id')));
+                });
+            });
+
+            if (needUpdatePagination) {
+                updatePagination(false);
+            }
+        }
+
+        // 打开编辑模态框
+        function openEditModal(id) {
+            // 从原始数据中查找BUG，而不是过滤后的数据
+            const bug = bugs.find(b => b.id === id);
+            if (!bug) return;
+
+            currentEditId = id;
+
+            // 填充表单
+            document.getElementById('editId').value = bug.id;
+            document.getElementById('editTitle').value = bug.title;
+            document.getElementById('editStatus').value = bug.status;
+            document.getElementById('editOperationSteps').value = bug.operationSteps;
+            document.getElementById('editExpectedResult').value = bug.expectedResult;
+            document.getElementById('editFeedbackDate').value = bug.feedbackDate;
+            document.getElementById('editHandler').value = bug.handler;
+
+            // 显示模态框
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        // 关闭编辑模态框
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            currentEditId = null;
+        }
+
+        // 保存BUG更改
+        function saveBugChanges() {
+            const bugIndex = bugs.findIndex(b => b.id === currentEditId);
+            if (bugIndex === -1) return;
+
+            // 更新BUG数据
+            bugs[bugIndex] = {
+                ...bugs[bugIndex],
+                title: document.getElementById('editTitle').value,
+                status: document.getElementById('editStatus').value,
+                operationSteps: document.getElementById('editOperationSteps').value,
+                expectedResult: document.getElementById('editExpectedResult').value,
+                feedbackDate: document.getElementById('editFeedbackDate').value,
+                handler: document.getElementById('editHandler').value
+            };
+
+            // 使用fetch API将更改提交到后端
+            fetch(`http://10.58.12.85:5001/api/update_bug/${currentEditId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(bugs[bugIndex]),
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('网络响应不正常');
+                }
+                return response.json();
+            })
+            .then(() => {
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    renderBugTable();
+                    updateStats();
+                }
+
+                // 关闭模态框
+                closeEditModal();
+
+                alert('BUG信息已更新！');
+            })
+            .catch(error => {
+                console.error('更新BUG失败:', error);
+                // 即使后端更新失败，也在前端更新数据
+
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    renderBugTable();
+                    updateStats();
+                }
+
+                closeEditModal();
+                alert('BUG信息已更新（本地模式）！');
+            });
+        }
+
+        // 删除BUG
+        function deleteBug(id) {
+            // 使用fetch API将删除请求发送到后端
+            fetch(`http://10.58.12.85:5001/api/bugs/${id}`, {
+                method: 'DELETE',
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('网络响应不正常');
+                }
+                return response.json();
+            })
+            .then(() => {
+                // 更新数据和UI
+                bugs = bugs.filter(bug => bug.id !== id);
+
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    renderBugTable();
+                    updateStats();
+                }
+
+                alert(`BUG #${id} 已删除`);
+            })
+            .catch(error => {
+                console.error('删除BUG失败:', error);
+                // 即使后端删除失败，也在前端删除数据
+                bugs = bugs.filter(bug => bug.id !== id);
+
+                // 如果当前有搜索过滤，需要更新过滤结果
+                const searchQuery = document.getElementById('searchInput').value;
+                if (searchQuery) {
+                    filterBugs(searchQuery);
+                } else {
+                    renderBugTable();
+                    updateStats();
+                }
+
+                alert(`BUG #${id} 已删除（本地模式）`);
+            });
+        }
+
+        // 过滤BUG - 在所有数据中搜索
+        function filterBugs(query) {
+            console.log('Search query:', query);
+            if (!query) {
+                // 搜索为空时，重置过滤状态，显示所有数据
+                filteredBugs = null;
+                currentPage = 1;
+                updateStats();
+                renderBugTable();
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+
+            // 在所有BUG数据中搜索
+            filteredBugs = bugs.filter(bug => {
+                // 确保所有要搜索的字段都是字符串，如果不是则转换为字符串
+                const title = String(bug.title || '');
+                const handler = String(bug.handler || '');
+
+                return title.toLowerCase().includes(lowerQuery) ||
+                       handler.toLowerCase().includes(lowerQuery);
+            });
+
+            console.log('Filtered bugs:', filteredBugs);
+
+            // 重置到第一页
+            currentPage = 1;
+
+            // 渲染过滤后的结果
+            renderBugTable();
+
+            // 更新总数显示
+            document.getElementById('totalBugsCount').textContent = filteredBugs.length;
+        }
+
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>
