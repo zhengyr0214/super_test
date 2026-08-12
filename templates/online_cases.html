@@ -576,7 +576,7 @@
 <script>
 (() => {
   const API = '/api/online_cases';
-  const S = { list: [], cur: null, openEntryId: '', sel: 'root', drag: '', mindReady:false, pan:null, nodeDrag:null };
+  const S = { list: [], cur: null, openEntryId: '', openIds: {}, sel: 'root', drag: '', mindReady:false, pan:null, nodeDrag:null };
   const STAGE = { width: 8000, height: 5000 };
   const NODE_BOUND_X_PADDING = 12;
   const NODE_BOUND_BOTTOM_PADDING = 12;
@@ -844,6 +844,8 @@
     caseObj.cases = sortEntriesDesc(entries);
     if(!S.openEntryId || !caseObj.cases.some(x => x.id === S.openEntryId)){
       S.openEntryId = caseObj.cases[0].id;
+      S.openIds = {};
+      S.openIds[S.openEntryId] = true;
     }
   }
 
@@ -911,17 +913,6 @@
               <input data-key="title" data-entry-id="${esc(item.id)}" value="${esc(item.title || '')}">
             </div>
             <div class="fg">
-              <label>标签(逗号分隔)</label>
-              <input data-key="tags" data-entry-id="${esc(item.id)}" value="${esc(item.tags || '')}">
-            </div>
-          </div>
-
-          <div class="g3">
-            <div class="fg">
-              <label>模块</label>
-              <input data-key="module" data-entry-id="${esc(item.id)}" value="${esc(item.module || '')}">
-            </div>
-            <div class="fg">
               <label>优先级</label>
               <select data-key="priority" data-entry-id="${esc(item.id)}">
                 <option ${item.priority === 'P0' ? 'selected' : ''}>P0</option>
@@ -929,10 +920,6 @@
                 <option ${item.priority === 'P2' || !item.priority ? 'selected' : ''}>P2</option>
                 <option ${item.priority === 'P3' ? 'selected' : ''}>P3</option>
               </select>
-            </div>
-            <div class="fg">
-              <label>条目ID</label>
-              <input value="${esc(item.id)}" readonly>
             </div>
           </div>
 
@@ -963,7 +950,7 @@
     }
 
     const sorted = sortEntriesDesc(S.cur.cases);
-    R.entryList.innerHTML = sorted.map((item, idx) => entryCardHtml(item, idx + 1, item.id === S.openEntryId)).join('');
+    R.entryList.innerHTML = sorted.map((item, idx) => entryCardHtml(item, idx + 1, !!S.openIds[item.id])).join('');
   }
 
   function applyModeLock(){
@@ -1052,7 +1039,7 @@
       d.className = 'item' + (S.cur && S.cur.id === it.id ? ' active' : '');
       d.innerHTML =
         '<div style="font-size:14px;font-weight:600;margin-bottom:4px">' + esc(it.name) + '</div>' +
-        '<div class="meta">' + esc(it.module || '-') + ' · 条目' + esc(it.case_count || 0) + '个</div>';
+        '<div class="meta">条目' + esc(it.case_count || 0) + '个</div>';
       d.onclick = () => openCase(it.id);
       R.list.appendChild(d);
     });
@@ -1142,6 +1129,8 @@
     S.cur.cases.push(entry);
     S.cur.cases = sortEntriesDesc(S.cur.cases);
     S.openEntryId = entry.id;
+    S.openIds = {};
+    S.openIds[entry.id] = true;
     bind();
   }
 
@@ -1159,6 +1148,8 @@
     S.cur.cases = S.cur.cases.filter(x => x.id !== target.id);
     S.cur.cases = sortEntriesDesc(S.cur.cases);
     S.openEntryId = S.cur.cases[0].id;
+    S.openIds = {};
+    S.openIds[S.cur.cases[0].id] = true;
     bind();
   }
 
@@ -1839,7 +1830,7 @@
     return title;
   }
   function extractCasesFromGraph(caseObj){ const graph=ensureGraphData(caseObj); if(!graph) return []; const fallbackList=Array.isArray(caseObj.cases)?caseObj.cases:[]; const fallbackMap={}; fallbackList.forEach((item)=>{ const key=String((item||{}).title||'').trim(); if(key&&!fallbackMap[key]) fallbackMap[key]=item;}); const sorted=sortNodesByPosition(graph.nodes.filter(n=>n.type!=='root')); const out=[]; sorted.forEach((node,idx)=>{ const children=getChildren(graph,node.id); if(!children.length) return; const preNode=pickTypedChild(children,'precondition'); const stepNode=pickTypedChild(children,'steps'); const expectedNode=pickTypedChild(children,'expected'); if(!preNode||!stepNode||!expectedNode) return; const title=String(node.title||'').trim()||('??'+(idx+1)); const old=fallbackMap[title]||{}; const precondition=collectNodeContent(graph,preNode,'precondition'); const expected=collectNodeContent(graph,expectedNode,'expected'); const steps=collectNodeContent(graph,stepNode,'steps'); out.push({id:String(old.id||('fc_'+Date.now().toString(16)+'_'+idx)),title,module:String(old.module||'').trim(),priority:String(old.priority||'P2').trim()||'P2',tags:String(old.tags||'').trim(),precondition,expected,steps,created_at:String(old.created_at||nowText()),updated_at:nowText()});}); return out; }
-  function syncCasesFromGraph(silent){ if(!S.cur) return false; const generated=extractCasesFromGraph(S.cur); if(!generated.length){ if(!silent) toast('导图中未识别到完整案例（需包含：前置条件/操作步骤/预期结果）'); return false;} const normalized=[]; generated.forEach((item,idx)=>normalized.push(normalizeEntry(item,idx+1,item))); S.cur.cases=sortEntriesDesc(normalized); S.openEntryId=S.cur.cases[0].id; bind(); renderLeftList(); if(!silent) toast('已从导图生成'+S.cur.cases.length+'条案例'); return true; }
+  function syncCasesFromGraph(silent){ if(!S.cur) return false; const generated=extractCasesFromGraph(S.cur); if(!generated.length){ if(!silent) toast('导图中未识别到完整案例（需包含：前置条件/操作步骤/预期结果）'); return false;} const normalized=[]; generated.forEach((item,idx)=>normalized.push(normalizeEntry(item,idx+1,item))); S.cur.cases=sortEntriesDesc(normalized); S.openEntryId=S.cur.cases[0].id; S.openIds={}; S.openIds[S.cur.cases[0].id]=true; bind(); renderLeftList(); if(!silent) toast('已从导图生成'+S.cur.cases.length+'条案例'); return true; }
   function formToMind(){ if(!S.cur) return; collectRoot(); S.cur.mind_graph=graphFromCases(S.cur); S.cur.mind=graphToLegacyMind(S.cur.mind_graph); const root=S.cur.mind_graph.nodes.find(n=>n.type==='root'); S.sel=root?root.id:'root'; renderTree(); fitMindView(); toast('已从表单生成导图'); }
   function mindToForm(){ const ok=syncCasesFromGraph(false); if(ok) return; const entry=currentEntry(); if(!entry){ toast('\u8bf7\u5148\u9009\u62e9\u6216\u65b0\u5efa\u4e00\u4e2a\u6848\u4f8b'); return; } const graph=getGraph(); if(!graph){ toast('\u5bfc\u56fe\u6570\u636e\u4e3a\u7a7a'); return; } const leaves=[]; const childMap=new Map(); graph.edges.forEach(e=>{ if(!childMap.has(e.from)) childMap.set(e.from,[]); childMap.get(e.from).push(e.to); }); const nodeMap=new Map(); graph.nodes.forEach(n=>nodeMap.set(n.id,n)); function walk(id){ const children=(childMap.get(id)||[]).map(cid=>nodeMap.get(cid)).filter(Boolean); if(!children.length){ const node=nodeMap.get(id); if(node && node.type!=='root'){ const t=String(node.title||'').trim(); if(t) leaves.push(t); } return; } children.sort((a,b)=>(a.y-b.y)||(a.x-b.x)).forEach(c=>walk(c.id)); } const root=graph.nodes.find(n=>n.type==='root')||graph.nodes[0]; if(root) walk(root.id); entry.steps=leaves.join('\\n').trim(); entry.updated_at=nowText(); bind(); toast('\u5df2\u4ece\u5bfc\u56fe\u63d0\u53d6\u6b65\u9aa4\u5e76\u5199\u5165\u5f53\u524d\u6848\u4f8b'); }
 
@@ -1872,6 +1863,7 @@
   R.entrySwitch.onchange = () => {
     if(!S.cur) return;
     S.openEntryId = String(R.entrySwitch.value || '');
+    if(S.openEntryId) S.openIds[S.openEntryId] = true;
     renderEntryList();
   };
 
@@ -1892,6 +1884,11 @@
     const entryId = String(btn.getAttribute('data-entry-id') || '');
     if(!entryId) return;
     S.openEntryId = entryId;
+    if(S.openIds[entryId]){
+      delete S.openIds[entryId];
+    } else {
+      S.openIds[entryId] = true;
+    }
     renderEntrySwitch();
     renderEntryList();
   });

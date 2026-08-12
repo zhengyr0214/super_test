@@ -87,7 +87,7 @@ from flask_cors import CORS
 CORS(app)  # 允许所有来源访问
 # 统一UI资源（自动注入到所有HTML页面）
 UNIFIED_SYSTEM_CSS = '/static/css/unified-system.css?v=20260729.42'
-UNIFIED_SYSTEM_JS = '/static/js/unified-system.js?v=20260804.1'
+UNIFIED_SYSTEM_JS = '/static/js/unified-system.js?v=20260812.1'
 
 
 @app.after_request
@@ -109,7 +109,7 @@ def inject_unified_ui_assets(response):
         if '</head>' in body:
             body = body.replace(
                 '<head>',
-                '<head><style>html,body{background:#fff!important}.header{background:#475569!important;color:#fff!important}</style>',
+                '<head><style>html,body{background:#fff!important}.header{background:#fff!important;color:#0f172a!important;border-bottom:1px solid #e2e8f0!important}</style>',
                 1
             )
 

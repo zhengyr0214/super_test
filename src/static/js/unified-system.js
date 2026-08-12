@@ -449,7 +449,7 @@
             return true;
         }
         var cls = (el.className || '').toLowerCase();
-        if (cls.indexOf('tab-close') >= 0 || cls.indexOf('collapse-btn') >= 0 || cls.indexOf('close-user-info') >= 0) {
+        if (cls.indexOf('tab-close') >= 0 || cls.indexOf('collapse-btn') >= 0 || cls.indexOf('close-user-info') >= 0 || cls.indexOf('entry-summary') >= 0) {
             return true;
         }
         if (el.closest('.tabs-container') || el.closest('.wiki-editor-toolbar')) {
