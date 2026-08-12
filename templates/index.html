@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -296,11 +296,32 @@
         .sidebar.collapsed .menu-item{opacity:0;visibility:hidden;} /* 折叠时隐藏文字 */
         .sidebar.collapsed .menu-item::before{display:none;}       /* 折叠时隐藏左侧彩条 */
 
-        /* ===== 菜单容器 ===== */
-        #menuNav{flex:1;overflow-y:auto;padding:0 16px;} /* 占满剩余高度 + 内部滚动 */
-        #menuNav::-webkit-scrollbar{width:4px;}           /* 自定义滚动条宽度 */
-        #menuNav::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px;} /* 滚动条滑块 */
-
+        /* ===== 菜单容器 ===== */        #menuNav{flex:1;overflow-y:auto;padding:0 16px;} /* ?????? + ???? */
+        #menuNav,
+        .tabs-container{
+            scrollbar-width: thin;
+            scrollbar-color: rgba(107,124,148,.55) rgba(148,163,184,.18);
+        }
+        #menuNav::-webkit-scrollbar,
+        .tabs-container::-webkit-scrollbar{
+            width:8px;
+            height:8px;
+        }
+        #menuNav::-webkit-scrollbar-track,
+        .tabs-container::-webkit-scrollbar-track{
+            background:rgba(148,163,184,.18);
+            border-radius:999px;
+        }
+        #menuNav::-webkit-scrollbar-thumb,
+        .tabs-container::-webkit-scrollbar-thumb{
+            background:rgba(107,124,148,.55);
+            border-radius:999px;
+            border:2px solid rgba(148,163,184,.18);
+        }
+        #menuNav::-webkit-scrollbar-thumb:hover,
+        .tabs-container::-webkit-scrollbar-thumb:hover{
+            background:rgba(85,101,125,.72);
+        }
         /* 一级 & 二级菜单列表重置 */
         .top-menu,.sub-menu{list-style:none;padding:0;margin:0;}
 
@@ -341,16 +362,6 @@
             white-space: nowrap;
             border-bottom: 1px solid var(--tab-border);
         }
-
-        .tabs-container::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .tabs-container::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 2px;
-        }
-
         .tab {
             display: flex;
             align-items: center;
@@ -524,6 +535,316 @@
           height:0;
           overflow:visible;
         }
+
+        /* ===== AI???? ===== */
+        .ai-fab-container {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1200;
+            display: none;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .ai-fab-menu {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .ai-fab-menu.open {
+            display: flex;
+        }
+
+        .ai-fab-option {
+            min-width: 186px;
+            border: 1px solid rgba(255,255,255,.6);
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,.9);
+            color: #1f2937;
+            box-shadow: 0 8px 24px rgba(15,23,42,.16);
+            cursor: pointer;
+            text-align: left;
+            transition: all .2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .ai-fab-option:hover {
+            transform: translateY(-1px);
+            border-color: rgba(79,70,229,.38);
+            box-shadow: 0 12px 28px rgba(79,70,229,.2);
+        }
+
+        .ai-fab-option-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.3;
+        }
+
+        .ai-fab-option-desc {
+            margin-top: 3px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .ai-fab-button {
+            width: 58px;
+            height: 58px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            box-shadow: 0 14px 30px rgba(79,70,229,.38);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .ai-fab-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 18px 34px rgba(79,70,229,.42);
+        }
+
+        .ai-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2,6,23,.4);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1600;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .ai-modal.show {
+            display: flex;
+        }
+
+        html.ai-modal-open,
+        body.ai-modal-open {
+            overflow: hidden !important;
+            height: 100% !important;
+        }
+
+        .ai-modal-dialog {
+            width: min(1200px, calc(100vw - 40px));
+            height: min(900px, calc(100vh - 40px));
+            max-width: calc(100vw - 40px);
+            max-height: calc(100vh - 40px);
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 44px rgba(2,6,23,.3);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .ai-modal.ai-modal-chat .ai-modal-dialog {
+            width: min(1080px, calc(100vw - 56px));
+            height: min(860px, calc(100vh - 56px));
+            max-width: calc(100vw - 56px);
+            max-height: calc(100vh - 56px);
+        }
+
+        .ai-modal.ai-modal-compare {
+            padding: 20px;
+        }
+
+        .ai-modal.ai-modal-compare .ai-modal-dialog {
+            width: min(1080px, calc(100vw - 56px));
+            height: min(860px, calc(100vh - 56px));
+            max-width: calc(100vw - 56px);
+            max-height: calc(100vh - 56px);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 44px rgba(2,6,23,.3);
+        }
+
+        .ai-modal.ai-modal-compare .ai-modal-close-floating {
+            top: 12px;
+            right: 12px;
+        }
+
+        .ai-modal.ai-modal-compare .ai-modal-body {
+            margin: 0 !important;
+            padding: 10px !important;
+            background: #fff;
+        }
+
+        .ai-modal.ai-modal-compare .ai-modal-iframe {
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        .ai-modal,
+        .ai-modal-dialog,
+        .ai-modal-body {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(107,124,148,.55) rgba(148,163,184,.18);
+        }
+
+        .ai-modal::-webkit-scrollbar,
+        .ai-modal-dialog::-webkit-scrollbar,
+        .ai-modal-body::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .ai-modal::-webkit-scrollbar-track,
+        .ai-modal-dialog::-webkit-scrollbar-track,
+        .ai-modal-body::-webkit-scrollbar-track {
+            background: rgba(148,163,184,.18);
+            border-radius: 999px;
+        }
+
+        .ai-modal::-webkit-scrollbar-thumb,
+        .ai-modal-dialog::-webkit-scrollbar-thumb,
+        .ai-modal-body::-webkit-scrollbar-thumb {
+            background: rgba(107,124,148,.55);
+            border-radius: 999px;
+            border: 2px solid rgba(148,163,184,.18);
+        }
+
+        .ai-modal::-webkit-scrollbar-thumb:hover,
+        .ai-modal-dialog::-webkit-scrollbar-thumb:hover,
+        .ai-modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(85,101,125,.72);
+        }
+
+        .ai-modal-header {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .ai-modal.ai-modal-no-header .ai-modal-header {
+            display: none;
+        }
+
+        .ai-modal-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .ai-modal-subtitle {
+            margin-top: 2px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .ai-modal-subtitle:empty {
+            display: none;
+        }
+
+        .ai-modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #475569;
+            font-size: 0;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s ease;
+        }
+
+        .ai-modal-close::before {
+            content: "\00D7";
+            font-size: 18px;
+            line-height: 1;
+            font-weight: 600;
+        }
+
+        .ai-modal-close:hover {
+            border-color: #94a3b8;
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+
+        .ai-modal-close-floating {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            display: none;
+            background: rgba(255,255,255,.94);
+        }
+
+        .ai-modal.ai-modal-no-header .ai-modal-close-floating {
+            display: inline-flex;
+        }
+
+        .ai-modal-body {
+            flex: 1;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .ai-modal-iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .ai-fab-container {
+                right: 14px;
+                bottom: 14px;
+            }
+
+            .ai-fab-button {
+                width: 52px;
+                height: 52px;
+                font-size: 16px;
+            }
+
+            .ai-fab-option {
+                min-width: 168px;
+            }
+
+            .ai-modal {
+                padding: 10px;
+            }
+
+            .ai-modal-dialog {
+                width: calc(100vw - 20px);
+                height: calc(100vh - 20px);
+                max-width: calc(100vw - 20px);
+                max-height: calc(100vh - 56px);
+                border-radius: 12px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -607,6 +928,9 @@
                             <a class="menu-item" data-href="anlihebing.html" data-title="案例仓库">案例仓库</a>
                         </li>
                         <li>
+                            <a class="menu-item" data-href="online_cases.html?v=20260805_edgefix3" data-title="在线案例">在线案例</a>
+                        </li>
+                        <li>
                             <a class="menu-item" data-href="xmind.html" data-title="案例执行">案例执行</a>
                         </li>
                     </ul>
@@ -632,27 +956,7 @@
                 <li>
                     <a class="menu-item" data-href="testjihua.html" data-title="测试计划">测试计划</a>
                 </li>
-                <li class="sub-wrap">
-                    <div class="menu-item has-sub">
-                        Ai生成
-                        <svg class="sub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                            <polyline points="9 6 15 12 9 18"></polyline>
-                        </svg>
-                    </div>
-                    <ul class="sub-menu">
-                        <li>
-                            <a class="menu-item" data-href="ai.html" data-title="AI客服">AI客服</a>
-                        </li>
-                        <li>
-                            <a class="menu-item" data-href="deepseek.html" data-title="AI案例">AI案例</a>
-                        </li>
-                        <li>
-                            <a class="menu-item" data-href="deepseek-bid.html" data-title="AI智能比对">AI智能比对</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="sub-wrap">
+<li class="sub-wrap">
                     <div class="menu-item has-sub">
                         使用工具
                         <svg class="sub-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -665,7 +969,10 @@
                             <a class="menu-item" data-href="phone.html" data-title="窗口测试">多窗口测试</a>
                         </li>
                         <li>
-                            <a class="menu-item" data-href="sendkafka.html" data-title="使用工具">使用工具</a>
+                            <a class="menu-item" data-href="data_file.html" data-title="数据文件">数据文件</a>
+                        </li>
+                        <li>
+                            <a class="menu-item" data-href="sendkafka.html" data-title="使用工具">kafka发送</a>
                         </li>
                         <li>
                             <a class="menu-item" data-href="jiancha.html" data-title="结果检查">结果检查</a>
@@ -683,6 +990,45 @@
             <div class="tabs-content" id="tabsContent"></div>
         </div>
     </main>
+
+
+
+    <!-- AI???? -->
+    <div class="ai-fab-container" id="aiFabContainer">
+        <div class="ai-fab-menu" id="aiFabMenu">
+            <button class="ai-fab-option" type="button" data-ai-key="service">
+                <div class="ai-fab-option-title">AI&#23458;&#26381;</div>
+                <div class="ai-fab-option-desc">&#21363;&#26102;&#38382;&#31572;&#19982;&#38382;&#39064;&#25490;&#26597;</div>
+            </button>
+            <button class="ai-fab-option" type="button" data-ai-key="cases">
+                <div class="ai-fab-option-title">AI&#26696;&#20363;</div>
+                <div class="ai-fab-option-desc">&#19968;&#38190;&#23436;&#25104;&#26696;&#20363;&#29983;&#25104;</div>
+            </button>
+            <button class="ai-fab-option" type="button" data-ai-key="compare">
+                <div class="ai-fab-option-title">AI&#26234;&#33021;&#27604;&#23545;</div>
+                <div class="ai-fab-option-desc">AB&#28145;&#24230;&#23545;&#27604;</div>
+            </button>
+        </div>
+        <button class="ai-fab-button" id="aiFabTrigger" type="button" aria-label="&#25171;&#24320;AI&#21161;&#25163;">AI</button>
+    </div>
+
+    <!-- AI????? -->
+    <div class="ai-modal" id="aiModal" aria-hidden="true">
+        <div class="ai-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+            <div class="ai-modal-header">
+                <div>
+                    <div class="ai-modal-title" id="aiModalTitle">AI&#21161;&#25163;</div>
+                    <div class="ai-modal-subtitle" id="aiModalSubtitle">&#35831;&#36873;&#25321;AI&#33021;&#21147;&#27169;&#22359;</div>
+                </div>
+                <button class="ai-modal-close" id="aiModalClose" type="button" aria-label="&#20851;&#38381;"></button>
+            </div>
+            <button class="ai-modal-close ai-modal-close-floating" id="aiModalCloseFloating" type="button" aria-label="&#20851;&#38381;"></button>
+            <div class="ai-modal-body">
+                <iframe class="ai-modal-iframe" id="aiModalFrame" src="about:blank" title="AI&#24037;&#20316;&#21306;"></iframe>
+            </div>
+        </div>
+    </div>
+
 
     <script>
         // ========== 页签管理相关功能 ==========
@@ -708,6 +1054,9 @@
             addTab(tabData) {
                 const existingTab = this.tabs.find(tab => tab.id === tabData.id);
                 if (existingTab) {
+                    if (tabData && tabData.forceReload) {
+                        this.reloadTab(existingTab.id, tabData.url);
+                    }
                     this.switchTab(existingTab.id);
                     return existingTab;
                 }
@@ -750,6 +1099,24 @@
 
                 pane.appendChild(iframe);
                 this.tabsContent.appendChild(pane);
+            }
+
+            // 强制重载指定页签（用于解决 iframe 缓存）
+            reloadTab(tabId, nextUrl) {
+                const tab = this.tabs.find(item => item.id === tabId);
+                if (!tab) return;
+
+                if (nextUrl) {
+                    tab.url = nextUrl;
+                }
+
+                const iframe = document.getElementById('iframe_' + tabId);
+                if (!iframe) return;
+
+                const baseUrl = nextUrl || tab.url || iframe.getAttribute('src') || '';
+                if (!baseUrl) return;
+                const sep = baseUrl.indexOf('?') >= 0 ? '&' : '?';
+                iframe.src = baseUrl + sep + '_ts=' + Date.now();
             }
 
             // 切换页签
@@ -915,6 +1282,7 @@
             document.getElementById('mainContent').style.display = 'none';
             document.getElementById('userInfo').style.display = 'none';
             document.getElementById('userInfoToggle').style.display = 'none';
+            document.getElementById('aiFabContainer').style.display = 'none';
         }
 
         // 显示主界面
@@ -923,6 +1291,7 @@
             document.getElementById('sidebar').style.display = 'flex';
             document.getElementById('mainContent').style.display = 'flex';
             document.getElementById('userInfoToggle').style.display = 'flex';
+            document.getElementById('aiFabContainer').style.display = 'flex';
 
             document.getElementById('userDisplayName').textContent = username;
             document.getElementById('loginTime').textContent = new Date(loginTime).toLocaleString();
@@ -1029,35 +1398,231 @@
         }
 
         // 处理菜单点击打开页签
+
+
+        const AI_MODULE_MAP = {
+            service: { title: 'AI\u5ba2\u670d', subtitle: '\u5373\u65f6\u95ee\u7b54\u4e0e\u95ee\u9898\u6392\u67e5', url: 'ai.html?embed=1&v=20260729.018' },
+            cases: { title: 'AI\u6848\u4f8b', subtitle: '\u4e00\u952e\u5b8c\u6210\u6848\u4f8b\u751f\u6210', url: 'deepseek.html?embed=1&v=20260729.018' },
+            compare: { title: 'AI\u667a\u80fd\u6bd4\u5bf9', subtitle: '', url: '/ab-compare/?embed=1&compact=1&v=20260729.018' }
+        };
+
+        function toggleAIFabMenu(forceState) {
+            const menu = document.getElementById('aiFabMenu');
+            if (!menu) return;
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : !menu.classList.contains('open');
+            menu.classList.toggle('open', shouldOpen);
+        }
+
+        function openAIModuleModal(moduleKey) {
+            const modal = document.getElementById('aiModal');
+            const frame = document.getElementById('aiModalFrame');
+            const title = document.getElementById('aiModalTitle');
+            const subtitle = document.getElementById('aiModalSubtitle');
+            const module = AI_MODULE_MAP[moduleKey];
+            if (!modal || !frame || !title || !subtitle || !module) return;
+
+            title.textContent = module.title || '';
+            subtitle.textContent = module.subtitle || '';
+            modal.classList.toggle('ai-modal-chat', moduleKey === 'service' || moduleKey === 'cases');
+            modal.classList.toggle('ai-modal-compare', moduleKey === 'compare');
+            modal.classList.toggle('ai-modal-no-header', (!module.title && !module.subtitle));
+
+            if (moduleKey === 'compare') {
+                frame.onload = function () {
+                    try {
+                        const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+                        if (!doc || !doc.head) return;
+
+                        if (!doc.getElementById('compareEdgeFixStyle')) {
+                            const style = doc.createElement('style');
+                            style.id = 'compareEdgeFixStyle';
+                            style.textContent = `
+                                html, body { margin: 0 !important; padding: 0 !important; }
+                                body { overflow-x: hidden !important; }
+                                .status, .loading, .loader, #loading, .loading-indicator, .top-banner, .page-banner, .top-gap, .top-placeholder { display: none !important; }
+                                .sys-page-header, header.sys-page-header, body > header { display: none !important; }
+                                body.sys-admin-page .sys-page-main,
+                                body.sys-admin-page .main,
+                                body.sys-admin-page .main-content,
+                                body.sys-admin-page .content-area {
+                                    margin-top: 0 !important;
+                                    padding-top: 0 !important;
+                                }
+                                .wrap { margin: 0 !important; padding: 8px !important; }
+                                .wrap > .card:first-child { margin-top: 0 !important; padding-top: 8px !important; }
+                                .card { margin-top: 0 !important; padding-top: 8px !important; }
+                            `;
+                            doc.head.appendChild(style);
+                        }
+
+                        const statusNode = doc.querySelector('.status');
+                        if (statusNode) {
+                            statusNode.style.display = 'none';
+                        }
+
+                        const sysHeaderNode = doc.querySelector('.sys-page-header, header.sys-page-header, body > header');
+                        if (sysHeaderNode) {
+                            sysHeaderNode.style.display = 'none';
+                        }
+                        if (doc.body) {
+                            doc.body.classList.remove('sys-admin-page');
+                        }
+                        const sysMainNode = doc.querySelector('.sys-page-main, .main, .main-content, .content-area');
+                        if (sysMainNode) {
+                            sysMainNode.style.marginTop = '0';
+                            sysMainNode.style.paddingTop = '0';
+                        }
+
+                        const wrapNode = doc.querySelector('.wrap');
+                        if (wrapNode) {
+                            wrapNode.style.margin = '0';
+                            wrapNode.style.padding = '8px';
+                            const firstCard = wrapNode.querySelector('.card');
+                            if (firstCard) {
+                                firstCard.style.marginTop = '0';
+                                firstCard.style.paddingTop = '8px';
+                            }
+                        }
+
+                        doc.documentElement.scrollTop = 0;
+                        if (doc.body) doc.body.scrollTop = 0;
+                        const bodyEl = modal.querySelector('.ai-modal-body');
+                        if (bodyEl) bodyEl.scrollTop = 0;
+                    } catch (_) {}
+                };
+            } else {
+                frame.onload = null;
+            }
+
+            frame.src = module.url;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('ai-modal-open');
+            document.documentElement.classList.add('ai-modal-open');
+            toggleAIFabMenu(false);
+        }
+
+        function closeAIModuleModal() {
+            const modal = document.getElementById('aiModal');
+            const frame = document.getElementById('aiModalFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('show');
+            modal.classList.remove('ai-modal-chat');
+            modal.classList.remove('ai-modal-compare');
+            modal.classList.remove('ai-modal-no-header');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+            document.body.classList.remove('ai-modal-open');
+            document.documentElement.classList.remove('ai-modal-open');
+        }
+        function initAIAssistant() {
+            const container = document.getElementById('aiFabContainer');
+            const fab = document.getElementById('aiFabTrigger');
+            const menu = document.getElementById('aiFabMenu');
+            const modal = document.getElementById('aiModal');
+            const closeBtn = document.getElementById('aiModalClose');
+            const closeBtnFloating = document.getElementById('aiModalCloseFloating');
+
+            if (!container || !fab || !menu || !modal || !closeBtn) return;
+
+            const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+            if (supportsHover) {
+                container.addEventListener('mouseenter', function () {
+                    toggleAIFabMenu(true);
+                });
+
+                container.addEventListener('mouseleave', function () {
+                    toggleAIFabMenu(false);
+                });
+
+                fab.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                });
+            } else {
+                fab.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    toggleAIFabMenu();
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (!container.contains(event.target)) {
+                        toggleAIFabMenu(false);
+                    }
+                });
+            }
+
+            menu.querySelectorAll('.ai-fab-option').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    openAIModuleModal(button.getAttribute('data-ai-key'));
+                });
+            });
+
+            closeBtn.addEventListener('click', closeAIModuleModal);
+            if (closeBtnFloating) {
+                closeBtnFloating.addEventListener('click', closeAIModuleModal);
+            }
+
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    closeAIModuleModal();
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    closeAIModuleModal();
+                    toggleAIFabMenu(false);
+                }
+            });
+        }
         function handleMenuClick(e) {
             e.preventDefault();
             const menuItem = e.target.closest('.menu-item');
             if (!menuItem) return;
 
-            // 更新菜单激活状态
+            // ?????????????
+            if (menuItem.classList.contains('has-sub')) return;
+
+                        const rawUrl = menuItem.getAttribute('data-href');
+            const title = menuItem.getAttribute('data-title');
+            if (!rawUrl || !title) return;
+
+            // ????????
             document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
             menuItem.classList.add('active');
 
-            // 获取页签数据
-            const url = menuItem.getAttribute('data-href');
-            const title = menuItem.getAttribute('data-title');
+            const isOnlineCases = /^online_cases\.html(\?|$)/i.test(rawUrl);
+            const cleanUrl = String(rawUrl).split('?')[0];
+            const runtimeUrl = isOnlineCases
+                ? `${cleanUrl}?v=20260805_edgefix3&_ts=${Date.now()}`
+                : rawUrl;
 
-            if (url && title) {
-                // 创建页签ID（基于URL）
-                const tabId = `tab_${url.replace(/[^a-z0-9]/gi, '_')}`;
+            // 在线案例固定同一个tabId，避免旧缓存页签残留
+            const tabId = isOnlineCases
+                ? 'tab_online_cases'
+                : `tab_${cleanUrl.replace(/[^a-z0-9]/gi, '_')}`;
 
-                tabManager.addTab({
-                    id: tabId,
-                    title: title,
-                    url: url
-                });
+            tabManager.addTab({
+                id: tabId,
+                title: title,
+                url: runtimeUrl,
+                forceReload: isOnlineCases
+            });
+
+            if (isOnlineCases) {
+                const hardReloadUrl = `${cleanUrl}?v=20260805_edgefix3&_ts=${Date.now()}`;
+                setTimeout(() => {
+                    tabManager.reloadTab(tabId, hardReloadUrl);
+                }, 0);
             }
         }
 
-        // ========== 页面初始化 ==========
         document.addEventListener('DOMContentLoaded', function() {
             // 检查登录状态
             checkLoginStatus();
+            initAIAssistant();
 
             // 登录表单提交
             document.getElementById('loginForm').addEventListener('submit', function(e) {
@@ -1100,3 +1665,31 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

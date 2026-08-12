@@ -84,12 +84,12 @@ def post_testjihua_banben():
             # 加载JSON数据
             order_data = json.load(file)
             # 构建响应数据结构
-            versions_mock = {"success": True, "mock_data": order_data}
+            versions_mock = {"success": True, "data": order_data}
             # 初始化统计变量
             title_count = 0
 
             # 遍历数据并进行处理
-            for item in versions_mock["mock_data"]:
+            for item in versions_mock["data"]:
                 if "title" in item:
                     title_count += 1  # 每次找到 title 键时，计数加1
                     logger.info("测试计划版本统计-处理完成！响应内容如下：%s",title_count)
@@ -106,13 +106,13 @@ def post_testjihua_xuqiu():
             # 加载JSON数据
             order_data = json.load(file)
             # 构建响应数据结构
-            xuqiu_mock = {"success": True, "mock_data": order_data}
+            xuqiu_mock = {"success": True, "data": order_data}
         # 将响应数据转换为JSON字符串
             # 初始化统计变量
             title_count = 0
 
             # 遍历数据并进行处理
-            for item in xuqiu_mock["mock_data"]:
+            for item in xuqiu_mock["data"]:
                 if "title" in item:
                     title_count += 1  # 每次找到 title 键时，计数加1
         # 打印调用日志
@@ -130,13 +130,13 @@ def post_testjihua_wendang():
             # 加载JSON数据
             order_data = json.load(file)
             # 构建响应数据结构
-            xuqiu_mock = {"success": True, "mock_data": order_data}
+            xuqiu_mock = {"success": True, "data": order_data}
         # 将响应数据转换为JSON字符串
             # 初始化统计变量
             title_count = 0
 
             # 遍历数据并进行处理
-            for item in xuqiu_mock["mock_data"]:
+            for item in xuqiu_mock["data"]:
                 if "id" in item:
                     title_count += 1  # 每次找到 title 键时，计数加1
         # 打印调用日志

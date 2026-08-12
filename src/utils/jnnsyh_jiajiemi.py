@@ -9,7 +9,7 @@ def encrypt_decrypt(data):
     # 定义请求体的数据结构
     data = {
         "sign": "02a5981e7ca373d2c23a6f4e33583866d5b62e4694376210ab7057579843b84c",  # 渠道参数
-        "mock_data": data,  # 需要加密或解密的内容
+        "data": data,  # 需要加密或解密的内容
         "type": "jiemi",  # 加密或解密的类型
         "secretKey": "y9xv6eySyrv31CKRwIndyQ=="  # 加密密钥
     }

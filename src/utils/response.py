@@ -2,7 +2,7 @@ def success_response(data=None, message="Success"):
     return {
         "success": True,
         "message": message,
-        "mock_data": data
+        "data": data
     }
 
 def error_response(message="Error", status_code=500):

@@ -16,11 +16,11 @@ setup_logging(
 
 logger = logging.getLogger(__name__)
 
-versions = '/home/tdops/python/super_test_new/src/file/versions.txt'
-requirementsfile = '/home/tdops/python/super_test_new/src/file/requirements.txt'
-anli = '/home/tdops/python/super_test_new/src/naotu-file'
-plan_txt = "/home/tdops/python/super_test_new/src/file/plan.txt"
-userfile = "/home/tdops/python/super_test_new/src/file/renyuan.txt"
+versions = 'D:\\zhengyr\\super_test_new\\src\\file\\versions.txt'
+requirementsfile = 'D:\\zhengyr\\super_test_new\\src\\file\\requirements.txt'
+anli = 'D:\\zhengyr\\super_test_new\\src\\naotu-file'
+plan_txt = "D:\\zhengyr\\super_test_new\\src\\file\\plan.txt"
+userfile = "D:\\zhengyr\\super_test_new\\src\\file\\renyuan.txt"
 
 
 def post_testjihua_banben():

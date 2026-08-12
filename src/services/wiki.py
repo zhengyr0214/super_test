@@ -17,7 +17,7 @@ setup_logging(
 
 logger = logging.getLogger(__name__)
 
-file_path = "/home/tdops/python/super_test_new/src/file/order.txt"
+file_path = "D:\\zhengyr\\super_test_new\\src\\file\\order.txt"
 
 word = {
   "success": True,

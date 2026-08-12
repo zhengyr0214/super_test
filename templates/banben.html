@@ -59,26 +59,34 @@
         .timeline {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 16px;
             overflow-x: auto;
-            padding: 20px 0;
+            padding: 16px 0 16px 8px;
             position: relative;
-            /* 确保滚动条可见 */
             min-height: 180px;
-            /* 重要：保持正常排列方向，但通过JS实现从右到左 */
             flex-direction: row;
         }
         .timeline::before {
-            content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 3px; background: rgba(255, 255, 255, .6); z-index: 1;
+            content: ''; position: absolute; top: 50%; left: 12px; right: 12px; height: 3px; background: rgba(255, 255, 255, .6); z-index: 1;
+        }
+
+        .timeline-wrap {
+            display: flex;
+            align-items: center;
+        }
+        .timeline-wrap .add-card-btn {
+            flex-shrink: 0;
         }
         .version-item {
-            background: white; border-radius: 8px; padding: 16px; min-width: 220px;
+            background: white; border-radius: 8px; padding: 16px;
             box-shadow: var(--shadow); position: relative; z-index: 2;
             min-height: 140px;
-            flex-shrink: 0; /* 防止项目被压缩 */
+            flex-shrink: 0;
+            width: auto;
+            min-width: 0;
         }
-        .version-title { font-weight: 600; color: var(--accent); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .version-date { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+        .version-title { font-weight: 600; color: var(--text); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .version-date { font-size: 12px; color: var(--text); margin-bottom: 8px; }
         .version-content { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .version-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
         .version-action-btn {
@@ -92,14 +100,46 @@
             flex-shrink: 0; /* 防止按钮被压缩 */
         }
         .add-version:hover { background: rgba(255, 255, 255, .6); color: var(--text); }
-        .bank-list { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+        .add-card-btn {
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px dashed rgba(74, 85, 104, 0.5);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all .25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            align-self: center;
+            margin: 0 8px;
+        }
+        .add-card-btn:hover {
+            background: rgba(255, 255, 255, .3);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .version-item, .bank-item {
+            cursor: pointer;
+        }
+        .bank-add-btn {
+            margin-top: 16px;
+        }
+        .timeline-wrap {
+            display: flex;
+            align-items: center;
+        }
+        .bank-list { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; padding-left: 8px; }
         .bank-item {
             background: white; border-radius: 8px; padding: 16px;
-            /* 响应式宽度适应 */
-            width: calc(33.333% - 11px);
-            min-width: 280px;
             box-shadow: var(--shadow); position: relative;
             min-height: 140px;
+            width: auto;
+            flex: 0 0 auto;
         }
         .add-bank {
             display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -248,17 +288,19 @@
 <main class="main">
     <div class="glass-card">
         <div class="timeline-header">
-            <h2> 版本时间轴</h2>
-            <button class="btn" id="add-version-item"><i class="fas fa-plus-circle"></i> 添加新版本</button>
+            <h2>版本时间轴</h2>
         </div>
-        <div class="timeline" id="version-timeline"></div>
-        <br>
-        <br>
-        <div class="timeline-header">
+        <div class="timeline-wrap">
+            <div class="timeline" id="version-timeline"></div>
+            <div class="add-card-btn" id="add-version-btn" title="添加新版本">+</div>
+        </div>
+
+        <div class="timeline-header" style="margin-top: 24px;">
             <h2>银行版本登记</h2>
-            <button class="btn" id="add-bank-item"><i class="fas fa-plus-circle"></i> 添加新银行</button>
         </div>
-        <div class="bank-list" id="bank-list"></div>
+        <div class="bank-list" id="bank-list">
+            <div class="add-card-btn bank-add-btn" id="add-bank-btn" title="添加新银行">+</div>
+        </div>
     </div>
 </main>
 
@@ -343,7 +385,7 @@
         ]
     };
 
-    const API_BASE_URL = 'http://10.58.12.85:5001/api'; // 修正空格问题
+    const API_BASE_URL = '/api';
 
     // 全局数据存储
     let currentData = {
@@ -436,7 +478,6 @@
         const box = document.getElementById('version-timeline');
         box.innerHTML = '';
 
-        // 对版本列表进行排序，使最新的版本在前（这样会显示在新增按钮的右边）
         const sortedVersions = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
 
         // 添加版本项
@@ -447,22 +488,21 @@
                 <div class="version-title">${v.title}</div>
                 <div class="version-date">${v.date}</div>
                 <div class="version-content">${v.content}</div>
-                <div class="version-actions">
-                    <div class="version-action-btn edit-version" title="编辑"><i class="fas fa-edit"></i></div>
-                </div>
             `;
-            div.querySelector('.edit-version').onclick = () => openVersionModal(v.id);
+            div.onclick = () => openVersionModal(v.id);
             box.appendChild(div);
         });
 
-        // 确保滚动条可见，并滚动到最左边
         box.scrollLeft = 0;
     }
 
     // 渲染银行
     function renderBanks(list) {
         const box = document.getElementById('bank-list');
+        const addBtn = document.getElementById('add-bank-btn');
         box.innerHTML = '';
+        if (addBtn) box.appendChild(addBtn);
+
         list.forEach(b => {
             const div = document.createElement('div');
             div.className = 'bank-item';
@@ -471,12 +511,9 @@
                 <div>版本：${b.version}</div>
                 <div>上线日期：${b.date}</div>
                 <div class="bank-content">${b.content}</div>
-                <div class="bank-actions">
-                    <div class="version-action-btn edit-bank" title="编辑"><i class="fas fa-edit"></i></div>
-                </div>
             `;
-            div.querySelector('.edit-bank').onclick = () => openBankModal(b.id);
-            box.appendChild(div);
+            div.onclick = () => openBankModal(b.id);
+            box.insertBefore(div, box.firstChild);
         });
     }
 
@@ -599,9 +636,9 @@
         initVersionTimeline();
         initBankList();
 
-        // 按钮事件 - 修复：添加银行按钮事件绑定
-        document.getElementById('add-version-item').onclick = () => openVersionModal();
-        document.getElementById('add-bank-item').onclick = () => openBankModal(); // 新增这行
+        // 按钮事件
+        document.getElementById('add-version-btn').onclick = () => openVersionModal();
+        document.getElementById('add-bank-btn').onclick = () => openBankModal();
         document.getElementById('close-version-modal').onclick = () => {
             document.getElementById('version-modal').style.display = 'none';
         };

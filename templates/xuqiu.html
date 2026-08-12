@@ -179,10 +179,15 @@
         .card-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
         .card-attachment { display: flex; align-items: center; gap: 4px; }
         .add-card {
-            display: flex; align-items: center; gap: 8px; color: var(--text-secondary);
-            padding: 10px; border-radius: 6px; cursor: pointer; transition: background .25s;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); font-size: 18px;
+            padding: 8px; border-radius: 8px;
+            border: 2px dashed rgba(74, 85, 104, 0.4);
+            background: transparent;
+            cursor: pointer; transition: all .25s;
+            min-height: 40px;
         }
-        .add-card:hover { background: rgba(255, 255, 255, .6); color: var(--text); }
+        .add-card:hover { background: rgba(255, 255, 255, .3); color: var(--accent); border-color: var(--accent); }
 
         /* ===== 模态框 ===== */
         .modal {
@@ -317,9 +322,6 @@
 
     <!-- 主内容 -->
     <main class="main">
-        <div class="glass-card">
-                <button class="btn-primary" id="add-requirement-btn"><i class="fas fa-plus"></i> 新建需求</button>
-        </div>
         <div class="board" id="kanban-board"></div>
     </main>
 
@@ -409,7 +411,7 @@
             { id: 2, name: "低", class: "priority-low" }
         ];
 
-        const API_BASE_URL = 'http://10.58.12.85:5001/api';
+        const API_BASE_URL = '/api';
 
         // 存储待上传的文件
         let pendingFiles = [];
@@ -459,8 +461,7 @@
                         <div class="column-count">0</div>
                     </div>
                     <div class="cards-container"></div>
-                    <div class="add-card" onclick="openCardModal(${st.id})">
-                    </div>
+                    ${st.id === 0 ? '<div class="add-card" onclick="openCardModal(0)">+</div>' : ''}
                 `;
                 board.appendChild(col);
             });
@@ -497,7 +498,7 @@
             const cardEl = createCardElement(card);
             if (container) container.appendChild(cardEl);
             const countEl = col.querySelector('.column-count');
-            if (countEl) countEl.textContent = container.children.length;
+            if (countEl) countEl.textContent = container.querySelectorAll('.card').length;
         }
 
         function createCardElement(card) {
@@ -942,7 +943,9 @@
                 const container = col.querySelector('.cards-container');
                 const countEl = col.querySelector('.column-count');
                 if (container && countEl) {
-                    countEl.textContent = container.children.length;
+                    // 只统计 card 元素，排除其他
+                    const cards = container.querySelectorAll('.card');
+                    countEl.textContent = cards.length;
                 }
             });
         }
@@ -996,18 +999,18 @@
         }
 
         function revertFrontendChange(cardEl, cardId, originalStatus, originalColumn) {
-            // 恢复卡片样式和数据属性
             cardEl.className = `card status-${originalStatus}`;
             cardEl.dataset.status = originalStatus;
             cardEl.dataset.oldStatus = originalStatus;
 
-            // 移回原列
             if (originalColumn) {
                 const originalContainer = originalColumn.querySelector('.cards-container');
                 if (originalContainer) {
                     originalContainer.appendChild(cardEl);
                 }
             }
+
+            updateColumnCounts();
 
             // 恢复模拟数据
             const card = mockData.requirements.find(c => c.id === +cardId);

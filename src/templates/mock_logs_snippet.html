@@ -1,0 +1,61 @@
+<!-- 调用及修改记录（自动注入） -->
+<div class="logs-section" style="margin-top: 24px;">
+    <div class="section-title" style="font-size:16px;font-weight:600;margin-bottom:12px;">调用及修改记录</div>
+    <div class="logs-filter" style="display:flex;gap:8px;margin-bottom:10px;">
+        <button class="log-tab active" onclick="showMockLogs('')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">全部</button>
+        <button class="log-tab" onclick="showMockLogs('modification')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">修改记录</button>
+        <button class="log-tab" onclick="showMockLogs('call')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">调用记录</button>
+        <button class="log-tab" onclick="refreshMockLogs()" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">刷新</button>
+    </div>
+    <div class="logs-table-wrap" style="max-height:400px;overflow-y:auto;border-radius:8px;border:1px solid #eee;">
+        <table class="logs-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+                <tr>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;position:sticky;top:0;">时间</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;position:sticky;top:0;">类型</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;position:sticky;top:0;">详情</th>
+                </tr>
+            </thead>
+            <tbody id="mockLogsBody">
+                <tr><td colspan="3" style="text-align:center;color:#6b7280;">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+var MOCK_LOG_NAME = '__NAME__';
+var mockLogType = '';
+(function(){
+    var t = document.querySelector('.logs-section');
+    if (!t) return;
+    t.setAttribute('data-loaded', '1');
+})();
+function fetchMockLogs(type) {
+    mockLogType = type || '';
+    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=100';
+    if (mockLogType) url += '&type=' + mockLogType;
+    fetch(url).then(function(r){return r.json();}).then(function(json){
+        var data = json.data || [];
+        var tbody = document.getElementById('mockLogsBody');
+        if (!data.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#6b7280;">暂无记录</td></tr>'; return; }
+        tbody.innerHTML = data.map(function(log){
+            var label = log.type === 'modification' ? '修改' : '调用';
+            var cls = log.type === 'modification' ? 'color:#2563eb' : 'color:#16a34a';
+            var detail = log.type === 'modification' ? (log.field + ': ' + log.old_value + ' → ' + log.new_value) : log.endpoint;
+            return '<tr><td>'+log.timestamp+'</td><td><span style="'+cls+'">'+label+'</span></td><td>'+detail+'</td></tr>';
+        }).join('');
+    }).catch(function(){
+        document.getElementById('mockLogsBody').innerHTML = '<tr><td colspan="3" style="text-align:center;color:#6b7280;">加载失败</td></tr>';
+    });
+}
+function showMockLogs(type) {
+    document.querySelectorAll('.log-tab').forEach(function(t){t.classList.remove('active');t.style.cssText='padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;';});
+    event.target.classList.add('active');
+    event.target.style.background = 'var(--accent)';
+    event.target.style.color = '#fff';
+    event.target.style.borderColor = 'var(--accent)';
+    fetchMockLogs(type);
+}
+function refreshMockLogs() { fetchMockLogs(mockLogType); }
+fetchMockLogs('');
+</script>

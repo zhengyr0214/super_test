@@ -11,6 +11,7 @@ setup_logging(
 )
 
 logger = logging.getLogger(__name__)
+from .mock_logger import log_change
 
 class ZhejiangState:
     def __init__(self):
@@ -22,12 +23,17 @@ class ZhejiangState:
         self.rpa_zj_login_response_data_zdy = ""
 
     def bianliang(self, key, value):
+        old_value = getattr(self, key, "")
         # 检查传入的变量名是否存在于 shouzhan_state 实例中
         logger.info("变量赋值-开始处理,传入KYE为：%s,VALUS为：%s", key, value)
         try:
             if hasattr(self, key):
                 # 修改实例变量的值
                 setattr(self, key, value)
+                # 记录修改
+                if str(old_value) != str(value):
+                    from datetime import datetime
+                    log_change("zj", key, old_value, value)
                 logger.info("变量赋值-处理完成！变量KEY:%s赋值为:%s", key, value)
                 return getattr(self, key)
             else:

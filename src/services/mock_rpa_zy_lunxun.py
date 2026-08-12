@@ -342,34 +342,32 @@ def perform_operations(nsrsbh):
         # 执行 Kafka 消息发送
         logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-获取到的NSRSBH：%s", nsrsbh)
         # get_nsrmc = nsrmc(getnsrsbh)
-        if nsrsbh == '91321191069505269X':
+        # 动态匹配：扫描目录中是否有该税号的专属报文文件
+        import os, json
+        mock_dir = r'D:\zhengyr\super_test_new\src\mock_text'
+        fp_file_custom = os.path.join(mock_dir, 'rpa_fp_{}.json'.format(nsrsbh))
+        tax_file_custom = os.path.join(mock_dir, 'rpa_tax_{}.json'.format(nsrsbh))
+        matched = os.path.exists(fp_file_custom) and os.path.exists(tax_file_custom)
+
+        # 加载企业名称映射
+        nsrmc_map = {}
+        map_file = os.path.join(mock_dir, 'nsrmc_map.json')
+        if os.path.exists(map_file):
+            with open(map_file, 'r') as f:
+                nsrmc_map = json.load(f)
+
+        if matched:
             logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91321191069505269X.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='镇江泰舸电池隔膜科技有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91321191069505269X.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='镇江泰舸电池隔膜科技有限公司')
-        elif nsrsbh == '91370100306851537Q':
-            logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91370100306851537Q.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='山东泽众电子科技有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91370100306851537Q.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='山东泽众电子科技有限公司')
-        elif nsrsbh == '91370214753758983U':
-            logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91370214753758983U.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='青岛汇川机械有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91370214753758983U.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='青岛汇川机械有限公司')
-        elif nsrsbh == '91120116MA06GLLM04':
-            logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91120116MA06GLLM04.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='天津星铭源新材料科技有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91120116MA06GLLM04.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='天津星铭源新材料科技有限公司')
-        elif nsrsbh == '91120116MA7F84AM1F':
-            logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91120116MA7F84AM1F.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='中大（天津）建设集团有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91120116MA7F84AM1F.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='中大（天津）建设集团有限公司')
-        elif nsrsbh == '91320118MA1WCA1748':
-            logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中专属报文")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_91320118MA1WCA1748.json', nsrsbh, lsh,orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc='南京驰派网络科技有限公司')
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_91320118MA1WCA1748.json', nsrsbh, lsh,orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc='南京驰派网络科技有限公司')
+            fp_file = fp_file_custom
+            tax_file = tax_file_custom
+            company = nsrmc_map.get(nsrsbh, '')
         else:
-            get_nsrmc = '测试企业有限公司'
             logger.debug("RPA-ZY执行数据库操作和Kafka消息发送-命中普通报文,使用默认的企业名称")
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_fp_new.json', nsrsbh, lsh, orderno,city_code, 'fp', appid, rpaChannel, get_nsrmc)
-            process_and_send('/home/tdops/python/super_test/qianshou/text/rpa_tax_new.json', nsrsbh, lsh, orderno,city_code, 'tax', appid, rpaChannel, get_nsrmc)
+            fp_file = os.path.join(mock_dir, 'rpa_fp_new.json')
+            tax_file = os.path.join(mock_dir, 'rpa_tax_new.json')
+            company = '测试企业有限公司'
+
+        process_and_send(fp_file, nsrsbh, lsh, orderno, city_code, 'fp', appid, rpaChannel, get_nsrmc=company)
+        process_and_send(tax_file, nsrsbh, lsh, orderno, city_code, 'tax', appid, rpaChannel, get_nsrmc=company)
     else:
         logger.warning("RPA-ZY执行数据库操作和Kafka消息发送-处理异常！lsh未被正确赋值，无法发送Kafka消息")

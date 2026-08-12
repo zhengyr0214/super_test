@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -301,6 +301,22 @@
             overflow: hidden;
         }
 
+        /* ??????????/???????/???????? */
+        .main-content {
+            gap: 6px !important;
+            column-gap: 6px !important;
+        }
+
+        .main-content > .sidebar {
+            margin-right: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .main-content > .content-area {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+        }
+
         /* 项目标题栏 */
         .project-title-bar {
             padding: 12px 20px;
@@ -386,6 +402,14 @@
             margin-bottom: 8px;
         }
 
+        .test-path {
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
         .test-meta {
             display: flex;
             gap: 12px;
@@ -436,69 +460,147 @@
             gap: 12px;
         }
 
-        /* 统一的部分样式 */
-        .detail-section {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 8px;
-            padding: 16px;
-            border: 1px solid var(--border);
+
+        .detail-overview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
         }
 
-        .section-header {
-            display: flex;
+        .overview-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            padding: 10px 12px;
+        }
+
+        .overview-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .overview-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .case-status-chip {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
+            justify-content: center;
+            height: 24px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .case-status-chip.pass {
+            color: #047857;
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .case-status-chip.fail {
+            color: #b91c1c;
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .case-status-chip.pending {
+            color: #334155;
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .detail-section {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
         }
 
         .section-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            color: #0f172a;
+            gap: 0;
         }
-
         .section-title-icon {
-            font-size: 14px;
-            opacity: 0.7;
+            display: none !important;
         }
 
         .section-content {
-            font-size: 13px;
-            color: var(--text);
-            line-height: 1.6;
+            color: #0f172a;
         }
 
-        /* 前置条件、操作步骤、预期结果的内容样式 */
-        .condition-list, .step-list, .result-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .condition-item,
+        .step-item,
+        .result-item {
+            padding: 10px 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 0;
         }
 
-        .condition-item, .step-item, .result-item {
-            padding: 8px 10px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 6px;
-            border-left: 3px solid var(--accent);
-            margin-bottom: 4px;
-        }
-
-        /* 操作步骤的特殊样式 */
         .step-item {
-            padding: 8px 10px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 6px;
-            border-left: 3px solid var(--accent);
-            margin-bottom: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .step-index {
+            flex: 0 0 auto;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #334155;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1;
+            margin-top: 1px;
         }
 
         .step-text {
-            font-size: 13px;
-            color: var(--text);
-            line-height: 1.5;
+            color: #0f172a;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-empty {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1280px) {
+            .detail-overview {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 860px) {
+            .detail-overview,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* 实际结果区域 */
@@ -886,6 +988,9 @@
                 <div class="projects-header">
                     <h3>项目列表</h3>
                 </div>
+                <div class="projects-search">
+                    <input type="search" id="projectSearchInput" placeholder="&#25628;&#32034;&#39033;&#30446;&#21517;&#31216;..." autocomplete="off">
+                </div>
                 <div class="projects-list" id="projects-list">
                     <!-- 项目列表将通过JavaScript动态生成 -->
                 </div>
@@ -951,6 +1056,7 @@
                     <div class="test-detail-header">
                         <div>
                             <h1 class="test-title" id="test-title">测试用例标题</h1>
+                            <div class="test-path" id="test-path" style="display: none;"></div>
                             <div class="test-meta">
                                 <div class="meta-item">
                                     <div class="meta-label">ID</div>
@@ -998,10 +1104,78 @@
         let currentProjectData = null;
         let testCases = [];
         let testTreeData = [];
+        let allProjects = [];
+        let projectApiBaseMap = {};
+        let currentProjectApiBase = null;
+        let projectSearchKeyword = "";
         let targetProjectName = null; // 存储目标项目名称
+        let targetProjectHintShown = false;
 
         // API基础URL
         const API_BASE_URL = 'http://10.58.12.85:5001/api';
+        const API_LOCAL_BASE_URL = '/api';
+
+        function normalizeApiBase(apiBase) {
+            return String(apiBase || '').replace(/\/+$/, '');
+        }
+
+        function getProjectApiBase(projectId) {
+            return projectApiBaseMap[String(projectId)] || normalizeApiBase(API_BASE_URL);
+        }
+
+        function getCurrentApiBase() {
+            if (currentProjectApiBase) {
+                return normalizeApiBase(currentProjectApiBase);
+            }
+            if (currentProjectId) {
+                return normalizeApiBase(getProjectApiBase(currentProjectId));
+            }
+            return normalizeApiBase(API_BASE_URL);
+        }
+
+        async function safeFetchProjects(apiBase) {
+            const base = normalizeApiBase(apiBase);
+            try {
+                const response = await fetch(`${base}/projects`);
+                const result = await response.json();
+                if (!result || !result.success) {
+                    return [];
+                }
+                const list = Array.isArray(result.data) ? result.data : [];
+                return list.map(item => ({ ...item, __apiBase: base }));
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function mergeProjectsForExecution(remoteProjects, localProjects) {
+            const merged = [];
+            const seen = new Set();
+
+            const pushUnique = (project, key) => {
+                if (!project || seen.has(key)) return;
+                seen.add(key);
+                merged.push(project);
+            };
+
+            (remoteProjects || []).forEach(project => {
+                const key = `remote-id:${project.id}`;
+                pushUnique(project, key);
+            });
+
+            (localProjects || []).forEach(project => {
+                const source = String(project.source || '');
+                const onlineCaseId = String(project.online_case_id || '').trim();
+                if (source !== 'online_cases' && !onlineCaseId) {
+                    return;
+                }
+                const key = onlineCaseId ? `online-case:${onlineCaseId}` : `local-id:${project.id}`;
+                pushUnique(project, key);
+            });
+
+            merged.sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+            return merged;
+        }
 
         // 初始化
         document.addEventListener('DOMContentLoaded', function() {
@@ -1009,7 +1183,10 @@
             parseUrlParams();
 
             // 加载项目列表
+            bindProjectSearch();
+
             loadProjectsList();
+
 
             // 添加淡入动画
             setTimeout(() => {
@@ -1039,68 +1216,132 @@
         // 加载项目列表
         async function loadProjectsList() {
             try {
-                const response = await fetch(`${API_BASE_URL}/projects`);
-                const result = await response.json();
+                const remoteBase = normalizeApiBase(API_BASE_URL);
+                const localBase = normalizeApiBase(API_LOCAL_BASE_URL);
 
-                if (result.success) {
-                    const projectsList = document.getElementById('projects-list');
-                    projectsList.innerHTML = '';
+                const [remoteProjects, localProjects] = await Promise.all([
+                    safeFetchProjects(remoteBase),
+                    remoteBase === localBase ? Promise.resolve([]) : safeFetchProjects(localBase)
+                ]);
 
-                    if (result.data.length === 0) {
-                        projectsList.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 16px; font-size: 12px;">暂无项目，请上传XMind文件</div>';
-                        return;
+                allProjects = mergeProjectsForExecution(remoteProjects, localProjects);
+
+                projectApiBaseMap = {};
+                allProjects.forEach(project => {
+                    if (project && project.id) {
+                        projectApiBaseMap[String(project.id)] = normalizeApiBase(project.__apiBase || remoteBase);
                     }
+                });
 
-                    let targetProjectFound = false;
-
-                    result.data.forEach(project => {
-                        const projectItem = document.createElement('div');
-
-                        // 获取项目显示名称（去除后缀后的名称）
-                        const displayName = project.name || project.original_filename || '未命名项目';
-                        const displayFile = project.original_filename || project.filename || '未知文件';
-
-                        // 检查是否是目标项目
-                        const isTargetProject = targetProjectName &&
-                            (displayName === targetProjectName ||
-                             displayName.includes(targetProjectName) ||
-                             targetProjectName.includes(displayName));
-
-                        if (isTargetProject) {
-                            targetProjectFound = true;
-                            projectItem.className = 'project-item active';
-
-                            // 自动切换到目标项目
-                            setTimeout(() => {
-                                switchProject(project.id);
-                            }, 100);
-                        } else {
-                            projectItem.className = `project-item ${currentProjectId === project.id ? 'active' : ''}`;
-                        }
-
-                        projectItem.innerHTML = `
-                            <div class="project-name">${displayName}</div>
-                            <div class="project-filename">${displayFile}</div>
-                        `;
-                        projectItem.onclick = () => switchProject(project.id);
-                        projectsList.appendChild(projectItem);
-                    });
-
-                    // 如果没有找到目标项目，显示提示
-                    if (targetProjectName && !targetProjectFound) {
-                        setTimeout(() => {
-                            showMessage(`未找到项目: ${targetProjectName}`, 'error');
-                        }, 500);
-                    }
-                }
+                renderProjectsList();
             } catch (error) {
-                console.error('加载项目列表失败:', error);
+                console.error('load projects failed:', error);
                 showMessage('加载项目列表失败，请检查后端服务', 'error');
             }
         }
 
-        // 刷新项目列表
-        async function refreshProjects() {
+        function getProjectDisplayName(project) {
+            return project.name || project.original_filename || '\u672a\u547d\u540d\u9879\u76ee';
+        }
+
+        function getProjectDisplayFile(project) {
+            return project.original_filename || project.filename || '\u672a\u77e5\u6587\u4ef6';
+        }
+
+        function isTargetProjectByName(displayName) {
+            if (!targetProjectName) {
+                return false;
+            }
+            return displayName === targetProjectName ||
+                displayName.includes(targetProjectName) ||
+                targetProjectName.includes(displayName);
+        }
+
+        function getFilteredProjects() {
+            const keyword = String(projectSearchKeyword || '').trim().toLowerCase();
+            if (!keyword) {
+                return allProjects;
+            }
+            return allProjects.filter(project => {
+                const displayName = getProjectDisplayName(project).toLowerCase();
+                return displayName.includes(keyword);
+            });
+        }
+
+        function renderProjectsList() {
+            const projectsList = document.getElementById('projects-list');
+            if (!projectsList) {
+                return;
+            }
+
+            projectsList.innerHTML = '';
+            const filteredProjects = getFilteredProjects();
+
+            if (allProjects.length === 0) {
+                projectsList.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 16px; font-size: 12px;">\u6682\u65e0\u9879\u76ee\uff0c\u8bf7\u4e0a\u4f20XMind\u6587\u4ef6</div>';
+                return;
+            }
+
+            if (filteredProjects.length === 0) {
+                projectsList.innerHTML = '<div style="color: var(--text-secondary); text-align: center; padding: 16px; font-size: 12px;">\u672a\u627e\u5230\u5339\u914d\u9879\u76ee</div>';
+                return;
+            }
+
+            let targetProjectFound = false;
+
+            filteredProjects.forEach(project => {
+                const projectItem = document.createElement('div');
+                projectItem.dataset.projectId = String(project.id);
+
+                const displayName = getProjectDisplayName(project);
+                const displayFile = getProjectDisplayFile(project);
+                const isTargetProject = isTargetProjectByName(displayName);
+
+                if (isTargetProject) {
+                    targetProjectFound = true;
+                    projectItem.className = 'project-item active';
+
+                    if (String(currentProjectId) !== String(project.id)) {
+                        setTimeout(() => {
+                            switchProject(project.id);
+                        }, 100);
+                    }
+                } else {
+                    const isCurrentProject = String(currentProjectId) === String(project.id);
+                    projectItem.className = `project-item ${isCurrentProject ? 'active' : ''}`;
+                }
+
+                projectItem.innerHTML = `
+                    <div class="project-name">${displayName}</div>
+                    <div class="project-filename">${displayFile}</div>
+                `;
+                projectItem.onclick = () => switchProject(project.id);
+                projectsList.appendChild(projectItem);
+            });
+
+            if (targetProjectName && !targetProjectFound && !projectSearchKeyword && !targetProjectHintShown) {
+                targetProjectHintShown = true;
+                setTimeout(() => {
+                    showMessage(`\u672a\u627e\u5230\u9879\u76ee: ${targetProjectName}`, 'error');
+                }, 500);
+            }
+
+        }
+
+        function bindProjectSearch() {
+            const searchInput = document.getElementById('projectSearchInput');
+            if (!searchInput || searchInput.__bound) {
+                return;
+            }
+            searchInput.__bound = true;
+            searchInput.addEventListener('input', function () {
+                projectSearchKeyword = this.value || '';
+                renderProjectsList();
+                updateProjectListActiveState();
+            });
+        }
+
+                async function refreshProjects() {
             await loadProjectsList();
             showMessage('项目列表已刷新');
         }
@@ -1110,12 +1351,15 @@
             try {
                 console.log(`切换到项目: ${projectId}`);
 
-                const response = await fetch(`${API_BASE_URL}/project/${projectId}`);
+                const apiBase = getProjectApiBase(projectId);
+                const response = await fetch(`${apiBase}/project/${projectId}`);
                 const result = await response.json();
 
                 if (result.success) {
                     currentProjectId = projectId;
                     currentProjectData = result.data;
+                    currentProjectApiBase = apiBase;
+                    currentProjectData.__apiBase = apiBase;
 
                     // 保存当前项目ID到本地存储
                     localStorage.setItem('currentProjectId', projectId);
@@ -1174,7 +1418,9 @@
             });
 
             // 找到当前项目对应的item并激活
-            const currentProjectItem = document.querySelector(`.project-item[onclick*="${currentProjectId}"]`);
+            const currentProjectItem = Array.from(projectItems).find(item =>
+                String(item.dataset.projectId || '') === String(currentProjectId)
+            );
             if (currentProjectItem) {
                 currentProjectItem.classList.add('active');
             }
@@ -1221,7 +1467,6 @@
                     scrollToSelectedNode(matchedCase.id);
                 }, 300);
 
-                showMessage(`已自动选中用例: ${matchedCase.title}`);
             }
         }
 
@@ -1490,7 +1735,7 @@
                     console.log("从本地找到测试用例:", currentTestCase);
                 } else {
                     // 从API获取
-                    const response = await fetch(`${API_BASE_URL}/test-case/${testId}`);
+                    const response = await fetch(`${getCurrentApiBase()}/test-case/${testId}`);
                     const result = await response.json();
 
                     if (result.success) {
@@ -1518,145 +1763,176 @@
 
                 displayTestCaseDetail();
 
-                showMessage(`已选择测试用例: ${currentTestCase.title}`);
             } catch (error) {
                 console.error('选择测试用例失败:', error);
                 showMessage('获取测试用例详情失败', 'error');
             }
         }
 
-        // 显示测试用例详情
+        // ????????
         function displayTestCaseDetail() {
             if (!currentTestCase) {
-                console.error("没有当前测试用例数据");
+                console.error("\u6ca1\u6709\u5f53\u524d\u6d4b\u8bd5\u7528\u4f8b\u6570\u636e");
                 return;
             }
 
             const detailContent = document.getElementById('test-detail-content');
             detailContent.innerHTML = '';
 
-            // 更新基本信息
-            document.getElementById('test-title').textContent = currentTestCase.title || '无标题';
-            document.getElementById('test-id').textContent = currentTestCase.id || '-';
+            const escapeHtml = (value) => String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
 
-            // 显示完整路径（如果存在）
-            if (currentTestCase.full_path) {
-                const titleEl = document.getElementById('test-title');
-                titleEl.innerHTML = `${currentTestCase.title} <br/><small style="font-size: 12px; color: var(--text-secondary); font-weight: normal;">${currentTestCase.full_path}</small>`;
-            }
-
-            // 格式化最后执行时间
-            if (currentTestCase.last_executed) {
-                try {
-                    const date = new Date(currentTestCase.last_executed);
-                    document.getElementById('test-last-executed').textContent =
-                        `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-                } catch (e) {
-                    document.getElementById('test-last-executed').textContent = '未知时间';
+            const toList = (value) => {
+                if (Array.isArray(value)) {
+                    return value.map(item => String(item ?? '').trim()).filter(Boolean);
                 }
+                if (typeof value === 'string') {
+                    return value.split(/\r?\n+/).map(item => item.trim()).filter(Boolean);
+                }
+                return [];
+            };
+
+            const getStatusMeta = (status) => {
+                if (status === 'pass') return { label: '\u901a\u8fc7', className: 'pass' };
+                if (status === 'fail') return { label: '\u5931\u8d25', className: 'fail' };
+                return { label: '\u672a\u6267\u884c', className: 'pending' };
+            };
+
+            const formatExecutedAt = (rawTime) => {
+                if (!rawTime) return '\u4ece\u672a\u6267\u884c';
+                try {
+                    const date = new Date(rawTime);
+                    if (Number.isNaN(date.getTime())) return '\u672a\u77e5\u65f6\u95f4';
+                    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                } catch (e) {
+                    return '\u672a\u77e5\u65f6\u95f4';
+                }
+            };
+
+            const preconditions = toList(currentTestCase.preconditions);
+            const steps = toList(currentTestCase.steps);
+            const expectedResults = toList(currentTestCase.expected_results);
+            const attachments = Array.isArray(currentTestCase.attachments) ? currentTestCase.attachments : [];
+            const statusMeta = getStatusMeta(currentTestCase.status);
+            const executedAt = formatExecutedAt(currentTestCase.last_executed);
+
+            document.getElementById('test-title').textContent = currentTestCase.title || '\u65e0\u6807\u9898';
+            document.getElementById('test-id').textContent = currentTestCase.id || '-';
+            document.getElementById('test-last-executed').textContent = executedAt;
+
+            const pathEl = document.getElementById('test-path');
+            if (currentTestCase.full_path) {
+                pathEl.textContent = currentTestCase.full_path;
+                pathEl.style.display = 'block';
             } else {
-                document.getElementById('test-last-executed').textContent = '从未执行';
+                pathEl.textContent = '';
+                pathEl.style.display = 'none';
             }
 
-            // 创建详情内容
-            let html = '';
+            const html = `
+                <div class="detail-overview">
+                    <div class="overview-item">
+                        <div class="overview-label">\u6267\u884c\u72b6\u6001</div>
+                        <div class="overview-value"><span class="case-status-chip ${statusMeta.className}">${statusMeta.label}</span></div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">\u4f18\u5148\u7ea7</div>
+                        <div class="overview-value">${escapeHtml(currentTestCase.priority || '\u672a\u8bbe\u7f6e')}</div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">\u521b\u5efa\u4eba</div>
+                        <div class="overview-value">${escapeHtml(currentTestCase.creator || '\u672a\u77e5')}</div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">\u524d\u7f6e\u6761\u4ef6</div>
+                        <div class="overview-value">${preconditions.length} \u6761</div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">\u64cd\u4f5c\u6b65\u9aa4</div>
+                        <div class="overview-value">${steps.length} \u6b65</div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">\u9644\u4ef6\u6570\u91cf</div>
+                        <div class="overview-value">${attachments.length} \u4e2a</div>
+                    </div>
+                </div>
 
-            // 1. 前置条件
-            if (currentTestCase.preconditions && currentTestCase.preconditions.length > 0) {
-                html += `
+                <div class="detail-grid">
                     <div class="detail-section">
                         <div class="section-header">
                             <div class="section-title">
                                 <span class="section-title-icon"></span>
-                                <span>前置条件</span>
+                                <span>\u524d\u7f6e\u6761\u4ef6</span>
                             </div>
                         </div>
                         <div class="section-content">
                             <div class="condition-list">
-                                ${currentTestCase.preconditions.map(item => `<div class="condition-item">${item}</div>`).join('')}
+                                ${preconditions.length > 0 ? preconditions.map(item => `<div class="condition-item">${escapeHtml(item)}</div>`).join('') : '<div class="detail-empty">\u6682\u65e0\u524d\u7f6e\u6761\u4ef6</div>'}
                             </div>
                         </div>
                     </div>
-                `;
-            }
 
-            // 2. 操作步骤
-            if (currentTestCase.steps && currentTestCase.steps.length > 0) {
-                html += `
                     <div class="detail-section">
                         <div class="section-header">
                             <div class="section-title">
                                 <span class="section-title-icon"></span>
-                                <span>操作步骤</span>
-                            </div>
-                        </div>
-                        <div class="section-content">
-                            <div class="step-list">
-                                ${currentTestCase.steps.map((item, index) => `
-                                    <div class="step-item">
-                                        <div class="step-text">${item}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            // 3. 预期结果
-            if (currentTestCase.expected_results && currentTestCase.expected_results.length > 0) {
-                html += `
-                    <div class="detail-section">
-                        <div class="section-header">
-                            <div class="section-title">
-                                <span class="section-title-icon"></span>
-                                <span>预期结果</span>
+                                <span>\u9884\u671f\u7ed3\u679c</span>
                             </div>
                         </div>
                         <div class="section-content">
                             <div class="result-list">
-                                ${currentTestCase.expected_results.map(item => `<div class="result-item">${item}</div>`).join('')}
+                                ${expectedResults.length > 0 ? expectedResults.map(item => `<div class="result-item">${escapeHtml(item)}</div>`).join('') : '<div class="detail-empty">\u6682\u65e0\u9884\u671f\u7ed3\u679c</div>'}
                             </div>
                         </div>
                     </div>
-                `;
-            }
+                </div>
 
-            // 4. 实际结果
-            html += `
                 <div class="detail-section">
                     <div class="section-header">
                         <div class="section-title">
                             <span class="section-title-icon"></span>
-                            <span>实际结果</span>
+                            <span>\u64cd\u4f5c\u6b65\u9aa4</span>
                         </div>
                     </div>
                     <div class="section-content">
-                        <textarea
-                            class="execution-notes"
-                            id="execution-notes"
-                            placeholder="填写实际执行的结果..."
-                        >${currentTestCase.execution_notes || ''}</textarea>
+                        <div class="step-list">
+                            ${steps.length > 0 ? steps.map((item, index) => `
+                                    <div class="step-item">
+                                        <span class="step-index">${index + 1}</span>
+                                        <div class="step-text">${escapeHtml(item)}</div>
+                                    </div>`).join('') : '<div class="detail-empty">\u6682\u65e0\u64cd\u4f5c\u6b65\u9aa4</div>'}
+                        </div>
                     </div>
                 </div>
-            `;
 
-            // 5. 附件
-            html += `
                 <div class="detail-section">
                     <div class="section-header">
                         <div class="section-title">
                             <span class="section-title-icon"></span>
-                            <span>附件</span>
+                            <span>\u5b9e\u9645\u7ed3\u679c</span>
                         </div>
                     </div>
                     <div class="section-content">
-                        <div class="attachments-grid" id="attachments-grid">
-                            <!-- 附件将通过JavaScript动态生成 -->
+                        <textarea class="execution-notes" id="execution-notes" placeholder="\u586b\u5199\u5b9e\u9645\u6267\u884c\u7684\u7ed3\u679c...">${escapeHtml(currentTestCase.execution_notes || '')}</textarea>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="section-title-icon"></span>
+                            <span>\u9644\u4ef6</span>
                         </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="attachments-grid" id="attachments-grid"></div>
                         <div class="add-attachment-btn" onclick="addAttachment()">
                             <div class="icon">+</div>
-                            <div>添加截图或文件</div>
+                            <div>\u6dfb\u52a0\u622a\u56fe\u6216\u6587\u4ef6</div>
                         </div>
                     </div>
                 </div>
@@ -1664,12 +1940,10 @@
 
             detailContent.innerHTML = html;
 
-            // 渲染附件
             renderAttachments();
         }
 
-        // 渲染附件
-        function renderAttachments() {
+function renderAttachments() {
             const attachmentsGrid = document.getElementById('attachments-grid');
 
             // 清空网格
@@ -1688,7 +1962,7 @@
             // 渲染已有附件
             currentTestCase.attachments.forEach((attachment, index) => {
                 const isImage = attachment.file_type && attachment.file_type.startsWith('image/');
-                const attachmentUrl = `${API_BASE_URL}/attachment/${attachment.id}`;
+                const attachmentUrl = `${getCurrentApiBase()}/attachment/${attachment.id}`;
 
                 const attachmentItem = document.createElement('div');
                 attachmentItem.className = 'attachment-item fade-in';
@@ -1749,7 +2023,7 @@
                 // 获取备注内容
                 const execution_notes = document.getElementById('execution-notes').value;
 
-                const response = await fetch(`${API_BASE_URL}/test-case/${currentTestCase.id}/status`, {
+                const response = await fetch(`${getCurrentApiBase()}/test-case/${currentTestCase.id}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
@@ -1767,6 +2041,9 @@
                     currentTestCase.status = status;
                     currentTestCase.last_executed = new Date().toISOString();
                     currentTestCase.execution_notes = execution_notes;
+
+                    // ??????????????????
+                    displayTestCaseDetail();
 
                     // 更新树中的状态指示器
                     const treeContainer = document.getElementById('test-tree');
@@ -1830,7 +2107,7 @@
                     formData.append('file', file);
                     formData.append('test_case_id', currentTestCase.id);
 
-                    const response = await fetch(`${API_BASE_URL}/upload-attachment`, {
+                    const response = await fetch(`${getCurrentApiBase()}/upload-attachment`, {
                         method: 'POST',
                         body: formData
                     });
@@ -1845,7 +2122,7 @@
 
                 // 重新获取测试用例数据
                 try {
-                    const response = await fetch(`${API_BASE_URL}/test-case/${currentTestCase.id}`);
+                    const response = await fetch(`${getCurrentApiBase()}/test-case/${currentTestCase.id}`);
                     const result = await response.json();
 
                     if (result.success) {
@@ -1875,7 +2152,7 @@
             if (!confirm('确定要删除这个附件吗？')) return;
 
             try {
-                const response = await fetch(`${API_BASE_URL}/attachment/${attachmentId}`, {
+                const response = await fetch(`${getCurrentApiBase()}/attachment/${attachmentId}`, {
                     method: 'DELETE'
                 });
 
@@ -1903,7 +2180,7 @@
         // 加载项目统计
         async function loadProjectStats(projectId) {
             try {
-                const response = await fetch(`${API_BASE_URL}/project/${projectId}/stats`);
+                const response = await fetch(`${getProjectApiBase(projectId)}/project/${projectId}/stats`);
                 const result = await response.json();
 
                 if (result.success) {
@@ -1946,7 +2223,7 @@
             }
 
             try {
-                const response = await fetch(`${API_BASE_URL}/project/${currentProjectId}/export`);
+                const response = await fetch(`${getCurrentApiBase()}/project/${currentProjectId}/export`);
                 const result = await response.json();
 
                 if (result.success) {
@@ -2071,3 +2348,6 @@
     </script>
 </body>
 </html>
+
+
+

@@ -52,9 +52,9 @@
         }
 
         .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 24px auto;
+            width: 100%;
+            max-width: none;
+            margin: 16px 0;
             background: transparent;
             border: none;
             border-radius: 0;
@@ -72,7 +72,8 @@
 
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
+            justify-content: start;
             gap: 24px;
         }
 
@@ -260,7 +261,7 @@
 
     <header><h1>QXY-挡板配置</h1></header>
 
-    <div class="container">
+    <div class="container" style="width:100%;max-width:none;margin:16px 0;">
         <div class="dashboard">
             <!-- 1. 总开关 -->
             <div class="scene-card">
@@ -375,5 +376,123 @@
         });
 
     </script>
+
+<!-- 调用及修改记录 -->
+<div class="logs-section" style="margin-top:24px;">
+    <div class="section-title" style="font-size:16px;font-weight:600;margin-bottom:12px;">调用及修改记录</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button class="log-tab active" onclick="showMockLogs('')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">全部</button>
+        <button class="log-tab" onclick="showMockLogs('modification')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">修改记录</button>
+        <button class="log-tab" onclick="showMockLogs('call')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">调用记录</button>
+        <button class="log-tab" onclick="refreshMockLogs()" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">刷新</button>
+    </div>
+    <div style="border-radius:8px;border:1px solid #eee;">
+        <table class="logs-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr>
+                <th>时间</th>
+                <th>类型</th>
+                <th>字段</th>
+                <th>更新前</th>
+                <th>更新后</th>
+                <th>响应内容</th>
+            </tr></thead>
+            <tbody id="mockLogsBody"><tr><td colspan="6" style="text-align:center;color:#6b7280;">加载中...</td></tr></tbody>
+        </table>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;">
+        <span>共 <span id="mockLogsTotal">0</span> 条</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <button onclick="mockLogsPage(-1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">上一页</button>
+            <span>第 <span id="mockLogsPageNum">1</span>/<span id="mockLogsPageTotal">1</span> 页</span>
+            <button onclick="mockLogsPage(1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">下一页</button>
+        </div>
+    </div>
+</div>
+<script>
+var MOCK_LOG_NAME = 'qx';
+var mockLogType = '';
+var mockLogsAllData = [];
+var mockLogsPageSize = 20;
+var mockLogsCurrentPage = 1;
+function fetchMockLogs(type) {
+    mockLogType = type || '';
+    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=500';
+    if (mockLogType) url += '&type=' + mockLogType;
+    fetch(url).then(function(r){return r.json();}).then(function(json){
+        mockLogsAllData = json.data || [];
+        mockLogsCurrentPage = 1;
+        renderMockLogsPage();
+    }).catch(function(){
+        document.getElementById('mockLogsBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7280;">加载失败</td></tr>';
+    });
+}
+function renderMockLogsPage() {
+    var total = Math.ceil(mockLogsAllData.length / mockLogsPageSize) || 1;
+    var start = (mockLogsCurrentPage - 1) * mockLogsPageSize;
+    var page = mockLogsAllData.slice(start, start + mockLogsPageSize);
+    var tbody = document.getElementById('mockLogsBody');
+    tbody.innerHTML = '';
+    document.getElementById('mockLogsTotal').textContent = mockLogsAllData.length;
+    document.getElementById('mockLogsPageNum').textContent = mockLogsCurrentPage;
+    document.getElementById('mockLogsPageTotal').textContent = total;
+    if (!page.length) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td'); td.colSpan = 6;
+        td.style.cssText = 'text-align:center;color:#6b7280;';
+        td.textContent = '暂无记录';
+        tr.appendChild(td); tbody.appendChild(tr);
+        return;
+    }
+    page.forEach(function(log){
+        var tr = document.createElement('tr');
+        var isMod = log.type === 'modification';
+        var cls = isMod ? 'color:#2563eb' : 'color:#16a34a';
+        
+        // 时间
+        var td = document.createElement('td'); td.textContent = log.timestamp; tr.appendChild(td);
+        // 类型
+        td = document.createElement('td');
+        var sp = document.createElement('span'); sp.style.cssText = cls; sp.textContent = isMod ? '修改' : '调用';
+        td.appendChild(sp); tr.appendChild(td);
+        // 字段/端点
+        td = document.createElement('td'); td.textContent = isMod ? (log.field || '') : (log.endpoint || ''); tr.appendChild(td);
+        // 更新前
+        td = document.createElement('td'); 
+        if (isMod) { td.style.cssText = 'color:#dc2626'; td.textContent = log.old_value || ''; }
+        else td.textContent = '-';
+        tr.appendChild(td);
+        // 更新后
+        td = document.createElement('td');
+        if (isMod) { td.style.cssText = 'color:#16a34a'; td.textContent = log.new_value || ''; }
+        else td.textContent = '-';
+        tr.appendChild(td);
+        // 响应内容
+        td = document.createElement('td');
+        if (!isMod) {
+            var rsp = document.createElement('span'); rsp.className = 'log-response';
+            rsp.textContent = log.response || '';
+            if (log.response) rsp.title = log.response;
+            td.appendChild(rsp);
+        } else td.textContent = '-';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    });
+}
+function mockLogsPage(dir) {
+    var total = Math.ceil(mockLogsAllData.length / mockLogsPageSize) || 1;
+    mockLogsCurrentPage = Math.max(1, Math.min(total, mockLogsCurrentPage + dir));
+    renderMockLogsPage();
+}
+function showMockLogs(type) {
+    document.querySelectorAll('.log-tab').forEach(function(t){t.classList.remove('active');t.style.background='#fff';t.style.color='';});
+    event.target.classList.add('active');
+    event.target.style.background = '#4a5568';
+    event.target.style.color = '#fff';
+    fetchMockLogs(type);
+}
+function refreshMockLogs() { fetchMockLogs(mockLogType); }
+fetchMockLogs('');
+</script>
+
 </body>
 </html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI&#26234;&#33021;&#27604;&#23545;</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            display: block;
+        }
+        .status {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #334155;
+            background: #fff;
+            text-align: center;
+        }
+        .status.error {
+            color: #b91c1c;
+            background: #fff1f2;
+            border-bottom: 1px solid #fecdd3;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    {% if not compare_ready %}
+    <div class="status error">{{ compare_error }}</div>
+    {% else %}
+    <script>
+        window.location.replace('{{ compare_proxy_base }}?embed=1&compact=1&v=20260729.008');
+    </script>
+    {% endif %}
+</body>
+</html>

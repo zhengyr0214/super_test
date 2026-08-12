@@ -55,7 +55,6 @@
         color: #fff;
         display: flex;
         align-items: center;
-        justify-content: space-between;
         padding: 0 24px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
         z-index: 1000;
@@ -1176,9 +1175,6 @@
 <body>
    <header class="header">
         <h1>手机窗口管理</h1>
-        <div class="header-controls">
-            <!-- 这里可以留空或添加其他控制按钮 -->
-        </div>
     </header>
 
     <main class="main">
@@ -1191,16 +1187,6 @@
                     </div>
                     <div class="folder-list" id="folderList">
                         <!-- 文件夹将通过JavaScript动态生成 -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- 首页窗口区域 -->
-            <div class="home-section">
-                <div class="glass-card">
-                    <div class="section-title">未分类窗口</div>
-                    <div class="phone-grid" id="homeWindowsGrid">
-                        <!-- 不在文件夹中的窗口将在这里展示 -->
                     </div>
                 </div>
             </div>
@@ -1649,6 +1635,7 @@
     // 渲染首页窗口
     function renderHomeWindows() {
         const homeGrid = document.getElementById('homeWindowsGrid');
+        if (!homeGrid) return;
         homeGrid.innerHTML = '';
 
         const homeWindows = windows.filter(w => !w.folderId);
@@ -2005,8 +1992,8 @@
     // 初始化拖拽功能
     function initDragAndDrop() {
         const homeGrid = document.getElementById('homeWindowsGrid');
+        if (!homeGrid) return;
 
-        // 拖拽开始
         homeGrid.addEventListener('dragstart', (e) => {
             if (e.target.classList.contains('phone-title-bar') || e.target.classList.contains('drag-handle') || e.target.classList.contains('phone-title')) {
                 const phoneContainer = e.target.closest('.phone-container');

@@ -29,13 +29,13 @@ logger = logging.getLogger(__name__)
 
 
 # 定义需求文件路径
-requirementsfile = '/home/tdops/python/super_test_new/src/file/requirements.txt'
+requirementsfile = 'D:\\zhengyr\\super_test_new\\src\\file\\requirements.txt'
 # 定义版本文件路径
-versions = '/home/tdops/python/super_test_new/src/file/versions.txt'
+versions = 'D:\\zhengyr\\super_test_new\\src\\file\\versions.txt'
 # 定义银行文件路径
-banks = '/home/tdops/python/super_test_new/src/file/banks.txt'
+banks = 'D:\\zhengyr\\super_test_new\\src\\file\\banks.txt'
 # 定义附件目录路径
-ATTACHMENTS_DIR = '/home/tdops/python/super_test_new/src/file/'
+ATTACHMENTS_DIR = 'D:\\zhengyr\\super_test_new\\src\\file\\'
 
 # 确保附件目录存在
 for subdir in ['requirements', 'versions', 'banks']:

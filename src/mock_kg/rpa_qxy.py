@@ -11,6 +11,7 @@ setup_logging(
 )
 
 logger = logging.getLogger(__name__)
+from .mock_logger import log_change
 
 class AuthState:
     def __init__(self):
@@ -21,13 +22,14 @@ class AuthState:
         self.submitValidCode_qxy_custom_response_data_zdy = ""
 
     def bianliang(self, key, value):
-        # 检查传入的变量名是否存在于 shouzhan_state 实例中
         logger.info("变量赋值-开始处理,传入KYE为：%s,VALUS为：%s", key, value)
         try:
+            old_value = getattr(self, key, '')
             if hasattr(self, key):
-                # 修改实例变量的值
                 setattr(self, key, value)
                 logger.info("变量赋值-处理完成！变量KEY:%s赋值为:%s", key, value)
+                if str(old_value) != str(value):
+                    log_change("qx", key, old_value, value)
                 return getattr(self, key)
             else:
                 logger.warning("变量赋值-处理异常！不存在的变量名：%s", key)
@@ -59,7 +61,9 @@ def kaig_rpa_qxy():
         return render_template('rpa_qxy.html',
                                rpa_qxy_zkg=Auth_State.rpa_qxy_zkg,
                                login_qxy=Auth_State.login_qxy,
-                               submitValidCode_qxy=Auth_State.submitValidCode_qxy
+                               login_qxy_custom=Auth_State.login_qxy_custom_response_data_zdy,
+                               submitValidCode_qxy=Auth_State.submitValidCode_qxy,
+                               submitValidCode_qxy_custom=Auth_State.submitValidCode_qxy_custom_response_data_zdy
                                )
     except Exception as e:
         logger.error("获取开关状态-捕获异常！异常原因为：%s", e)

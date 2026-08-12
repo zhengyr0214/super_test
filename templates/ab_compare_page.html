@@ -1,0 +1,2957 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI智能比对</title>
+  <style>
+    /* ===== Theme tokens: colors, shadow, radius ===== */
+    :root {
+      --bg: #eff3f9;
+      --bg-soft: #f7f9fd;
+      --panel: #ffffff;
+      --line: #d7e2f1;
+      --line-strong: #c7d5ea;
+      --text: #1f2d42;
+      --muted: #607191;
+      --primary: #0f5fb6;
+      --primary-2: #1982c5;
+      --primary-soft: #e9f2ff;
+      --ok-soft: #ebf8ef;
+      --ok-line: #c8e7d1;
+      --danger-soft: #fff1f4;
+      --danger-line: #ffd0d7;
+      --card-shadow: 0 16px 36px rgba(20, 43, 82, 0.11);
+      --card-shadow-soft: 0 8px 18px rgba(20, 43, 82, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+    /* ===== Global base styles ===== */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      overflow-x: hidden;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: #fff;
+    }
+    /* ===== Page container and shared cards ===== */
+    .wrap {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto 4px;
+      padding: 0;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 8px;
+      animation: panelRise .24s ease-out;
+      overflow-x: hidden;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+      color: #17345e;
+      font-weight: 600;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #22406e;
+      letter-spacing: 0.1px;
+      font-weight: 600;
+    }
+    /* ===== Config area (paths / filters / run) ===== */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 130px 1fr 130px 1fr;
+      gap: 9px 12px;
+      align-items: center;
+    }
+    .config-grid label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    input[type="text"], select {
+      width: 100%;
+      border: 1px solid #cbd9ee;
+      border-radius: 10px;
+      font-size: 13px;
+      padding: 8px 10px;
+      background: #fbfdff;
+      color: #243d63;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #82aee3;
+      box-shadow: 0 0 0 3px rgba(56, 120, 200, 0.14);
+      background: #fff;
+    }
+    .path-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .path-input input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+    .path-input .pick-dir {
+      flex-shrink: 0;
+    }
+    .actions {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #dae5f6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid #bcd2f2;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 400;
+      box-shadow: 0 8px 18px rgba(16, 98, 187, 0.26);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(16, 98, 187, 0.29);
+      filter: saturate(1.04);
+    }
+    button.ghost {
+      background: var(--primary-soft);
+      color: #245992;
+      border-color: #bfd4ef;
+      box-shadow: none;
+    }
+    button.ghost:hover {
+      background: #e2efff;
+      filter: none;
+      box-shadow: 0 6px 12px rgba(31, 82, 152, 0.12);
+    }
+    button.small {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 9px;
+      line-height: 1.15;
+    }
+    button:disabled {
+      background: #a4bcda;
+      border-color: #a4bcda;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+      filter: none;
+    }
+    .loading,
+    .loader,
+    #loading,
+    .loading-indicator {
+      display: none !important;
+    }
+    .status {
+      margin-left: 4px;
+      font-size: 12px;
+      color: #ad6200;
+      font-weight: 500;
+    }
+    .progress-wrap {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid #d8e3f4;
+      border-radius: 10px;
+      background: #f8fbff;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e4ecf8;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f5fb6, #1982c5);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    .progress-fill.indeterminate {
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, #0f5fb6 50%, transparent 100%);
+      animation: progressIndeterminate 1.4s ease-in-out infinite;
+    }
+    @keyframes progressIndeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .progress-text {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #5f7193;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metrics {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      border: 1px solid #d8e3f4;
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
+      background: linear-gradient(180deg, #fcfeff 0%, #f3f8ff 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .metric .k {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .metric .v {
+      margin-top: 3px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1f4578;
+    }
+    /* ===== Result workspace (index + detail) ===== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .workspace-block {
+      border: 1px solid #dde8f8;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      padding: 10px;
+      box-shadow: var(--card-shadow-soft);
+    }
+    .workspace-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e9f0fb;
+    }
+    .workspace-head h3 {
+      margin: 0;
+    }
+    .workspace-block.collapsible .workspace-body {
+      display: block;
+    }
+    .workspace-block.collapsible.is-collapsed .workspace-body {
+      display: none;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.1fr 0.8fr 0.55fr 0.8fr 0.55fr auto;
+      gap: 8px;
+      margin-bottom: 9px;
+      align-items: center;
+    }
+    .scroll {
+      border: 1px solid #e0e9f8;
+      border-radius: 10px;
+      overflow: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    }
+    .list-layout {
+      display: grid;
+      grid-template-columns: 0.45fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .tree-scroll {
+      height: 560px;
+      padding: 7px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #fbfdff;
+    }
+    .tree-search {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tree-body {
+      flex: 1;
+      border: 1px solid #dce8fa;
+      border-radius: 10px;
+      overflow: auto;
+      padding: 5px;
+      background: #fff;
+    }
+    .list-scroll { height: 560px; }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      border: 1px solid transparent;
+      transition: background-color .14s ease, border-color .14s ease, transform .14s ease;
+    }
+    .tree-row:hover {
+      background: #eef5ff;
+      transform: translateX(1px);
+    }
+    .tree-row.has-diff {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+    }
+    .tree-row.all-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-line);
+    }
+    .tree-row.active {
+      background: #deedff;
+      border-color: #a8c9f0;
+      box-shadow: inset 3px 0 0 #2d74cb;
+    }
+    .tree-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+    .tree-toggle {
+      min-width: 10px;
+      color: #5a7094;
+      font-size: 12px;
+      line-height: 1;
+      padding: 0;
+      display: inline-block;
+      pointer-events: none;
+    }
+    .tree-toggle.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .tree-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tree-row .cnt {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      flex-shrink: 0;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tree-row .cnt .diff { color: #c33b4b; font-weight: 600; }
+    .tree-row .cnt .same { color: #2f8f49; font-weight: 600; }
+    .tree-row .cnt .total { color: #5f7498; }
+    .tree-row .cnt .sep { color: #9aabc4; }
+    .detail-scroll { height: 620px; padding: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px;
+      border-bottom: 1px solid #e8eef8;
+      vertical-align: top;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(180deg, #f7faff 0%, #eef4ff 100%);
+      z-index: 1;
+      color: #2c4c79;
+      font-weight: 700;
+    }
+    tbody tr:hover td {
+      background: #f5f9ff;
+    }
+    tr.diff-table-row.active td {
+      background: #deecff;
+      border-bottom-color: #deecff;
+    }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      word-break: break-all;
+      white-space: pre-wrap;
+      line-height: 1.35;
+    }
+    /* 差异详情中的内容列：限制宽高，hover 展开查看完整内容 */
+    #diffDetail td.mono {
+      max-width: 380px;
+      max-height: 5.2em;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    #diffDetail td.mono:hover {
+      max-height: 60em;
+      overflow: auto;
+    }
+    .pill {
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      color: #fff;
+      background: #5d7196;
+      display: inline-block;
+      font-weight: 500;
+      letter-spacing: 0.15px;
+    }
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .pill.different { background: #3f5f91; }
+    .pill.structured_difference { background: #9e5207; }
+    .pill.text_difference { background: #115fb7; }
+    .pill.binary_difference { background: #7252bf; }
+    .pill.structured_parse_error { background: #ba3131; }
+    .pill.text_decode_error { background: #ba3131; }
+    .pill.identical { background: #2e9856; }
+    .pill.only_in_a { background: #c74a4a; }
+    .pill.only_in_b { background: #c74a4a; }
+    .detail-meta {
+      border: 1px solid #e2eaf8;
+      border-radius: 9px;
+      padding: 8px;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, #fafdff 0%, #f6faff 100%);
+      font-size: 12px;
+    }
+    .ctx { background: #f8fbff; }
+    .del { background: #fff1f3; }
+    .add { background: #edf9ef; }
+    .rep { background: #fff8ea; }
+    .char-del {
+      background: #ffdfe4;
+      border-bottom: 1px solid #d54d63;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    .char-add {
+      background: #d8f1de;
+      border-bottom: 1px solid #2b8a43;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    .text-diff-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: #4d648d;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .text-diff-toolbar input[type="checkbox"] {
+      vertical-align: middle;
+    }
+    /* ===== Structured diff view (left/right + synced scroll) ===== */
+    .structured-panels {
+      display: grid;
+      grid-template-columns: 1fr 20px 1fr;
+      gap: 8px;
+      margin: 8px 0;
+      align-items: stretch;
+    }
+    .sync-scroll-track {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      align-self: end;
+      background: #edf3ff;
+      border-left: 1px solid #d8e3f3;
+      border-right: 1px solid #d8e3f3;
+      position: relative;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .sync-scroll-track-inner {
+      width: 4px;
+      background: #d8e3f4;
+      border-radius: 4px;
+      position: relative;
+      flex: 1;
+      margin: 4px 0;
+    }
+    .sync-scroll-thumb {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      min-height: 28px;
+      background: linear-gradient(180deg, #bfd1ea 0%, #9db8da 100%);
+      border-radius: 5px;
+      border: 1px solid #edf3ff;
+      cursor: pointer;
+      transition: background .12s ease;
+    }
+    .sync-scroll-thumb:hover {
+      background: linear-gradient(180deg, #a8c0e0 0%, #89a9d1 100%);
+    }
+    .structured-panel {
+      border: 1px solid #dfe9f8;
+      border-radius: 10px;
+      background: #fafdff;
+      overflow: hidden;
+    }
+    .structured-panel .hd {
+      background: linear-gradient(180deg, #edf4ff 0%, #e7f1ff 100%);
+      border-bottom: 1px solid #d6e3f8;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #3f5f8f;
+      font-weight: 600;
+    }
+    .structured-panel pre {
+      margin: 0;
+      height: 280px;
+      overflow: auto;
+      padding: 8px;
+      background: #fcfeff;
+    }
+    .structured-panels .sync-scroll-track {
+      height: 280px;
+    }
+    .structured-panel pre .line-hit {
+      display: block;
+      margin: 0 -8px;
+      padding: 0 8px;
+      background: linear-gradient(90deg, #ffd7de, #ffedf0);
+      border-left: 5px solid #cf2340;
+      box-shadow: inset 0 0 0 1px #ffc8d1;
+      animation: lineHitPulse 1s ease-out;
+    }
+    .structured-panel pre.focus {
+      outline: 2px solid #9ec2f3;
+      box-shadow: inset 0 0 0 1px #d9e8ff;
+      background: #f6fbff;
+    }
+    .structured-diff-row,
+    .text-diff-row {
+      cursor: pointer;
+      transition: background-color .12s ease, box-shadow .12s ease;
+    }
+    .structured-diff-row:hover,
+    .text-diff-row:hover {
+      background: #eef5ff;
+    }
+    .structured-diff-row.active,
+    .text-diff-row.active {
+      background: #deecff;
+      box-shadow: inset 3px 0 0 #2f76d2;
+    }
+    .structured-group-overview {
+      margin: 8px 0 6px;
+      font-size: 12px;
+      color: #4d648d;
+      font-weight: 600;
+    }
+    .structured-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .structured-group {
+      border: 1px solid #dfe9f8;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .structured-group-head {
+      width: 100%;
+      border: none;
+      background: #f8fbff;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .structured-group.open .structured-group-head {
+      background: #eef5ff;
+    }
+    .structured-group-path {
+      flex: 1;
+      min-width: 0;
+      color: #1f3f70;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .structured-group-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #4d648d;
+      font-size: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .structured-group-count {
+      font-weight: 700;
+      color: #305a95;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e8f1ff;
+      border: 1px solid #d2e3fb;
+    }
+    .structured-group-arrow {
+      font-size: 12px;
+      color: #5578ad;
+      transition: transform .2s ease;
+    }
+    .structured-group.open .structured-group-arrow {
+      transform: rotate(180deg);
+    }
+    .structured-group-body {
+      display: none;
+      border-top: 1px solid #dfe9f8;
+      background: #fff;
+    }
+    .structured-group.open .structured-group-body {
+      display: block;
+    }
+    .loc-ok {
+      color: #b11e37;
+      font-weight: 600;
+    }
+    @keyframes lineHitPulse {
+      0% { background: #ffb8c5; }
+      100% { background: linear-gradient(90deg, #ffd7de, #ffedf0); }
+    }
+    @keyframes panelRise {
+      0% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .ln { color: #687996; width: 54px; }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .module-title {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      color: #173a67;
+      letter-spacing: 0.2px;
+    }
+    /* ===== History section ===== */
+    .history-scroll { height: 260px; }
+    /* ????????????? */
+    html,
+    body,
+    .scroll,
+    .tree-body,
+    pre {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(107,124,148,.55) rgba(148,163,184,.18);
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .scroll::-webkit-scrollbar,
+    .tree-body::-webkit-scrollbar,
+    pre::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track,
+    .scroll::-webkit-scrollbar-track,
+    .tree-body::-webkit-scrollbar-track,
+    pre::-webkit-scrollbar-track {
+      background: rgba(148,163,184,.18);
+      border-radius: 999px;
+    }
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb,
+    .scroll::-webkit-scrollbar-thumb,
+    .tree-body::-webkit-scrollbar-thumb,
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(107,124,148,.55);
+      border-radius: 999px;
+      border: 2px solid rgba(148,163,184,.18);
+    }
+    html::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:hover,
+    .scroll::-webkit-scrollbar-thumb:hover,
+    .tree-body::-webkit-scrollbar-thumb:hover,
+    pre::-webkit-scrollbar-thumb:hover {
+      background: rgba(85,101,125,.72);
+    }
+    .config-grid label,
+    .tree-search,
+    th,
+    .workspace-head h3,
+    .module-title,
+    .text-diff-toolbar,
+    .detail-meta,
+    #historyMeta {
+      font-weight: 500;
+    }
+    button,
+    button.small,
+    button.ghost {
+      font-weight: 400;
+    }
+    th {
+      font-weight: 700;
+    }
+    input[type="text"],
+    select,
+    td,
+    .status {
+      font-weight: 400;
+    }
+    .metric .v {
+      font-weight: 600;
+    }
+    /* Force plain-white background for embedded modal consistency */
+    body,
+    .wrap,
+    .card,
+    .workspace-block,
+    .metric,
+    .scroll,
+    .tree-scroll,
+    .tree-body,
+    .detail-meta,
+    .history-scroll,
+    .structured-panel,
+    .structured-panel pre,
+    .progress-wrap,
+    table,
+    th,
+    td {
+      background: #fff !important;
+      background-image: none !important;
+    }
+/* Additional CSS injected by backend when compact=1 */
+__COMPACT_CSS__
+    @media (max-width: 1280px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+      .config-grid {
+        grid-template-columns: 120px minmax(0, 1fr);
+      }
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .list-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main page container -->
+  <div class="wrap">
+    <!-- Top configuration card -->
+    <div class="card">
+__HEADER_HTML__
+      <div class="config-grid">
+        <label>执行模式</label>
+        <select id="runMode">
+          <option value="single">单样本(A/B)</option>
+          <option value="batch">批量(样本根目录)</option>
+        </select>
+        <label id="sampleRootDirLabel">样本根目录</label>
+        <div id="sampleRootDirWrap" class="path-input">
+          <input id="sampleRootDir" type="text" value="__DEFAULT_SAMPLE_ROOT__" />
+          <button class="ghost small pick-dir" type="button" data-target="sampleRootDir">选择目录</button>
+        </div>
+        <label id="threadCountLabel">并行线程数</label>
+        <div id="threadCountWrap">
+          <select id="threadCount">
+            <option value="1">1 (单线程)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <label id="aDirLabel">A目录</label>
+        <div id="aDirWrap" class="path-input">
+          <input id="aDir" type="text" value="__DEFAULT_A__" />
+          <button class="ghost small pick-dir" type="button" data-target="aDir">选择目录</button>
+        </div>
+        <label id="bDirLabel">B目录</label>
+        <div id="bDirWrap" class="path-input">
+          <input id="bDir" type="text" value="__DEFAULT_B__" />
+          <button class="ghost small pick-dir" type="button" data-target="bDir">选择目录</button>
+        </div>
+        <label>报告输出目录</label>
+        <div class="path-input">
+          <input id="outputDir" type="text" value="__OUTPUT_BASE__" />
+          <button class="ghost small pick-dir" type="button" data-target="outputDir">选择目录</button>
+        </div>
+        <label>路径关键字筛选</label><input id="cmpPathKeyword" type="text" placeholder="如 tax 或 invoice" />
+        <label>扩展名筛选</label><input id="cmpExts" type="text" placeholder=".xml;.json" />
+        <label>包含文件名前缀</label><input id="cmpIncludePrefixes" type="text" placeholder="如 final_;invoice_" />
+        <label>排除文件名前缀</label><input id="cmpExcludePrefixes" type="text" placeholder="如 temp_;bak_" />
+        <label>包含Glob</label><input id="cmpIncludeGlobs" type="text" placeholder="*.xml;subdir/*" />
+        <label>排除Glob</label><input id="cmpExcludeGlobs" type="text" placeholder="*.log;temp/*" />
+        <label>仅比较目录(前缀)</label><input id="cmpIncludeDirs" type="text" placeholder="如 folderA;folderB/sub" />
+        <label>排除目录(前缀)</label><input id="cmpExcludeDirs" type="text" placeholder="如 temp;backup/old" />
+      </div>
+      <div class="actions">
+        <button id="runBtn">开始比对</button>
+        <span class="status" id="status"></span>
+      </div>
+      <div id="progressWrap" class="progress-wrap" style="display:none">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText"></div>
+      </div>
+      <div class="metrics" id="summary"></div>
+    </div>
+
+    <!-- Result index + detail card -->
+    <div class="card">
+      <div class="workspace">
+        <div class="workspace-block collapsible is-collapsed" id="indexPanel">
+          <div class="workspace-head">
+            <h3>文件索引（含无差异）</h3>
+            <button class="small ghost" id="toggleIndexPanelBtn" type="button">展开</button>
+          </div>
+          <div class="workspace-body">
+            <div class="toolbar">
+              <input id="viewKeyword" type="text" placeholder="按路径/定位点关键字筛选" />
+              <select id="viewType">
+                <option value="all">全部</option>
+                <option value="identical">一致</option>
+                <option value="different">通用差异</option>
+                <option value="only_in_a">仅A存在</option>
+                <option value="only_in_b">仅B存在</option>
+                <option value="text_difference">文本差异</option>
+                <option value="structured_difference">结构化差异</option>
+                <option value="binary_difference">二进制差异</option>
+                <option value="structured_parse_error">结构化解析异常</option>
+                <option value="text_decode_error">文本解码异常</option>
+                <option value="format_only_difference">仅格式差异</option>
+              </select>
+              <input id="viewExt" type="text" placeholder=".xml" />
+              <input id="viewDir" type="text" placeholder="目录前缀" />
+              <input id="viewLimit" type="text" value="5000" />
+              <button class="ghost" id="applyViewFilterBtn">应用筛选</button>
+            </div>
+            <div class="list-layout">
+              <div class="scroll tree-scroll">
+                <div class="tree-search">
+                  <label for="dirSearch">目录名搜索（支持目录片段）</label>
+                  <input id="dirSearch" type="text" placeholder="如 tax/monthly 或 invoice" />
+                </div>
+                <div id="dirTree" class="tree-body"></div>
+              </div>
+              <div class="scroll list-scroll">
+                <table>
+                  <thead><tr><th style="width:96px">状态</th><th style="width:42%">文件</th><th>说明</th><th style="width:70px">操作</th></tr></thead>
+                  <tbody id="diffTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mono" id="diffListInfo" style="margin-top:6px"></div>
+          </div>
+        </div>
+
+        <div class="workspace-block collapsible is-collapsed" id="detailPanel">
+          <div class="workspace-head">
+            <h3>定位详情</h3>
+            <button class="small ghost" id="toggleDetailPanelBtn" type="button">展开</button>
+          </div>
+          <div class="workspace-body">
+            <div id="diffMeta" class="detail-meta">先执行比对，或从历史加载某次运行。</div>
+            <div id="diffDetail" class="scroll detail-scroll mono"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History runs card -->
+    <div class="card">
+      <h3 class="module-title">历史运行与说明</h3>
+      <div class="scroll history-scroll">
+        <table>
+          <thead><tr><th>运行ID</th><th>类型</th><th>时间</th><th>差异数</th><th>样本数</th><th>操作</th></tr></thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+      <div id="historyMeta" class="mono" style="margin-top:8px;padding:8px;border:1px solid #e8effb;border-radius:8px;background:#fcfdff;">点击“报告”将在新窗口直接打开 HTML 报告。</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Cached DOM references =====
+    const runBtn = document.getElementById("runBtn");
+    const runModeSel = document.getElementById("runMode");
+    const sampleRootDirInput = document.getElementById("sampleRootDir");
+    const sampleRootDirLabel = document.getElementById("sampleRootDirLabel");
+    const sampleRootDirWrap = document.getElementById("sampleRootDirWrap");
+    const threadCountSel = document.getElementById("threadCount");
+    const aDirInput = document.getElementById("aDir");
+    const aDirLabel = document.getElementById("aDirLabel");
+    const aDirWrap = document.getElementById("aDirWrap");
+    const bDirInput = document.getElementById("bDir");
+    const bDirLabel = document.getElementById("bDirLabel");
+    const bDirWrap = document.getElementById("bDirWrap");
+    const applyViewFilterBtn = document.getElementById("applyViewFilterBtn");
+    const statusEl = document.getElementById("status");
+    const summaryEl = document.getElementById("summary");
+    const diffTable = document.getElementById("diffTable");
+    const dirTree = document.getElementById("dirTree");
+    const diffListInfo = document.getElementById("diffListInfo");
+    const diffMeta = document.getElementById("diffMeta");
+    const diffDetail = document.getElementById("diffDetail");
+    const historyTable = document.getElementById("historyTable");
+    const historyMeta = document.getElementById("historyMeta");
+    const dirSearchInput = document.getElementById("dirSearch");
+    const indexPanel = document.getElementById("indexPanel");
+    const detailPanel = document.getElementById("detailPanel");
+    const toggleIndexPanelBtn = document.getElementById("toggleIndexPanelBtn");
+    const toggleDetailPanelBtn = document.getElementById("toggleDetailPanelBtn");
+    const viewKeywordInput = document.getElementById("viewKeyword");
+    const viewTypeSelect = document.getElementById("viewType");
+    const viewExtInput = document.getElementById("viewExt");
+    const viewDirInput = document.getElementById("viewDir");
+    const viewLimitInput = document.getElementById("viewLimit");
+    const DEFAULT_VIEW_LIMIT = "5000";
+
+    // ===== Runtime state =====
+    let currentRunId = null;
+    let currentRunKind = "single";
+    let currentBatchRunId = null;
+    let currentDiffRows = [];
+    let currentFilteredTotal = 0;
+    let currentTreeData = { count: 0, diff_count: 0, ok_count: 0, children: [] };
+    const expandedTreePaths = new Set();
+    let historyMap = {};
+    let comparing = false;
+
+    // Prevent accidental close while comparing
+    window.addEventListener("beforeunload", (e) => {
+      if (comparing) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    function setPanelCollapsed(panelEl, collapsed) {
+      if (!panelEl) return;
+      panelEl.classList.toggle("is-collapsed", !!collapsed);
+    }
+
+    function setResultPanelToggleVisible(visible) {
+      const display = visible ? "" : "none";
+      if (toggleIndexPanelBtn) toggleIndexPanelBtn.style.display = display;
+      if (toggleDetailPanelBtn) toggleDetailPanelBtn.style.display = display;
+    }
+
+    function applyResultPanelAvailability() {
+      const hasRows = Array.isArray(currentDiffRows) && currentDiffRows.length > 0;
+      setResultPanelToggleVisible(hasRows);
+      if (!hasRows) {
+        setPanelCollapsed(indexPanel, true);
+        setPanelCollapsed(detailPanel, true);
+      }
+      syncPanelToggleText(indexPanel, toggleIndexPanelBtn);
+      syncPanelToggleText(detailPanel, toggleDetailPanelBtn);
+    }
+
+    function syncPanelToggleText(panelEl, btnEl) {
+      if (!panelEl || !btnEl) return;
+      const collapsed = panelEl.classList.contains("is-collapsed");
+      btnEl.textContent = collapsed ? "展开" : "收起";
+    }
+
+    function bindPanelToggle(panelEl, btnEl) {
+      if (!panelEl || !btnEl) return;
+      syncPanelToggleText(panelEl, btnEl);
+      btnEl.addEventListener("click", () => {
+        const collapsed = panelEl.classList.contains("is-collapsed");
+        setPanelCollapsed(panelEl, !collapsed);
+        syncPanelToggleText(panelEl, btnEl);
+      });
+    }
+
+    function setResultPanelsCollapsed(collapsed) {
+      setPanelCollapsed(indexPanel, collapsed);
+      setPanelCollapsed(detailPanel, collapsed);
+      applyResultPanelAvailability();
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function splitToList(value) {
+      return String(value || "")
+        .replaceAll("\\n", ";")
+        .replaceAll(",", ";")
+        .split(";")
+        .map(x => x.trim())
+        .filter(Boolean);
+    }
+
+    function getViewLimitText() {
+      const raw = String(viewLimitInput?.value || "").trim();
+      const parsed = Number.parseInt(raw, 10);
+      if (Number.isFinite(parsed) && parsed > 0) {
+        return String(parsed);
+      }
+      if (viewLimitInput) viewLimitInput.value = DEFAULT_VIEW_LIMIT;
+      return DEFAULT_VIEW_LIMIT;
+    }
+
+    function getActiveFilterHint() {
+      const parts = [];
+      const kw = String(viewKeywordInput?.value || "").trim();
+      const type = String(viewTypeSelect?.value || "").trim();
+      const ext = String(viewExtInput?.value || "").trim();
+      const dir = String(viewDirInput?.value || "").trim();
+      if (kw) parts.push("关键字=" + kw);
+      if (type && type !== "all") parts.push("状态/类型=" + type);
+      if (ext) parts.push("扩展名=" + ext);
+      if (dir) parts.push("目录=" + dir);
+      return parts.length ? "；当前筛选：" + parts.join("，") : "";
+    }
+
+    function resetIndexFilters(resetDirSearch = true) {
+      if (viewKeywordInput) viewKeywordInput.value = "";
+      if (viewTypeSelect) viewTypeSelect.value = "all";
+      if (viewExtInput) viewExtInput.value = "";
+      if (viewDirInput) viewDirInput.value = "";
+      if (viewLimitInput) viewLimitInput.value = DEFAULT_VIEW_LIMIT;
+      if (resetDirSearch && dirSearchInput) {
+        dirSearchInput.value = "";
+      }
+      applyDirTreeActive();
+    }
+
+    function setFieldVisible(labelEl, wrapEl, visible) {
+      const display = visible ? "" : "none";
+      if (labelEl) labelEl.style.display = display;
+      if (wrapEl) wrapEl.style.display = display;
+    }
+
+    // Pick directory and write back to target input
+    async function pickDirectoryForInput(targetInputId) {
+      const inputEl = document.getElementById(targetInputId);
+      if (!inputEl) return;
+      const initialDir = String(inputEl.value || "").trim();
+      const url = "/api/pick-directory?initial_dir=" + encodeURIComponent(initialDir);
+      statusEl.textContent = "正在打开目录选择器...";
+      try {
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || "打开目录选择器失败");
+        }
+        const picked = String(data.path || "").trim();
+        if (picked) {
+          inputEl.value = picked;
+          statusEl.textContent = "目录已选择。";
+        } else {
+          statusEl.textContent = "已取消目录选择。";
+        }
+      } catch (err) {
+        statusEl.textContent = "目录选择失败: " + err.message;
+      }
+    }
+
+    // Render top summary cards (single and batch)
+    function renderSummary(summary, analytics = {}) {
+      if (summary && Object.prototype.hasOwnProperty.call(summary, "total_samples")) {
+        const batchItems = [
+          ["样本总数", summary.total_samples],
+          ["成功样本", summary.success_samples],
+          ["失败样本", summary.failed_samples],
+          ["有差异样本", summary.samples_with_diff],
+          ["差异文件总数", summary.total_different_files],
+          ["共同文件总数", summary.total_common_files],
+        ];
+        summaryEl.innerHTML = batchItems.map(([k, v]) =>
+          `<div class="metric"><div class="k">${esc(k)}</div><div class="v">${esc(v ?? "-")}</div></div>`
+        ).join("");
+        return;
+      }
+
+      const commonCount = Number(summary.common_file_count ?? 0) || 0;
+      const onlyACount = Number(summary.only_in_a_count ?? 0) || 0;
+      const onlyBCount = Number(summary.only_in_b_count ?? 0) || 0;
+      const unionCount = summary.union_file_count ?? (commonCount + onlyACount + onlyBCount);
+      const items = [
+        ["A文件", summary.a_file_count],
+        ["B文件", summary.b_file_count],
+        ["文件并集", unionCount],
+        ["共同文件", summary.common_file_count],
+        ["相同文件", summary.identical_file_count],
+        ["差异文件", summary.different_file_count],
+        ["字段差异", analytics.structured_field_diff_count],
+        ["文本hunk", analytics.text_hunk_count],
+        ["仅A", summary.only_in_a_count],
+        ["仅B", summary.only_in_b_count],
+        ["扫描异常", summary.scan_error_count],
+      ];
+      summaryEl.innerHTML = items.map(([k, v]) =>
+        `<div class="metric"><div class="k">${esc(k)}</div><div class="v">${esc(v ?? "-")}</div></div>`
+      ).join("");
+    }
+
+    function updateModeUI() {
+      const mode = runModeSel.value;
+      const isBatch = mode === "batch";
+      aDirInput.disabled = isBatch;
+      bDirInput.disabled = isBatch;
+      sampleRootDirInput.disabled = !isBatch;
+      setFieldVisible(sampleRootDirLabel, sampleRootDirWrap, isBatch);
+      setFieldVisible(document.getElementById("threadCountLabel"), document.getElementById("threadCountWrap"), isBatch);
+      setFieldVisible(aDirLabel, aDirWrap, !isBatch);
+      setFieldVisible(bDirLabel, bDirWrap, !isBatch);
+      runBtn.textContent = isBatch ? "开始批量比对" : "开始比对";
+    }
+
+    function previewText(item) {
+      const status = String(item.status || "").toLowerCase();
+      const dtype = String(item.diff_type || item.type || "").toLowerCase();
+      if (status === "identical") {
+        return "文件内容一致";
+      }
+      if (status === "only_in_a") {
+        return "仅A目录存在该文件";
+      }
+      if (status === "only_in_b") {
+        return "仅B目录存在该文件";
+      }
+      if (dtype === "text_difference") {
+        return (item.quick_locator || "-") + "\\n" + ((item.diff_preview || [])[0] || "");
+      }
+      if (dtype === "structured_difference") {
+        return (item.quick_locator || "-") + "\\n" + "parser=" + (item.parser || "-") + " diff_count=" + (item.diff_count || "-");
+      }
+      if (dtype === "binary_difference") {
+        const l = item.readable_first_change_left_line ?? "-";
+        const r = item.readable_first_change_right_line ?? "-";
+        return (item.quick_locator || "-") + "\\n" + `text:A${l} B${r}`;
+      }
+      return item.quick_locator || "-";
+    }
+
+    function typeLabelZh(rawType) {
+      const t = String(rawType || "").toLowerCase();
+      const map = {
+        "text_difference": "文本差异",
+        "structured_difference": "结构化差异",
+        "binary_difference": "二进制差异",
+        "structured_parse_error": "结构化解析异常",
+        "text_decode_error": "文本解码异常",
+        "format_only_difference": "仅格式差异",
+        "different": "通用差异",
+        "identical": "一致",
+        "only_in_a": "仅A存在",
+        "only_in_b": "仅B存在",
+      };
+      return map[t] || (String(rawType || "-"));
+    }
+
+    function rowTagLabelZh(rawTag) {
+      const t = String(rawTag || "").toLowerCase();
+      const map = {
+        "context": "一致上下文",
+        "replace": "值不一致",
+        "insert": "仅B存在内容",
+        "delete": "仅A存在内容",
+      };
+      return map[t] || (String(rawTag || "-"));
+    }
+
+    function structuredKindLabelZh(rawKind) {
+      const k = String(rawKind || "").toLowerCase();
+      const map = {
+        "value_mismatch": "值不一致",
+        "type_mismatch": "类型不一致",
+        "missing_in_left": "仅B存在字段",
+        "missing_in_right": "仅A存在字段",
+        "list_length_mismatch": "列表长度不一致",
+        "missing_left": "仅B存在字段",
+        "missing_right": "仅A存在字段",
+        "added": "新增字段",
+        "add": "新增字段",
+        "removed": "删除字段",
+        "remove": "删除字段",
+      };
+      return map[k] || (String(rawKind || "-"));
+    }
+
+    function itemStates(item) {
+      const status = String(item.status || "").toLowerCase();
+      const diffType = String(item.diff_type || item.type || "").toLowerCase();
+      const sourceTags = Array.isArray(item.status_tags) && item.status_tags.length
+        ? item.status_tags
+        : [status, diffType].filter(Boolean);
+      const seen = new Set();
+      const tags = [];
+      for (const tagRaw of sourceTags) {
+        const tag = String(tagRaw || "").toLowerCase();
+        if (!tag || seen.has(tag)) continue;
+        seen.add(tag);
+        tags.push(tag);
+      }
+      if (!tags.length) {
+        tags.push(diffType || status || "different");
+      }
+      // Hide generic "different" when a concrete diff type is available.
+      const concrete = new Set([
+        "text_difference",
+        "structured_difference",
+        "binary_difference",
+        "structured_parse_error",
+        "text_decode_error",
+        "format_only_difference",
+      ]);
+      if (tags.includes("different") && tags.some(tag => concrete.has(tag))) {
+        const filtered = tags.filter(tag => tag !== "different");
+        return filtered.map(tag => ({ cls: tag, text: typeLabelZh(tag) }));
+      }
+      return tags.map(tag => ({ cls: tag, text: typeLabelZh(tag) }));
+    }
+
+    // Render diff list table
+    function renderDiffRows(rows) {
+      currentDiffRows = rows || [];
+      diffTable.innerHTML = "";
+      for (let idx = 0; idx < currentDiffRows.length; idx++) {
+        const item = currentDiffRows[idx];
+        const states = itemStates(item);
+        const stateHtml = `<div class="pill-wrap">${states.map(st => `<span class="pill ${esc(st.cls)}">${esc(st.text)}</span>`).join("")}</div>`;
+        const status = String(item.status || "").toLowerCase();
+        const actionText = status === "different" ? "定位" : "查看";
+        const tr = document.createElement("tr");
+        tr.className = "diff-table-row";
+        tr.innerHTML = `
+          <td>${stateHtml}</td>
+          <td class="mono">${esc(item.path)}</td>
+          <td class="mono">${esc(previewText(item))}</td>
+          <td><button class="small ghost" data-idx="${idx}">${esc(actionText)}</button></td>`;
+        diffTable.appendChild(tr);
+      }
+
+      for (const btn of diffTable.querySelectorAll("button[data-idx]")) {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-idx"));
+          const item = currentDiffRows[idx];
+          if (!item || !currentRunId) return;
+          // Highlight the clicked row and remove highlight from siblings.
+          for (const row of diffTable.querySelectorAll("tr.diff-table-row")) {
+            row.classList.remove("active");
+          }
+          const clickedRow = btn.closest("tr");
+          if (clickedRow) clickedRow.classList.add("active");
+          await loadFileDiff(item.path, item.sample_id || "", item.batch_original_path || "");
+        });
+      }
+
+      const limitText = getViewLimitText();
+      const limitNum = Number(limitText);
+      const isTruncated = Number.isFinite(limitNum) && limitNum > 0 && currentFilteredTotal > currentDiffRows.length;
+      const filterHint = getActiveFilterHint();
+      diffListInfo.textContent = isTruncated
+        ? `当前显示 ${currentDiffRows.length} / ${currentFilteredTotal} 条（受上限${limitNum}限制，可调大“数量上限”并重查）${filterHint}`
+        : `当前已显示 ${currentDiffRows.length} 条文件（筛选命中 ${currentFilteredTotal} 条）${filterHint}`;
+      applyResultPanelAvailability();
+    }
+
+    function pickPreferredRow(rows) {
+      const arr = Array.isArray(rows) ? rows : [];
+      if (!arr.length) return null;
+      const firstDiff = arr.find(x => String(x?.status || "").toLowerCase() === "different");
+      return firstDiff || arr[0];
+    }
+
+    function normalizeDirPath(value) {
+      return String(value || "")
+        .trim()
+        .replaceAll("\\\\", "/")
+        .replace(/^\/+|\/+$/g, "")
+        .toLowerCase();
+    }
+
+    function applyDirTreeActive() {
+      const selected = normalizeDirPath(viewDirInput?.value || "");
+      for (const row of dirTree.querySelectorAll(".tree-row[data-dir]")) {
+        const dir = normalizeDirPath(row.getAttribute("data-dir") || "");
+        if (dir === selected) {
+          row.classList.add("active");
+        } else {
+          row.classList.remove("active");
+        }
+      }
+    }
+
+    function isTreeNodeMatched(node, searchKw) {
+      if (!searchKw) return true;
+      const name = String(node.name || "").toLowerCase();
+      const path = String(node.path || "").toLowerCase();
+      if (name.includes(searchKw) || path.includes(searchKw)) return true;
+      for (const fileNode of (node.files || [])) {
+        if (isTreeNodeMatched(fileNode, searchKw)) return true;
+      }
+      for (const child of (node.children || [])) {
+        if (isTreeNodeMatched(child, searchKw)) return true;
+      }
+      return false;
+    }
+
+    // Render left directory tree and sync active node
+    function renderDirTree(tree) {
+      currentTreeData = tree || { count: 0, diff_count: 0, ok_count: 0, children: [] };
+      dirTree.innerHTML = "";
+      const total = (currentTreeData && typeof currentTreeData.count === "number") ? currentTreeData.count : 0;
+      const searchKw = normalizeDirPath(dirSearchInput.value || "");
+
+      function setExpandedBranch(pathNorm) {
+        expandedTreePaths.clear();
+        const norm = String(pathNorm || "").trim();
+        if (!norm) return;
+        const parts = norm.split("/").filter(Boolean);
+        const acc = [];
+        for (const part of parts) {
+          acc.push(part);
+          expandedTreePaths.add(acc.join("/"));
+        }
+      }
+
+      function makeRow(node, depth, expanded, hasChildren) {
+        const path = String(node.path || "");
+        const pathLower = path.toLowerCase();
+        const row = document.createElement("div");
+        row.className = "tree-row";
+        row.setAttribute("data-dir", path);
+        const diffCount = Number(node.diff_count || 0);
+        const totalCount = Number(node.count || 0);
+        const okCount = Number(node.ok_count ?? Math.max(0, totalCount - diffCount));
+        const isArchiveLayer = /(\.zip|\.rar|\.7z|\.tar|\.tgz|\.gz)$/i.test(pathLower);
+        const showCount = hasChildren || !path || isArchiveLayer;
+        if (diffCount > 0) {
+          row.classList.add("has-diff");
+        } else if (totalCount > 0) {
+          row.classList.add("all-ok");
+        }
+        row.style.paddingLeft = `${6 + depth * 12}px`;
+
+        const icon = hasChildren ? (expanded ? "v" : ">") : "";
+        row.innerHTML =
+          `<span class="tree-left">`
+          + `<span class="tree-toggle ${hasChildren ? "" : "empty"}">${icon}</span>`
+          + `<span class="name">${esc(node.name || "")}</span>`
+          + `</span>`
+          + (showCount
+            ? (`<span class="cnt">`
+              + `<span class="diff">${esc(diffCount)}</span><span class="sep">/</span>`
+              + `<span class="same">${esc(okCount)}</span><span class="sep">/</span>`
+              + `<span class="total">${esc(totalCount)}</span>`
+              + `</span>`)
+            : "");
+
+        row.addEventListener("click", async () => {
+          const isFileNode = !hasChildren;
+          const norm = normalizeDirPath(path);
+          if (hasChildren && !searchKw) {
+            if (expandedTreePaths.has(norm)) {
+              expandedTreePaths.clear();
+            } else {
+              setExpandedBranch(norm);
+            }
+            renderDirTree(currentTreeData);
+          }
+          if (viewDirInput) viewDirInput.value = path;
+          applyDirTreeActive();
+          if (currentRunId) {
+            await loadDiffList(currentRunId);
+            // Auto-click the first diff row only when a file node is clicked.
+            if (isFileNode && currentDiffRows.length > 0) {
+              const firstDiff = currentDiffRows.find(x => String(x?.status || "").toLowerCase() === "different") || currentDiffRows[0];
+              if (firstDiff) {
+                const idx = currentDiffRows.indexOf(firstDiff);
+                const btn = diffTable.querySelector(`button[data-idx="${idx}"]`);
+                if (btn) btn.click();
+              }
+            }
+          }
+        });
+        return row;
+      }
+
+      const rootDiff = Number(currentTreeData.diff_count || 0);
+      const rootOk = Number(currentTreeData.ok_count ?? Math.max(0, total - rootDiff));
+      dirTree.appendChild(makeRow({ path: "", name: "(全部目录)", count: total, diff_count: rootDiff, ok_count: rootOk, children: [] }, 0, true, false));
+
+      function walk(nodes, depth) {
+        for (const node of (nodes || [])) {
+          if (searchKw && !isTreeNodeMatched(node, searchKw)) {
+            continue;
+          }
+          const pathNorm = normalizeDirPath(node.path || "");
+          const children = node.children || [];
+          const files = node.files || [];
+          const hasChildren = children.length + files.length > 0;
+          const expanded = hasChildren && (searchKw ? true : expandedTreePaths.has(pathNorm));
+          dirTree.appendChild(makeRow(node, depth, expanded, hasChildren));
+          if (hasChildren && expanded) {
+            const nextNodes = [...children, ...files].sort((a, b) =>
+              String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+            );
+            walk(nextNodes, depth + 1);
+          }
+        }
+      }
+      const rootChildren = currentTreeData.children || [];
+      const rootFileNodes = currentTreeData.files || currentTreeData.root_files || [];
+      const rootNodes = [...rootChildren, ...rootFileNodes].sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+      );
+      walk(rootNodes, 1);
+      applyDirTreeActive();
+    }
+
+    async function loadDirTree(runId) {
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const keyword = String(viewKeywordInput?.value || "").trim();
+      const diffType = String(viewTypeSelect?.value || "").trim();
+      const ext = String(viewExtInput?.value || "").trim();
+      const isBatch = currentRunKind === "batch";
+      const url = isBatch
+        ? ("/api/batch-dir-tree?output_dir=" + encodeURIComponent(outputDir)
+          + "&batch_run_id=" + encodeURIComponent(currentBatchRunId || runId)
+          + "&keyword=" + encodeURIComponent(keyword)
+          + "&diff_type=" + encodeURIComponent(diffType)
+          + "&ext=" + encodeURIComponent(ext))
+        : ("/api/dir-tree?output_dir=" + encodeURIComponent(outputDir)
+          + "&run_id=" + encodeURIComponent(runId)
+          + "&keyword=" + encodeURIComponent(keyword)
+          + "&diff_type=" + encodeURIComponent(diffType)
+          + "&ext=" + encodeURIComponent(ext));
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "load dir tree failed");
+      currentTreeData = data.tree || { count: 0, diff_count: 0, ok_count: 0, children: [] };
+      renderDirTree(currentTreeData);
+    }
+
+    // Render text diff detail
+    function renderTextDiff(diff) {
+      const mode = String(diff.text_diff_mode || "line");
+      const modeLabel = mode === "segmented_html" ? "HTML分块模式" : "按文本行模式";
+      const modeNote = String(diff.text_diff_note || "");
+      function inlineDiffPair(leftText, rightText) {
+        const left = String(leftText ?? "");
+        const right = String(rightText ?? "");
+        if (left === right) {
+          return { leftHtml: esc(left), rightHtml: esc(right) };
+        }
+        if (left.length + right.length > 1400) {
+          const context = 160;
+          const minLen = Math.min(left.length, right.length);
+          let start = 0;
+          while (start < minLen && left[start] === right[start]) {
+            start += 1;
+          }
+          let endLeft = left.length - 1;
+          let endRight = right.length - 1;
+          while (endLeft >= start && endRight >= start && left[endLeft] === right[endRight]) {
+            endLeft -= 1;
+            endRight -= 1;
+          }
+
+          const leftDiffStart = Math.min(start, left.length);
+          const rightDiffStart = Math.min(start, right.length);
+          const leftDiffEnd = Math.max(leftDiffStart, endLeft + 1);
+          const rightDiffEnd = Math.max(rightDiffStart, endRight + 1);
+
+          const leftSegStart = Math.max(0, leftDiffStart - context);
+          const rightSegStart = Math.max(0, rightDiffStart - context);
+          const leftSegEnd = Math.min(left.length, leftDiffEnd + context);
+          const rightSegEnd = Math.min(right.length, rightDiffEnd + context);
+
+          const leftHead = (leftSegStart > 0 ? "... " : "") + esc(left.slice(leftSegStart, leftDiffStart));
+          const rightHead = (rightSegStart > 0 ? "... " : "") + esc(right.slice(rightSegStart, rightDiffStart));
+          const leftCore = esc(left.slice(leftDiffStart, leftDiffEnd));
+          const rightCore = esc(right.slice(rightDiffStart, rightDiffEnd));
+          const leftTail = esc(left.slice(leftDiffEnd, leftSegEnd)) + (leftSegEnd < left.length ? " ..." : "");
+          const rightTail = esc(right.slice(rightDiffEnd, rightSegEnd)) + (rightSegEnd < right.length ? " ..." : "");
+          const note = `<span style="color:#8090ad"> [超长行，仅展示差异附近]</span>`;
+          return {
+            leftHtml: leftHead + `<span class="char-del">${leftCore || "&nbsp;"}</span>` + leftTail + note,
+            rightHtml: rightHead + `<span class="char-add">${rightCore || "&nbsp;"}</span>` + rightTail + note,
+          };
+        }
+        const minLen = Math.min(left.length, right.length);
+        let start = 0;
+        while (start < minLen && left[start] === right[start]) {
+          start += 1;
+        }
+        let endLeft = left.length - 1;
+        let endRight = right.length - 1;
+        while (endLeft >= start && endRight >= start && left[endLeft] === right[endRight]) {
+          endLeft -= 1;
+          endRight -= 1;
+        }
+        const leftPrefix = esc(left.slice(0, start));
+        const leftCore = esc(left.slice(start, endLeft + 1));
+        const leftSuffix = esc(left.slice(endLeft + 1));
+        const rightPrefix = esc(right.slice(0, start));
+        const rightCore = esc(right.slice(start, endRight + 1));
+        const rightSuffix = esc(right.slice(endRight + 1));
+        return {
+          leftHtml: leftPrefix + `<span class="char-del">${leftCore || " "}</span>` + leftSuffix,
+          rightHtml: rightPrefix + `<span class="char-add">${rightCore || " "}</span>` + rightSuffix,
+        };
+      }
+
+      const hunks = diff.hunks || [];
+      const isSegmented = mode === "segmented_html";
+      let htmlText = `
+        <div class="text-diff-toolbar">
+          <label><input id="onlyChangedRowsToggle" type="checkbox" /> 仅看变更行</label>
+          <span>模式：${esc(modeLabel)}</span>
+          <span>替换行已启用行内高亮</span>
+        </div>`;
+      if (modeNote) {
+        htmlText += `<div class="mono" style="margin:4px 0 8px;color:#5e6575">${esc(modeNote)}</div>`;
+      }
+      const textSource = String(diff.text_fallback_source || "").trim();
+      if (textSource) {
+        htmlText += `<div class="mono" style="margin:2px 0 8px;color:#5e6575">文本来源: ${esc(textSource)}</div>`;
+      }
+      const hasRawTextPreview = !!(diff.left_text_preview || diff.right_text_preview);
+      const showRawTextPreview = hasRawTextPreview && !isSegmented;
+      if (showRawTextPreview) {
+        const textPreviewTrunc = !!diff.text_preview_truncated;
+        htmlText += "<div class='structured-panels'>"
+          + "<div class='structured-panel'>"
+          + "<div class='hd'>A 文本内容预览</div>"
+          + `<pre class='mono'>${esc(diff.left_text_preview || "-")}</pre>`
+          + "</div>"
+          + "<div class='structured-panel'>"
+          + "<div class='hd'>B 文本内容预览</div>"
+          + `<pre class='mono'>${esc(diff.right_text_preview || "-")}</pre>`
+          + "</div>"
+          + "</div>";
+        if (textPreviewTrunc) {
+          htmlText += "<div class='mono' style='margin:2px 0 8px;color:#5e6575'>文本预览过长，已截断展示。</div>";
+        }
+      }
+      if (isSegmented) {
+        const leftSegments = Number(diff.left_segmented_line_count || 0);
+        const rightSegments = Number(diff.right_segmented_line_count || 0);
+        const segTrunc = !!diff.segmented_preview_truncated;
+        htmlText += `<div class="mono" style="margin:2px 0 8px;color:#5e6575">A片段数=${esc(leftSegments)}; B片段数=${esc(rightSegments)}; preview_truncated=${esc(segTrunc)}</div>`;
+        htmlText += "<div class='structured-panels'>"
+          + "<div class='structured-panel'>"
+          + "<div class='hd' data-text-seg-title='left'>A HTML分块内容</div>"
+          + `<pre class='mono' data-text-seg-side='left'>${esc(diff.left_segmented_preview || "-")}</pre>`
+          + "</div>"
+          + "<div class='structured-panel'>"
+          + "<div class='hd' data-text-seg-title='right'>B HTML分块内容</div>"
+          + `<pre class='mono' data-text-seg-side='right'>${esc(diff.right_segmented_preview || "-")}</pre>`
+          + "</div>"
+          + "</div>";
+      }
+      if (hunks.length) {
+        htmlText += `<table><thead><tr><th style='width:34%'>路径</th><th style='width:12%'>类型</th><th>A</th><th>B</th></tr></thead><tbody>`;
+        for (const h of hunks.slice(0, 6)) {
+          const hunkPath = `hunk#${h.index} A[${h.old_start}-${h.old_end}] B[${h.new_start}-${h.new_end}]`;
+          for (const row of (h.rows || []).slice(0, 220)) {
+            const tag = row.tag || "context";
+            const cls = tag === "delete" ? "del" : tag === "insert" ? "add" : tag === "replace" ? "rep" : "ctx";
+            const leftRaw = row.left_text ?? "";
+            const rightRaw = row.right_text ?? "";
+            const toLineNo = (raw) => {
+              if (raw === null || raw === undefined || raw === "") return "";
+              const n = Number(raw);
+              if (!Number.isFinite(n) || n <= 0) return "";
+              return n;
+            };
+            const leftNo = toLineNo(row.left_no);
+            const rightNo = toLineNo(row.right_no);
+            const inlinePair = tag === "replace"
+              ? inlineDiffPair(leftRaw, rightRaw)
+              : { leftHtml: esc(leftRaw), rightHtml: esc(rightRaw) };
+            const leftWithLine = (leftNo ? `<span style="color:#6b7f9f">[A${esc(leftNo)}]</span> ` : "") + inlinePair.leftHtml;
+            const rightWithLine = (rightNo ? `<span style="color:#6b7f9f">[B${esc(rightNo)}]</span> ` : "") + inlinePair.rightHtml;
+            htmlText += `<tr class="text-diff-row" data-tag="${esc(tag)}" data-left-line="${esc(leftNo)}" data-right-line="${esc(rightNo)}">`
+              + `<td class="mono">${esc(hunkPath)}</td>`
+              + `<td>${esc(rowTagLabelZh(tag))}</td>`
+              + `<td class="mono ${cls}">${leftWithLine}</td>`
+              + `<td class="mono ${cls}">${rightWithLine}</td>`
+              + "</tr>";
+          }
+        }
+        htmlText += "</tbody></table>";
+      }
+      if (!hunks.length) {
+        htmlText += "<div>没有可展示的文本差异hunk。</div>";
+      }
+      diffDetail.innerHTML = htmlText;
+      syncStructuredScroll();
+
+      const onlyChanged = document.getElementById("onlyChangedRowsToggle");
+      if (onlyChanged) {
+        // Auto-enable "仅看变更行" for cleaner first view — uncheck to see context lines.
+        onlyChanged.checked = true;
+        const applyOnlyChanged = () => {
+          const hideContext = !!onlyChanged.checked;
+          for (const tr of diffDetail.querySelectorAll("tr[data-tag='context']")) {
+            tr.style.display = hideContext ? "none" : "";
+          }
+        };
+        onlyChanged.addEventListener("change", applyOnlyChanged);
+        applyOnlyChanged();
+      }
+
+      if (!isSegmented) {
+        return;
+      }
+
+      const leftPre = diffDetail.querySelector("pre[data-text-seg-side='left']");
+      const rightPre = diffDetail.querySelector("pre[data-text-seg-side='right']");
+      const leftHd = diffDetail.querySelector("[data-text-seg-title='left']");
+      const rightHd = diffDetail.querySelector("[data-text-seg-title='right']");
+      const leftRaw = String(diff.left_segmented_preview || "");
+      const rightRaw = String(diff.right_segmented_preview || "");
+      const segRows = Array.from(diffDetail.querySelectorAll(".text-diff-row"));
+
+      function renderPreWithLineHighlight(preEl, rawText, lineNo) {
+        if (!preEl) return;
+        const raw = String(rawText ?? "");
+        const lines = raw.split("\\n");
+        if (!lines.length) {
+          preEl.innerHTML = "";
+          return;
+        }
+        if (lineNo < 0 || lineNo >= lines.length) {
+          preEl.innerHTML = lines.map(x => esc(x)).join("\\n");
+          return;
+        }
+        const htmlLines = [];
+        for (let i = 0; i < lines.length; i++) {
+          const value = esc(lines[i]);
+          if (i === lineNo) {
+            htmlLines.push(`<span class="line-hit">${value || "&nbsp;"}</span>`);
+          } else {
+            htmlLines.push(value);
+          }
+        }
+        preEl.innerHTML = htmlLines.join("\\n");
+      }
+
+      function scrollPreToLine(preEl, lineNo) {
+        if (!preEl || lineNo < 0) return;
+        const hit = preEl.querySelector(".line-hit");
+        if (hit) {
+          const targetTop = Math.max(0, hit.offsetTop - Math.floor(preEl.clientHeight * 0.35));
+          preEl.scrollTop = targetTop;
+          if (typeof hit.scrollIntoView === "function") {
+            hit.scrollIntoView({ block: "center", inline: "nearest" });
+          }
+        } else {
+          const lineHeight = parseFloat(getComputedStyle(preEl).lineHeight || "18") || 18;
+          preEl.scrollTop = Math.max(0, (lineNo - 4) * lineHeight);
+        }
+        preEl.classList.add("focus");
+        setTimeout(() => preEl.classList.remove("focus"), 850);
+      }
+
+      function setTextLocateHead(headEl, baseLabel, lineNo) {
+        if (!headEl) return;
+        if (lineNo >= 0) {
+          headEl.innerHTML = `${esc(baseLabel)} <span class='loc-ok'>定位片段 ${lineNo + 1}</span>`;
+          return;
+        }
+        headEl.textContent = `${baseLabel}（未命中）`;
+      }
+
+      function activateTextRow(tr) {
+        for (const row of diffDetail.querySelectorAll(".text-diff-row.active")) {
+          row.classList.remove("active");
+        }
+        tr.classList.add("active");
+      }
+
+      for (const row of segRows) {
+        row.addEventListener("click", () => {
+          diffDetail.scrollTop = 0;
+          activateTextRow(row);
+          const leftLineAttr = Number(row.getAttribute("data-left-line"));
+          const rightLineAttr = Number(row.getAttribute("data-right-line"));
+          const leftLine = Number.isFinite(leftLineAttr) && leftLineAttr > 0 ? leftLineAttr - 1 : -1;
+          const rightLine = Number.isFinite(rightLineAttr) && rightLineAttr > 0 ? rightLineAttr - 1 : -1;
+          renderPreWithLineHighlight(leftPre, leftRaw, leftLine);
+          renderPreWithLineHighlight(rightPre, rightRaw, rightLine);
+          if (leftLine >= 0) scrollPreToLine(leftPre, leftLine);
+          if (rightLine >= 0) scrollPreToLine(rightPre, rightLine);
+          setTextLocateHead(leftHd, "A HTML分块内容", leftLine);
+          setTextLocateHead(rightHd, "B HTML分块内容", rightLine);
+              statusEl.textContent = `\u5df2\u5b9a\u4f4d\u5230\u5dee\u5f02\u4e0a\u4e0b\u6587\uff1aA\u884c ${leftLine >= 0 ? leftLine + 1 : "-"}\uff0cB\u884c ${rightLine >= 0 ? rightLine + 1 : "-"}`;
+        });
+      }
+      if (segRows.length) {
+        const preferred = segRows.find(r => (r.getAttribute("data-tag") || "") !== "context") || segRows[0];
+        setTimeout(() => preferred.click(), 0);
+      }
+    }
+
+    // Render structured (JSON/XML) diff detail
+    function renderStructuredDiff(diff) {
+      function pathTokens(pathText) {
+        const path = String(pathText || "").trim();
+        const tokens = [];
+        let i = 0;
+        while (i < path.length) {
+          const ch = path[i];
+          if (ch === "$" || ch === ".") {
+            i += 1;
+            continue;
+          }
+          if (ch === "[") {
+            const end = path.indexOf("]", i + 1);
+            if (end < 0) break;
+            let inner = path.slice(i + 1, end).trim();
+            if (
+              (inner.startsWith('"') && inner.endsWith('"')) ||
+              (inner.startsWith("'") && inner.endsWith("'"))
+            ) {
+              inner = inner.slice(1, -1);
+            }
+            if (inner) tokens.push(inner);
+            i = end + 1;
+            continue;
+          }
+          let j = i;
+          while (j < path.length && path[j] !== "." && path[j] !== "[") j += 1;
+          const seg = path.slice(i, j).trim();
+          if (seg) tokens.push(seg);
+          i = j;
+        }
+        return tokens.filter(Boolean);
+      }
+
+      function findLineByPath(rawText, pathText, valueHint) {
+        const text = String(rawText || "");
+        if (!text) return -1;
+        const lines = text.split("\\n");
+        const tokens = pathTokens(pathText);
+        const keyTokens = tokens.filter(t => !/^\\d+$/.test(t)).map(t => String(t));
+        const lastKey = keyTokens.length ? keyTokens[keyTokens.length - 1] : "";
+
+        function escapeRegExp(s) {
+          return String(s).replace(/[.*+?^$()|[\\]\\\\]/g, "\\\\$&");
+        }
+
+        function buildHintCandidates(raw) {
+          const base = String(raw || "").replace(/\\s+/g, " ").trim();
+          if (!base || base === "-") return [];
+          let plain = base;
+          if (
+            (plain.startsWith("'") && plain.endsWith("'")) ||
+            (plain.startsWith('"') && plain.endsWith('"'))
+          ) {
+            plain = plain.slice(1, -1).trim();
+          }
+          plain = plain.replace(/\\\\'/g, "'").replace(/\\\\"/g, '"');
+          const out = new Set();
+          out.add(base);
+          if (plain) out.add(plain);
+          out.add(`"${base}"`);
+          out.add(base.replaceAll('"', ""));
+          if (plain) {
+            out.add(`"${plain}"`);
+            out.add(plain.replaceAll('"', ""));
+          }
+          try {
+            const escJson = JSON.stringify(base);
+            if (escJson.length >= 2) {
+              out.add(escJson.slice(1, -1));
+            }
+            if (plain) {
+              const escPlainJson = JSON.stringify(plain);
+              if (escPlainJson.length >= 2) {
+                out.add(escPlainJson.slice(1, -1));
+              }
+            }
+          } catch (e) {}
+          return Array.from(out).filter(Boolean);
+        }
+
+        const hintCandidates = buildHintCandidates(valueHint);
+
+        // 1) Strongest match: same key and same value on one line.
+        if (lastKey && hintCandidates.length) {
+          const keyQuoted = `"${lastKey}"`;
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            if (!line.includes(keyQuoted) && !line.includes(lastKey + ":")) continue;
+            if (hintCandidates.some(h => line.includes(h))) return i;
+          }
+        }
+
+        // 2) Value-led match (if value is unique or near key).
+        if (hintCandidates.length) {
+          const hitIndexes = [];
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            if (hintCandidates.some(h => line.includes(h))) {
+              hitIndexes.push(i);
+            }
+          }
+          if (hitIndexes.length === 1) return hitIndexes[0];
+          if (hitIndexes.length > 1 && lastKey) {
+            const keyQuoted = `"${lastKey}"`;
+            for (const idx of hitIndexes) {
+              const line = lines[idx];
+              if (line.includes(keyQuoted) || line.includes(lastKey + ":")) return idx;
+              for (let j = Math.max(0, idx - 2); j <= Math.min(lines.length - 1, idx + 2); j++) {
+                if (lines[j].includes(keyQuoted) || lines[j].includes(lastKey + ":")) return j;
+              }
+            }
+          }
+        }
+
+        if (lastKey) {
+          const exactKeyRe = new RegExp(`^\\\\s*"${escapeRegExp(lastKey)}"\\\\s*:`);
+          const idx = lines.findIndex(line => exactKeyRe.test(line));
+          if (idx >= 0) return idx;
+        }
+
+        for (const key of keyTokens.slice().reverse()) {
+          const quoted = `"${key}"`;
+          const idx = lines.findIndex(line => line.includes(quoted));
+          if (idx >= 0) return idx;
+        }
+
+        if (lastKey) {
+          const weakRe = new RegExp(`${escapeRegExp(lastKey)}\\\\s*:`);
+          const idx = lines.findIndex(line => weakRe.test(line));
+          if (idx >= 0) return idx;
+        }
+
+        const candidates = [pathText, ...tokens.slice().reverse()];
+        for (const raw of candidates) {
+          const token = String(raw || "").trim();
+          if (!token) continue;
+          const idx = lines.findIndex(line => line.includes(token));
+          if (idx >= 0) return idx;
+        }
+
+        if (hintCandidates.length) {
+          for (const candidate of hintCandidates) {
+            const value = String(candidate || "").trim();
+            if (!value) continue;
+            const idx = lines.findIndex(line => line.includes(value));
+            if (idx >= 0) return idx;
+          }
+        }
+        return -1;
+      }
+
+      function scrollPreToLine(preEl, lineNo) {
+        if (!preEl || lineNo < 0) return;
+        const hit = preEl.querySelector(".line-hit");
+        if (hit) {
+          const targetTop = Math.max(0, hit.offsetTop - Math.floor(preEl.clientHeight * 0.35));
+          preEl.scrollTop = targetTop;
+          if (typeof hit.scrollIntoView === "function") {
+            hit.scrollIntoView({ block: "center", inline: "nearest" });
+          }
+        } else {
+          const lineHeight = parseFloat(getComputedStyle(preEl).lineHeight || "18") || 18;
+          preEl.scrollTop = Math.max(0, (lineNo - 4) * lineHeight);
+        }
+        preEl.classList.add("focus");
+        setTimeout(() => preEl.classList.remove("focus"), 850);
+      }
+
+      function renderPreWithLineHighlight(preEl, rawText, lineNo) {
+        if (!preEl) return;
+        const raw = String(rawText ?? "");
+        const lines = raw.split("\\n");
+        if (!lines.length) {
+          preEl.innerHTML = "";
+          return;
+        }
+        if (lineNo < 0 || lineNo >= lines.length) {
+          preEl.innerHTML = lines.map(x => esc(x)).join("\\n");
+          return;
+        }
+        const htmlLines = [];
+        for (let i = 0; i < lines.length; i++) {
+          const value = esc(lines[i]);
+          if (i === lineNo) {
+            htmlLines.push(`<span class="line-hit">${value || "&nbsp;"}</span>`);
+          } else {
+            htmlLines.push(value);
+          }
+        }
+        preEl.innerHTML = htmlLines.join("\\n");
+      }
+
+      function activateRow(tr) {
+        for (const row of diffDetail.querySelectorAll(".structured-diff-row.active")) {
+          row.classList.remove("active");
+        }
+        tr.classList.add("active");
+      }
+
+      function toDisplayText(value, fallback) {
+        let raw = value ?? fallback ?? "-";
+        if (raw && typeof raw === "object") {
+          try {
+            raw = JSON.stringify(raw, null, 0);
+          } catch (e) {
+            raw = String(raw);
+          }
+        }
+        return String(raw);
+      }
+
+      function toValueHint(value, fallback) {
+        let txt = toDisplayText(value, fallback).replace(/\\s+/g, " ").trim();
+        if (
+          (txt.startsWith("'") && txt.endsWith("'")) ||
+          (txt.startsWith('"') && txt.endsWith('"'))
+        ) {
+          txt = txt.slice(1, -1).trim();
+        }
+        txt = txt.replace(/\\\\'/g, "'").replace(/\\"/g, '"');
+        if (!txt || txt === "-") return "";
+        return txt.length > 120 ? txt.slice(0, 120) : txt;
+      }
+
+      function setStructuredLocateHead(headEl, baseLabel, lineNo) {
+        if (!headEl) return;
+        if (lineNo >= 0) {
+          headEl.innerHTML = `${esc(baseLabel)} <span class='loc-ok'>定位行 ${lineNo + 1}</span>`;
+          return;
+        }
+        headEl.textContent = `${baseLabel}（未命中）`;
+      }
+
+      const diffs = Array.isArray(diff.diffs) ? diff.diffs : [];
+      const isPreviewTruncated = !!diff.structured_preview_truncated;
+      const isDiffTruncated = !!diff.diff_truncated;
+
+      function groupParentPath(pathText, kindText, leftType, rightType) {
+        const path = String(pathText || "$");
+        const kind = String(kindText || "").toLowerCase();
+        const leftT = String(leftType || "").toLowerCase();
+        const rightT = String(rightType || "").toLowerCase();
+        const structuralMiss = ["dict", "list", "object", "array"].includes(leftT)
+          || ["dict", "list", "object", "array"].includes(rightT);
+        if ((kind === "missing_in_left" || kind === "missing_in_right") && structuralMiss) {
+          return path;
+        }
+        if (/\[[^\]]+\]$/.test(path)) {
+          const parent = path.replace(/\[[^\]]+\]$/, "");
+          return parent || "$";
+        }
+        const lastDot = path.lastIndexOf(".");
+        if (lastDot > 0) return path.slice(0, lastDot);
+        return path || "$";
+      }
+
+      function leafPath(fullPath, parentPath) {
+        const full = String(fullPath || "");
+        const parent = String(parentPath || "");
+        if (!parent || parent === "$") return full;
+        if (full.startsWith(parent + ".")) return full.slice(parent.length + 1);
+        if (full.startsWith(parent + "[")) return full.slice(parent.length);
+        return full;
+      }
+
+      const groupMap = new Map();
+      for (const d of diffs) {
+        const fullPath = String(d.path || "$");
+        const key = groupParentPath(fullPath, d.kind, d.left_type, d.right_type);
+        if (!groupMap.has(key)) {
+          groupMap.set(key, {
+            key,
+            rows: [],
+            missingLeft: 0,
+            missingRight: 0,
+            mismatch: 0,
+          });
+        }
+        const g = groupMap.get(key);
+        g.rows.push(d);
+        const kind = String(d.kind || "").toLowerCase();
+        if (kind === "missing_in_left") g.missingLeft += 1;
+        else if (kind === "missing_in_right") g.missingRight += 1;
+        else g.mismatch += 1;
+      }
+
+      const groups = Array.from(groupMap.values()).sort((a, b) => String(a.key).localeCompare(String(b.key), "zh-Hans-CN"));
+
+      let htmlText = `<div>parser=${esc(diff.parser)}; diff_count=${esc(diff.diff_count)}; diff_truncated=${esc(isDiffTruncated)}; preview_truncated=${esc(isPreviewTruncated)}</div>`;
+      htmlText += "<div class='structured-panels'>"
+        + "<div class='structured-panel'>"
+        + "<div class='hd' data-structured-title='left'>A \u7ed3\u6784\u5316\u5185\u5bb9\uff08\u5df2\u683c\u5f0f\u5316\uff09</div>"
+        + `<pre class='mono' data-structured-side='left'>${esc(diff.left_structured_preview || "-")}</pre>`
+        + "</div>"
+        + "<div class='structured-panel'>"
+        + "<div class='hd' data-structured-title='right'>B \u7ed3\u6784\u5316\u5185\u5bb9\uff08\u5df2\u683c\u5f0f\u5316\uff09</div>"
+        + `<pre class='mono' data-structured-side='right'>${esc(diff.right_structured_preview || "-")}</pre>`
+        + "</div>"
+        + "</div>";
+
+      htmlText += `<div class='structured-group-overview'>\u5df2\u6309\u8282\u70b9\u8def\u5f84\u6298\u53e0\u5206\u7ec4\uff1a${groups.length} \u7ec4 / ${diffs.length} \u6761\u5dee\u5f02</div>`;
+      htmlText += "<div class='structured-groups'>";
+      for (let idx = 0; idx < groups.length; idx++) {
+        const g = groups[idx];
+        const missingLeftBadge = g.missingLeft > 0
+          ? `<span class='pill only_in_b'>\u4ec5B\u5b57\u6bb5 ${g.missingLeft}</span>`
+          : "";
+        const missingRightBadge = g.missingRight > 0
+          ? `<span class='pill only_in_a'>\u4ec5A\u5b57\u6bb5 ${g.missingRight}</span>`
+          : "";
+        const mismatchBadge = g.mismatch > 0
+          ? `<span class='pill structured_difference'>\u503c\u5dee\u5f02 ${g.mismatch}</span>`
+          : "";
+
+        htmlText += `<section class='structured-group${idx === 0 ? " open" : ""}' data-group-index='${idx}'>`
+          + `<button class='structured-group-head' type='button' data-group-toggle='${idx}'>`
+          + `<span class='mono structured-group-path' title='${esc(g.key)}'>${esc(g.key)}</span>`
+          + "<span class='structured-group-head-right'>"
+          + `<span class='structured-group-count'>${g.rows.length}\u9879</span>`
+          + missingLeftBadge
+          + missingRightBadge
+          + mismatchBadge
+          + "<span class='structured-group-arrow'>\u25be</span>"
+          + "</span>"
+          + "</button>"
+          + `<div class='structured-group-body' id='structuredGroupBody${idx}'></div>`
+          + "</section>";
+      }
+      if (!groups.length) {
+        htmlText += "<div class='mono'>\u5f53\u524d\u6ca1\u6709\u7ed3\u6784\u5316\u5dee\u5f02\u660e\u7ec6\u3002</div>";
+      }
+      htmlText += "</div>";
+
+      diffDetail.innerHTML = htmlText;
+      diffDetail.scrollTop = 0;
+      syncStructuredScroll();
+
+      const leftPre = diffDetail.querySelector("pre[data-structured-side='left']");
+      const rightPre = diffDetail.querySelector("pre[data-structured-side='right']");
+      const leftHd = diffDetail.querySelector("[data-structured-title='left']");
+      const rightHd = diffDetail.querySelector("[data-structured-title='right']");
+      const leftRaw = String(diff.left_structured_preview || "-");
+      const rightRaw = String(diff.right_structured_preview || "-");
+
+      function bindStructuredRows(rows, autoSelect = true) {
+        for (const row of rows) {
+          row.addEventListener("click", () => {
+            diffDetail.scrollTop = 0;
+            const p = row.getAttribute("data-path") || "";
+            const leftHint = row.getAttribute("data-left-hint") || "";
+            const rightHint = row.getAttribute("data-right-hint") || "";
+            const leftLineAttr = Number(row.getAttribute("data-left-line"));
+            const rightLineAttr = Number(row.getAttribute("data-right-line"));
+            activateRow(row);
+            const leftLine = Number.isFinite(leftLineAttr) && leftLineAttr > 0
+              ? leftLineAttr - 1
+              : findLineByPath(leftRaw, p, leftHint);
+            const rightLine = Number.isFinite(rightLineAttr) && rightLineAttr > 0
+              ? rightLineAttr - 1
+              : findLineByPath(rightRaw, p, rightHint);
+            renderPreWithLineHighlight(leftPre, leftRaw, leftLine);
+            renderPreWithLineHighlight(rightPre, rightRaw, rightLine);
+            if (leftLine >= 0) scrollPreToLine(leftPre, leftLine);
+            if (rightLine >= 0) scrollPreToLine(rightPre, rightLine);
+            setStructuredLocateHead(leftHd, "A \u7ed3\u6784\u5316\u5185\u5bb9\uff08\u5df2\u683c\u5f0f\u5316\uff09", leftLine);
+            setStructuredLocateHead(rightHd, "B \u7ed3\u6784\u5316\u5185\u5bb9\uff08\u5df2\u683c\u5f0f\u5316\uff09", rightLine);
+            if (leftLine < 0 && rightLine < 0) {
+              statusEl.textContent = "\u672a\u627e\u5230\u8be5\u5b57\u6bb5\u7684\u7cbe\u786e\u884c\uff0c\u5df2\u4fdd\u6301\u5f53\u524d\u89c6\u56fe\u3002";
+            } else {
+              statusEl.textContent = `\u5df2\u5b9a\u4f4d\u5230\u5dee\u5f02\u4e0a\u4e0b\u6587\uff1aA\u884c ${leftLine >= 0 ? leftLine + 1 : "-"}\uff0cB\u884c ${rightLine >= 0 ? rightLine + 1 : "-"}`;
+            }
+          });
+        }
+        if (autoSelect && rows.length) {
+          setTimeout(() => rows[0].click(), 0);
+        }
+      }
+
+      function renderGroupRows(groupIndex, autoSelect = false) {
+        const bodyEl = diffDetail.querySelector(`#structuredGroupBody${groupIndex}`);
+        const group = groups[groupIndex];
+        if (!bodyEl || !group) return;
+
+        if (bodyEl.dataset.rendered === "1") {
+          if (autoSelect) {
+            const firstExists = bodyEl.querySelector(".structured-diff-row");
+            if (firstExists) setTimeout(() => firstExists.click(), 0);
+          }
+          return;
+        }
+
+        let tableHtml = "<table><thead><tr><th>\u8def\u5f84</th><th>\u7c7b\u578b</th><th>A</th><th>B</th></tr></thead><tbody>";
+        for (const d of group.rows) {
+          const leftText = toDisplayText(d.left_value, d.left_type);
+          const rightText = toDisplayText(d.right_value, d.right_type);
+          const leftLine = Number.isFinite(Number(d.left_line)) ? Number(d.left_line) : "";
+          const rightLine = Number.isFinite(Number(d.right_line)) ? Number(d.right_line) : "";
+          const fullPath = String(d.path || "");
+          const shortPath = leafPath(fullPath, group.key) || fullPath;
+          tableHtml += `<tr class='structured-diff-row' data-path='${esc(fullPath)}' data-left-hint='${esc(toValueHint(d.left_value, d.left_type))}' data-right-hint='${esc(toValueHint(d.right_value, d.right_type))}' data-left-line='${esc(leftLine)}' data-right-line='${esc(rightLine)}'>`
+            + `<td class='mono'>${esc(shortPath)}</td>`
+            + `<td>${esc(structuredKindLabelZh(d.kind))}</td>`
+            + `<td class='mono'>${esc(leftText)}</td>`
+            + `<td class='mono'>${esc(rightText)}</td>`
+            + "</tr>";
+        }
+        tableHtml += "</tbody></table>";
+
+        bodyEl.innerHTML = tableHtml;
+        bodyEl.dataset.rendered = "1";
+
+        const rows = Array.from(bodyEl.querySelectorAll(".structured-diff-row"));
+        bindStructuredRows(rows, autoSelect);
+      }
+
+      for (const head of diffDetail.querySelectorAll(".structured-group-head")) {
+        head.addEventListener("click", () => {
+          const idx = Number(head.getAttribute("data-group-toggle"));
+          if (!Number.isFinite(idx)) return;
+          const section = head.closest(".structured-group");
+          if (!section) return;
+          const willOpen = !section.classList.contains("open");
+          section.classList.toggle("open", willOpen);
+          if (willOpen) {
+            renderGroupRows(idx, false);
+          }
+        });
+      }
+
+      if (groups.length) {
+        renderGroupRows(0, true);
+      }
+    }
+
+    function renderStructuredParseError(diff) {
+      diffDetail.innerHTML =
+        `<div>left_error: ${esc(diff.left_error || "-")}</div>` +
+        `<div>right_error: ${esc(diff.right_error || "-")}</div>` +
+        "<div class='structured-panels'>"
+        + "<div class='structured-panel'>"
+        + `<div class='hd'>A 原始内容预览 (${esc(diff.left_raw_encoding || "-")})</div>`
+        + `<pre class='mono'>${esc(diff.left_raw_preview || "-")}</pre>`
+        + "</div>"
+        + "<div class='structured-panel'>"
+        + `<div class='hd'>B 原始内容预览 (${esc(diff.right_raw_encoding || "-")})</div>`
+        + `<pre class='mono'>${esc(diff.right_raw_preview || "-")}</pre>`
+        + "</div>"
+        + "</div>";
+      syncStructuredScroll();
+    }
+
+    function syncStructuredScroll() {
+      const containers = diffDetail.querySelectorAll(".structured-panels");
+      for (const container of containers) {
+        const panels = container.querySelectorAll(".structured-panel");
+        if (panels.length < 2) continue;
+        const leftPre = panels[0].querySelector("pre");
+        const rightPre = panels[1].querySelector("pre");
+        if (!leftPre || !rightPre) continue;
+
+        // Use existing track or create one.
+        let track = container.querySelector(".sync-scroll-track");
+        if (!track) {
+          track = document.createElement("div");
+          track.className = "sync-scroll-track";
+          track.title = "拖动同步滚动 A / B 窗口";
+          const inner = document.createElement("div");
+          inner.className = "sync-scroll-track-inner";
+          const thumb = document.createElement("div");
+          thumb.className = "sync-scroll-thumb";
+          inner.appendChild(thumb); track.appendChild(inner);
+          container.insertBefore(track, panels[1]);
+        }
+        const inner = track.querySelector(".sync-scroll-track-inner");
+        const thumb = track.querySelector(".sync-scroll-thumb");
+        if (!inner || !thumb) continue;
+
+        const updateThumb = () => {
+          const lm = Math.max(1, leftPre.scrollHeight - leftPre.clientHeight);
+          const rm = Math.max(1, rightPre.scrollHeight - rightPre.clientHeight);
+          const pct = (leftPre.scrollTop/lm + rightPre.scrollTop/rm) / 2;
+          const th = Math.max(0, inner.clientHeight - (thumb.clientHeight||28));
+          thumb.style.top = (pct * th) + "px";
+          thumb.style.height = Math.round(Math.min(1, Math.max(.08, inner.clientHeight / Math.max(1, Math.max(leftPre.scrollHeight, rightPre.scrollHeight)))) * inner.clientHeight) + "px";
+        };
+        leftPre.addEventListener("scroll", updateThumb, {passive:true});
+        rightPre.addEventListener("scroll", updateThumb, {passive:true});
+        let dragging=false, dsY=0, dsT=0;
+        thumb.addEventListener("mousedown", (e) => { dragging=true; dsY=e.clientY; dsT=parseFloat(thumb.style.top)||0; e.preventDefault(); });
+        document.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          const dy = e.clientY - dsY;
+          const th = Math.max(0, inner.clientHeight - thumb.clientHeight);
+          const nt = Math.max(0, Math.min(th, dsT + dy));
+          thumb.style.top = nt + "px";
+          const pct = th>0 ? nt/th : 0;
+          leftPre.scrollTop = pct * Math.max(0, leftPre.scrollHeight - leftPre.clientHeight);
+          rightPre.scrollTop = pct * Math.max(0, rightPre.scrollHeight - rightPre.clientHeight);
+        });
+        document.addEventListener("mouseup", () => { dragging=false; });
+        updateThumb();
+        new ResizeObserver(() => updateThumb()).observe(leftPre);
+        new ResizeObserver(() => updateThumb()).observe(rightPre);
+      }
+    }
+
+    function renderContentView(diff) {
+      const left = diff.left_content || {};
+      const right = diff.right_content || {};
+      function modeLabel(side) {
+        const mode = String(side.mode || "").toLowerCase();
+        if (mode === "structured") return "结构化内容";
+        if (mode === "text") return "文本内容";
+        if (mode === "binary") return "二进制可读预览";
+        return "内容预览";
+      }
+      function sideHtml(title, side) {
+        const exists = !!side.exists;
+        const content = exists
+          ? (String(side.content || "").trim() || "(空内容)")
+          : "(该侧无文件)";
+        return "<div class='structured-panel'>"
+          + `<div class='hd'>${esc(title)}（${esc(modeLabel(side))}）</div>`
+          + `<pre class='mono'>${esc(content)}</pre>`
+          + "</div>";
+      }
+      diffDetail.innerHTML =
+        "<div class='structured-panels'>"
+        + sideHtml("A 文件内容", left)
+        + sideHtml("B 文件内容", right)
+        + "</div>";
+      syncStructuredScroll();
+    }
+
+    // Render binary diff detail
+    function renderBinaryDiff(diff) {
+      const a = diff.left_binary_context || {};
+      const b = diff.right_binary_context || {};
+      const hunks = diff.readable_hunks || [];
+
+      function inlineDiffPair(leftText, rightText) {
+        const left = String(leftText ?? "");
+        const right = String(rightText ?? "");
+        if (left === right) {
+          return { leftHtml: esc(left), rightHtml: esc(right) };
+        }
+        if (left.length + right.length > 1400) {
+          const context = 160;
+          const minLen = Math.min(left.length, right.length);
+          let start = 0;
+          while (start < minLen && left[start] === right[start]) {
+            start += 1;
+          }
+          let endLeft = left.length - 1;
+          let endRight = right.length - 1;
+          while (endLeft >= start && endRight >= start && left[endLeft] === right[endRight]) {
+            endLeft -= 1;
+            endRight -= 1;
+          }
+
+          const leftDiffStart = Math.min(start, left.length);
+          const rightDiffStart = Math.min(start, right.length);
+          const leftDiffEnd = Math.max(leftDiffStart, endLeft + 1);
+          const rightDiffEnd = Math.max(rightDiffStart, endRight + 1);
+
+          const leftSegStart = Math.max(0, leftDiffStart - context);
+          const rightSegStart = Math.max(0, rightDiffStart - context);
+          const leftSegEnd = Math.min(left.length, leftDiffEnd + context);
+          const rightSegEnd = Math.min(right.length, rightDiffEnd + context);
+
+          const leftHead = (leftSegStart > 0 ? "... " : "") + esc(left.slice(leftSegStart, leftDiffStart));
+          const rightHead = (rightSegStart > 0 ? "... " : "") + esc(right.slice(rightSegStart, rightDiffStart));
+          const leftCore = esc(left.slice(leftDiffStart, leftDiffEnd));
+          const rightCore = esc(right.slice(rightDiffStart, rightDiffEnd));
+          const leftTail = esc(left.slice(leftDiffEnd, leftSegEnd)) + (leftSegEnd < left.length ? " ..." : "");
+          const rightTail = esc(right.slice(rightDiffEnd, rightSegEnd)) + (rightSegEnd < right.length ? " ..." : "");
+          const note = `<span style="color:#8090ad"> [超长行，仅展示差异附近]</span>`;
+          return {
+            leftHtml: leftHead + `<span class="char-del">${leftCore || "&nbsp;"}</span>` + leftTail + note,
+            rightHtml: rightHead + `<span class="char-add">${rightCore || "&nbsp;"}</span>` + rightTail + note,
+          };
+        }
+        const minLen = Math.min(left.length, right.length);
+        let start = 0;
+        while (start < minLen && left[start] === right[start]) {
+          start += 1;
+        }
+        let endLeft = left.length - 1;
+        let endRight = right.length - 1;
+        while (endLeft >= start && endRight >= start && left[endLeft] === right[endRight]) {
+          endLeft -= 1;
+          endRight -= 1;
+        }
+        const leftPrefix = esc(left.slice(0, start));
+        const leftCore = esc(left.slice(start, endLeft + 1));
+        const leftSuffix = esc(left.slice(endLeft + 1));
+        const rightPrefix = esc(right.slice(0, start));
+        const rightCore = esc(right.slice(start, endRight + 1));
+        const rightSuffix = esc(right.slice(endRight + 1));
+        return {
+          leftHtml: leftPrefix + `<span class="char-del">${leftCore || " "}</span>` + leftSuffix,
+          rightHtml: rightPrefix + `<span class="char-add">${rightCore || " "}</span>` + rightSuffix,
+        };
+      }
+
+      let htmlText =
+        `<div>first_diff_offset: ${esc(diff.first_diff_offset)}</div>` +
+        `<div style="margin-top:6px;color:#7a4f00">A解释: ${esc(diff.left_binary_hint || "二进制内容")}</div>` +
+        `<div>可读内容类型(A): ${esc(diff.left_readable_kind || "-")}; error: ${esc(diff.left_readable_error || "-")}</div>` +
+        `<div>可读内容类型(B): ${esc(diff.right_readable_kind || "-")}; error: ${esc(diff.right_readable_error || "-")}</div>` +
+        `<div>可读差异定位: A${esc(diff.readable_first_change_left_line ?? "-")} B${esc(diff.readable_first_change_right_line ?? "-")}; hunk_count=${esc(diff.readable_hunk_count ?? 0)}</div>`;
+
+      if (hunks.length) {
+        htmlText += `<div class="text-diff-toolbar"><label><input id="binaryOnlyChangedRowsToggle" type="checkbox" /> 仅看变更行</label><span>PDF/Excel可读内容差异（含上下文）</span></div>`;
+        htmlText += "<table><thead><tr><th style='width:34%'>路径</th><th style='width:12%'>类型</th><th>A</th><th>B</th></tr></thead><tbody>";
+        for (const h of hunks.slice(0, 6)) {
+          const hunkPath = `hunk#${h.index} A[${h.old_start}-${h.old_end}] B[${h.new_start}-${h.new_end}]`;
+          for (const row of (h.rows || []).slice(0, 220)) {
+            const tag = row.tag || "context";
+            const cls = tag === "delete" ? "del" : tag === "insert" ? "add" : tag === "replace" ? "rep" : "ctx";
+            const leftRaw = row.left_text ?? "";
+            const rightRaw = row.right_text ?? "";
+            const inlinePair = tag === "replace"
+              ? inlineDiffPair(leftRaw, rightRaw)
+              : { leftHtml: esc(leftRaw), rightHtml: esc(rightRaw) };
+            const leftNo = row.left_no ?? "";
+            const rightNo = row.right_no ?? "";
+            const leftWithLine = (leftNo ? `<span style="color:#6b7f9f">[A${esc(leftNo)}]</span> ` : "") + inlinePair.leftHtml;
+            const rightWithLine = (rightNo ? `<span style="color:#6b7f9f">[B${esc(rightNo)}]</span> ` : "") + inlinePair.rightHtml;
+            htmlText += `<tr data-tag="${esc(tag)}">`
+              + `<td class="mono">${esc(hunkPath)}</td>`
+              + `<td>${esc(rowTagLabelZh(tag))}</td>`
+              + `<td class="mono ${cls}">${leftWithLine}</td>`
+              + `<td class="mono ${cls}">${rightWithLine}</td>`
+              + "</tr>";
+          }
+        }
+        htmlText += "</tbody></table>";
+      }
+
+      htmlText +=
+        "<div class='structured-panels'>"
+        + "<div class='structured-panel'>"
+        + "<div class='hd'>A 可读内容预览（PDF/Excel/字符串）</div>"
+        + `<pre class='mono'>${esc(diff.left_readable_preview || "-")}</pre>`
+        + "</div>"
+        + "<div class='structured-panel'>"
+        + "<div class='hd'>B 可读内容预览（PDF/Excel/字符串）</div>"
+        + `<pre class='mono'>${esc(diff.right_readable_preview || "-")}</pre>`
+        + "</div>"
+        + "</div>" +
+        `<div style="margin-top:6px">A(hex)</div><pre class="mono">${esc(a.hex || "")}</pre>` +
+        `<div>A(ascii)</div><pre class="mono">${esc(a.ascii || "")}</pre>` +
+        `<div style="margin-top:6px;color:#7a4f00">B解释: ${esc(diff.right_binary_hint || "二进制内容")}</div>` +
+        `<div style="margin-top:6px">B(hex)</div><pre class="mono">${esc(b.hex || "")}</pre>` +
+        `<div>B(ascii)</div><pre class="mono">${esc(b.ascii || "")}</pre>`;
+      diffDetail.innerHTML = htmlText;
+      syncStructuredScroll();
+
+      const onlyChanged = document.getElementById("binaryOnlyChangedRowsToggle");
+      if (onlyChanged) {
+        // Auto-enable "仅看变更行" for cleaner first view — uncheck to see context lines.
+        onlyChanged.checked = true;
+        const applyOnlyChanged = () => {
+          const hideContext = !!onlyChanged.checked;
+          for (const tr of diffDetail.querySelectorAll("tr[data-tag='context']")) {
+            tr.style.display = hideContext ? "none" : "";
+          }
+        };
+        onlyChanged.addEventListener("change", applyOnlyChanged);
+        applyOnlyChanged();
+      }
+    }
+
+    // Fetch and render a single-file diff detail
+    async function loadFileDiff(path, sampleId = "", batchOriginalPath = "") {
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const isBatch = currentRunKind === "batch";
+      const url = isBatch
+        ? ("/api/batch-file-diff?output_dir=" + encodeURIComponent(outputDir)
+          + "&batch_run_id=" + encodeURIComponent(currentBatchRunId || currentRunId)
+          + "&sample_id=" + encodeURIComponent(sampleId)
+          + "&path=" + encodeURIComponent(batchOriginalPath || path))
+        : ("/api/file-diff?output_dir=" + encodeURIComponent(outputDir)
+          + "&run_id=" + encodeURIComponent(currentRunId)
+          + "&path=" + encodeURIComponent(path));
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "load file diff failed");
+      const diff = data.diff || {};
+      if (currentDiffRows.length > 0) {
+        setPanelCollapsed(detailPanel, false);
+      }
+      applyResultPanelAvailability();
+
+      diffMeta.innerHTML =
+        "<div><b>A文件路径</b><div class='mono'>" + esc(diff.left_actual_path || "-") + "</div></div>"
+        + "<div style='margin-top:6px'><b>B文件路径</b><div class='mono'>" + esc(diff.right_actual_path || "-") + "</div></div>";
+
+      if ((diff.type === "identical") || (String(diff.status || "").toLowerCase() === "identical")) {
+        renderContentView(diff);
+        statusEl.textContent = "内容一致";
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if ((diff.type === "only_in_a") || (String(diff.status || "").toLowerCase() === "only_in_a")) {
+        renderContentView(diff);
+        statusEl.textContent = "仅A存在";
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if ((diff.type === "only_in_b") || (String(diff.status || "").toLowerCase() === "only_in_b")) {
+        renderContentView(diff);
+        statusEl.textContent = "仅B存在";
+        detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      if (diff.type === "text_difference") { renderTextDiff(diff); detailPanel.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (diff.type === "structured_difference") { renderStructuredDiff(diff); detailPanel.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (diff.type === "structured_parse_error") { renderStructuredParseError(diff); detailPanel.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (diff.type === "binary_difference") { renderBinaryDiff(diff); detailPanel.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      diffDetail.textContent = JSON.stringify(diff, null, 2);
+      detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Fetch diff list
+    async function loadDiffList(runId) {
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const keyword = String(viewKeywordInput?.value || "").trim();
+      const diffType = String(viewTypeSelect?.value || "").trim();
+      const ext = String(viewExtInput?.value || "").trim();
+      const dirPrefix = String(viewDirInput?.value || "").trim();
+      const limit = getViewLimitText();
+      const isBatch = currentRunKind === "batch";
+      const url = isBatch
+        ? ("/api/batch-diff-list?output_dir=" + encodeURIComponent(outputDir)
+          + "&batch_run_id=" + encodeURIComponent(currentBatchRunId || runId)
+          + "&keyword=" + encodeURIComponent(keyword)
+          + "&diff_type=" + encodeURIComponent(diffType)
+          + "&ext=" + encodeURIComponent(ext)
+          + "&dir=" + encodeURIComponent(dirPrefix)
+          + "&limit=" + encodeURIComponent(limit))
+        : ("/api/diff-list?output_dir=" + encodeURIComponent(outputDir)
+          + "&run_id=" + encodeURIComponent(runId)
+          + "&keyword=" + encodeURIComponent(keyword)
+          + "&diff_type=" + encodeURIComponent(diffType)
+          + "&ext=" + encodeURIComponent(ext)
+          + "&dir=" + encodeURIComponent(dirPrefix)
+          + "&limit=" + encodeURIComponent(limit));
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "load diff list failed");
+      currentRunId = runId;
+      currentFilteredTotal = data.filtered_total || 0;
+      renderDiffRows(data.differences || []);
+      applyDirTreeActive();
+      if (currentDiffRows.length > 0) {
+        setPanelCollapsed(indexPanel, false);
+        setPanelCollapsed(detailPanel, false);
+      } else {
+        setPanelCollapsed(indexPanel, true);
+        setPanelCollapsed(detailPanel, true);
+      }
+      applyResultPanelAvailability();
+      statusEl.textContent = "文件索引已加载";
+    }
+
+    // Fetch history runs
+    async function loadHistory() {
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const resp = await fetch("/api/history?output_dir=" + encodeURIComponent(outputDir));
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "load history failed");
+      renderHistory(data.history || []);
+    }
+
+    function renderHistory(history) {
+      historyTable.innerHTML = "";
+      historyMap = {};
+      if (!history.length) {
+        historyTable.innerHTML = "<tr><td colspan='6'>暂无执行记录</td></tr>";
+        return;
+      }
+      function outputBaseFromRunPath(runPath) {
+        const p = String(runPath || "");
+        if (!p) return "";
+        const slash = Math.max(p.lastIndexOf("/"), p.lastIndexOf("\\\\"));
+        if (slash < 0) return "";
+        return p.slice(0, slash);
+      }
+      for (const item of history) {
+        historyMap[item.run_id] = item;
+        const kind = String(item.run_kind || "single");
+        const isBatch = kind === "batch";
+        const diffCount = isBatch
+          ? ((item.summary || {}).total_different_files ?? "-")
+          : ((item.summary || {}).different_file_count ?? "-");
+        const sampleCount = isBatch
+          ? ((item.summary || {}).total_samples ?? item.sample_count ?? "-")
+          : "-";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${esc(item.run_id)}</td>
+          <td>${esc(isBatch ? "批量" : "单次")}</td>
+          <td>${esc(item.created_at || "-")}</td>
+          <td>${esc(diffCount)}</td>
+          <td>${esc(sampleCount)}</td>
+          <td>
+            <button class="small ghost" data-run="${esc(item.run_id)}" data-act="view">报告</button>
+            <button class="small ghost" data-run="${esc(item.run_id)}" data-act="load">加载</button>
+            <button class="small ghost" data-run="${esc(item.run_id)}" data-act="download_word">docx</button>
+            <button class="small ghost" data-run="${esc(item.run_id)}" data-act="download_excel">xlsx</button>
+          </td>`;
+        tr.querySelector("button[data-act='view']").setAttribute("data-run-path", item.run_path || "");
+        tr.querySelector("button[data-act='load']").setAttribute("data-run-path", item.run_path || "");
+        tr.querySelector("button[data-act='download_word']").setAttribute("data-run-path", item.run_path || "");
+        tr.querySelector("button[data-act='download_word']").setAttribute("data-kind", kind);
+        tr.querySelector("button[data-act='download_excel']").setAttribute("data-run-path", item.run_path || "");
+        tr.querySelector("button[data-act='download_excel']").setAttribute("data-kind", kind);
+        tr.querySelector("button[data-act='view']").setAttribute("data-report-html", item.report_html || "");
+        tr.querySelector("button[data-act='view']").setAttribute("data-kind", kind);
+        tr.querySelector("button[data-act='load']").setAttribute("data-kind", kind);
+        historyTable.appendChild(tr);
+      }
+      for (const btn of historyTable.querySelectorAll("button[data-run]")) {
+        btn.addEventListener("click", async () => {
+          const runId = btn.getAttribute("data-run");
+          const act = btn.getAttribute("data-act");
+          const runKind = btn.getAttribute("data-kind") || "single";
+          const histItem = historyMap[runId] || {};
+          const runPath = btn.getAttribute("data-run-path") || "";
+          const reportHtmlPath = btn.getAttribute("data-report-html") || "";
+          const outputBase = outputBaseFromRunPath(runPath);
+          if (outputBase) {
+            document.getElementById("outputDir").value = outputBase;
+          }
+          try {
+            if (act === "view") {
+              statusEl.textContent = "正在打开报告...";
+              if (runKind === "batch") {
+                openBatchReport(runId, outputBase, reportHtmlPath);
+              } else {
+                openReport(runId, reportHtmlPath);
+              }
+              statusEl.textContent = "报告已打开";
+              return;
+            }
+
+            if (act === "download_word" || act === "download_excel") {
+              const ext = act === "download_excel" ? ".xlsx" : ".docx";
+              const filePath = (runPath || "").replace(/[\\\\/]+$/, "") + "/" + runId + ext;
+              const displayName = runId + ext;
+              if (filePath) {
+                const url = "/api/download?path=" + encodeURIComponent(filePath)
+                  + "&name=" + encodeURIComponent(displayName)
+                  + "&output_dir=" + encodeURIComponent(outputBase || "");
+                window.open(url, "_blank");
+              }
+              return;
+            }
+
+            resetIndexFilters();
+
+            if (runKind === "batch") {
+              currentRunKind = "batch";
+              currentBatchRunId = runId;
+                  await loadBatchRun(runId, outputBase);
+              return;
+            }
+
+            currentRunKind = "single";
+            currentBatchRunId = null;
+            statusEl.textContent = "正在加载该次运行结果...";
+            currentRunId = runId;
+              renderSummary(histItem.summary || {}, histItem.analytics || {});
+            historyMeta.textContent =
+              "当前运行: " + (runId || "-") + "\\n"
+              + "差异文件数: " + ((histItem.summary || {}).different_file_count ?? "-") + "\\n"
+              + "提示: 点击“报告”可在新窗口查看完整 HTML 报告。";
+            await loadDirTree(runId);
+            await loadDiffList(runId);
+            const preferred = pickPreferredRow(currentDiffRows);
+            if (preferred) {
+              await loadFileDiff(preferred.path, preferred.sample_id || "", preferred.batch_original_path || "");
+            } else {
+              diffMeta.textContent = "该次运行在当前筛选条件下没有差异项。";
+              diffDetail.textContent = "";
+            }
+            statusEl.textContent = "运行结果加载完成。";
+          } catch (err) {
+            statusEl.textContent = "加载失败: " + err.message;
+            diffMeta.textContent = "加载失败: " + err.message;
+          }
+        });
+      }
+    }
+
+    // Open single-run report
+    function openReport(runId, reportHtmlPath = "") {
+      const directPath = String(reportHtmlPath || "").trim();
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const url = directPath
+        ? ("/api/report-html-path?report_html=" + encodeURIComponent(directPath)
+          + "&output_dir=" + encodeURIComponent(outputDir)
+          + "&run_id=" + encodeURIComponent(runId || ""))
+        : ("/api/report-html?output_dir=" + encodeURIComponent(outputDir)
+          + "&run_id=" + encodeURIComponent(runId));
+      const win = window.open(url, "_blank");
+      if (!win) {
+        historyMeta.textContent = "浏览器拦截了新窗口，请允许弹窗后重试。";
+      } else {
+        historyMeta.textContent = "报告已在新窗口打开：run_id=" + runId;
+      }
+    }
+
+    // Open batch summary report
+    function openBatchReport(batchRunId, outputBase = "", reportHtmlPath = "") {
+      if (!batchRunId) return;
+      const directPath = String(reportHtmlPath || "").trim();
+      const outputDir = outputBase || document.getElementById("outputDir").value.trim();
+      const url = directPath
+        ? ("/api/report-html-path?report_html=" + encodeURIComponent(directPath)
+          + "&output_dir=" + encodeURIComponent(outputDir)
+          + "&batch_run_id=" + encodeURIComponent(batchRunId))
+        : ("/api/batch-report-html?output_dir=" + encodeURIComponent(outputDir)
+          + "&batch_run_id=" + encodeURIComponent(batchRunId));
+      const win = window.open(url, "_blank");
+      if (!win) {
+        historyMeta.textContent = "浏览器拦截了新窗口，请允许弹窗后重试。";
+      }
+    }
+
+    function openBatchSampleReport(batchRunId, sampleId) {
+      if (!batchRunId || !sampleId) return;
+      const outputDir = document.getElementById("outputDir").value.trim();
+      const url = "/api/batch-sample-report-html?output_dir=" + encodeURIComponent(outputDir)
+        + "&batch_run_id=" + encodeURIComponent(batchRunId)
+        + "&sample_id=" + encodeURIComponent(sampleId);
+      const win = window.open(url, "_blank");
+      if (!win) {
+        historyMeta.textContent = "浏览器拦截了新窗口，请允许弹窗后重试。";
+      }
+    }
+
+    async function loadBatchSampleDiff(batchRunId, sampleId, outputBase = "") {
+      if (!batchRunId || !sampleId) return;
+      const baseDir = (outputBase || document.getElementById("outputDir").value.trim()).replace(/[\\\\/]+$/, "");
+      const sampleOutputBase = baseDir + "/" + batchRunId + "/samples";
+      document.getElementById("outputDir").value = sampleOutputBase;
+      currentRunId = sampleId;
+      statusEl.textContent = "正在加载样本差异索引...";
+      try {
+        await loadDirTree(sampleId);
+        await loadDiffList(sampleId);
+        const preferred = pickPreferredRow(currentDiffRows);
+        if (preferred) {
+          await loadFileDiff(preferred.path, preferred.sample_id || "", preferred.batch_original_path || "");
+        } else {
+          diffMeta.textContent = "该样本在当前筛选条件下没有差异项。";
+          diffDetail.textContent = "";
+        }
+        historyMeta.textContent =
+          "当前查看样本: " + sampleId + "\\n"
+          + "所属批量运行: " + batchRunId + "\\n"
+          + "提示: 可在历史运行中重新点该批量记录的“加载”，自动切换样本查看。";
+        statusEl.textContent = "样本差异已加载，可在差异索引区域定位查看。";
+      } catch (err) {
+        statusEl.textContent = "加载样本差异失败: " + err.message;
+        diffMeta.textContent = "加载样本差异失败: " + err.message;
+      }
+    }
+
+    async function loadBatchRun(batchRunId, outputBase = "") {
+      if (!batchRunId) return;
+      currentRunKind = "batch";
+      currentBatchRunId = batchRunId;
+      const baseDir = outputBase || document.getElementById("outputDir").value.trim();
+      document.getElementById("outputDir").value = baseDir;
+      currentRunId = batchRunId;
+      statusEl.textContent = "正在读取批量运行详情...";
+      const url = "/api/batch-summary?output_dir=" + encodeURIComponent(baseDir)
+        + "&batch_run_id=" + encodeURIComponent(batchRunId);
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "load batch summary failed");
+
+      const summary = data.summary || {};
+      renderSummary(summary, {});
+
+      await loadDirTree(batchRunId);
+      await loadDiffList(batchRunId);
+      const preferred = pickPreferredRow(currentDiffRows);
+      if (preferred) {
+        await loadFileDiff(preferred.path, preferred.sample_id || "", preferred.batch_original_path || "");
+      } else {
+        diffMeta.textContent = "该批量运行在当前筛选条件下没有差异项。";
+        diffDetail.textContent = "";
+      }
+      historyMeta.textContent =
+        "批量运行: " + batchRunId + "\\n"
+        + "样本总数: " + (summary.total_samples ?? "-")
+        + "，有差异样本: " + (summary.samples_with_diff ?? "-") + "\\n"
+        + "说明: 差异索引目录已按“样本ID/目录/文件”合并展示。";
+      statusEl.textContent = "批量运行已加载，差异索引已按样本区分。";
+    }
+
+    applyViewFilterBtn.addEventListener("click", async () => {
+      if (!currentRunId) {
+        statusEl.textContent = "请先执行比对或先从历史加载一次运行。";
+        return;
+      }
+      await loadDirTree(currentRunId);
+      await loadDiffList(currentRunId);
+      const preferred = pickPreferredRow(currentDiffRows);
+      if (preferred) {
+        await loadFileDiff(preferred.path, preferred.sample_id || "", preferred.batch_original_path || "");
+      } else {
+        diffMeta.textContent = "筛选后没有差异项。";
+        diffDetail.textContent = "";
+      }
+    });
+
+    dirSearchInput.addEventListener("input", () => {
+      renderDirTree(currentTreeData);
+    });
+
+    for (const btn of document.querySelectorAll("button.pick-dir[data-target]")) {
+      btn.addEventListener("click", async () => {
+        const targetId = btn.getAttribute("data-target");
+        if (!targetId) return;
+        await pickDirectoryForInput(targetId);
+      });
+    }
+
+    let progressPollTimer = null;
+
+    // Poll backend progress and update progress bar
+    function startProgressPolling() {
+      const wrap = document.getElementById("progressWrap");
+      const fill = document.getElementById("progressFill");
+      const text = document.getElementById("progressText");
+      if (!wrap || !fill || !text) return;
+      wrap.style.display = "";
+      fill.className = "progress-fill indeterminate";
+      fill.style.width = "";
+      text.textContent = "准备中...";
+      progressPollTimer = setInterval(async () => {
+        try {
+          const resp = await fetch("/api/progress");
+          const data = await resp.json();
+          if (!data.ok) return;
+          const phase = data.phase || "idle";
+          if (phase === "idle") {
+            text.textContent = "即将完成...";
+            fill.className = "progress-fill indeterminate";
+            return;
+          }
+          const current = data.current || "";
+          const idx = data.index || 0;
+          const total = data.total || 0;
+          if (total > 0 && idx > 0) {
+            const pct = Math.min(100, Math.round((idx / total) * 100));
+            fill.className = "progress-fill";
+            fill.style.width = pct + "%";
+            text.textContent = `${current}  (${idx} / ${total}  ${pct}%)`;
+          } else {
+            fill.className = "progress-fill indeterminate";
+            text.textContent = current || "处理中...";
+          }
+        } catch (e) {}
+      }, 500);
+    }
+
+    function stopProgressPolling() {
+      if (progressPollTimer) {
+        clearInterval(progressPollTimer);
+        progressPollTimer = null;
+      }
+      const wrap = document.getElementById("progressWrap");
+      const fill = document.getElementById("progressFill");
+      const text = document.getElementById("progressText");
+      if (wrap) wrap.style.display = "none";
+      if (fill) { fill.className = "progress-fill"; fill.style.width = "0%"; }
+      if (text) text.textContent = "";
+    }
+
+    // Main action: run compare (single / batch)
+    runBtn.addEventListener("click", async () => {
+      runBtn.disabled = true;
+      comparing = true;
+      statusEl.textContent = "正在执行比对，请稍候...";
+      setResultPanelsCollapsed(true);
+      currentDiffRows = [];
+      currentFilteredTotal = 0;
+      resetIndexFilters();
+      summaryEl.innerHTML = "";
+      diffTable.innerHTML = "";
+      diffMeta.textContent = "等待比对结果...";
+      diffDetail.textContent = "";
+      startProgressPolling();
+      try {
+        const mode = runModeSel.value;
+        const commonPayload = {
+          output_dir: document.getElementById("outputDir").value.trim(),
+          extract_archives: true,
+          max_structured_diffs: 30000,
+          path_keyword: document.getElementById("cmpPathKeyword").value.trim(),
+          include_extensions: splitToList(document.getElementById("cmpExts").value),
+          include_prefixes: splitToList(document.getElementById("cmpIncludePrefixes").value),
+          exclude_prefixes: splitToList(document.getElementById("cmpExcludePrefixes").value),
+          include_globs: splitToList(document.getElementById("cmpIncludeGlobs").value),
+          exclude_globs: splitToList(document.getElementById("cmpExcludeGlobs").value),
+          include_dirs: splitToList(document.getElementById("cmpIncludeDirs").value),
+          exclude_dirs: splitToList(document.getElementById("cmpExcludeDirs").value),
+        };
+
+        if (mode === "batch") {
+          const batchPayload = {
+            ...commonPayload,
+            sample_root_dir: sampleRootDirInput.value.trim(),
+            max_workers: parseInt(threadCountSel?.value || "1", 10) || 1
+          };
+          const resp = await fetch("/api/batch-compare", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(batchPayload)
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || "batch compare failed");
+
+          currentRunId = null;
+          currentRunKind = "batch";
+          currentBatchRunId = data.batch_run_id || null;
+          currentDiffRows = [];
+          currentTreeData = { count: 0, diff_count: 0, ok_count: 0, children: [] };
+          dirTree.innerHTML = "";
+          diffTable.innerHTML = "";
+          diffListInfo.textContent = "";
+          diffMeta.textContent = "";
+          diffDetail.textContent = "";
+          applyResultPanelAvailability();
+          renderSummary(data.summary || {}, {});
+          await loadHistory();
+          await loadBatchRun(data.batch_run_id || "", commonPayload.output_dir);
+          historyMeta.textContent =
+            "批量运行: " + (data.batch_run_id || "-") + "\\n"
+            + "样本总数: " + ((data.summary || {}).total_samples ?? "-") + "\\n"
+            + "提示: 已在同页自动加载一个样本到差异索引。";
+          statusEl.textContent = "批量比对完成";
+          return;
+        }
+        const singlePayload = {
+          ...commonPayload,
+          a_dir: document.getElementById("aDir").value.trim(),
+          b_dir: document.getElementById("bDir").value.trim(),
+        };
+        const resp = await fetch("/api/compare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(singlePayload)
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "compare failed");
+        currentRunKind = "single";
+        currentBatchRunId = null;
+        currentRunId = data.run_id || null;
+        renderSummary(data.summary || {}, data.analytics || {});
+        historyMeta.textContent =
+          "当前运行: " + (currentRunId || "-") + "\\n"
+          + "差异文件数: " + ((data.summary || {}).different_file_count ?? "-") + "\\n"
+          + "提示: 点击历史中的“报告”按钮可打开 HTML 报告。";
+        statusEl.textContent = "比对完成";
+        await loadHistory();
+        if (currentRunId) {
+          await loadDirTree(currentRunId);
+          await loadDiffList(currentRunId);
+        }
+        const preferred = pickPreferredRow(currentDiffRows);
+        if (currentRunId && preferred) {
+          await loadFileDiff(preferred.path, preferred.sample_id || "", preferred.batch_original_path || "");
+        } else {
+          diffMeta.textContent = "筛选后没有差异项。";
+        }
+      } catch (err) {
+        statusEl.textContent = "失败: " + err.message;
+        diffMeta.textContent = "失败: " + err.message;
+      } finally {
+        comparing = false;
+        stopProgressPolling();
+        runBtn.disabled = false;
+      }
+    });
+
+    runModeSel.addEventListener("change", () => {
+      updateModeUI();
+    });
+
+    // Init page: bind UI handlers and load history
+    window.addEventListener("load", async () => {
+      bindPanelToggle(indexPanel, toggleIndexPanelBtn);
+      bindPanelToggle(detailPanel, toggleDetailPanelBtn);
+      setResultPanelsCollapsed(true);
+      updateModeUI();
+      resetIndexFilters();
+      try {
+        await loadHistory();
+      } catch (err) {
+        statusEl.textContent = "加载历史失败: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
+

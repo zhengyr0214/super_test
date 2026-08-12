@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-from flask import Flask, session,request,render_template,jsonify
+﻿# -*- coding: utf-8 -*-
+from flask import Flask, session,request,render_template,jsonify,Response,send_file
 from datetime import datetime, timedelta
 import os
 from functools import wraps
@@ -30,7 +30,11 @@ from services.mock_ysrpa_get_sms_code_3200 import get_sms_code_3200
 from services.mock_ysrpa_login_3200 import get_login_3200
 from services.login import require_login,houtai_login,houtai_logout,houtai_check_session,houtai_update_config,houtai_get_auth_logs
 from services.deepseek_service import run_deepseek,download_file,aids_index
+from services.ab_compare_bridge import ab_compare_index, proxy_ab_compare
 from mock_kg.rpa_ziyan import rpa_ziyan
+from mock_kg.ziyan_logger import log_call
+from mock_kg.mock_logger import log_call as log_mock_call
+
 from services.mock_rpa_zy_xiadan import rpa_ziyan_apply
 from services.mock_rpa_zy_tijiao import rpa_ziyan_submit,send_nsrsbh
 from services.mock_rpa_zy_fasongduanxin import rpa_ziyan_sendMobileCode
@@ -45,7 +49,8 @@ from mock_kg.rpa_qxy import kaig_rpa_qxy
 from services.phone import get_httplist,add_http,dele_http,update_http,get_folder_data,add_folder,update_folder,delete_folder,move_window
 from services.xmind import get_projects,get_project,get_project_stats,get_test_case,update_test_case_status,update_test_case_notes,upload_attachment,get_attachment,delete_attachment,export_project,delete_project,upload_xmind,check_execution_completion
 from services.mock_yh_jcyh_sq import jcyh_sq
-
+from services.data_file import api_data_file_upload,api_data_file_list,api_data_file_preview,api_data_file_download,api_data_file_delete,api_data_file_map
+from services.online_cases import list_online_cases,create_online_case,get_online_case,update_online_case,delete_online_case,sync_online_case_to_repo
 
 
 # 在程序最开始配置日志
@@ -63,16 +68,102 @@ logger = logging.getLogger(__name__)
 # 获取项目根目录路径
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 template_dir = os.path.join(project_root, 'templates')
-static_dir = os.path.join(project_root, 'images')
+
+# 统一静态资源目录：优先使用 src/static，兼容 images
+static_dir_candidates = [
+    os.path.join(project_root, 'src', 'static'),
+    os.path.join(project_root, 'images')
+]
+static_dir = next((path for path in static_dir_candidates if os.path.isdir(path)), static_dir_candidates[0])
 
 app = Flask(__name__,static_folder=static_dir,template_folder=template_dir)
 app.secret_key = '515326'  # 请在生产环境中使用更复杂的密钥
+
 
 app.config['DEBUG'] = True
 
 # 添加这一行来初始化CORS支持
 from flask_cors import CORS
 CORS(app)  # 允许所有来源访问
+# 统一UI资源（自动注入到所有HTML页面）
+UNIFIED_SYSTEM_CSS = '/static/css/unified-system.css?v=20260729.42'
+UNIFIED_SYSTEM_JS = '/static/js/unified-system.js?v=20260804.1'
+
+
+@app.after_request
+def inject_unified_ui_assets(response):
+    """为全部 HTML 响应注入统一样式与交互增强脚本。"""
+    content_type = (response.headers.get('Content-Type') or '').lower()
+
+    # 仅处理 html，避免影响 API/下载/流式响应
+    if 'text/html' not in content_type:
+        return response
+    if response.direct_passthrough:
+        return response
+
+    try:
+        body = response.get_data(as_text=True)
+        if not body:
+            return response
+
+        if '</head>' in body:
+            body = body.replace(
+                '<head>',
+                '<head><style>html,body{background:#fff!important}.header{background:#475569!important;color:#fff!important}</style>',
+                1
+            )
+
+        if UNIFIED_SYSTEM_CSS not in body and '</head>' in body:
+            body = body.replace(
+                '</head>',
+                f'    <link rel="stylesheet" href="{UNIFIED_SYSTEM_CSS}">\n</head>',
+                1
+            )
+
+        if UNIFIED_SYSTEM_JS not in body and '</body>' in body:
+            body = body.replace(
+                '</body>',
+                f'    <script src="{UNIFIED_SYSTEM_JS}"></script>\n</body>',
+                1
+            )
+
+        response.set_data(body)
+        response.headers['Content-Length'] = str(len(body.encode('utf-8')))
+        return response
+    except Exception:
+        return response
+
+# 挡板 API 调用响应捕获（after_request 时数据已就绪）
+@app.after_request
+def capture_mock_response(response):
+    if response.direct_passthrough:
+        return response
+    path = request.path
+    # 匹配挡板 API
+    mock_map = {
+        '/tax/apply/order': 'sz', '/tax/auth/submit': 'sz', '/tax/auth/sendMobileCode': 'sz',
+        '/tax/auth/codeSubmit': 'sz', '/tax/auth/query': 'sz',
+        '/tax/apply/order/new': 'zy', '/tax/auth/submit/new': 'zy', '/tax/auth/sendMobileCode/new': 'zy',
+        '/tax/auth/codeSubmit/new': 'zy', '/tax/auth/query/new': 'zy',
+        '/rpa_qxy': 'qx',
+    }
+    name = None
+    for prefix, n in mock_map.items():
+        if path == prefix:
+            name = n
+            break
+    if not name:
+        if path.startswith('/ysrpa'): name = 'zj'
+        elif path.startswith('/qxy'): name = 'qx'
+        elif path.startswith('/jcyh'): name = 'jc'
+    if name:
+        try:
+            resp_text = response.get_data(as_text=True)[:500] if response.get_data() else ''
+            from mock_kg.mock_logger import log_call as log_mock
+            log_mock(name, path, resp_text)
+        except Exception:
+            pass
+    return response
 
 #首页
 @app.route('/', methods=['GET'])
@@ -172,6 +263,18 @@ def html_aianli():
     response = aids_index()
     return response
 
+
+#ai智能比对
+@app.route('/deepseek-bid.html', methods=['GET'])
+def html_ai_compare():
+    logger.debug("请求接口：/deepseek-bid.html,响应结果：deepseek-bid.html")
+    return ab_compare_index()
+
+#AI智能比对代理（将 ab_compare_tool 服务挂到当前系统下）
+@app.route('/ab-compare/', defaults={'subpath': ''}, methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
+@app.route('/ab-compare/<path:subpath>', methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
+def proxy_ai_compare(subpath):
+    return proxy_ab_compare(subpath)
 #小工具
 @app.route('/sendkafka.html', methods=['GET'])
 def html_sendkafka():
@@ -195,6 +298,9 @@ def html_phone():
 def function_kaig_rpa_shouzhan():
     logger.debug("请求接口：/shouzhan,调用方法：rpa_shouzhan")
     response = rpa_shouzhan()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/shouzhan", _resp_text)
     return response
 
 #案例列表获取接口
@@ -272,6 +378,9 @@ def function_update_bug(id):
 def function_kaig_rpays_zhejiang():
     logger.debug("请求接口：/rpays_zhejiang,调用方法：kaig_rpays_zhejiang")
     response = kaig_rpays_zhejiang()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/rpays_zhejiang", _resp_text)
     return response
 
 #江苏RPA银税挡板
@@ -279,6 +388,9 @@ def function_kaig_rpays_zhejiang():
 def function_kaig_rpays_jiangsu():
     logger.debug("请求接口：/rpays_jiangsu,调用方法：kaig_rpays_jiangsu")
     response = kaig_rpays_jiangsu()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("js", "/rpays_jiangsu", _resp_text)
     return response
 
 #齐鲁银行挡板
@@ -286,6 +398,9 @@ def function_kaig_rpays_jiangsu():
 def function_kaig_yh_qilu():
     logger.debug("请求接口：/qlyh,调用方法：kaig_yh_qilu")
     response = kaig_yh_qilu()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("ql", "/qlyh", _resp_text)
     return response
 
 #金城银行挡板
@@ -293,6 +408,9 @@ def function_kaig_yh_qilu():
 def function_kaig_yh_jincheng():
     logger.debug("请求接口：/jcyh,调用方法：kaig_yh_jincheng")
     response = kaig_yh_jincheng()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("jc", "/jcyh", _resp_text)
     return response
 
 #发送KAFKA
@@ -559,6 +677,9 @@ def function_get_planlist():
 def function_rpa_shouzhan_xiadan():
     logger.debug("请求接口：/tax/apply/order,调用方法：rpa_shouzhan_apply")
     response = rpa_shouzhan_apply()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/tax/apply/order/new", _resp_text)
     return response
 
 #SZ提交授权接口
@@ -566,6 +687,9 @@ def function_rpa_shouzhan_xiadan():
 def function_rpa_shouzhan_submit():
     logger.debug("请求接口：/tax/auth/submit,调用方法：rpa_shouzhan_submit")
     response = rpa_shouzhan_submit()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/tax/auth/submit/new", _resp_text)
     return response
 
 #SZ发送验证码接口
@@ -573,6 +697,9 @@ def function_rpa_shouzhan_submit():
 def function_rpa_shouzhan_sendsms():
     logger.debug("请求接口：/tax/auth/sendMobileCode,调用方法：rpa_shouzhan_sendMobileCode")
     response = rpa_shouzhan_sendMobileCode()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/tax/auth/sendMobileCode/new", _resp_text)
     return response
 
 #SZ验证码提交接口
@@ -580,6 +707,9 @@ def function_rpa_shouzhan_sendsms():
 def function_rpa_shouzhan_yzmtj():
     logger.debug("请求接口：/tax/auth/codeSubmit,调用方法：")
     response = rpa_shouzhan_codeSubmit()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/tax/auth/codeSubmit/new", _resp_text)
     return response
 
 #SZ轮询接口
@@ -587,6 +717,9 @@ def function_rpa_shouzhan_yzmtj():
 def function_rpa_shouzhan_lunxun():
     logger.debug("请求接口：/tax/auth/query,调用方法：rpa_shouzhan_query")
     response = rpa_shouzhan_query(send_shouzhan_nsrsbh.nsrsbh)
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("sz", "/tax/auth/query/new", _resp_text)
     return response
 
 #浙江银税rpa获取验证码接口
@@ -663,11 +796,50 @@ def function_kaig_rpa_ziyan():
     response = rpa_ziyan()
     return response
 
+#自研挡板日志
+@app.route('/api/ziyan_logs', methods=['GET'])
+def function_ziyan_logs():
+    from flask import jsonify
+    from mock_kg.ziyan_logger import get_logs
+    log_type = request.args.get('type')
+    limit = int(request.args.get('limit', 50))
+    return jsonify({'success': True, 'data': get_logs(limit, log_type)})
+
+#通用挡板日志
+@app.route('/api/mock_logs/<name>', methods=['GET'])
+def function_mock_logs(name):
+    from flask import jsonify
+    from mock_kg.mock_logger import get_logs
+    log_type = request.args.get('type')
+    limit = int(request.args.get('limit', 50))
+    return jsonify({'success': True, 'data': get_logs(name, limit, log_type)})
+
+#汇总挡板日志
+@app.route('/api/mock_logs_all', methods=['GET'])
+def function_mock_logs_all():
+    from flask import jsonify
+    from mock_kg.mock_logger import get_logs
+    all_names = ['zy', 'sz', 'zj', 'js', 'ql', 'jc', 'qx', 'ya']
+    log_type = request.args.get('type')
+    limit = int(request.args.get('limit', 200))
+    all_logs = []
+    for name in all_names:
+        logs = get_logs(name, limit=20, log_type=log_type)
+        for l in logs:
+            l['_source'] = name
+        all_logs.extend(logs)
+    # Sort by timestamp desc
+    all_logs.sort(key=lambda x: x.get('timestamp', ''), reverse=True)
+    return jsonify({'success': True, 'data': all_logs[:limit]})
+
 #自研下单接口
 @app.route('/tax/apply/order/new', methods=['POST'])
 def function_rpa_ziyan_xiadan():
     logger.debug("请求接口：/tax/apply/order/new,调用方法：rpa_ziyan_apply")
     response = rpa_ziyan_apply()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zy", "/tax/apply/order/new", _resp_text)
     return response
 
 #自研提交授权接口
@@ -675,6 +847,9 @@ def function_rpa_ziyan_xiadan():
 def function_rpa_ziyan_submit():
     logger.debug("请求接口：/tax/auth/submit/new,调用方法：rpa_ziyan_submit")
     response = rpa_ziyan_submit()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zy", "/tax/auth/submit/new", _resp_text)
     return response
 
 #自研发送验证码接口
@@ -682,6 +857,9 @@ def function_rpa_ziyan_submit():
 def function_rpa_ziyan_sendsms():
     logger.debug("请求接口：/tax/auth/sendMobileCode/new,调用方法：rpa_ziyan_sendMobileCode")
     response = rpa_ziyan_sendMobileCode()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zy", "/tax/auth/sendMobileCode/new", _resp_text)
     return response
 
 #自研验证码提交接口
@@ -689,6 +867,9 @@ def function_rpa_ziyan_sendsms():
 def function_rpa_ziyan_yzmtj():
     logger.debug("请求接口：/tax/auth/codeSubmit/new,调用方法：")
     response = rpa_ziyan_codeSubmit()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zy", "/tax/auth/codeSubmit/new", _resp_text)
     return response
 
 #自研轮询接口
@@ -696,6 +877,9 @@ def function_rpa_ziyan_yzmtj():
 def function_rpa_ziyan_lunxun():
     logger.debug("请求接口：/tax/auth/query/new,调用方法：rpa_ziyan_query")
     response = rpa_ziyan_query(send_nsrsbh.nsrsbh)
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zy", "/tax/auth/query/new", _resp_text)
     return response
 
 
@@ -705,48 +889,72 @@ def function_rpa_ziyan_lunxun():
 def function_kaig_ysrpa_auth():
     logger.debug("请求接口：/ysrpa_auth,调用方法：kaig_ysrpa_auth")
     response = kaig_ysrpa_auth()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("js", "/ysrpa/auth", _resp_text)
     return response
 #1.提交登录要素
 @app.route('/yshd/task/submit', methods=['POST'])
 def function_ysrpa_submit():
     logger.debug("请求接口：/yshd/task/submit,调用方法：ysrpa_submit")
     response = ysrpa_submit()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/submit", _resp_text)
     return response
 #2.触发【发送验证码】动作
 @app.route('/yshd/auth/sendSmsCode', methods=['POST'])
 def function_ysrpa_sendSmsCode():
     logger.debug("请求接口：/yshd/auth/sendSmsCode,调用方法：ysrpa_sendSmsCode")
     response = ysrpa_sendSmsCode()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/sendSmsCode", _resp_text)
     return response
 #3.提交【短信验证码】
 @app.route('/yshd/auth/submitSmsCode', methods=['POST'])
 def function_ysrpa_submitSmsCode():
     logger.debug("请求接口：/yshd/auth/submitSmsCode,调用方法：ysrpa_submitSmsCode")
     response = ysrpa_submitSmsCode()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/submitSmsCode", _resp_text)
     return response
 #4.获取【⼆次短验的⼿机号码】
 @app.route('/yshd/auth/getPhoneNumberSecond', methods=['POST'])
 def function_ysrpa_getPhoneNumberSecond():
     logger.debug("请求接口：/yshd/auth/getPhoneNumberSecond,调用方法：ysrpa_getPhoneNumberSecond")
     response = ysrpa_getPhoneNumberSecond()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/getPhoneNumberSecond", _resp_text)
     return response
 #5.触发【⼆次发送验证码】动作
 @app.route('/yshd/auth/sendSmsCodeSecond', methods=['POST'])
 def function_ysrpa_sendSmsCodeSecond():
     logger.debug("请求接口：/yshd/auth/sendSmsCodeSecond,调用方法：ysrpa_sendSmsCodeSecond")
     response = ysrpa_sendSmsCodeSecond()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/sendSmsCodeSecond", _resp_text)
     return response
 #6.提交【⼆次短信验证码】
 @app.route('/yshd/auth/submitSmsCodeSecond', methods=['POST'])
 def function_ysrpa_submitSmsCodeSecond():
     logger.debug("请求接口：/yshd/auth/submitSmsCodeSecond,调用方法：ysrpa_submitSmsCodeSecond")
     response = ysrpa_submitSmsCodeSecond()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/submitSmsCodeSecond", _resp_text)
     return response
 #7.进行银税授权
 @app.route('/yshd/auth/confirmAuth', methods=['POST'])
 def function_ysrpa_confirmAuth():
     logger.debug("请求接口：/yshd/auth/confirmAuth,调用方法：ysrpa_confirmAuth")
     response = ysrpa_confirmAuth()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("zj", "/ysrpa/confirmAuth", _resp_text)
     return response
 
 #企享云挡板
@@ -760,12 +968,18 @@ def function_kaig_rpa_qxy():
 def function_submitValidCode_qxy():
     logger.debug("请求接口：/api/tax/auth/submitValidCode_qxy,调用方法：submitValidCode_qxy")
     response = submitValidCode_qxy()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("qx", "/qxy/submitValidCode", _resp_text)
     return response
 #提交登录
 @app.route('/api/tax/auth/login_qxy', methods=['POST'])
 def function_login_qxy():
     logger.debug("请求接口：/api/tax/auth/login_qxy,调用方法：login_qxy")
     response = login_qxy()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("qx", "/qxy/login", _resp_text)
     return response
 
 #新增测试窗口
@@ -903,9 +1117,107 @@ def function_check_execution_completion():
 def function_jcyh_authinvoke():
     logger.debug("请求接口：/zbx/taxAuth/authInvoke,调用方法：jcyh_sq")
     response = jcyh_sq()
+    try: _resp_text = str(response.get_data() or response.get_json(silent=True) or response.data or response)[:500] if response else ''
+    except: _resp_text = ''
+    log_mock_call("jc", "/jcyh/authinvoke", _resp_text)
     return response
+
+
+@app.route('/data_file.html', methods=['GET'])
+def html_data_file():
+    return render_template('data_file.html')
+
+@app.route('/api/data_file/upload', methods=['POST'])
+def function_data_file_upload():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_upload()
+    return response
+
+@app.route('/api/data_file/files', methods=['GET'])
+def function_data_file_list():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_list()
+    return response
+
+@app.route('/api/data_file/preview', methods=['GET'])
+def function_data_file_preview():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_preview()
+    return response
+
+@app.route('/api/data_file/download', methods=['GET'])
+def function_data_file_download():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_download()
+    return response
+
+@app.route('/api/data_file/delete', methods=['DELETE'])
+def function_data_file_delete():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_delete()
+    return response
+
+@app.route('/api/data_file/map', methods=['GET', 'POST', 'PUT', 'DELETE'])
+def function_data_file_map():
+    logger.debug("请求接口：/api/data_file/upload,调用方法：api_data_file_upload")
+    response = api_data_file_map()
+    return response
+
+
+
+
+
+#??????
+@app.route('/online_cases.html', methods=['GET'])
+def html_online_cases():
+    logger.debug("?????/online_cases.html,?????online_cases.html")
+    return render_template('online_cases.html')
+
+#??????
+@app.route('/api/online_cases', methods=['GET'])
+def function_list_online_cases():
+    logger.debug("?????/api/online_cases,?????list_online_cases")
+    return list_online_cases()
+
+#??????
+@app.route('/api/online_cases', methods=['POST'])
+def function_create_online_case():
+    logger.debug("?????/api/online_cases,?????create_online_case")
+    return create_online_case()
+
+#??????
+@app.route('/api/online_cases/<case_id>', methods=['GET'])
+def function_get_online_case(case_id):
+    logger.debug("?????/api/online_cases/<case_id>,?????get_online_case")
+    return get_online_case(case_id)
+
+#??????
+@app.route('/api/online_cases/<case_id>', methods=['PUT'])
+def function_update_online_case(case_id):
+    logger.debug("?????/api/online_cases/<case_id>,?????update_online_case")
+    return update_online_case(case_id)
+
+#??????
+@app.route('/api/online_cases/<case_id>', methods=['DELETE'])
+def function_delete_online_case(case_id):
+    logger.debug("?????/api/online_cases/<case_id>,?????delete_online_case")
+    return delete_online_case(case_id)
+
+#???????????
+@app.route('/api/online_cases/<case_id>/sync', methods=['POST'])
+def function_sync_online_case(case_id):
+    logger.debug("?????/api/online_cases/<case_id>/sync,?????sync_online_case_to_repo")
+    return sync_online_case_to_repo(case_id)
 
 
 if __name__ == '__main__':
     logger.info("测试平台启动!")
     app.run(host='0.0.0.0', port=5001, debug=True)
+
+
+
+
+
+
+
+

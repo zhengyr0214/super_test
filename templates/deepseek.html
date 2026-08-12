@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -18,6 +18,9 @@
             /* 统一渐变背景 */
             --bg-start: #e2e6eb;
             --bg-end: #c8cdd5;
+            --scrollbar-track: rgba(148, 163, 184, 0.18);
+            --scrollbar-thumb: rgba(107, 124, 148, 0.55);
+            --scrollbar-thumb-hover: rgba(85, 101, 125, 0.72);
         }
 
         * {
@@ -74,7 +77,6 @@
             margin-bottom: 0;
             height: calc(100vh - 56px);
         }
-
         .chat-messages {
             flex: 1;
             overflow-y: auto;
@@ -82,20 +84,28 @@
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
         }
 
         .chat-messages::-webkit-scrollbar {
             width: 8px;
+            height: 8px;
         }
 
         .chat-messages::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, .05);
-            border-radius: 4px;
+            background: var(--scrollbar-track);
+            border-radius: 999px;
         }
 
         .chat-messages::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, .2);
-            border-radius: 4px;
+            background: var(--scrollbar-thumb);
+            border-radius: 999px;
+            border: 2px solid var(--scrollbar-track);
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
         }
 
         .message {
@@ -385,6 +395,32 @@
             font-size: 0.9rem;
         }
 
+
+        .code-block {
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+        }
+
+        .code-block::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .code-block::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+            border-radius: 999px;
+        }
+
+        .code-block::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 999px;
+            border: 2px solid var(--scrollbar-track);
+        }
+
+        .code-block::-webkit-scrollbar-thumb:hover {
+            background: var(--scrollbar-thumb-hover);
+        }
+
         /* ===== 背景飘带（同 A） ===== */
         .bg-ribbons {
             position: fixed;
@@ -422,8 +458,87 @@
                 transform: translate(-2%, -3%) rotate(-3deg);
             }
         }
+        /* Embedded modal mode: edge-to-edge chat area */
+        html.ai-embed,
+        body.ai-embed {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #fff;
+        }
 
-        /* ===== 响应式 ===== */
+        body.ai-embed .bg-ribbons,
+        body.ai-embed .header,
+        body.ai-embed header {
+            display: none !important;
+        }
+
+        body.ai-embed .chat-container {
+            position: fixed;
+            inset: 0;
+            margin: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #fff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            overflow: hidden;
+        }
+
+        body.ai-embed .chat-messages {
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 10px 12px !important;
+            overflow-y: auto;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        body.ai-embed .input-area {
+            min-height: 0 !important;
+            max-height: none !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border-top: none;
+            background: #fff;
+            overflow: visible;
+        }
+
+        body.ai-embed .quick-questions {
+            margin: 0;
+            padding: 6px 10px 4px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        body.ai-embed .input-area > div:last-child {
+            margin: 0;
+            padding: 6px 10px 8px;
+        }
+
+        @media (max-width: 768px) {
+            body.ai-embed .chat-messages {
+                min-height: 0 !important;
+            }
+
+            body.ai-embed .quick-questions {
+                padding: 6px 8px 4px;
+            }
+
+            body.ai-embed .input-area > div:last-child {
+                padding: 6px 8px 8px;
+            }
+        }
+
         @media (max-width: 768px) {
             .chat-container {
                 margin-left: 12px;
@@ -498,13 +613,19 @@
                 <textarea id="message-input" placeholder="输入消息..." rows="1"></textarea>
                 <button class="primary" onclick="sendMessage()">
                     <span class="send-text">发送</span>
-                    <div class="loader" id="send-loader"></div>
+                    
                 </button>
             </div>
         </div>
     </div>
 
     <script>
+        // Embedded modal mode (used by AI floating modal)
+        const __embedMode = new URLSearchParams(window.location.search).get('embed') === '1' || window.self !== window.top;
+        if (__embedMode) {
+            document.documentElement.classList.add('ai-embed');
+            document.body.classList.add('ai-embed');
+        }
         // 设置初始欢迎消息的时间
         document.getElementById('welcome-time').textContent = new Date().toLocaleTimeString();
 
@@ -687,11 +808,6 @@
 
             // 显示加载状态
             const sendBtn = document.querySelector('.primary');
-            const sendText = sendBtn.querySelector('.send-text');
-            const loader = document.getElementById('send-loader');
-
-            sendText.style.display = 'none';
-            loader.style.display = 'block';
             sendBtn.disabled = true;
 
             addMessage(txt, true);
@@ -701,8 +817,6 @@
             // 发送消息
             streamReply(txt).finally(() => {
                 // 恢复按钮状态
-                sendText.style.display = 'block';
-                loader.style.display = 'none';
                 sendBtn.disabled = false;
             });
         }
@@ -857,3 +971,14 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+

@@ -24,13 +24,20 @@
             box-sizing: border-box;
         }
 
+        html, body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
             background: linear-gradient(135deg, var(--bg-start) 0, var(--bg-end) 100%);
             color: var(--text);
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
             min-height: 100vh;
         }
 
@@ -59,7 +66,7 @@
         .main {
             flex: 1;
             margin-top: 56px;
-            padding: 24px;
+            padding: 10px;
             overflow-y: auto;
             min-height: 0;
             width: 100%;
@@ -95,7 +102,7 @@
         /* ===== 网格布局：一行最多 6 卡 ===== */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(200px, 220px));
             gap: 16px;
             position: relative;
         }
@@ -109,14 +116,11 @@
             border-radius: 12px;
             box-shadow: var(--shadow);
             padding: 20px;
-            text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
             display: flex;
-            align-items: center;
-            justify-content: center;
             min-height: 120px;
         }
 
@@ -140,7 +144,6 @@
             font-size: 18px;
             font-weight: 600;
             color: var(--text);
-            text-align: center;
             width: 100%;
             position: relative;
             z-index: 2;
@@ -228,13 +231,13 @@
         /* ===== 响应式：窄屏自动减少列数 ===== */
         @media (max-width: 1200px) {
             .grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(200px, 220px));
             }
         }
 
         @media (max-width: 768px) {
             .grid {
-                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(180px, 200px));
                 gap: 12px;
             }
         }
@@ -338,7 +341,136 @@
             <div class="card" onclick="location.href='/xinjiang'"><div class="card-name">新疆</div></div>
             <div class="card" onclick="location.href='/jiangxi'"><div class="card-name">江西</div></div>
         </div>
-    </main>
+    
+<!-- 调用及修改记录 -->
+<div class="logs-section sys-page-all-logs" style="margin-top:24px;width:100%;">
+    <div class="section-title" style="font-size:16px;font-weight:600;margin-bottom:12px;">调用及修改记录（全部挡板）</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button class="log-tab active" onclick="showAllLogs('')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">全部</button>
+        <button class="log-tab" onclick="showAllLogs('modification')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">修改记录</button>
+        <button class="log-tab" onclick="showAllLogs('call')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">调用记录</button>
+        <button class="log-tab" onclick="refreshAllLogs()" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">刷新</button>
+    </div>
+    <div style="border-radius:8px;border:1px solid #eee;overflow-x:auto;">
+        <table class="logs-table sys-skip-empty" style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;">
+            <thead><tr>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:150px;">时间</th>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:50px;">来源</th>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:50px;">类型</th>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:300px;">字段/端点</th>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新前</th>
+                <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新后</th>
+                <th>响应内容</th>
+            </tr></thead>
+            <tbody id="allLogsBody"><tr><td colspan="7" style="text-align:center;color:#6b7280;">加载中...</td></tr></tbody>
+        </table>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;">
+        <span>共 <span id="allLogsTotal">0</span> 条</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <button onclick="allLogsPage(-1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">上一页</button>
+            <span>第 <span id="allLogsPageNum">1</span>/<span id="allLogsPageTotal">1</span> 页</span>
+            <button onclick="allLogsPage(1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">下一页</button>
+        </div>
+    </div>
+</div>
+<script>
+var allLogType = '';
+var allLogsData = [];
+var allLogsPageSize = 20;
+var allLogsPageCurrent = 1;
+var SOURCE_NAMES = {zy:'自研',sz:'首站',zj:'浙江',js:'江苏',ql:'齐鲁',jc:'晋城',qx:'QXY',ya:'银税'};
+
+function fetchAllLogs(type) {
+    allLogType = type || '';
+    var url = '/api/mock_logs_all?limit=300';
+    if (allLogType) url += '&type=' + allLogType;
+    fetch(url).then(function(r){return r.json();}).then(function(json){
+        allLogsData = json.data || [];
+        allLogsPageCurrent = 1;
+        renderAllLogsPage();
+    }).catch(function(){
+        document.getElementById('allLogsBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b7280;">加载失败</td></tr>';
+    });
+}
+function renderAllLogsPage() {
+    var total = Math.ceil(allLogsData.length / allLogsPageSize) || 1;
+    var start = (allLogsPageCurrent - 1) * allLogsPageSize;
+    var page = allLogsData.slice(start, start + allLogsPageSize);
+    var tbody = document.getElementById('allLogsBody');
+    tbody.innerHTML = '';
+    document.getElementById('allLogsTotal').textContent = allLogsData.length;
+    document.getElementById('allLogsPageNum').textContent = allLogsPageCurrent;
+    document.getElementById('allLogsPageTotal').textContent = total;
+    if (!page.length) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td'); td.colSpan = 7;
+        td.style.cssText = 'text-align:center;color:#6b7280;';
+        td.textContent = '暂无记录';
+        tr.appendChild(td); tbody.appendChild(tr);
+        return;
+    }
+    page.forEach(function(log){
+        var tr = document.createElement('tr');
+        var src = SOURCE_NAMES[log._source] || log._source;
+        var isMod = log.type === 'modification';
+        var cls = isMod ? 'color:#2563eb' : 'color:#16a34a';
+        
+        var tds = [];
+        tds.push({text: log.timestamp});
+        tds.push({text: src});
+        tds.push({text: isMod ? '修改' : '调用', style: cls, isSpan: true});
+        tds.push({text: isMod ? log.field : log.endpoint});
+        if (isMod) {
+            tds.push({text: log.old_value, style: 'color:#dc2626'});
+            tds.push({text: log.new_value, style: 'color:#16a34a'});
+            tds.push({text: '-'});
+        } else {
+            tds.push({text: '-'});
+            tds.push({text: '-'});
+            tds.push({text: log.response || '', clsName: 'log-response', title: log.response || ''});
+        }
+        
+        tds.forEach(function(cellData){
+            var td = document.createElement('td');
+            if (cellData.style) td.style.cssText = cellData.style;
+            if (cellData.isSpan) {
+                var span = document.createElement('span');
+                span.style.cssText = cellData.style || '';
+                span.textContent = cellData.text;
+                td.appendChild(span);
+            } else if (cellData.clsName) {
+                var span = document.createElement('span');
+                span.className = cellData.clsName;
+                span.textContent = cellData.text || '';
+                if (cellData.title) span.title = cellData.title;
+                td.appendChild(span);
+            } else {
+                td.textContent = cellData.text || '';
+            }
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+}
+function allLogsPage(dir) {
+    var total = Math.ceil(allLogsData.length / allLogsPageSize) || 1;
+    allLogsPageCurrent = Math.max(1, Math.min(total, allLogsPageCurrent + dir));
+    renderAllLogsPage();
+}
+function showAllLogs(type) {
+    document.querySelectorAll('.log-tab').forEach(function(t){t.classList.remove('active');t.style.background='#fff';t.style.color='';});
+    event.target.classList.add('active');
+    event.target.style.background = '#4a5568';
+    event.target.style.color = '#fff';
+    fetchAllLogs(type);
+}
+function refreshAllLogs() { fetchAllLogs(allLogType); }
+fetchAllLogs('');
+</script>
+
+
+</main>
 
     <!-- 背景飘带 -->
     <div class="bg-ribbons">
@@ -371,5 +503,6 @@
         });
     });
     </script>
+
 </body>
 </html>

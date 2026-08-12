@@ -13,6 +13,8 @@ setup_logging(
 
 logger = logging.getLogger(__name__)
 
+from .mock_logger import log_change
+
 
 class ZiyanState:
     def __init__(self):
@@ -36,10 +38,13 @@ class ZiyanState:
     def bianliang(self, key, value):
         logger.info("变量赋值-开始处理,传入KYE为：%s,VALUS为：%s", key, value)
         try:
+            old_value = getattr(self, key, '')
             if hasattr(self, key):
-                # 修改实例变量的值
                 setattr(self, key, value)
                 logger.info("变量赋值-处理完成！变量KEY:%s赋值为:%s", key, value)
+                # 记录修改日志
+                if str(old_value) != str(value):
+                    log_change("zy", key, old_value, value)
                 return getattr(self, key)
             else:
                 logger.warning("变量赋值-处理异常！不存在的变量名：%s", key)
@@ -87,16 +92,22 @@ def rpa_ziyan():
                 zy_querykg = str(request.form['zy_querykg'])
                 ziyan_state.bianliang("zy_querykg", zy_querykg)
                 zy_querykg_response_data_zdy = request.form['zy_querykg_custom_response']
-                ziyan_state.bianliang("zy_querykg_custom_response_data_zdy", zy_querykg_response_data_zdy)
+                ziyan_state.bianliang("zy_querykg_response_data_zdy", zy_querykg_response_data_zdy)
 
         return render_template('ziyan.html',
                                zy_zkg=ziyan_state.zy_zkg,
                                zy_kyxkg=ziyan_state.zy_kyxkg,
+                               zy_kyxkg_custom=ziyan_state.zy_kyxkg_response_data_zdy,
                                zy_applykg=ziyan_state.zy_applykg,
+                               zy_applykg_custom=ziyan_state.zy_applykg_response_data_zdy,
                                zy_submitkg=ziyan_state.zy_submitkg,
+                               zy_submitkg_custom=ziyan_state.zy_submitkg_response_data_zdy,
                                zy_sendMobileCodekg=ziyan_state.zy_sendMobileCodekg,
+                               zy_sendMobileCodekg_custom=ziyan_state.zy_sendMobileCodekg_response_data_zdy,
                                zy_codesubmitkg=ziyan_state.zy_codesubmitkg,
-                               zy_querykg=ziyan_state.zy_querykg)
+                               zy_codesubmitkg_custom=ziyan_state.zy_codesubmitkg_response_data_zdy,
+                               zy_querykg=ziyan_state.zy_querykg,
+                               zy_querykg_custom=ziyan_state.zy_querykg_response_data_zdy)
     except Exception as e:
         logger.error("获取开关状态-捕获异常！异常原因为：%s", e)
         return "程序出错了！"
@@ -110,4 +121,3 @@ def get_ziyan_kaig(var_name):
     except Exception as e:
         logger.error("获取开关变量值-捕获异常！异常原因为：%s", e)
         return "程序出错了！"
-

@@ -70,7 +70,7 @@
         }
 
         .plan-list {
-            width: 260px;
+            flex: 0 0 25%;
             background: var(--glass);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -101,6 +101,8 @@
             font-size: 12px;
             cursor: pointer;
             transition: background 0.3s;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .new-plan-btn:hover {
@@ -129,9 +131,16 @@
 
         .content {
             flex: 1;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .5);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
         }
 
         /* 步骤卡片样式 */
@@ -434,7 +443,8 @@
                 flex-direction: column;
             }
             .plan-list {
-                width: 100%;
+                flex: 0 0 auto;
+                max-height: 40%;
             }
             .detail-actions {
                 flex-wrap: wrap;
@@ -596,7 +606,7 @@
 
             // 生成表单字段
             data.fields.forEach(field => {
-                const isEditable = isEditingPlan && !isEditMode; // 编辑模式下且不是查看详情
+                const isEditable = isEditingPlan || !isEditMode;
                 const inputClass = isEditable ? 'form-control editable' : 'form-control';
 
                 formHTML += `
@@ -683,7 +693,7 @@
 
             // 跳转到版本管理页面，传递版本标题作为参数
             const versionTitle = encodeURIComponent(planData.version);
-            window.location.href = `http://10.58.12.85:5001/banben.html?version=${versionTitle}`;
+            window.location.href = '/banben.html?version=' + versionTitle;
         }
 
         /* ===== 查看需求按钮功能 ===== */
@@ -695,7 +705,7 @@
 
             // 跳转到需求管理页面，传递需求标题作为参数
             const demandTitle = encodeURIComponent(planData.demand);
-            window.location.href = `http://10.58.12.85:5001/xuqiu.html?requirement=${demandTitle}`;
+            window.location.href = '/xuqiu.html?requirement=' + demandTitle;
         }
 
         /* ===== 执行用例按钮功能 ===== */
@@ -707,7 +717,7 @@
 
             // 跳转到案例执行页面，传递用例标题作为参数
             const projectName = encodeURIComponent(planData.case);
-            window.location.href = `http://10.58.12.85:5001/xmind.html?project=${projectName}`;
+            window.location.href = '/xmind.html?project=' + projectName;
         }
 
         /* ===== 完成按钮功能 - 使用GET请求传递测试案例名称 ===== */
@@ -723,7 +733,7 @@
                 // 调用接口检查项目状态，使用GET请求传递测试案例名称作为查询参数
                 // 注意：后端期望的参数名是 'name'
                 const encodedName = encodeURIComponent(planData.case);
-                const url = `http://10.58.12.85:5001/api/project_stats_by_name?name=${encodedName}`;
+                const url = '/api/project_stats_by_name?name=' + encodedName;
 
                 const response = await fetch(url, {
                     method: 'GET',
@@ -1151,7 +1161,9 @@
                         const li = document.createElement('li');
                         li.className = 'plan-item';
                         li.textContent = item.planName;
-                        li.onclick = () => viewPlan(item);
+                        li.addEventListener('click', function(e) {
+                            viewPlan(item, e);
+                        });
                         ul.appendChild(li);
                     });
                 } else {
@@ -1165,11 +1177,13 @@
         }
 
         /* ===== 查看计划详情 ===== */
-        function viewPlan(plan) {
+        function viewPlan(plan, event) {
             document.querySelectorAll('.plan-item').forEach(item => {
                 item.classList.remove('active');
             });
-            event.currentTarget.classList.add('active');
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
 
             // 设置编辑模式和计划数据
             isEditMode = true;

@@ -52,9 +52,9 @@
         }
 
         .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 24px auto;
+            width: 100%;
+            max-width: none;
+            margin: 16px 0;
             background: transparent;
             border: none;
             border-radius: 0;
@@ -72,7 +72,8 @@
 
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 340px));
+            justify-content: start;
             gap: 24px;
         }
 
@@ -248,7 +249,7 @@
 
     <header><h1>ZY-挡板配置</h1></header>
 
-    <div class="container">
+    <div class="container" style="width:100%;max-width:none;margin:16px 0;">
         <div class="dashboard">
             <!-- 1. 总开关 -->
             <div class="scene-card">
@@ -391,160 +392,162 @@
         </div>
     </div>
 
+    <!-- 调用及修改记录 -->
+    <div class="logs-section" style="margin-top:24px;">
+        <div class="section-title" style="font-size:16px;font-weight:600;margin-bottom:12px;">调用及修改记录</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <button class="log-tab active" onclick="showLogs('')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">全部</button>
+            <button class="log-tab" onclick="showLogs('modification')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">修改记录</button>
+            <button class="log-tab" onclick="showLogs('call')" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">调用记录</button>
+            <button class="log-tab" onclick="refreshLogs()" style="padding:4px 12px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;">刷新</button>
+        </div>
+        <div style="border-radius:8px;border:1px solid #eee;">
+            <table class="logs-table sys-skip-empty" style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;">
+                <thead><tr>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:150px;">时间</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:50px;">类型</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:300px;">字段</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新前</th>
+                    <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新后</th>
+                    <th>响应内容</th>
+                </tr></thead>
+                <tbody id="logsBody">
+                    <tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">加载中...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;">
+            <span>共 <span id="logsTotal">0</span> 条</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button onclick="logsPage(-1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">上一页</button>
+                <span>第 <span id="logsPageNum">1</span>/<span id="logsPageTotal">1</span> 页</span>
+                <button onclick="logsPage(1)" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">下一页</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // 获取所有的单选按钮和输入框
-            const sz_querykgTrue = document.getElementById('sz_querykg_true');
-            const sz_querykgFalse = document.getElementById('sz_querykg_false');
-            const sz_querykgOther = document.getElementById('sz_querykg_other');
-            const customInput = document.getElementById('sz_querykg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_querykgTrue.addEventListener('change', function() {
-                customInput.style.display = 'none';
+        function bindRadioToggle(radioTrueId, radioFalseId, radioOtherId, customInputId) {
+            var radioTrue = document.getElementById(radioTrueId);
+            var radioFalse = document.getElementById(radioFalseId);
+            var radioOther = document.getElementById(radioOtherId);
+            var customInput = document.getElementById(customInputId);
+            function hideCustom() { if (customInput) customInput.style.display = 'none'; }
+            function showCustom() { if (customInput) customInput.style.display = 'block'; }
+            if (radioTrue) radioTrue.addEventListener('change', hideCustom);
+            if (radioFalse) radioFalse.addEventListener('change', hideCustom);
+            if (radioOther) radioOther.addEventListener('change', function() {
+                if (radioOther && radioOther.checked) showCustom(); else hideCustom();
             });
-            sz_querykgFalse.addEventListener('change', function() {
-                customInput.style.display = 'none';
-            });
-            sz_querykgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    customInput.style.display = 'block';
-                } else {
-                    customInput.style.display = 'none';
-                }
-            });
-            const sz_codesubmitkgTrue = document.getElementById('sz_codesubmitkg_true');
-            const sz_codesubmitkgFalse = document.getElementById('sz_codesubmitkg_false');
-            const sz_codesubmitkgOther = document.getElementById('sz_codesubmitkg_other');
-            const sz_codesubmitkgcustomInput = document.getElementById('sz_codesubmitkg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_codesubmitkgTrue.addEventListener('change', function() {
-                sz_codesubmitkgcustomInput.style.display = 'none';
-            });
-            sz_codesubmitkgFalse.addEventListener('change', function() {
-                sz_codesubmitkgcustomInput.style.display = 'none';
-            });
-            sz_codesubmitkgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    sz_codesubmitkgcustomInput.style.display = 'block';
-                } else {
-                    sz_codesubmitkgcustomInput.style.display = 'none';
-                }
-            });
-            const sz_sendMobileCodekgTrue = document.getElementById('sz_sendMobileCodekg_true');
-            const sz_sendMobileCodekgFalse = document.getElementById('sz_sendMobileCodekg_false');
-            const sz_sendMobileCodekgOther = document.getElementById('sz_sendMobileCodekg_other');
-            const sz_sendMobileCodekgcustomInput = document.getElementById('sz_sendMobileCodekg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_sendMobileCodekgTrue.addEventListener('change', function() {
-                sz_sendMobileCodekgcustomInput.style.display = 'none';
-            });
-            sz_sendMobileCodekgFalse.addEventListener('change', function() {
-                sz_sendMobileCodekgcustomInput.style.display = 'none';
-            });
-            sz_sendMobileCodekgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    sz_sendMobileCodekgcustomInput.style.display = 'block';
-                } else {
-                    sz_sendMobileCodekgcustomInput.style.display = 'none';
-                }
-            });
-            const sz_submitkgTrue = document.getElementById('sz_submitkg_true');
-            const sz_submitkgFalse = document.getElementById('sz_submitkg_false');
-            const sz_submitkgOther = document.getElementById('sz_submitkg_other');
-            const sz_submitkgcustomInput = document.getElementById('sz_submitkg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_submitkgTrue.addEventListener('change', function() {
-                sz_submitkgcustomInput.style.display = 'none';
-            });
-            sz_submitkgFalse.addEventListener('change', function() {
-                sz_submitkgcustomInput.style.display = 'none';
-            });
-            sz_submitkgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    sz_submitkgcustomInput.style.display = 'block';
-                } else {
-                    sz_submitkgcustomInput.style.display = 'none';
-                }
-            });
-            const sz_applykgTrue = document.getElementById('sz_applykg_true');
-            const sz_applykgFalse = document.getElementById('sz_applykg_false');
-            const sz_applykgOther = document.getElementById('sz_applykg_other');
-            const sz_applykgcustomInput = document.getElementById('sz_applykg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_applykgTrue.addEventListener('change', function() {
-                sz_applykgcustomInput.style.display = 'none';
-            });
-            sz_applykgFalse.addEventListener('change', function() {
-                sz_applykgcustomInput.style.display = 'none';
-            });
-           sz_applykgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    sz_applykgcustomInput.style.display = 'block';
-                } else {
-                    sz_applykgcustomInput.style.display = 'none';
-                }
-            });
-            const sz_kyxkgTrue = document.getElementById('sz_kyxkg_true');
-            const sz_kyxkgFalse = document.getElementById('sz_kyxkg_false');
-            const sz_kyxkgOther = document.getElementById('sz_kyxkg_other');
-            const sz_kyxkgcustomInput = document.getElementById('sz_kyxkg_custom_response');
-            // 为每个单选按钮添加事件监听器
-            sz_kyxkgTrue.addEventListener('change', function() {
-                sz_kyxkgcustomInput.style.display = 'none';
-            });
-            sz_kyxkgFalse.addEventListener('change', function() {
-                sz_kyxkgcustomInput.style.display = 'none';
-            });
-           sz_kyxkgOther.addEventListener('change', function() {
-                if (this.checked) {
-                    sz_kyxkgcustomInput.style.display = 'block';
-                } else {
-                    sz_kyxkgcustomInput.style.display = 'none';
-                }
-            });
-            // 初始检查，根据默认选项设置输入框的显示状态
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_querykgOther.checked) {
-                    customInput.style.display = 'block';
-                } else {
-                    customInput.style.display = 'none';
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_codesubmitkgOther.checked) {
-                    sz_codesubmitkgcustomInput.style.display = 'block';
-                } else {
-                    sz_codesubmitkgcustomInput.style.display = 'none';
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_sendMobileCodekgOther.checked) {
-                    sz_sendMobileCodekgcustomInput.style.display = 'block';
-                } else {
-                    sz_sendMobileCodekgcustomInput.style.display = 'none';
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_submitkgOther.checked) {
-                    sz_submitkgcustomInput.style.display = 'block';
-                } else {
-                    sz_submitkgcustomInput.style.display = 'none';
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_applykgOther.checked) {
-                    sz_applykgcustomInput.style.display = 'block';
-                } else {
-                    sz_applykgcustomInput.style.display = 'none';
-                }
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                if (sz_kyxkgOther.checked) {
-                    sz_kyxkgcustomInput.style.display = 'block';
-                } else {
-                    sz_kyxkgcustomInput.style.display = 'none';
-                }
-            });
+        }
+        bindRadioToggle('zy_querykg_true', 'zy_querykg_false', 'zy_querykg_other', 'zy_querykg_custom_response');
+        bindRadioToggle('zy_codesubmitkg_true', 'zy_codesubmitkg_false', 'zy_codesubmitkg_other', 'zy_codesubmitkg_custom_response');
+        bindRadioToggle('zy_sendMobileCodekg_true', 'zy_sendMobileCodekg_false', 'zy_sendMobileCodekg_other', 'zy_sendMobileCodekg_custom_response');
+        bindRadioToggle('zy_submitkg_true', 'zy_submitkg_false', 'zy_submitkg_other', 'zy_submitkg_custom_response');
+        bindRadioToggle('zy_applykg_true', 'zy_applykg_false', 'zy_applykg_other', 'zy_applykg_custom_response');
+        bindRadioToggle('zy_kyxkg_true', 'zy_kyxkg_false', 'zy_kyxkg_other', 'zy_kyxkg_custom_response');
+
+        function safeInitDisplay(radioId, inputId) {
+            var radio = document.getElementById(radioId);
+            var input = document.getElementById(inputId);
+            if (!radio || !input) return;
+            input.style.display = radio.checked ? 'block' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            safeInitDisplay('zy_querykg_other', 'zy_querykg_custom_response');
+            safeInitDisplay('zy_codesubmitkg_other', 'zy_codesubmitkg_custom_response');
+            safeInitDisplay('zy_sendMobileCodekg_other', 'zy_sendMobileCodekg_custom_response');
+            safeInitDisplay('zy_submitkg_other', 'zy_submitkg_custom_response');
+            safeInitDisplay('zy_applykg_other', 'zy_applykg_custom_response');
+            safeInitDisplay('zy_kyxkg_other', 'zy_kyxkg_custom_response');
+        });
         </script>
+
+    <script>
+        var currentLogType = '';
+        var logsAllData = [];
+        var logsPageSize = 20;
+        var logsCurrentPage = 1;
+
+        function fetchLogs(type) {
+            currentLogType = type || '';
+            var url = '/api/mock_logs/zy?limit=500';
+            if (currentLogType) url += '&type=' + currentLogType;
+            fetch(url)
+                .then(function(r) { return r.json(); })
+                .then(function(json) {
+                    logsAllData = json.data || [];
+                    logsCurrentPage = 1;
+                    renderLogsPage();
+                })
+                .catch(function() {
+                    document.getElementById('logsBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">加载失败</td></tr>';
+                });
+        }
+
+        function renderLogsPage() {
+    var total = Math.ceil(logsAllData.length / logsPageSize) || 1;
+    var start = (logsCurrentPage - 1) * logsPageSize;
+    var page = logsAllData.slice(start, start + logsPageSize);
+    var tbody = document.getElementById('logsBody');
+    tbody.innerHTML = '';
+    document.getElementById('logsTotal').textContent = logsAllData.length;
+    document.getElementById('logsPageNum').textContent = logsCurrentPage;
+    document.getElementById('logsPageTotal').textContent = total;
+    if (!page.length) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td'); td.colSpan = 6;
+        td.style.cssText = 'text-align:center;color:var(--text-secondary);';
+        td.textContent = '暂无记录';
+        tr.appendChild(td); tbody.appendChild(tr);
+        return;
+    }
+    page.forEach(function(log){
+        var tr = document.createElement('tr');
+        var isMod = log.type === 'modification';
+        var td = document.createElement('td'); td.textContent = log.timestamp; tr.appendChild(td);
+        td = document.createElement('td');
+        var sp = document.createElement('span');
+        if (isMod) { sp.className = 'log-type-mod'; sp.textContent = '修改'; }
+        else { sp.className = 'log-type-call'; sp.textContent = '调用'; }
+        td.appendChild(sp); tr.appendChild(td);
+        td = document.createElement('td'); td.textContent = isMod ? (log.field || '') : (log.endpoint || ''); tr.appendChild(td);
+        td = document.createElement('td');
+        if (isMod) { td.style.cssText = 'color:#dc2626'; td.textContent = log.old_value || ''; }
+        else td.textContent = '-';
+        tr.appendChild(td);
+        td = document.createElement('td');
+        if (isMod) { td.style.cssText = 'color:#16a34a'; td.textContent = log.new_value || ''; }
+        else td.textContent = '-';
+        tr.appendChild(td);
+        td = document.createElement('td');
+        if (!isMod) {
+            var rsp = document.createElement('span'); rsp.className = 'log-response';
+            rsp.textContent = log.response || '';
+            if (log.response) rsp.title = log.response;
+            td.appendChild(rsp);
+        } else td.textContent = '-';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+    });
+}
+
+        function logsPage(dir) {
+            var total = Math.ceil(logsAllData.length / logsPageSize) || 1;
+            logsCurrentPage = Math.max(1, Math.min(total, logsCurrentPage + dir));
+            renderLogsPage();
+        }
+
+        function showLogs(type) {
+            document.querySelectorAll('.log-tab').forEach(function(t) { t.classList.remove('active'); });
+            event.target.classList.add('active');
+            fetchLogs(type);
+        }
+
+        function refreshLogs() { fetchLogs(currentLogType); }
+        fetchLogs('');
+    </script>
 
 </body>
 </html>

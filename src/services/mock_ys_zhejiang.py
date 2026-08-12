@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-from super_test.qianshou.bianliang.zhejiang import *
+from super_test_new.src.mock_bianliang.zhejiang import *
 from flask import Flask, request, render_template, jsonify, after_this_request
 import xml.etree.ElementTree as ET
 import json
-from super_test.qianshou.fangfa.gg_jiajiemi import encrypt_decrypt
-from super_test.qianshou.kg import zhejiang
+from super_test_new.src.services.mock_gg_jiajiemi import encrypt_decrypt
+from super_test_new.src.mock_kg import zhejiang
 from urllib.parse import parse_qs
 
 def getSwData():

@@ -8,8 +8,8 @@ from mock_kg.rpa_shouzhan import *
 
 def queryLastTemplateByDistrict():
     request_data = request.get_json()
-    response_data_pass = '{"mock_data": {"areaStatus": [{"districtNo":"ZHEJIANG","province":"浙江省","status":"0"}]},"resultCode": "00000","resultMsg": "成功","success": true}'
-    response_data_fail = '{"mock_data": {"areaStatus": [{"districtNo":"ZHEJIANG","province":"浙江省","status":"1"}]},"resultCode": "00000","resultMsg": "成功","success": true}'
+    response_data_pass = '{"data": {"areaStatus": [{"districtNo":"ZHEJIANG","province":"浙江省","status":"0"}]},"resultCode": "00000","resultMsg": "成功","success": true}'
+    response_data_fail = '{"data": {"areaStatus": [{"districtNo":"ZHEJIANG","province":"浙江省","status":"1"}]},"resultCode": "00000","resultMsg": "成功","success": true}'
     sz_zkg = get_shouzhan_kaig("sz_zkg")
     sz_kyxkg = get_shouzhan_kaig("sz_kyxkg")
     sz_kyxkg_response_data_zdy = get_shouzhan_kaig("sz_kyxkg_response_data_zdy")

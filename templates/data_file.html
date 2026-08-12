@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>数据文件</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --accent: #4a5568;
+            --text: #1f2937;
+            --text-secondary: #6b7280;
+            --glass: rgba(255,255,255,.35);
+            --shadow: 0 8px 32px rgba(31,38,135,.15);
+            --bg-start: #e2e6eb;
+            --bg-end: #c8cdd5;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,var(--bg-start),var(--bg-end));color:var(--text);min-height:100vh}
+        .header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--accent);color:#fff;display:flex;align-items:center;padding:0 24px;box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:1000}
+        .header h1{font-size:18px;font-weight:500}
+        .main{flex:1;margin-top:56px;padding:10px;width:100%}
+        .section{margin-bottom:24px}
+        .section-title{font-size:16px;font-weight:600;margin-bottom:12px}
+        .glass-card{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5);border-radius:12px;box-shadow:var(--shadow);padding:20px}
+        .form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+        .form-group{display:flex;flex-direction:column;gap:4px}
+        .form-group label{font-size:13px;color:var(--text-secondary);font-weight:500}
+        .form-control{padding:8px 12px;border:1px solid rgba(255,255,255,.6);border-radius:8px;background:rgba(255,255,255,.5);font-size:14px;color:var(--text);min-width:180px}
+        .form-control:focus{outline:none;border-color:var(--accent)}
+        .btn{padding:8px 16px;font-size:14px;font-weight:500;border:none;border-radius:8px;cursor:pointer;transition:background .25s}
+        .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#5a6578}
+        .btn-sm{padding:4px 10px;font-size:12px}
+        .btn-danger{background:#ef4444;color:#fff}.btn-danger:hover{background:#dc2626}
+        .table-wrap{border-radius:8px;border:1px solid rgba(255,255,255,.4);overflow:hidden}
+        table{width:100%;border-collapse:collapse;font-size:13px}
+        th{background:rgba(255,255,255,.25);padding:8px 12px;text-align:left;font-weight:600;border-bottom:1px solid rgba(255,255,255,.3)}
+        td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+        tr:hover td{background:rgba(255,255,255,.15)}
+        .actions{display:flex;gap:6px}
+        .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2000;justify-content:center;align-items:center}
+        .modal.show{display:flex}
+        .modal-content{background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.5);border-radius:12px;box-shadow:var(--shadow);width:600px;max-width:90vw;max-height:80vh;overflow-y:auto}
+        .modal-header{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;align-items:center}
+        .modal-body{padding:20px;white-space:pre-wrap;font-family:monospace;font-size:13px;max-height:50vh;overflow-y:auto}
+        .modal-footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,.3);display:flex;justify-content:flex-end;gap:8px}
+        .status-msg{padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none}
+        .status-msg.success{background:rgba(52,211,153,.2);color:#065f46;display:block}
+        .status-msg.error{background:rgba(239,68,68,.2);color:#991b1b;display:block}
+    </style>
+</head>
+<body>
+<header class="header"><h1>数据文件</h1></header>
+<main class="main">
+
+    <div id="statusMsg" class="status-msg"></div>
+
+    <!-- 上传 -->
+    <div class="section">
+        <div class="section-title">上传数据文件</div>
+        <div class="glass-card">
+            <div class="form-row">
+                <div class="form-group"><label>纳税人识别号</label><input type="text" class="form-control" id="uploadTaxId" placeholder="如 91321191069505269X"></div>
+                <div class="form-group"><label>文件类型</label><select class="form-control" id="uploadType" style="min-width:100px"><option value="fp">发票 (fp)</option><option value="tax">报税 (tax)</option></select></div>
+                <div class="form-group"><label>JSON 文件</label><input type="file" class="form-control" id="uploadFile" accept=".json" style="min-width:220px"></div>
+                <button class="btn btn-primary" onclick="uploadFile()">上传</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件列表 -->
+    <div class="section">
+        <div class="section-title">文件列表 <span style="font-weight:400;font-size:13px;color:var(--text-secondary)">(共 <span id="fileTotal">0</span> 个)</span></div>
+        <div class="glass-card" style="padding:0">
+            <div class="table-wrap">
+                <table class="sys-skip-empty"><thead><tr><th>文件名</th><th>大小</th><th>税号</th><th>类型</th><th>操作</th></tr></thead>
+                    <tbody id="dataFileList"><tr><td colspan="5" style="text-align:center;color:var(--text-secondary)">加载中...</td></tr></tbody>
+                </table>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span>每页</span>
+                    <select onchange="filePageSize=parseInt(this.value);filePage=0;renderFiles();" style="padding:2px 4px;border:1px solid #ccc;border-radius:4px;">
+                        <option value="10" selected>10</option><option value="20">20</option><option value="50">50</option>
+                    </select><span>条</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <button onclick="filePage=Math.max(0,filePage-1);renderFiles();" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">上一页</button>
+                    <span>第 <span id="filePageNum">1</span>/<span id="filePageTotal">1</span> 页</span>
+                    <button onclick="filePage=Math.min(filePageTotal-1,filePage+1);renderFiles();" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">下一页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 映射管理 -->
+    <div class="section">
+        <div class="section-title">企业名称映射 <span style="font-weight:400;font-size:13px;color:var(--text-secondary)">(共 <span id="mapTotal">0</span> 条)</span></div>
+        <div class="glass-card">
+            <div class="form-row" style="margin-bottom:16px">
+                <input type="text" class="form-control" id="mapTaxId" placeholder="税号">
+                <input type="text" class="form-control" id="mapCompany" placeholder="企业名称">
+                <button class="btn btn-primary" onclick="saveMap()">新增</button>
+            </div>
+            <div class="table-wrap">
+                <table class="sys-skip-empty"><thead><tr><th>税号</th><th>企业名称</th><th style="width:80px">操作</th></tr></thead>
+                    <tbody id="mapList"><tr><td colspan="3" style="text-align:center;color:var(--text-secondary)">加载中...</td></tr></tbody>
+                </table>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:13px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span>每页</span>
+                    <select onchange="mapPageSize=parseInt(this.value);mapPage=0;renderMap();" style="padding:2px 4px;border:1px solid #ccc;border-radius:4px;">
+                        <option value="10" selected>10</option><option value="20">20</option><option value="50">50</option>
+                    </select><span>条</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <button onclick="mapPage=Math.max(0,mapPage-1);renderMap();" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">上一页</button>
+                    <span>第 <span id="mapPageNum">1</span>/<span id="mapPageTotal">1</span> 页</span>
+                    <button onclick="mapPage=Math.min(mapPageTotal-1,mapPage+1);renderMap();" style="padding:4px 10px;border:1px solid #ccc;border-radius:4px;background:#fff;cursor:pointer;">下一页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预览弹窗 -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header"><strong>文件预览</strong><span id="previewTitle"></span><button class="btn btn-sm" onclick="closePreview()">✕</button></div>
+            <div class="modal-body" id="previewBody"></div>
+            <div class="modal-footer"><button class="btn btn-sm" id="previewDownload" onclick="downloadPreview()">下载</button><button class="btn btn-sm" onclick="closePreview()">关闭</button></div>
+        </div>
+    </div>
+</main>
+
+<script>
+var API_PREFIX = '/api/data_file';
+var filePage = 0, filePageSize = 10, filePageTotal = 1, allFiles = [];
+var mapPage = 0, mapPageSize = 10, mapPageTotal = 1, allMaps = [];
+
+function showMsg(text, type) {
+    var m = document.getElementById('statusMsg');
+    m.textContent = text; m.className = 'status-msg ' + type;
+    setTimeout(function(){ m.className = 'status-msg'; }, 3000);
+}
+
+function uploadFile() {
+    var taxId = document.getElementById('uploadTaxId').value.trim();
+    var type = document.getElementById('uploadType').value;
+    var file = document.getElementById('uploadFile').files[0];
+    if (!taxId || !file) { showMsg('请填写税号并选择文件', 'error'); return; }
+    if (!file.name.endsWith('.json')) { showMsg('仅支持JSON格式', 'error'); return; }
+    var fd = new FormData();
+    fd.append('file', file); fd.append('tax_id', taxId); fd.append('type', type);
+    fetch(API_PREFIX + '/upload', { method: 'POST', body: fd })
+        .then(function(r){ return r.json(); })
+        .then(function(json){
+            if (json.success) { showMsg('上传成功: ' + json.filename, 'success'); loadFiles(); }
+            else { showMsg(json.error || '上传失败', 'error'); }
+        }).catch(function(){ showMsg('上传失败', 'error'); });
+}
+
+function loadFiles() {
+    fetch(API_PREFIX + '/files')
+        .then(function(r){ return r.json(); })
+        .then(function(json){ allFiles = json.files || []; filePage = 0; renderFiles(); });
+}
+
+function renderFiles() {
+    var total = Math.ceil(allFiles.length / filePageSize) || 1;
+    filePageTotal = total;
+    document.getElementById('fileTotal').textContent = allFiles.length;
+    document.getElementById('filePageNum').textContent = filePage + 1;
+    document.getElementById('filePageTotal').textContent = total;
+    var tbody = document.getElementById('dataFileList');
+    var page = allFiles.slice(filePage * filePageSize, (filePage + 1) * filePageSize);
+    if (!page.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary)">暂无文件</td></tr>'; return; }
+    tbody.innerHTML = page.map(function(f){
+        return '<tr><td>' + f.name + '</td><td>' + f.size + '</td><td>' + (f.tax_id || '-') + '</td><td>' + (f.file_type || '-') + '</td>' +
+            '<td class="actions"><button class="btn btn-primary btn-sm" onclick="previewFile(\'' + f.name + '\')">预览</button>' +
+            '<button class="btn btn-sm" onclick="downloadFile(\'' + f.name + '\')">下载</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="deleteFile(\'' + f.name + '\')">删除</button></td></tr>';
+    }).join('');
+}
+
+function loadMap() {
+    fetch(API_PREFIX + '/map')
+        .then(function(r){ return r.json(); })
+        .then(function(json){ allMaps = Object.entries(json.data || {}); mapPage = 0; renderMap(); });
+}
+
+function renderMap() {
+    var total = Math.ceil(allMaps.length / mapPageSize) || 1;
+    mapPageTotal = total;
+    document.getElementById('mapTotal').textContent = allMaps.length;
+    document.getElementById('mapPageNum').textContent = mapPage + 1;
+    document.getElementById('mapPageTotal').textContent = total;
+    var tbody = document.getElementById('mapList');
+    var page = allMaps.slice(mapPage * mapPageSize, (mapPage + 1) * mapPageSize);
+    if (!page.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-secondary)">暂无映射</td></tr>'; return; }
+    tbody.innerHTML = page.map(function(e){
+        return '<tr><td>' + e[0] + '</td>' +
+            '<td contenteditable="true" onblur="updateMap(\'' + e[0] + '\', this.textContent)">' + e[1] + '</td>' +
+            '<td><button class="btn btn-danger btn-sm" onclick="deleteMap(\'' + e[0] + '\')">删除</button></td></tr>';
+    }).join('');
+}
+
+function saveMap() {
+    var taxId = document.getElementById('mapTaxId').value.trim();
+    var company = document.getElementById('mapCompany').value.trim();
+    if (!taxId || !company) { showMsg('请填写税号和企业名称', 'error'); return; }
+    fetch(API_PREFIX + '/map', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tax_id: taxId, company: company}) })
+        .then(function(r){ return r.json(); })
+        .then(function(json){
+            if (json.success) { showMsg('已保存', 'success'); loadMap(); document.getElementById('mapTaxId').value = ''; document.getElementById('mapCompany').value = ''; }
+            else { showMsg(json.error || '保存失败', 'error'); }
+        });
+}
+
+function updateMap(taxId, company) {
+    fetch(API_PREFIX + '/map', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tax_id: taxId, company: company.trim()}) })
+        .then(function(r){ return r.json(); })
+        .then(function(json){ if (json.success) showMsg('已更新', 'success'); });
+}
+
+function deleteMap(taxId) {
+    if (!confirm('删除映射 ' + taxId + ' ？')) return;
+    fetch(API_PREFIX + '/map?tax_id=' + encodeURIComponent(taxId), { method: 'DELETE' })
+        .then(function(r){ return r.json(); })
+        .then(function(json){ if (json.success) { showMsg('已删除', 'success'); loadMap(); } });
+}
+
+function previewFile(name) {
+    fetch(API_PREFIX + '/preview?file=' + encodeURIComponent(name))
+        .then(function(r){ return r.json(); })
+        .then(function(json){
+            if (json.success) {
+                document.getElementById('previewBody').textContent = json.content;
+                document.getElementById('previewTitle').textContent = ' - ' + name;
+                document.getElementById('previewDownload').onclick = function(){ downloadFile(name); };
+                document.getElementById('previewModal').classList.add('show');
+            } else { showMsg('加载失败', 'error'); }
+        });
+}
+function closePreview() { document.getElementById('previewModal').classList.remove('show'); }
+function downloadPreview() { /* handled by onclick reassignment */ }
+function downloadFile(name) { window.open(API_PREFIX + '/download?file=' + encodeURIComponent(name), '_blank'); }
+function deleteFile(name) {
+    if (!confirm('确认删除 ' + name + ' ？')) return;
+    fetch(API_PREFIX + '/delete?file=' + encodeURIComponent(name), { method: 'DELETE' })
+        .then(function(r){ return r.json(); })
+        .then(function(json){ if (json.success) { showMsg('已删除', 'success'); loadFiles(); } else { showMsg('删除失败', 'error'); } });
+}
+
+loadFiles();
+loadMap();
+</script>
+</body>
+</html>

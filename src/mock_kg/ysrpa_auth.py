@@ -11,6 +11,7 @@ setup_logging(
 )
 
 logger = logging.getLogger(__name__)
+from .mock_logger import log_change
 
 class AuthState:
     def __init__(self):
@@ -31,13 +32,14 @@ class AuthState:
         self.ysrpa_confirmAuth_custom_response_data_zdy = ""
 
     def bianliang(self, key, value):
-        # 检查传入的变量名是否存在于 shouzhan_state 实例中
         logger.info("变量赋值-开始处理,传入KYE为：%s,VALUS为：%s", key, value)
         try:
+            old_value = getattr(self, key, '')
             if hasattr(self, key):
-                # 修改实例变量的值
                 setattr(self, key, value)
                 logger.info("变量赋值-处理完成！变量KEY:%s赋值为:%s", key, value)
+                if str(old_value) != str(value):
+                    log_change("ya", key, old_value, value)
                 return getattr(self, key)
             else:
                 logger.warning("变量赋值-处理异常！不存在的变量名：%s", key)
