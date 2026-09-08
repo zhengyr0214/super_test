@@ -14,6 +14,7 @@ from flask import request
 # 导入操作系统接口模块
 # 导入应用配置
 from config.config import Config  # 应用配置
+from config.runtime_paths import SENDKAFKA_UPLOAD_DIR, KAFKA_SEND_RESULT_FILE
 # 导入统一响应格式
 from utils.response import success_response, error_response  # 统一响应格式
 # 导入日期时间模块
@@ -38,56 +39,28 @@ setup_logging(
 logger = logging.getLogger(__name__)
 
 # Kafka连接配置
-KAFKA_BROKER = '10.58.16.74:9192'
+KAFKA_BROKER = Config.KAFKA_BROKER
 # Kafka主题
-TOPIC = 'zbx.tdm.data.clean'
+TOPIC = Config.KAFKA_TOPIC
 # 全局主题变量
 topic = ""
 
-
-# 导入AWS S3模块
-
 # S3配置
-# S3服务URL
-S3_URL = "http://10.58.10.57:31275"
-# AWS访问密钥ID
-AWS_ACCESS_KEY_ID = 'R01o84cQ0kJZ3v4wSgLh'
-# AWS秘密访问密钥
-AWS_SECRET_ACCESS_KEY = 'tAEQVvvuiJE9IsvWv8fjbz5A5G44dFslFh3U4Cxp'
-# S3存储桶名称
-BUCKET_NAME = 'asiatrip'
+S3_URL = Config.S3_URL
+AWS_ACCESS_KEY_ID = Config.S3_ACCESS_KEY_ID
+AWS_SECRET_ACCESS_KEY = Config.S3_SECRET_ACCESS_KEY
+BUCKET_NAME = Config.S3_BUCKET_NAME
 
 # 上传文件路径格式
-# 上传日期格式
 UPLOAD_DATE_FORMAT = "%Y%m%d"
-# 上传路径模板
 UPLOAD_PATH_TEMPLATE = "xyun/preloan_data/{date}/{nsrsbh}/{lsh}/{filename}"
 
 # 上传文件夹
-UPLOAD_FOLDER = '/home/tdops/python/super_test_new/src/sendkafka/file-S3'
+UPLOAD_FOLDER = os.fspath(SENDKAFKA_UPLOAD_DIR)
 
-# 格式化日期变量
-formatted_date = None
+# Kafka 发送结果文件
+file_path = os.fspath(KAFKA_SEND_RESULT_FILE)
 
-# S3服务URL
-S3_URL = "http://10.58.10.57:31275"
-# AWS访问密钥ID
-AWS_ACCESS_KEY_ID = 'R01o84cQ0kJZ3v4wSgLh'
-# AWS秘密访问密钥
-AWS_SECRET_ACCESS_KEY = 'tAEQVvvuiJE9IsvWv8fjbz5A5G44dFslFh3U4Cxp'
-# S3存储桶名称
-BUCKET_NAME = 'asiatrip'
-
-# 上传文件路径格式
-# 上传日期格式
-UPLOAD_DATE_FORMAT = "%Y%m%d"
-# 上传路径模板
-UPLOAD_PATH_TEMPLATE = "xyun/preloan_data/{date}/{nsrsbh}/{lsh}/{filename}"
-
-# 上传文件夹
-UPLOAD_FOLDER = 'sendkafka/file-S3'
-
-file_path = "/home/tdops/python/super_test_new/src/test_results/kafkasend.json"
 
 # 存储每个请求的发送耗时（毫秒）
 durations = []
@@ -684,7 +657,7 @@ def upload_s3_file():
             "success_count": success_count,
             "error_count": error_count
         }
-        logger.info("S3文件上传-处理完成！响应内容如下：", response)
+        logger.info("S3文件上传-处理完成！响应内容如下：%s", response)
         return response
     # 处理异常
     except Exception as e:

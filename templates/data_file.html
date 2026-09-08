@@ -143,6 +143,14 @@ function showMsg(text, type) {
     setTimeout(function(){ m.className = 'status-msg'; }, 3000);
 }
 
+function confirmDialog(message, title) {
+    if (window.SysUI && typeof window.SysUI.confirm === 'function') {
+        return window.SysUI.confirm(message, { title: title || '确认操作' });
+    }
+    showMsg('确认弹窗组件未就绪，请刷新后重试', 'error');
+    return Promise.resolve(false);
+}
+
 function uploadFile() {
     var taxId = document.getElementById('uploadTaxId').value.trim();
     var type = document.getElementById('uploadType').value;
@@ -222,8 +230,8 @@ function updateMap(taxId, company) {
         .then(function(json){ if (json.success) showMsg('已更新', 'success'); });
 }
 
-function deleteMap(taxId) {
-    if (!confirm('删除映射 ' + taxId + ' ？')) return;
+async function deleteMap(taxId) {
+    if (!await confirmDialog('删除映射 ' + taxId + ' ？', '删除映射')) return;
     fetch(API_PREFIX + '/map?tax_id=' + encodeURIComponent(taxId), { method: 'DELETE' })
         .then(function(r){ return r.json(); })
         .then(function(json){ if (json.success) { showMsg('已删除', 'success'); loadMap(); } });
@@ -244,8 +252,8 @@ function previewFile(name) {
 function closePreview() { document.getElementById('previewModal').classList.remove('show'); }
 function downloadPreview() { /* handled by onclick reassignment */ }
 function downloadFile(name) { window.open(API_PREFIX + '/download?file=' + encodeURIComponent(name), '_blank'); }
-function deleteFile(name) {
-    if (!confirm('确认删除 ' + name + ' ？')) return;
+async function deleteFile(name) {
+    if (!await confirmDialog('确认删除 ' + name + ' ？', '删除文件')) return;
     fetch(API_PREFIX + '/delete?file=' + encodeURIComponent(name), { method: 'DELETE' })
         .then(function(r){ return r.json(); })
         .then(function(json){ if (json.success) { showMsg('已删除', 'success'); loadFiles(); } else { showMsg('删除失败', 'error'); } });

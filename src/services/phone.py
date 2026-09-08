@@ -5,16 +5,17 @@ import os
 from datetime import datetime
 import logging
 import traceback
+from config.runtime_paths import PHONE_LIST_FILE, PHONE_FOLDERS_FILE
 
 
 
 logger = logging.getLogger(__name__)
 
 # 原有的窗口列表文件路径
-http_list = "/home/tdops/python/super_test_new/src/file/phone/list.txt"
+http_list = os.fspath(PHONE_LIST_FILE)
 
 # 新增：文件夹数据结构文件路径
-FOLDER_DATA_FILE = "/home/tdops/python/super_test_new/src/file/phone/folders.json"
+FOLDER_DATA_FILE = os.fspath(PHONE_FOLDERS_FILE)
 
 
 def init_folder_data():

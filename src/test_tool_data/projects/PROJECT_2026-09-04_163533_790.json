@@ -1,0 +1,243 @@
+{
+  "name": "证件号码校验模块_测试案例_20260904133218",
+  "description": "从案例仓库自动同步",
+  "modules": [
+    {
+      "id": "MOD_SYNC_b7616906bdc2",
+      "type": "module",
+      "name": "测试场景",
+      "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_SYNC_ba5a2ddadf694cbf",
+          "type": "test_case",
+          "title": "冒烟测试",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 冒烟测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "输入合法证件号码：11010519491231002X",
+            "提交校验"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_f1c276abe74849c9",
+          "type": "test_case",
+          "title": "功能测试",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 功能测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "输入19位证件号码：110105194912310021X",
+            "提交校验"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_70199fe7bf244330",
+          "type": "test_case",
+          "title": "回归测试",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 回归测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "输入之前版本已验证通过的男性合法号码：11010519491231002X",
+            "提交校验"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_e74501fad84a4d82",
+          "type": "test_case",
+          "title": "18位长度校验",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 18位长度校验",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "18位长度校验流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_999af48dcf764b35",
+          "type": "test_case",
+          "title": "字符格式校验（前17位数字，最后1位数字或X）",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 字符格式校验（前17位数字，最后1位数字或X）",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "字符格式校验（前17位数字，最后1位数字或X）流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_373aad40a786460c",
+          "type": "test_case",
+          "title": "出生日期码校验（第7-14位，格式YYYYMMDD，且为有效日期）",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 出生日期码校验（第7-14位，格式YYYYMMDD，且为有效日期）",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "出生日期码校验（第7-14位，格式YYYYMMDD，且为有效日期）流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_3710e5e2a8ed40ce",
+          "type": "test_case",
+          "title": "顺序码校验（第15-17位，范围001-999，且第17位奇数为男、偶数为女）",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 顺序码校验（第15-17位，范围001-999，且第17位奇数为男、偶数为女）",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "顺序码校验（第15-17位，范围001-999，且第17位奇数为男、偶数为女）流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_6c476276336a473b",
+          "type": "test_case",
+          "title": "校验码计算与比对（第18位，基于ISO 7064:1983.MOD 11-2算法）",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 校验码计算与比对（第18位，基于ISO 7064:1983.MOD 11-2算法）",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "校验码计算与比对（第18位，基于ISO 7064:1983.MOD 11-2算法）流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_a1e002dd8cd44f99",
+          "type": "test_case",
+          "title": "18位号码唯一性校验（如涉及数据库）",
+          "full_path": "证件号码校验模块_测试案例_20260904133218 > 测试场景 > 18位号码唯一性校验（如涉及数据库）",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "18位号码唯一性校验（如涉及数据库）流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        }
+      ],
+      "expanded": true,
+      "depth": 1
+    }
+  ],
+  "created_at": "2026-09-04T16:35:33.407307",
+  "updated_at": "2026-09-04T16:35:33.407307",
+  "filename": "证件号码校验模块_测试案例_20260904133218.xmind",
+  "original_filename": "证件号码校验模块_测试案例_20260904133218.xmind",
+  "source": "repo_sync",
+  "repo_case_path": "在线案例/2026-09-04/证件号码校验模块_测试案例_20260904133218.xlsx",
+  "id": "PROJECT_2026-09-04_163533_790"
+}

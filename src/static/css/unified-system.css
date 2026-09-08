@@ -567,6 +567,50 @@ body.sys-busy::before {
 .sys-toast.error { border-left: 3px solid #ef4444; }
 .sys-toast.info { border-left: 3px solid var(--accent); }
 
+.sys-confirm-shell {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.42);
+    z-index: 3600;
+}
+
+.sys-confirm-shell.open {
+    display: flex;
+}
+
+.sys-confirm-card {
+    width: min(92vw, 380px);
+    background: #fff;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    border-radius: 12px;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.25);
+    padding: 14px;
+}
+
+.sys-confirm-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.sys-confirm-content {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+}
+
+.sys-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
 /* ?????????????????? toast ?? */
 body.sys-toast-bridge :where(.message-notification, .notification) {
     position: fixed !important;
@@ -2025,3 +2069,867 @@ body.sys-page-robot .log-entry:last-child {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* test agent family style */
+#sysAgentBall.sys-agent-ball {
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    padding: 0;
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    color: #fff;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+#sysAgentBall.sys-agent-ball span:first-child {
+    font-size: 11px;
+}
+
+#sysAgentBall.sys-agent-ball span:last-child {
+    font-size: 10px;
+    opacity: 0.92;
+}
+
+#sysAgentModal.sys-agent-modal {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#sysAgentModal .sys-agent-panel {
+    border: 1px solid var(--border-soft);
+    background: var(--surface-panel) !important;
+}
+
+#sysAgentModal .sys-agent-head {
+    background: var(--glass-strong) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+#sysAgentModal .sys-agent-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+#sysAgentModal .sys-agent-subtitle {
+    color: var(--text-secondary) !important;
+    font-size: 12px;
+}
+
+#sysAgentModal .sys-agent-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft) !important;
+    background: var(--surface-panel) !important;
+    color: var(--text) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+#sysAgentModal .sys-agent-input,
+#sysAgentModal .sys-agent-progress,
+#sysAgentModal .sys-agent-section {
+    background: var(--surface-panel) !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    padding: 12px;
+}
+
+#sysAgentModal .sys-agent-chip {
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+#sysAgentModal .sys-agent-chip:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+#sysAgentModal .sys-agent-config select {
+    min-height: 32px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    padding: 0 10px;
+}
+
+#sysAgentModal .sys-agent-progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+#sysAgentModal .sys-agent-progress-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    transition: width .25s ease;
+    background: linear-gradient(90deg, #475569, #64748b);
+}
+
+#sysAgentModal .sys-agent-stage-list li {
+    padding: 2px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+}
+
+#sysAgentModal .sys-agent-stage-list li.active {
+    border-color: #64748b;
+    color: #334155;
+    background: #f1f5f9;
+}
+
+#sysAgentModal .sys-agent-stage-list li.done {
+    border-color: #cbd5e1;
+    color: #64748b;
+    background: #f8fafc;
+}
+
+#sysAgentModal .sys-agent-log {
+    border: 1px solid #1e293b;
+}
+
+#sysAgentModal .sys-agent-summary-item {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#sysAgentModal .sys-agent-summary-item .k {
+    font-size: 12px;
+    color: #64748b;
+}
+
+#sysAgentModal .sys-agent-summary-item .v {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+#sysAgentModal .sys-agent-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#sysAgentModal .sys-agent-insight-item {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#sysAgentModal .sys-agent-insight-item .k {
+    font-size: 12px;
+    color: #64748b;
+}
+
+#sysAgentModal .sys-agent-insight-item .v {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+#sysAgentModal .sys-agent-recommend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#sysAgentModal .sys-agent-recommend-item {
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 10px;
+    background: #fff;
+    padding: 9px 10px;
+}
+
+#sysAgentModal .sys-agent-recommend-item .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+#sysAgentModal .sys-agent-recommend-item .priority {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#sysAgentModal .sys-agent-recommend-item .body {
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.55;
+}
+
+#sysAgentModal .sys-agent-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#sysAgentModal .sys-agent-section-head .hint {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#sysAgentModal .sys-agent-editor,
+#sysAgentModal .sys-agent-preview {
+    width: 100%;
+    min-height: 86px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#sysAgentModal .sys-agent-preview {
+    white-space: pre-wrap;
+}
+
+body.sys-agent-modal-open {
+    overflow: hidden !important;
+}
+
+
+/* test agent structured preview */
+
+#sysAgentModal .sys-agent-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#sysAgentModal .sys-agent-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#sysAgentModal .sys-agent-field.full {
+    grid-column: 1 / -1;
+}
+
+#sysAgentModal .sys-agent-field-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+#sysAgentModal .sys-agent-control {
+    width: 100%;
+    min-height: 36px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.45;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#sysAgentModal textarea.sys-agent-control {
+    min-height: 86px;
+    resize: vertical;
+}
+
+#sysAgentModal .sys-agent-note {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+#sysAgentModal .sys-agent-note.muted {
+    color: #94a3b8;
+}
+
+#sysAgentModal .sys-agent-case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+#sysAgentModal .sys-agent-case-item {
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+    padding: 10px;
+}
+
+#sysAgentModal .sys-agent-case-head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+#sysAgentModal .sys-agent-case-index {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#sysAgentModal .sys-agent-script-editor {
+    min-height: 220px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (max-width: 900px) {
+    #sysAgentModal .sys-agent-insight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #sysAgentModal .sys-agent-form-grid {
+        grid-template-columns: 1fr;
+    }
+    #sysAgentModal .sys-agent-case-list {
+        max-height: 340px;
+    }
+}
+
+
+/* test agent process timeline */
+
+#sysAgentModal .sys-agent-log {
+    max-height: 260px !important;
+    overflow-y: auto !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 10px !important;
+    padding: 8px !important;
+    font-family: Inter, "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    white-space: normal !important;
+}
+
+#sysAgentModal .sys-agent-log-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+#sysAgentModal .sys-agent-log-item + .sys-agent-log-item {
+    margin-top: 4px;
+}
+
+#sysAgentModal .sys-agent-log-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    min-width: 40px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    background: #e2e8f0;
+}
+
+#sysAgentModal .sys-agent-log-text {
+    color: #0f172a;
+    word-break: break-word;
+}
+
+#sysAgentModal .sys-agent-log-time {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+#sysAgentModal .sys-agent-log-item.stage {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+#sysAgentModal .sys-agent-log-item.stage .sys-agent-log-badge {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+#sysAgentModal .sys-agent-log-item.input {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+}
+#sysAgentModal .sys-agent-log-item.input .sys-agent-log-badge {
+    color: #4338ca;
+    background: #e0e7ff;
+}
+
+#sysAgentModal .sys-agent-log-item.output {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+}
+#sysAgentModal .sys-agent-log-item.output .sys-agent-log-badge {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+#sysAgentModal .sys-agent-log-item.hit {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+#sysAgentModal .sys-agent-log-item.hit .sys-agent-log-badge {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+#sysAgentModal .sys-agent-log-item.audit {
+    border-color: #fde68a;
+    background: #fffbeb;
+}
+#sysAgentModal .sys-agent-log-item.audit .sys-agent-log-badge {
+    color: #a16207;
+    background: #fef3c7;
+}
+
+#sysAgentModal .sys-agent-log-item.tip {
+    border-color: #ddd6fe;
+    background: #f5f3ff;
+}
+#sysAgentModal .sys-agent-log-item.tip .sys-agent-log-badge {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+#sysAgentModal .sys-agent-log-item.success {
+    border-color: #bbf7d0;
+    background: #ecfdf5;
+}
+#sysAgentModal .sys-agent-log-item.success .sys-agent-log-badge {
+    color: #15803d;
+    background: #d1fae5;
+}
+
+#sysAgentModal .sys-agent-log-item.error {
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+#sysAgentModal .sys-agent-log-item.error .sys-agent-log-badge {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+#sysAgentModal .sys-agent-log,
+#sysAgentModal .sys-agent-case-list,
+#sysAgentModal .sys-agent-script-editor,
+#sysAgentModal .sys-agent-body,
+#sysAgentModal #agentRequirement {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.42) rgba(255, 255, 255, 0.16);
+}
+
+#sysAgentModal .sys-agent-log::-webkit-scrollbar,
+#sysAgentModal .sys-agent-case-list::-webkit-scrollbar,
+#sysAgentModal .sys-agent-script-editor::-webkit-scrollbar,
+#sysAgentModal .sys-agent-body::-webkit-scrollbar,
+#sysAgentModal #agentRequirement::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+#sysAgentModal .sys-agent-log::-webkit-scrollbar-thumb,
+#sysAgentModal .sys-agent-case-list::-webkit-scrollbar-thumb,
+#sysAgentModal .sys-agent-script-editor::-webkit-scrollbar-thumb,
+#sysAgentModal .sys-agent-body::-webkit-scrollbar-thumb,
+#sysAgentModal #agentRequirement::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.38);
+    border-radius: 999px;
+}
+
+#sysAgentModal .sys-agent-log::-webkit-scrollbar-track,
+#sysAgentModal .sys-agent-case-list::-webkit-scrollbar-track,
+#sysAgentModal .sys-agent-script-editor::-webkit-scrollbar-track,
+#sysAgentModal .sys-agent-body::-webkit-scrollbar-track,
+#sysAgentModal #agentRequirement::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+
+/* test agent footer actions */
+
+#sysAgentModal .sys-agent-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface-panel);
+}
+
+#sysAgentModal .sys-agent-footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+#sysAgentModal .sys-agent-write-summary {
+    font-size: 12px;
+    color: #475569;
+}
+
+#sysAgentModal .sys-agent-dirty-hint {
+    display: none;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#sysAgentModal .sys-agent-footer-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#sysAgentModal #agentWriteBtn.is-dirty {
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+@media (max-width: 760px) {
+    #sysAgentModal .sys-agent-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #sysAgentModal .sys-agent-footer-actions {
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+}
+
+
+/* =====================================================
+   Global polish pack (all pages)
+   ===================================================== */
+:root {
+    --sys-global-edge: 8px;
+    --sys-global-mid: 8px;
+    --sys-global-top-safe: 55px;
+}
+
+body.sys-admin-page {
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow: auto !important;
+}
+
+body.sys-admin-page .sys-page-main,
+body.sys-admin-page > main,
+body.sys-admin-page > .main,
+body.sys-admin-page > .main-content,
+body.sys-admin-page > .content-area,
+body.sys-admin-page > .container {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: var(--sys-global-top-safe) !important;
+    padding: var(--sys-global-edge) !important;
+    box-sizing: border-box;
+}
+
+:where(.sys-family-shell, .sys-family-stack) {
+    gap: var(--sys-global-mid) !important;
+}
+
+:where(.sys-btn, .btn, button, input[type="button"], input[type="submit"], a.btn, [class*="btn-"]) {
+    line-height: 1 !important;
+    min-height: 32px;
+    font-family: inherit;
+    vertical-align: middle;
+}
+
+:where(.sys-btn *, .btn *, button *, a.btn *) {
+    line-height: 1 !important;
+}
+
+:where(.sys-table-toolbar) {
+    margin-bottom: 8px !important;
+    border-radius: 10px !important;
+}
+
+.sys-toast-wrap {
+    top: calc(var(--header-height) + 4px) !important;
+    right: 10px !important;
+}
+
+body.sys-toast-bridge :where(.message-notification, .notification) {
+    top: calc(var(--header-height) + 4px) !important;
+    right: 10px !important;
+}
+
+/* unify scrollbar skin */
+:where(.sys-page-main, .sys-family-left, .sys-family-right, .sys-surface, .modal-body, .dialog-body, .popup-body, .sys-agent-log, .sys-agent-case-list, .entry-list, .projects-list, .tree-content, .files-scroll-container)::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+:where(.sys-page-main, .sys-family-left, .sys-family-right, .sys-surface, .modal-body, .dialog-body, .popup-body, .sys-agent-log, .sys-agent-case-list, .entry-list, .projects-list, .tree-content, .files-scroll-container)::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.36);
+    border-radius: 999px;
+}
+
+:where(.sys-page-main, .sys-family-left, .sys-family-right, .sys-surface, .modal-body, .dialog-body, .popup-body, .sys-agent-log, .sys-agent-case-list, .entry-list, .projects-list, .tree-content, .files-scroll-container)::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.10);
+}
+
+/* online_cases page: align with family layout */
+body.sys-page-online_cases {
+    background: var(--surface-page) !important;
+    overflow: auto !important;
+    min-height: 100vh;
+}
+
+body.sys-page-online_cases > header,
+body.sys-page-online_cases > .header,
+body.sys-page-online_cases header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height) !important;
+    background: var(--glass-strong) !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    box-shadow: var(--shadow-xs);
+    z-index: 1000;
+}
+
+body.sys-page-online_cases .main {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(100vh - var(--sys-global-top-safe));
+    overflow: visible !important;
+}
+
+body.sys-page-online_cases .shell {
+    width: 100% !important;
+    max-width: none !important;
+    padding: var(--sys-global-top-safe) var(--sys-global-edge) var(--sys-global-edge) !important;
+    gap: var(--sys-global-mid) !important;
+    margin: 0 !important;
+}
+
+body.sys-page-online_cases .card {
+    border-radius: 12px !important;
+    border: 1px solid var(--border-soft) !important;
+    box-shadow: var(--shadow-sm) !important;
+    background: #fff !important;
+}
+
+body.sys-page-online_cases .entry-list,
+body.sys-page-online_cases #mind,
+body.sys-page-online_cases .list {
+    scrollbar-gutter: stable;
+}
+
+/* disable context subtitle for cleaner headers */
+body.sys-admin-page .sys-page-context {
+    display: none !important;
+}
+
+/* keep wiki and xmind scroll usable under fixed header */
+body.sys-page-wiki,
+body.sys-page-xmind {
+    overflow: auto !important;
+    height: auto !important;
+}
+
+body.sys-page-wiki .main.sys-family-main,
+body.sys-page-xmind .main-content.sys-family-main,
+body.sys-page-xmind .main-content.sys-family-shell {
+    margin-top: var(--sys-global-top-safe) !important;
+}
+
+
+/* =====================================================
+   Round-2 per-page guardrails (all pages)
+   ===================================================== */
+body.sys-page-anli,
+body.sys-page-anlilist,
+body.sys-page-anliup,
+body.sys-page-anlihebing,
+body.sys-page-sendkafka,
+body.sys-page-jiancha,
+body.sys-page-tongyong,
+body.sys-page-data_file,
+body.sys-page-qianshou,
+body.sys-page-shouzhan,
+body.sys-page-ziyan,
+body.sys-page-qlyh,
+body.sys-page-rpa_qxy,
+body.sys-page-rpays_zhejiang,
+body.sys-page-rpays_jiangsu,
+body.sys-page-ysrpa_auth {
+    overflow: auto !important;
+    min-height: 100vh !important;
+    height: auto !important;
+}
+
+body.sys-page-anli .container,
+body.sys-page-anlilist .container,
+body.sys-page-anliup .container,
+body.sys-page-anlihebing .container,
+body.sys-page-sendkafka .container,
+body.sys-page-jiancha .container,
+body.sys-page-tongyong .container,
+body.sys-page-data_file .container,
+body.sys-page-qianshou .container,
+body.sys-page-shouzhan .container,
+body.sys-page-ziyan .container,
+body.sys-page-qlyh .container,
+body.sys-page-rpa_qxy .container,
+body.sys-page-rpays_zhejiang .container,
+body.sys-page-rpays_jiangsu .container,
+body.sys-page-ysrpa_auth .container,
+body.sys-page-sendkafka .main,
+body.sys-page-jiancha .main,
+body.sys-page-bank .main,
+body.sys-page-banben .main,
+body.sys-page-xuqiu .main,
+body.sys-page-testjihua .main,
+body.sys-page-wiki .main,
+body.sys-page-bug .main {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: var(--sys-global-edge) !important;
+    box-sizing: border-box;
+}
+
+body.sys-page-shouzhan .dashboard,
+body.sys-page-ziyan .dashboard,
+body.sys-page-qlyh .dashboard,
+body.sys-page-rpa_qxy .dashboard,
+body.sys-page-rpays_zhejiang .dashboard,
+body.sys-page-rpays_jiangsu .dashboard,
+body.sys-page-ysrpa_auth .dashboard,
+body.sys-page-robot .dashboard {
+    gap: var(--sys-global-mid) !important;
+}
+
+body.sys-page-shouzhan .scene-card,
+body.sys-page-ziyan .scene-card,
+body.sys-page-qlyh .scene-card,
+body.sys-page-rpa_qxy .scene-card,
+body.sys-page-rpays_zhejiang .scene-card,
+body.sys-page-rpays_jiangsu .scene-card,
+body.sys-page-ysrpa_auth .scene-card,
+body.sys-page-robot .scene-card {
+    border-radius: 12px !important;
+    border: 1px solid var(--border-soft) !important;
+    background: #fff !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+body.sys-page-shouzhan .log-tab,
+body.sys-page-ziyan .log-tab,
+body.sys-page-qlyh .log-tab,
+body.sys-page-rpa_qxy .log-tab,
+body.sys-page-rpays_zhejiang .log-tab,
+body.sys-page-rpays_jiangsu .log-tab,
+body.sys-page-ysrpa_auth .log-tab {
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #fff !important;
+    color: #334155 !important;
+    line-height: 1 !important;
+    min-height: 30px !important;
+}
+
+body.sys-page-shouzhan .log-tab.active,
+body.sys-page-ziyan .log-tab.active,
+body.sys-page-qlyh .log-tab.active,
+body.sys-page-rpa_qxy .log-tab.active,
+body.sys-page-rpays_zhejiang .log-tab.active,
+body.sys-page-rpays_jiangsu .log-tab.active,
+body.sys-page-ysrpa_auth .log-tab.active {
+    background: #334155 !important;
+    border-color: #334155 !important;
+    color: #fff !important;
+}
+
+
+/* anlihebing layout guard: keep left-right split */
+body.sys-page-anlihebing .container.sys-family-stack,
+body.sys-page-anlihebing .container.sys-family-main {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: var(--sys-global-mid, 8px) !important;
+}
+
+body.sys-page-anlihebing .upload-section {
+    flex: 0 0 360px !important;
+}
+
+body.sys-page-anlihebing .files-section {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+

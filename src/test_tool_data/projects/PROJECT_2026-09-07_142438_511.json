@@ -1,0 +1,150 @@
+{
+  "name": "通用测试需求_测试案例_20260907142438",
+  "description": "测试Agent自动生成",
+  "modules": [
+    {
+      "id": "MOD_AGENT_298bf68bb86b",
+      "type": "module",
+      "name": "测试场景",
+      "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_AGENT_6efa92c64ba44229",
+          "type": "test_case",
+          "title": "冒烟测试",
+          "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景 > 冒烟测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "验证接收有效需求输入并输出结构化结果"
+          ],
+          "expected_results": [
+            "向系统输入一条包含完整功能描述、测试要求及输出格式的需求文本<br>2. 提交请求<br>3. 等待系统响应"
+          ],
+          "priority": "中",
+          "creator": "测试Agent",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_AGENT_7c82dffb4f6b4877",
+          "type": "test_case",
+          "title": "功能测试",
+          "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景 > 功能测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "验证正常场景：完整需求输入解析"
+          ],
+          "expected_results": [
+            "输入包含功能描述、测试要求、输出格式的完整需求<br>2. 提交请求<br>3. 检查输出各字段内容"
+          ],
+          "priority": "中",
+          "creator": "测试Agent",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_AGENT_a8170b80db5c4d1f",
+          "type": "test_case",
+          "title": "需求理解与澄清",
+          "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景 > 需求理解与澄清",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "准备测试数据",
+            "执行需求理解与澄清相关操作",
+            "校验响应与状态"
+          ],
+          "expected_results": [
+            "需求理解与澄清流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "测试Agent",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_AGENT_0214a8590d7f4218",
+          "type": "test_case",
+          "title": "测试范围界定",
+          "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景 > 测试范围界定",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "准备测试数据",
+            "执行测试范围界定相关操作",
+            "校验响应与状态"
+          ],
+          "expected_results": [
+            "测试范围界定流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "测试Agent",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_AGENT_9b0af7a979864561",
+          "type": "test_case",
+          "title": "测试策略制定",
+          "full_path": "通用测试需求_测试案例_20260907142438 > 测试场景 > 测试策略制定",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "准备测试数据",
+            "执行测试策略制定相关操作",
+            "校验响应与状态"
+          ],
+          "expected_results": [
+            "测试策略制定流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "测试Agent",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        }
+      ],
+      "expanded": true,
+      "depth": 1
+    }
+  ],
+  "created_at": "2026-09-07T14:24:38.290045",
+  "updated_at": "2026-09-07T14:24:38.290045",
+  "filename": "通用测试需求_测试案例_20260907142438.xmind",
+  "original_filename": "通用测试需求_测试案例_20260907142438.xmind",
+  "source": "agent",
+  "repo_case_path": "在线案例/2026-09-07/通用测试需求_测试案例_20260907142438.xlsx",
+  "id": "PROJECT_2026-09-07_142438_511"
+}

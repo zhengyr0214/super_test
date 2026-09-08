@@ -383,7 +383,7 @@ var SOURCE_NAMES = {zy:'自研',sz:'首站',zj:'浙江',js:'江苏',ql:'齐鲁',
 
 function fetchAllLogs(type) {
     allLogType = type || '';
-    var url = '/api/mock_logs_all?limit=300';
+    var url = '/api/mock_logs_all?limit=2000';
     if (allLogType) url += '&type=' + allLogType;
     fetch(url).then(function(r){return r.json();}).then(function(json){
         allLogsData = json.data || [];

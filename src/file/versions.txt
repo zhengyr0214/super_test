@@ -1,74 +1,239 @@
 [
-    {
-        "title": "5656",
-        "date": "2025-10-21",
-        "content": "11111111111111111111",
-        "checklist": "1111111111111111111111111",
-        "checklistadd": "111111111111111111111",
-        "id": 24,
-        "attachments": []
-    },
-    {
-        "title": "0123金城银行版本",
-        "date": "2026-01-23",
-        "content": "1.新增10个地区上线\n2.河北地区联调测试",
-        "checklist": "tas、yshd",
-        "checklistadd": "",
-        "id": 25,
-        "attachments": []
-    },
-    {
-        "title": "1230公司版本",
-        "date": "2025-12-30",
-        "content": "字节双采广东、重庆、河北、四川、纯银税吉林、山东",
-        "checklist": "tas",
-        "checklistadd": "",
-        "id": 26,
-        "attachments": []
-    },
-    {
-        "title": "1204金城银行版本",
-        "date": "2025-12-04",
-        "content": "RPA银税河北、广东授权",
-        "checklist": "tas、银税互动",
-        "checklistadd": "",
-        "id": 27,
-        "attachments": []
-    },
-    {
-        "title": "0128百信银行版本",
-        "date": "2026-01-28",
-        "content": "1.山东地区授权、采集、清洗",
-        "checklist": "tas、tcs、tdm",
-        "checklistadd": "",
-        "id": 28,
-        "attachments": []
-    },
-    {
-        "title": "11111",
-        "date": "2026-07-02",
-        "content": "111111111",
-        "checklist": "11111111111",
-        "checklistadd": "111111111",
-        "id": 29,
-        "attachments": []
-    },
-    {
-        "title": "0812百信银行版本",
-        "date": "2026-08-12",
-        "content": "浙江BUG修复",
-        "checklist": "浙江采集",
-        "checklistadd": "",
-        "id": 30,
-        "attachments": []
-    },
-    {
-        "title": "0813-江南农商行清洗优化",
-        "date": "2026-08-13",
-        "content": "清洗优化登记序号",
-        "checklist": "清洗tdm",
-        "checklistadd": "",
-        "id": 31,
-        "attachments": []
-    }
+  {
+    "title": "5656",
+    "date": "2025-10-21",
+    "content": "11111111111111111111",
+    "checklist": "1111111111111111111111111",
+    "checklistadd": "111111111111111111111",
+    "id": 24,
+    "attachments": []
+  },
+  {
+    "title": "0123金城银行版本",
+    "date": "2026-01-23",
+    "content": "1.新增10个地区上线\n2.河北地区联调测试",
+    "checklist": "tas、yshd",
+    "checklistadd": "",
+    "id": 25,
+    "attachments": []
+  },
+  {
+    "title": "1230公司版本",
+    "date": "2025-12-30",
+    "content": "字节双采广东、重庆、河北、四川、纯银税吉林、山东",
+    "checklist": "tas",
+    "checklistadd": "",
+    "id": 26,
+    "attachments": []
+  },
+  {
+    "title": "1204金城银行版本",
+    "date": "2025-12-04",
+    "content": "RPA银税河北、广东授权",
+    "checklist": "tas、银税互动",
+    "checklistadd": "",
+    "id": 27,
+    "attachments": []
+  },
+  {
+    "title": "0128百信银行版本",
+    "date": "2026-01-28",
+    "content": "1.山东地区授权、采集、清洗",
+    "checklist": "tas、tcs、tdm",
+    "checklistadd": "",
+    "id": 28,
+    "attachments": []
+  },
+  {
+    "title": "11111",
+    "date": "2026-07-02",
+    "content": "111111111",
+    "checklist": "11111111111",
+    "checklistadd": "111111111",
+    "id": 29,
+    "attachments": []
+  },
+  {
+    "title": "0812百信银行版本",
+    "date": "2026-08-12",
+    "content": "浙江BUG修复",
+    "checklist": "浙江采集",
+    "checklistadd": "",
+    "id": 30,
+    "attachments": []
+  },
+  {
+    "title": "0813-江南农商行清洗优化",
+    "date": "2026-08-13",
+    "content": "清洗优化登记序号",
+    "checklist": "清洗tdm",
+    "checklistadd": "",
+    "id": 31,
+    "attachments": []
+  },
+  {
+    "id": 32,
+    "title": "V20260830",
+    "date": "2026-08-26",
+    "content": "金城银行浙江地区开通版本，包含注册开户、身份认证、绑卡鉴权、产品交易、风控限额、合规校验及客服通知等全流程功能。",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26 16:34:34"
+  },
+  {
+    "id": 33,
+    "title": "V20260830",
+    "date": "2026-08-26",
+    "content": "金城银行浙江地区开通版本，支持浙江地区用户注册开户、身份认证、银行卡绑定、存转账、贷款、理财及风控等全流程功能，并完成数据迁移与兼容性验证。",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26 16:41:01"
+  },
+  {
+    "id": 34,
+    "title": "V20260909",
+    "date": "2026-08-26",
+    "content": "排期估算：案例54条，当前测试中需求1个，预计14天完成（2026-09-09）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26 16:53:17"
+  },
+  {
+    "id": 35,
+    "title": "V20260914",
+    "date": "2026-08-26",
+    "content": "排期估算：案例75条，当前测试中需求1个，预计19天完成（2026-09-14）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26 17:07:23"
+  },
+  {
+    "id": 36,
+    "title": "V20260902",
+    "date": "2026-09-01",
+    "content": "排期估算：案例3条，当前测试中需求1个，预计1天完成（2026-09-02）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01 14:13:31"
+  },
+  {
+    "id": 37,
+    "title": "V20260907",
+    "date": "2026-09-01",
+    "content": "排期估算：案例25条，当前测试中需求1个，预计6天完成（2026-09-07）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01 14:42:43"
+  },
+  {
+    "id": 38,
+    "title": "V20260901",
+    "date": "2026-09-01",
+    "content": "auto",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01 14:53:48"
+  },
+  {
+    "id": 39,
+    "title": "V20261004",
+    "date": "2026-09-02",
+    "content": "排期估算：案例121条，当前测试中需求1个，预计32天完成（2026-10-04）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02 10:39:15"
+  },
+  {
+    "id": 40,
+    "title": "V20261011",
+    "date": "2026-09-02",
+    "content": "排期估算：案例150条，当前测试中需求1个，预计39天完成（2026-10-11）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02 11:36:18"
+  },
+  {
+    "id": 41,
+    "title": "金城银行及湘冀地区集成授权功能上线",
+    "date": "2025-06-15",
+    "content": "排期估算：案例121条，当前测试中需求1个，预计32天完成（2026-10-04）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02 12:52:51"
+  },
+  {
+    "id": 42,
+    "title": "苏州中行地区集成授权扩展-新增湖南河北支持",
+    "date": "2026-10-03",
+    "content": "排期估算：案例120条，当前测试中需求1个，预计31天完成（2026-10-03）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02 14:16:11"
+  },
+  {
+    "id": 43,
+    "title": "中博信企业征信平台接口联调与安全增强版本",
+    "date": "2026-12-05",
+    "content": "排期估算：案例352条，当前测试中需求1个，预计92天完成（2026-12-05）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04 10:34:03"
+  },
+  {
+    "id": 44,
+    "title": "手机号输入框功能优化",
+    "date": "2026-09-06",
+    "content": "排期估算：案例7条，当前测试中需求1个，预计2天完成（2026-09-06）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04 11:41:37"
+  },
+  {
+    "id": 45,
+    "title": "证件号码校验模块V1.0",
+    "date": "2026-09-06",
+    "content": "排期估算：案例9条，当前测试中需求1个，预计2天完成（2026-09-06）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04 13:32:18"
+  },
+  {
+    "id": 46,
+    "title": "通用测试需求理解与测试策略制定支持",
+    "date": "2026-09-08",
+    "content": "排期估算：案例5条，当前测试中需求1个，预计1天完成（2026-09-08）",
+    "checklist": "",
+    "checklistadd": "",
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-07 14:24:38"
+  }
 ]

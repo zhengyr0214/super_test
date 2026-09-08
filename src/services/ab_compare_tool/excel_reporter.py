@@ -4,11 +4,9 @@ Requires ``openpyxl`` (optional). If not installed, the public functions
 raise ``ImportError`` and the caller should handle it gracefully.
 """
 
-from __future__ import annotations
-
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 try:
     from openpyxl import Workbook
@@ -642,7 +640,7 @@ def to_batch_excel(batch_report: Dict[str, Any], output_path: Path) -> Path:
     ok_samples.sort(key=lambda x: -int(x.get("different_file_count", 0)))
 
     ordered_samples = ok_samples + failed
-    seen_names: set[str] = set()
+    seen_names: Set[str] = set()
 
     for sample_item in ordered_samples:
         sample_id = str(sample_item.get("sample_id", "")).strip()

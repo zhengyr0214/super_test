@@ -20,7 +20,11 @@ setup_logging(
 
 logger = logging.getLogger(__name__)
 
-UPLOAD_FOLDER = '/home/tdops/python/super_test_new/src/naotu-file'
+# 统一仓库目录：优先环境变量，其次使用 src/naotu-file（兼容 Windows/Linux）
+_SERVICE_DIR = os.path.dirname(os.path.abspath(__file__))
+_SRC_DIR = os.path.dirname(_SERVICE_DIR)
+_DEFAULT_UPLOAD_FOLDER = os.path.join(_SRC_DIR, 'naotu-file')
+UPLOAD_FOLDER = os.environ.get('SUPER_TEST_NAOTU_DIR', _DEFAULT_UPLOAD_FOLDER)
 ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'json', 'xmind'}
 
 # 确保上传文件夹存在

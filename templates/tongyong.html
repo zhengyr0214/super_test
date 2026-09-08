@@ -207,15 +207,31 @@
     </div>
 
     <script>
+        const API_BASE_URL = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '';
+
         /* ===== 统一请求：POST /api/count  type=qiuhe ===== */
         async function loadStatCards(){
             try{
-                const res=await fetch('http://10.58.12.85:5001/api/count',{
+                const res=await fetch(API_BASE_URL + '/api/count',{
                     method:'POST',
                     headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify({type:'qiuhe'})
+                    body:JSON.stringify({type:'qiuhe'}),
+                    credentials:'same-origin'
                 });
-                const data=await res.json();   // {"dangban":"1","xuqiu":"2", ...}
+
+                if(!res.ok){
+                    throw new Error('HTTP ' + res.status);
+                }
+
+                let data = {};
+                const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                if(contentType.includes('application/json')){
+                    data = await res.json();
+                }else{
+                    const text = await res.text();
+                    data = JSON.parse(text || '{}');
+                }
+
                 document.querySelectorAll('.stat-card').forEach(card=>{
                     const key=card.dataset.type;
                     const sum=data[key]??0;

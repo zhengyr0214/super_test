@@ -1,6 +1,4 @@
-﻿from __future__ import annotations
-
-import datetime as dt
+﻿import datetime as dt
 import html as html_lib
 import io
 import json
@@ -10,10 +8,19 @@ import hashlib
 import tempfile
 import zipfile
 from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+try:
+    from http.server import ThreadingHTTPServer  # py3.7+
+except ImportError:
+    from socketserver import ThreadingMixIn
+
+    class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
+        daemon_threads = True
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 from urllib.parse import parse_qs, urlparse
+from config.runtime_paths import AB_COMPARE_DEFAULT_SAMPLE_ROOT
 
 from .comparator import (
     _binary_readable_preview,
@@ -492,7 +499,7 @@ def _to_file_preview(item: Dict[str, Any]) -> Dict[str, Any]:
 
 def _build_status_tags(item: Dict[str, Any], status: str, diff_type: str) -> List[str]:
     tags: List[str] = []
-    seen: set[str] = set()
+    seen: Set[str] = set()
 
     def _add(tag: Any) -> None:
         t = str(tag or "").strip().lower()
@@ -1328,7 +1335,7 @@ class CompareHandler(BaseHTTPRequestHandler):
     default_a = ""
     default_b = ""
     default_output_base = str(Path.cwd() / "reports")
-    default_sample_root = r"C:\Users\15081\Desktop\文件比对"
+    default_sample_root = str(AB_COMPARE_DEFAULT_SAMPLE_ROOT)
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
@@ -1739,7 +1746,7 @@ def run_server(
     default_a: str,
     default_b: str,
     output_base: str,
-    default_sample_root: str = r"C:\Users\15081\Desktop\文件比对",
+    default_sample_root: str = str(AB_COMPARE_DEFAULT_SAMPLE_ROOT),
 ) -> None:
     CompareHandler.default_a = default_a
     CompareHandler.default_b = default_b

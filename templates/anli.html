@@ -408,6 +408,27 @@
 
     <!-- 原有 JS 不变 -->
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
         // 你的完整原逻辑（未改动）
         const fileInputs = document.querySelectorAll('.file-input');
         const uploadBtns = document.querySelectorAll('.upload-btn');
@@ -470,7 +491,7 @@
                 })
                 .catch(error => {
                     console.error('获取文件列表失败:', error);
-                    alert('获取文件列表失败，请重试');
+                    uiToast('获取文件列表失败，请重试');
                 });
         }
 
@@ -485,7 +506,7 @@
                 })
                 .catch(error => {
                     console.error('预览文件失败:', error);
-                    alert('预览文件失败，请重试');
+                    uiToast('预览文件失败，请重试');
                 });
         }
 
@@ -527,7 +548,7 @@
 
                 const existingFile = files.find(f => f.name === file.name && f.category === category && f.subcategory === subcategory);
                 if (existingFile) {
-                    alert('已存在相同文件名称，请勿重复上传');
+                    uiToast('已存在相同文件名称，请勿重复上传');
                     input.value = '';
                     return;
                 }
@@ -544,15 +565,15 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            alert('文件上传成功！');
+                            uiToast('文件上传成功！');
                             initFileList();
                         } else {
-                            alert(`文件上传失败: ${data.message}`);
+                            uiToast(`文件上传失败: ${data.message}`);
                         }
                         input.value = '';
                     })
                     .catch(error => {
-                        alert('文件上传失败，请重试');
+                        uiToast('文件上传失败，请重试');
                         console.error('上传错误:', error);
                         input.value = '';
                     });

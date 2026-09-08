@@ -14,6 +14,7 @@ import uuid
 import logging
 
 from config.logging_config import setup_logging
+from config.runtime_paths import REQUIREMENTS_FILE, VERSIONS_FILE, BANKS_FILE, FILE_DIR
 
 # 在程序最开始配置日志
 setup_logging(
@@ -29,13 +30,13 @@ logger = logging.getLogger(__name__)
 
 
 # 定义需求文件路径
-requirementsfile = 'D:\\zhengyr\\super_test_new\\src\\file\\requirements.txt'
+requirementsfile = os.fspath(REQUIREMENTS_FILE)
 # 定义版本文件路径
-versions = 'D:\\zhengyr\\super_test_new\\src\\file\\versions.txt'
+versions = os.fspath(VERSIONS_FILE)
 # 定义银行文件路径
-banks = 'D:\\zhengyr\\super_test_new\\src\\file\\banks.txt'
+banks = os.fspath(BANKS_FILE)
 # 定义附件目录路径
-ATTACHMENTS_DIR = 'D:\\zhengyr\\super_test_new\\src\\file\\'
+ATTACHMENTS_DIR = os.fspath(FILE_DIR)
 
 # 确保附件目录存在
 for subdir in ['requirements', 'versions', 'banks']:
@@ -849,4 +850,3 @@ def add_banks():
     except Exception as e:
         logger.error("新建银行-捕获异常！异常原因为：%s", e)
         return "程序出错了！"
-

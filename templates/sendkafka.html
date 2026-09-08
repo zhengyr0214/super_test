@@ -731,6 +731,27 @@
 
     <!-- JS逻辑 -->
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
         // 存储当前选中的文件
         let selectedFiles = [];
 
@@ -914,12 +935,12 @@
 
             // 校验输入框
             if (!validateInputs(inputIds)) {
-                alert('请填写所有必填参数');
+                uiToast('请填写所有必填参数');
                 return;
             }
 
             if (selectedFiles.length === 0) {
-                alert('请先选择至少一个文件');
+                uiToast('请先选择至少一个文件');
                 return;
             }
 
@@ -978,7 +999,7 @@
 
             // 校验输入框
             if (!validateInputs(inputIds)) {
-                alert('请填写所有必填参数');
+                uiToast('请填写所有必填参数');
                 return;
             }
 
@@ -1030,7 +1051,7 @@
 
             // 校验输入框
             if (!validateInputs(inputIds)) {
-                alert('请填写所有必填参数');
+                uiToast('请填写所有必填参数');
                 return;
             }
 
@@ -1083,7 +1104,7 @@
 
             // 校验输入框
             if (!validateInputs(inputIds)) {
-                alert('请填写所有必填参数');
+                uiToast('请填写所有必填参数');
                 return;
             }
 
@@ -1131,7 +1152,7 @@
 
             // 校验输入框
             if (!validateInputs(inputIds)) {
-                alert('请填写所有必填参数');
+                uiToast('请填写所有必填参数');
                 return;
             }
 

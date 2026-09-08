@@ -382,6 +382,7 @@
 
     <script>
         let targetRequirementTitle = null; // 存储目标需求标题
+        let targetRequirementId = null; // 存储目标需求ID
         // 模拟数据（后备）
         const mockData = {
             requirements: [
@@ -444,6 +445,14 @@
             setTimeout(() => {
                 notification.classList.remove('show');
             }, 3000);
+        }
+
+        function showConfirmDialog(message, title = '确认操作') {
+            if (window.SysUI && typeof window.SysUI.confirm === 'function') {
+                return window.SysUI.confirm(message, { title });
+            }
+            showNotification('确认弹窗组件未就绪，请刷新后重试', 'error');
+            return Promise.resolve(false);
         }
 
         // 初始化看板
@@ -805,8 +814,8 @@
         }
 
         // 删除附件
-        function deleteAttachment(attachmentId) {
-            if (confirm('确定要删除这个附件吗？')) {
+        async function deleteAttachment(attachmentId) {
+            if (await showConfirmDialog('确定要删除这个附件吗？', '删除附件')) {
                 const cardId = safeGet('editing-card-id');
 
                 fetch(`${API_BASE_URL}/requirements/${cardId}/attachments/${attachmentId}`, {
@@ -1089,10 +1098,10 @@
                 col.addEventListener('drop', handleDrop);
             });
 
-            // 如果有目标需求标题，尝试自动打开
-            if (targetRequirementTitle) {
+            // 如果有目标需求，尝试自动打开
+            if (targetRequirementId || targetRequirementTitle) {
                 setTimeout(() => {
-                    autoOpenRequirement(targetRequirementTitle);
+                    autoOpenRequirement(targetRequirementId, targetRequirementTitle);
                 }, 1000); // 延迟1秒确保数据加载完成
             }
         });
@@ -1100,51 +1109,92 @@
         // 解析URL参数
         function parseUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
+            const requirementIdParam = urlParams.get('requirementId');
+            const requirementTitleParam = urlParams.get('requirementTitle');
             const requirementParam = urlParams.get('requirement');
 
-            if (requirementParam) {
-                targetRequirementTitle = decodeURIComponent(requirementParam);
+            if (requirementIdParam) {
+                const parsedId = Number(requirementIdParam);
+                if (Number.isFinite(parsedId) && parsedId > 0) {
+                    targetRequirementId = parsedId;
+                    console.log('从URL获取到目标需求ID:', targetRequirementId);
+                }
+            }
+
+            const titleParam = requirementTitleParam || requirementParam;
+
+            if (titleParam) {
+                targetRequirementTitle = decodeURIComponent(titleParam);
                 console.log('从URL获取到目标需求标题:', targetRequirementTitle);
             }
         }
 
-        // 根据标题自动查找并打开需求
-        function autoOpenRequirement(requirementTitle) {
-            console.log(`开始查找需求: "${requirementTitle}"`);
+        // 根据ID（优先）或标题自动查找并打开需求
+        function autoOpenRequirement(requirementId, requirementTitle) {
+            console.log(`开始查找需求: ID=${requirementId || '无'}, 标题=${requirementTitle || '无'}`);
 
             // 先尝试从后端API获取数据
             fetch(`${API_BASE_URL}/requirements`)
                 .then(res => res.ok ? res.json() : Promise.reject())
                 .then(json => {
                     const requirements = json.data || [];
-                    const matchedRequirement = findRequirementByTitle(requirements, requirementTitle);
+                    let matchedRequirement = null;
+                    if (requirementId) {
+                        matchedRequirement = findRequirementById(requirements, requirementId);
+                    }
+                    if (!matchedRequirement && requirementTitle) {
+                        matchedRequirement = findRequirementByTitle(requirements, requirementTitle);
+                    }
 
                     if (matchedRequirement) {
                         console.log('从API找到匹配的需求:', matchedRequirement);
                         openCardModal(matchedRequirement.status, matchedRequirement.id);
                     } else {
                         // 如果没有找到，在模拟数据中查找
-                        const mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                        let mockRequirement = null;
+                        if (requirementId) {
+                            mockRequirement = findRequirementById(mockData.requirements, requirementId);
+                        }
+                        if (!mockRequirement && requirementTitle) {
+                            mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                        }
+
                         if (mockRequirement) {
                             console.log('从模拟数据找到匹配的需求:', mockRequirement);
                             openCardModal(mockRequirement.status, mockRequirement.id);
                         } else {
-                            console.log(`未找到标题为"${requirementTitle}"的需求`);
-                            showNotification(`未找到需求: ${requirementTitle}`, 'error');
+                            const missText = requirementTitle || `ID=${requirementId}`;
+                            console.log(`未找到需求: ${missText}`);
+                            showNotification(`未找到需求: ${missText}`, 'error');
                         }
                     }
                 })
                 .catch(() => {
                     // API失败时，在模拟数据中查找
-                    const mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                    let mockRequirement = null;
+                    if (requirementId) {
+                        mockRequirement = findRequirementById(mockData.requirements, requirementId);
+                    }
+                    if (!mockRequirement && requirementTitle) {
+                        mockRequirement = findRequirementByTitle(mockData.requirements, requirementTitle);
+                    }
+
                     if (mockRequirement) {
                         console.log('从模拟数据找到匹配的需求:', mockRequirement);
                         openCardModal(mockRequirement.status, mockRequirement.id);
                     } else {
-                        console.log(`未找到标题为"${requirementTitle}"的需求`);
-                        showNotification(`未找到需求: ${requirementTitle}`, 'error');
+                        const missText = requirementTitle || `ID=${requirementId}`;
+                        console.log(`未找到需求: ${missText}`);
+                        showNotification(`未找到需求: ${missText}`, 'error');
                     }
                 });
+        }
+
+        function findRequirementById(requirements, id) {
+            if (!requirements || !Array.isArray(requirements) || !id) {
+                return null;
+            }
+            return requirements.find(req => Number(req.id) === Number(id)) || null;
         }
 
         // 辅助函数：根据标题查找需求
@@ -1207,9 +1257,10 @@
                     // 渲染附件列表
                     renderAttachmentList(c.attachments || []);
 
-                    // 清空目标标题，避免重复打开
-                    if (targetRequirementTitle && c.title === targetRequirementTitle) {
+                    // 清空目标参数，避免重复打开
+                    if ((targetRequirementTitle && c.title === targetRequirementTitle) || (targetRequirementId && Number(c.id) === Number(targetRequirementId))) {
                         targetRequirementTitle = null;
+                        targetRequirementId = null;
                     }
                 })
                 .catch(() => {
@@ -1223,9 +1274,10 @@
                     // 渲染附件列表
                     renderAttachmentList(c.attachments || []);
 
-                    // 清空目标标题，避免重复打开
-                    if (targetRequirementTitle && c.title === targetRequirementTitle) {
+                    // 清空目标参数，避免重复打开
+                    if ((targetRequirementTitle && c.title === targetRequirementTitle) || (targetRequirementId && Number(c.id) === Number(targetRequirementId))) {
                         targetRequirementTitle = null;
+                        targetRequirementId = null;
                     }
                 });
         }

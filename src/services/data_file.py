@@ -1,9 +1,10 @@
 # ===== 数据文件管理 API =====
 import os as _os, json as _json
 from flask import Flask, session,request,jsonify,send_file
+from config.runtime_paths import MOCK_TEXT_DIR as MOCK_TEXT_DIR_PATH, NSRMC_MAP_FILE as NSRMC_MAP_FILE_PATH
 
-MOCK_TEXT_DIR = r'D:\zhengyr\super_test_new\src\mock_text'
-NSRMC_MAP_FILE = _os.path.join(MOCK_TEXT_DIR, 'nsrmc_map.json')
+MOCK_TEXT_DIR = _os.fspath(MOCK_TEXT_DIR_PATH)
+NSRMC_MAP_FILE = _os.fspath(NSRMC_MAP_FILE_PATH)
 
 def api_data_file_upload():
     try:

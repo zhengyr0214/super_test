@@ -42,6 +42,7 @@ Thumbs.db
 
 # 运行时垃圾
 perm_test*.txt
+_write_probe*.txt
 src/mock_kg/ziyan_logs.json
 src/file/ai_compare_reports/
 src/test_tool_data/online_cases/

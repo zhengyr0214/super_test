@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1109,10 +1109,11 @@
         let currentProjectApiBase = null;
         let projectSearchKeyword = "";
         let targetProjectName = null; // 存储目标项目名称
+        let targetProjectId = null;
         let targetProjectHintShown = false;
 
         // API基础URL
-        const API_BASE_URL = 'http://10.58.12.85:5001/api';
+        const API_BASE_URL = '/api';
         const API_LOCAL_BASE_URL = '/api';
 
         function normalizeApiBase(apiBase) {
@@ -1120,7 +1121,7 @@
         }
 
         function getProjectApiBase(projectId) {
-            return projectApiBaseMap[String(projectId)] || normalizeApiBase(API_BASE_URL);
+            return projectApiBaseMap[String(projectId)] || normalizeApiBase(API_LOCAL_BASE_URL);
         }
 
         function getCurrentApiBase() {
@@ -1130,7 +1131,7 @@
             if (currentProjectId) {
                 return normalizeApiBase(getProjectApiBase(currentProjectId));
             }
-            return normalizeApiBase(API_BASE_URL);
+            return normalizeApiBase(API_LOCAL_BASE_URL);
         }
 
         async function safeFetchProjects(apiBase) {
@@ -1166,7 +1167,7 @@
             (localProjects || []).forEach(project => {
                 const source = String(project.source || '');
                 const onlineCaseId = String(project.online_case_id || '').trim();
-                if (source !== 'online_cases' && !onlineCaseId) {
+                if (source !== 'online_cases' && source !== 'agent' && !onlineCaseId) {
                     return;
                 }
                 const key = onlineCaseId ? `online-case:${onlineCaseId}` : `local-id:${project.id}`;
@@ -1197,7 +1198,7 @@
 
             // 检查是否有保存的项目
             const savedProjectId = localStorage.getItem('currentProjectId');
-            if (savedProjectId) {
+            if (savedProjectId && !targetProjectId && !targetProjectName) {
                 switchProject(savedProjectId);
             }
         });
@@ -1206,6 +1207,12 @@
         function parseUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
             const projectParam = urlParams.get('project');
+            const projectIdParam = urlParams.get('project_id') || urlParams.get('projectId');
+
+            if (projectIdParam) {
+                targetProjectId = String(projectIdParam).trim();
+                console.log('从URL获取到目标项目ID:', targetProjectId);
+            }
 
             if (projectParam) {
                 targetProjectName = decodeURIComponent(projectParam);
@@ -1248,13 +1255,46 @@
             return project.original_filename || project.filename || '\u672a\u77e5\u6587\u4ef6';
         }
 
-        function isTargetProjectByName(displayName) {
+        function normalizeProjectMatchKey(value) {
+            let text = String(value || '').trim();
+            if (!text) {
+                return '';
+            }
+            text = text.replace(/\\/g, '/');
+            const parts = text.split('/');
+            text = parts[parts.length - 1] || '';
+            text = text.replace(/\.(xmind|xlsx|json)$/i, '');
+            text = text.replace(/\s+/g, '');
+            return text.toLowerCase();
+        }
+
+        function isExactProjectNameMatch(project, displayName) {
+            const targetNormalized = normalizeProjectMatchKey(targetProjectName);
+            if (!targetNormalized) {
+                return false;
+            }
+
+            const candidates = [
+                displayName,
+                project && project.name,
+                project && project.original_filename,
+                project && project.filename,
+                project && project.repo_xmind_path,
+            ];
+
+            return candidates.some(value => normalizeProjectMatchKey(value) === targetNormalized);
+        }
+
+        function isTargetProject(project, displayName) {
+            var projectId = String((project && project.id) || '').trim();
+            if (targetProjectId && projectId && projectId === targetProjectId) {
+                return true;
+            }
+
             if (!targetProjectName) {
                 return false;
             }
-            return displayName === targetProjectName ||
-                displayName.includes(targetProjectName) ||
-                targetProjectName.includes(displayName);
+            return isExactProjectNameMatch(project, displayName);
         }
 
         function getFilteredProjects() {
@@ -1295,9 +1335,9 @@
 
                 const displayName = getProjectDisplayName(project);
                 const displayFile = getProjectDisplayFile(project);
-                const isTargetProject = isTargetProjectByName(displayName);
+                const isTargetProjectMatched = isTargetProject(project, displayName);
 
-                if (isTargetProject) {
+                if (isTargetProjectMatched) {
                     targetProjectFound = true;
                     projectItem.className = 'project-item active';
 
@@ -1319,10 +1359,10 @@
                 projectsList.appendChild(projectItem);
             });
 
-            if (targetProjectName && !targetProjectFound && !projectSearchKeyword && !targetProjectHintShown) {
+            if ((targetProjectName || targetProjectId) && !targetProjectFound && !projectSearchKeyword && !targetProjectHintShown) {
                 targetProjectHintShown = true;
                 setTimeout(() => {
-                    showMessage(`\u672a\u627e\u5230\u9879\u76ee: ${targetProjectName}`, 'error');
+                    showMessage(`\u672a\u627e\u5230\u9879\u76ee: ${targetProjectName || targetProjectId}`, 'error');
                 }, 500);
             }
 
@@ -2149,7 +2189,7 @@ function renderAttachments() {
 
         // 删除附件
         async function deleteAttachment(attachmentId) {
-            if (!confirm('确定要删除这个附件吗？')) return;
+            if (!await confirmAction('确定要删除这个附件吗？', '删除附件')) return;
 
             try {
                 const response = await fetch(`${getCurrentApiBase()}/attachment/${attachmentId}`, {
@@ -2254,6 +2294,14 @@ function renderAttachments() {
             }
         }
 
+        function confirmAction(message, title = '确认操作') {
+            if (window.SysUI && typeof window.SysUI.confirm === 'function') {
+                return window.SysUI.confirm(message, { title: title });
+            }
+            showMessage('确认弹窗组件未就绪，请刷新后重试', 'error');
+            return Promise.resolve(false);
+        }
+
         // 显示消息通知
         function showMessage(message, type = 'success') {
             if (type !== 'error') {
@@ -2348,6 +2396,7 @@ function renderAttachments() {
     </script>
 </body>
 </html>
+
 
 
 

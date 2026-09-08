@@ -1031,6 +1031,38 @@
 
 
     <script>
+        const SYS_UNIFIED_ASSET_VERSION = '20260907_p2';
+
+        function injectUnifiedAssetsToIframe(iframe) {
+            try {
+                if (!iframe) return;
+                const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+                if (!doc || !doc.head) return;
+
+                const cssHref = '/static/css/unified-system.css?v=' + SYS_UNIFIED_ASSET_VERSION;
+                const jsSrc = '/static/js/unified-system.js?v=' + SYS_UNIFIED_ASSET_VERSION;
+
+                const hasCss = !!doc.querySelector('link[href*="/static/css/unified-system.css"]');
+                if (!hasCss) {
+                    const css = doc.createElement('link');
+                    css.rel = 'stylesheet';
+                    css.href = cssHref;
+                    css.id = 'sysUnifiedCss';
+                    doc.head.appendChild(css);
+                }
+
+                const hasJs = !!doc.querySelector('script[src*="/static/js/unified-system.js"]');
+                if (!hasJs) {
+                    const script = doc.createElement('script');
+                    script.src = jsSrc;
+                    script.id = 'sysUnifiedJs';
+                    doc.head.appendChild(script);
+                }
+            } catch (error) {
+                console.warn('inject unified assets failed:', error);
+            }
+        }
+
         // ========== 页签管理相关功能 ==========
         class TabManager {
             constructor() {
@@ -1090,7 +1122,7 @@
                 iframe.id = `iframe_${tab.id}`;
                 iframe.src = tab.url;
                 iframe.onload = () => {
-                    // 可以在这里添加加载完成的处理
+                    injectUnifiedAssetsToIframe(iframe);
                 };
                 iframe.onerror = () => {
                     iframe.src = 'about:blank';
@@ -1322,7 +1354,7 @@
             if (logoutTimer) clearTimeout(logoutTimer);
             logoutTimer = setTimeout(() => {
                 logout();
-                alert('登录已过期，请重新登录');
+                showMessage('登录已过期，请重新登录', 'error');
             }, timeLeft);
         }
 
@@ -1619,6 +1651,33 @@
             }
         }
 
+        function normalizeReloadUrl(url, fallback) {
+            const raw = String(url || fallback || '').trim();
+            if (!raw) return '';
+            return raw
+                .replace(/([?&])_ts=\d+/g, '$1')
+                .replace(/[?&]$/, '');
+        }
+
+        function reloadTabIfOpen(tabId, fallbackUrl) {
+            if (!tabManager || !Array.isArray(tabManager.tabs)) return false;
+            const target = tabManager.tabs.find(tab => tab && tab.id === tabId);
+            if (!target) return false;
+
+            const nextUrl = normalizeReloadUrl(target.url, fallbackUrl);
+            tabManager.reloadTab(tabId, nextUrl || fallbackUrl);
+            return true;
+        }
+
+        function handleOnlineCasesUpdated(event) {
+            const data = event && event.data;
+            if (!data || typeof data !== 'object') return;
+            if (data.type !== 'online-cases-updated') return;
+
+            reloadTabIfOpen('tab_anlihebing_html', 'anlihebing.html');
+            reloadTabIfOpen('tab_xmind_html', 'xmind.html');
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             // 检查登录状态
             checkLoginStatus();
@@ -1641,6 +1700,7 @@
             // ========== 菜单点击事件 ==========
             const menuNav = document.getElementById('menuNav');
             menuNav.addEventListener('click', handleMenuClick);
+            window.addEventListener('message', handleOnlineCasesUpdated);
 
             // ========== 侧边栏折叠/展开 ==========
             const sidebar = document.querySelector('.sidebar');

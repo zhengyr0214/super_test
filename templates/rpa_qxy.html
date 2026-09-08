@@ -416,7 +416,7 @@ var mockLogsPageSize = 20;
 var mockLogsCurrentPage = 1;
 function fetchMockLogs(type) {
     mockLogType = type || '';
-    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=500';
+    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=2000';
     if (mockLogType) url += '&type=' + mockLogType;
     fetch(url).then(function(r){return r.json();}).then(function(json){
         mockLogsAllData = json.data || [];

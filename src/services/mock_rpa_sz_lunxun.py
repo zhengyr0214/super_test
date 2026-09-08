@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import time
+import os
 import mysql.connector
 import threading
 from mock_bianliang.shouzhan import *
@@ -9,6 +10,7 @@ from mock_kg.rpa_shouzhan import get_shouzhan_kaig
 import logging
 from mock_bianliang.nsrmc_data import nsrmc_list
 from config.logging_config import setup_logging
+from config.runtime_paths import MOCK_TEXT_DIR
 
 # 在程序最开始配置日志
 setup_logging(
@@ -274,7 +276,7 @@ def rpa_shouzhan_query(nsrsbh):
 
             result = insert_mysql_xj_tas_record_fail(connection, nsrsbh, lsh)
             if result:
-                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功", result)
+                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功: %s", result)
             else:
                 logger.warning("RPA-SZ轮询结果-处理异常！xj_tas_record表插入失败")
 
@@ -296,7 +298,7 @@ def rpa_shouzhan_query(nsrsbh):
                 logger.warning("RPA-SZ轮询结果-处理异常！连接数据库异常")
             result = insert_mysql_xj_tas_record_fail(connection, nsrsbh, lsh)
             if result:
-                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功", result)
+                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功: %s", result)
             else:
                 logger.warning("RPA-SZ轮询结果-处理异常！xj_tas_record表插入失败")
             # 关闭数据库连接
@@ -318,7 +320,7 @@ def rpa_shouzhan_query(nsrsbh):
                 logger.warning("RPA-SZ轮询结果-处理异常！连接数据库异常")
             result = insert_mysql_xj_tas_record_fail(connection, nsrsbh, lsh)
             if result:
-                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功", result)
+                logger.debug("RPA-SZ轮询结果-处理正常！xj_tas_record表插入成功: %s", result)
             else:
                 logger.warning("RPA-SZ轮询结果-处理异常！xj_tas_record表插入失败")
             # 关闭数据库连接
@@ -356,8 +358,8 @@ def perform_operations(nsrsbh):
         logger.debug("获取到的NSRSBH：%s", nsrsbh)
         # get_nsrmc = nsrmc(getnsrsbh)
         # 动态匹配：扫描目录中是否有该税号的专属报文文件
-        import os, json
-        mock_dir = r'D:\zhengyr\super_test_new\src\mock_text'
+        import json
+        mock_dir = os.fspath(MOCK_TEXT_DIR)
         fp_file_custom = os.path.join(mock_dir, 'rpa_fp_{}.json'.format(nsrsbh))
         tax_file_custom = os.path.join(mock_dir, 'rpa_tax_{}.json'.format(nsrsbh))
         matched = os.path.exists(fp_file_custom) and os.path.exists(tax_file_custom)

@@ -1,115 +1,265 @@
 [
-    {
+  {
+    "id": 7,
+    "title": "777",
+    "content": "777",
+    "priority": 2,
+    "status": 5,
+    "attachments": [
+      {
+        "id": 1,
+        "name": "320000_DEFAULT_czsyyh_20250921.txt",
+        "size": "2.2 KB",
+        "filename": "f6ed1675.txt"
+      },
+      {
+        "id": 2,
+        "name": "f6ed1675.txt",
+        "size": "2.2 KB",
+        "filename": "3116cc6a.txt"
+      }
+    ],
+    "created": "2025-10-09"
+  },
+  {
+    "id": 8,
+    "title": "测试新增需求",
+    "content": "新增需求描述",
+    "priority": 1,
+    "status": 1,
+    "attachments": [],
+    "created": "2025-11-12"
+  },
+  {
+    "id": 9,
+    "title": "百信银行山东地区授权-采集-清洗",
+    "content": "1.RPA银税授权山东地区\r\n2.数据接收及原始数据入库\r\n3.数据清洗推送下游",
+    "priority": 0,
+    "status": 0,
+    "attachments": [
+      {
+        "id": 1,
+        "name": "山东税务数据项-确认 0105.xlsx",
+        "size": "32.1 KB",
+        "filename": "山东税务数据项-确认 0105_02737497.xlsx"
+      },
+      {
+        "id": 2,
+        "name": "1.jpg",
+        "size": "1.6 MB",
+        "filename": "1_ba021a99.jpg"
+      },
+      {
+        "id": 3,
+        "name": "2.jpg",
+        "size": "1.5 MB",
+        "filename": "2_658ca781.jpg"
+      },
+      {
+        "id": 4,
+        "name": "3.jpg",
+        "size": "1.6 MB",
+        "filename": "3_5a3cbcab.jpg"
+      },
+      {
+        "id": 5,
+        "name": "4.jpg",
+        "size": "1.5 MB",
+        "filename": "4_0e3a3703.jpg"
+      },
+      {
+        "id": 6,
+        "name": "5.jpg",
+        "size": "1.4 MB",
+        "filename": "5_00255f14.jpg"
+      },
+      {
         "id": 7,
-        "title": "777",
-        "content": "777",
-        "priority": 2,
-        "status": 5,
-        "attachments": [
-            {
-                "id": 1,
-                "name": "320000_DEFAULT_czsyyh_20250921.txt",
-                "size": "2.2 KB",
-                "filename": "f6ed1675.txt"
-            },
-            {
-                "id": 2,
-                "name": "f6ed1675.txt",
-                "size": "2.2 KB",
-                "filename": "3116cc6a.txt"
-            }
-        ],
-        "created": "2025-10-09"
-    },
-    {
+        "name": "6.jpg",
+        "size": "1.5 MB",
+        "filename": "6_ecf16c2b.jpg"
+      },
+      {
         "id": 8,
-        "title": "测试新增需求",
-        "content": "新增需求描述",
-        "priority": 1,
-        "status": 1,
-        "attachments": [],
-        "created": "2025-11-12"
-    },
-    {
+        "name": "7.jpg",
+        "size": "1.6 MB",
+        "filename": "7_d68e4a14.jpg"
+      },
+      {
         "id": 9,
-        "title": "百信银行山东地区授权-采集-清洗",
-        "content": "1.RPA银税授权山东地区\r\n2.数据接收及原始数据入库\r\n3.数据清洗推送下游",
-        "priority": 0,
-        "status": 0,
-        "attachments": [
-            {
-                "id": 1,
-                "name": "山东税务数据项-确认 0105.xlsx",
-                "size": "32.1 KB",
-                "filename": "山东税务数据项-确认 0105_02737497.xlsx"
-            },
-            {
-                "id": 2,
-                "name": "1.jpg",
-                "size": "1.6 MB",
-                "filename": "1_ba021a99.jpg"
-            },
-            {
-                "id": 3,
-                "name": "2.jpg",
-                "size": "1.5 MB",
-                "filename": "2_658ca781.jpg"
-            },
-            {
-                "id": 4,
-                "name": "3.jpg",
-                "size": "1.6 MB",
-                "filename": "3_5a3cbcab.jpg"
-            },
-            {
-                "id": 5,
-                "name": "4.jpg",
-                "size": "1.5 MB",
-                "filename": "4_0e3a3703.jpg"
-            },
-            {
-                "id": 6,
-                "name": "5.jpg",
-                "size": "1.4 MB",
-                "filename": "5_00255f14.jpg"
-            },
-            {
-                "id": 7,
-                "name": "6.jpg",
-                "size": "1.5 MB",
-                "filename": "6_ecf16c2b.jpg"
-            },
-            {
-                "id": 8,
-                "name": "7.jpg",
-                "size": "1.6 MB",
-                "filename": "7_d68e4a14.jpg"
-            },
-            {
-                "id": 9,
-                "name": "银税互动贷前数据报文（百信贷前示例）.txt",
-                "size": "6.1 KB",
-                "filename": "银税互动贷前数据报文（百信贷前示例）_28dc2c4e.txt"
-            }
-        ],
-        "created": "2026-01-22"
-    },
-    {
-        "id": 10,
-        "title": "百信银行-浙江异常重取BUG修复",
-        "content": "原来取数失败不会重试，报错状态不会变成重取中，而是一直是取数中，导致不会重取",
-        "priority": 1,
-        "status": 3,
-        "attachments": [],
-        "created": "2026-08-04"
-    },
-    {
-        "id": 11,
-        "title": "江南农商银行银税清洗优化",
-        "content": "对同一企业产生不同登记序号的情况，剔除非本企业登记序号的数据",
-        "priority": 1,
-        "status": 0,
-        "attachments": [],
-        "created": "2026-08-11"
-    }
+        "name": "银税互动贷前数据报文（百信贷前示例）.txt",
+        "size": "6.1 KB",
+        "filename": "银税互动贷前数据报文（百信贷前示例）_28dc2c4e.txt"
+      }
+    ],
+    "created": "2026-01-22"
+  },
+  {
+    "id": 10,
+    "title": "百信银行-浙江异常重取BUG修复",
+    "content": "原来取数失败不会重试，报错状态不会变成重取中，而是一直是取数中，导致不会重取",
+    "priority": 1,
+    "status": 3,
+    "attachments": [],
+    "created": "2026-08-04"
+  },
+  {
+    "id": 11,
+    "title": "江南农商银行银税清洗优化",
+    "content": "对同一企业产生不同登记序号的情况，剔除非本企业登记序号的数据",
+    "priority": 1,
+    "status": 0,
+    "attachments": [],
+    "created": "2026-08-11"
+  },
+  {
+    "id": 12,
+    "title": "浙江地区业务开通与全流程支持",
+    "content": "支持浙江地区用户完成注册、开户、绑卡、交易、提现等全流程，并满足身份认证、风控限额、合规校验及高并发性能要求。",
+    "priority": 0,
+    "status": 1,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26"
+  },
+  {
+    "id": 13,
+    "title": "浙江地区业务功能开通",
+    "content": "实现浙江地区用户的开户、身份认证（含人脸识别）、银行卡绑定与鉴权、存款取款转账、贷款申请审批、理财购买赎回、账户安全风控及客服异常处理，确保地域参数校验、三要素一致性、跨行转账兼容、信用评估、风险等级匹配、高并发性能及风控触发阻断。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26"
+  },
+  {
+    "id": 14,
+    "title": "微众银行浙江地区开通",
+    "content": "实现浙江地区用户在线开通微众银行账户的完整流程，包括身份认证、地区资格校验、开户信息填写、银行卡绑定、人脸识别、协议签署、账户激活及结果通知，需满足仅限浙江地区用户、流程5分钟内完成、人脸识别通过率≥99%等验收标准，并处理异常场景和并发稳定性。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26"
+  },
+  {
+    "id": 15,
+    "title": "浙江地区开通业务功能需求",
+    "content": "实现浙江地区用户从注册到开通电子账户的全流程，包括身份实名认证（支持浙江证件）、绑定浙江本地银行卡（至少10家）、风险评估（含本地化选项）、专属产品展示与购买、安全设置及客户服务，确保流程顺畅、合规且数据一致。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-08-26"
+  },
+  {
+    "id": 16,
+    "title": "企业认证接口",
+    "content": "实现企业扫码认证全流程，包括认证会话生成、短信验证码发送与校验、认证结果查询，确保流程完整、安全可靠",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01"
+  },
+  {
+    "id": 17,
+    "title": "企业认证接口功能",
+    "content": "实现企业认证全流程接口，包括扫码认证提交、短信验证码发送与校验、认证结果查询，确保认证会话唯一性、验证码防刷、状态流转正确及安全权限控制",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01"
+  },
+  {
+    "id": 18,
+    "title": "测试需求",
+    "content": "自动写入校验",
+    "priority": 1,
+    "status": 2,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-01"
+  },
+  {
+    "id": 19,
+    "title": "浙江地区接入与灰度发布支持",
+    "content": "支持浙江地区新接入，通过灰度配置区分原流程与新流程，并在授权完成后触发回调处理，确保新流程不影响原流程用户，灰度切换可动态生效且支持回滚。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02"
+  },
+  {
+    "id": 20,
+    "title": "江南农商银行登记序号不一致问题修复",
+    "content": "修复登记序号在生成、存储、查询及校验过程中可能出现的不一致问题，包括并发场景下的序号生成与更新，并实现自动检测与修复机制，确保所有历史及新增登记序号的一致性，同时保证修复过程不影响正常业务操作且日志完整。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02"
+  },
+  {
+    "id": 21,
+    "title": "金城银行新增及湖南河北地区集成授权",
+    "content": "支持新增金城银行作为授权渠道，并实现湖南、河北地区的集成授权流程，包括授权参数配置、请求发起、资格校验、结果同步及日志记录。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02"
+  },
+  {
+    "id": 22,
+    "title": "地区集成授权管理功能增强",
+    "content": "支持管理员对湖南、河北地区进行集成授权的新增、配置、修改、撤销及状态查询，并记录完整操作日志，保障授权准确性和安全性。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-02"
+  },
+  {
+    "id": 23,
+    "title": "企业征信数据服务接口开发",
+    "content": "为合作机构提供贷前/贷后数据查询、文件下载、授信反馈等接口，支持通知和轮询两种取数模式，并实现国密算法加密、签名及IP白名单鉴权。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04"
+  },
+  {
+    "id": 24,
+    "title": "手机号输入框输入限制与处理",
+    "content": "手机号输入框需限制输入长度最多11位，支持数字键盘输入，处理复制粘贴内容（超长截取前11位），支持删除和编辑操作，并过滤非数字字符。",
+    "priority": 0,
+    "status": 4,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04"
+  },
+  {
+    "id": 25,
+    "title": "证件号码校验功能",
+    "content": "对用户输入的证件号码进行18位长度、字符格式、出生日期、顺序码、校验码及唯一性校验，支持小写x转换，提供清晰错误提示。",
+    "priority": 0,
+    "status": 4,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-04"
+  },
+  {
+    "id": 26,
+    "title": "通用测试需求解析与结构化输出",
+    "content": "系统需接收用户输入的需求内容，解析并提取关键要素，输出包含版本、需求和计划三条记录的JSON格式结果，确保字段完整且内容准确。",
+    "priority": 0,
+    "status": 0,
+    "attachments": [],
+    "source": "agent",
+    "created": "2026-09-07"
+  }
 ]

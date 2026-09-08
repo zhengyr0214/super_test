@@ -8,6 +8,7 @@ import traceback
 from werkzeug.utils import secure_filename
 
 from config.logging_config import setup_logging
+from config.runtime_paths import BUGS_FILE, UPLOADS_DIR
 
 # 在程序最开始配置日志
 setup_logging(
@@ -20,11 +21,11 @@ setup_logging(
 logger = logging.getLogger(__name__)
 
 # 数据存储文件
-DATA_FILE = '/home/tdops/python/super_test_new/src/file/bugs.json'
+DATA_FILE = os.fspath(BUGS_FILE)
 
 # Excel文件上传配置
 ALLOWED_EXTENSIONS = {'xlsx', 'xls'}
-UPLOAD_FOLDER = '/home/tdops/python/super_test_new/src/file/uploads'
+UPLOAD_FOLDER = os.fspath(UPLOADS_DIR)
 
 # 确保上传文件夹存在
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -104,6 +105,17 @@ def add_bug():
     logger.info("新增BUG-开始处理")
     try:
         data = request.json
+        requirement_id_raw = data.get('requirementId')
+        requirement_title = str(data.get('requirementTitle') or '').strip()
+
+        if requirement_id_raw in (None, '') or not requirement_title:
+            return jsonify({'success': False, 'error': '请先关联需求'}), 400
+
+        try:
+            requirement_id = int(requirement_id_raw)
+        except (TypeError, ValueError):
+            return jsonify({'success': False, 'error': '关联需求无效'}), 400
+
         bugs = load_bugs()
         logger.debug("新建BUG")
         # 生成新ID
@@ -117,12 +129,16 @@ def add_bug():
         # 创建新BUG
         new_bug = {
             'id': new_id,
+            'module': data.get('module', ''),
             'title': data['title'],
             'status': data['status'],
             'expectedResult': data['expectedResult'],
             'feedbackDate': data['feedbackDate'],
-            'handler': data['handler'],
-            'operationSteps': data['operationSteps']
+            'handler': data.get('handler', ''),
+            'operationSteps': data['operationSteps'],
+            'requirementId': requirement_id,
+            'requirementTitle': requirement_title,
+            'images': data.get('images', [])
         }
 
         bugs.append(new_bug)
@@ -141,6 +157,17 @@ def update_bug(bug_id):
     logger.info("更新BUG-开始处理")
     try:
         data = request.json
+        requirement_id_raw = data.get('requirementId')
+        requirement_title = str(data.get('requirementTitle') or '').strip()
+
+        if requirement_id_raw in (None, '') or not requirement_title:
+            return jsonify({'success': False, 'error': '请先关联需求'}), 400
+
+        try:
+            requirement_id = int(requirement_id_raw)
+        except (TypeError, ValueError):
+            return jsonify({'success': False, 'error': '关联需求无效'}), 400
+
         bugs = load_bugs()
         # 查找要更新的BUG
         for bug in bugs:
@@ -150,8 +177,10 @@ def update_bug(bug_id):
                 bug['status'] = data['status']
                 bug['expectedResult'] = data['expectedResult']
                 bug['feedbackDate'] = data['feedbackDate']
-                bug['handler'] = data['handler'],
+                bug['handler'] = data['handler']
                 bug['operationSteps'] = data['operationSteps']
+                bug['requirementId'] = requirement_id
+                bug['requirementTitle'] = requirement_title
                 break
 
         save_bugs(bugs)

@@ -1,0 +1,199 @@
+{
+  "name": "手机号输入框_测试案例_20260904114137",
+  "description": "从案例仓库自动同步",
+  "modules": [
+    {
+      "id": "MOD_SYNC_54cac4efff76",
+      "type": "module",
+      "name": "测试场景",
+      "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景",
+      "description": "",
+      "children": [
+        {
+          "id": "TC_SYNC_32119e4175a14493",
+          "type": "test_case",
+          "title": "冒烟测试",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 冒烟测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "打开页面，聚焦手机号输入框",
+            "通过数字键盘输入11位数字（如13800138000）"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_8fff0185cde84560",
+          "type": "test_case",
+          "title": "功能测试",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 功能测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "打开页面，聚焦手机号输入框",
+            "不输入任何内容",
+            "点击页面其他区域使输入框失焦"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_199bb686bd0c4470",
+          "type": "test_case",
+          "title": "回归测试",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 回归测试",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "打开页面，聚焦手机号输入框",
+            "输入11位数字（如13800138000）",
+            "删除3位数字",
+            "重新输入3位数字",
+            "再次尝试输入第12位"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_ebcb8750fad34025",
+          "type": "test_case",
+          "title": "限制输入长度最多11位",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 限制输入长度最多11位",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "限制输入长度最多11位流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_580e8c8078a3470d",
+          "type": "test_case",
+          "title": "支持数字键盘输入",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 支持数字键盘输入",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "支持数字键盘输入流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_3951af9ca7cc4b70",
+          "type": "test_case",
+          "title": "支持复制粘贴处理",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 支持复制粘贴处理",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "支持复制粘贴处理流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        },
+        {
+          "id": "TC_SYNC_edd64a257789406c",
+          "type": "test_case",
+          "title": "支持删除和编辑操作",
+          "full_path": "手机号输入框_测试案例_20260904114137 > 测试场景 > 支持删除和编辑操作",
+          "description": "",
+          "preconditions": [
+            "无"
+          ],
+          "steps": [
+            "无"
+          ],
+          "expected_results": [
+            "支持删除和编辑操作流程执行成功，结果与需求一致"
+          ],
+          "priority": "中",
+          "creator": "系统同步",
+          "status": "pending",
+          "execution_notes": "",
+          "last_executed": null,
+          "attachments": [],
+          "expanded": true,
+          "depth": 2
+        }
+      ],
+      "expanded": true,
+      "depth": 1
+    }
+  ],
+  "created_at": "2026-09-04T16:35:45.947153",
+  "updated_at": "2026-09-04T16:35:45.947153",
+  "filename": "手机号输入框_测试案例_20260904114137.xmind",
+  "original_filename": "手机号输入框_测试案例_20260904114137.xmind",
+  "source": "repo_sync",
+  "repo_case_path": "在线案例/2026-09-04/手机号输入框_测试案例_20260904114137.xlsx",
+  "id": "PROJECT_2026-09-04_163545_163"
+}

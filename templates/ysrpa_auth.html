@@ -77,6 +77,39 @@
             gap: 24px;
         }
 
+        .area-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .5);
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(8px);
+        }
+
+        .area-toolbar form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .area-toolbar select {
+            min-width: 160px;
+            padding: 6px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+        }
+
+        .area-toolbar .hint {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
         .scene-card {
             background: var(--glass);
             backdrop-filter: blur(12px);
@@ -262,6 +295,18 @@
     <header><h1>银税RPA-挡板配置</h1></header>
 
     <div class="container" style="width:100%;max-width:none;margin:16px 0;">
+        <div class="area-toolbar">
+            <form method="get">
+                <span>配置地区</span>
+                <select name="area">
+                    {% for area in supported_areas %}
+                    <option value="{{ area }}" {% if config_area == area %}selected{% endif %}>{{ area }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="execute-btn" style="margin-top:0;">切换</button>
+            </form>
+            <div class="hint">当前生效地区：{{ config_area }}</div>
+        </div>
         <div class="dashboard">
             <!-- 1. 总开关 -->
             <div class="scene-card">
@@ -294,7 +339,7 @@
                         <label for="ysrpa_submit_false">失败</label>
                         <input type="radio" id="ysrpa_submit_other" name="ysrpa_submit" value="other" {% if ysrpa_submit == 'other' %}checked{% endif %}>
                         <label for="ysrpa_submit_other">自定义</label>
-                        <textarea id="ysrpa_submit_custom_response" name="ysrpa_submit_custom_response" class="ysrpa_submit_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submit_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_submit_custom_response" name="ysrpa_submit_custom_response" class="ysrpa_submit_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submit_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_submit_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_submit" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -314,7 +359,7 @@
                         <label for="ysrpa_sendSmsCode_false">失败</label>
                         <input type="radio" id="ysrpa_sendSmsCode_other" name="ysrpa_sendSmsCode" value="other" {% if ysrpa_sendSmsCode == 'other' %}checked{% endif %}>
                         <label for="ysrpa_sendSmsCode_other">自定义</label>
-                        <textarea id="ysrpa_sendSmsCode_custom_response" name="ysrpa_sendSmsCode_custom_response" class="ysrpa_sendSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_sendSmsCode_custom_response" name="ysrpa_sendSmsCode_custom_response" class="ysrpa_sendSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_sendSmsCode_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_sendSmsCode" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -333,7 +378,7 @@
                         <label for="ysrpa_submitSmsCode_false">失败</label>
                         <input type="radio" id="ysrpa_submitSmsCode_other" name="ysrpa_submitSmsCode" value="other" {% if ysrpa_submitSmsCode == 'other' %}checked{% endif %}>
                         <label for="ysrpa_submitSmsCode_other">自定义</label>
-                        <textarea id="ysrpa_submitSmsCode_custom_response" name="ysrpa_submitSmsCode_custom_response" class="ysrpa_submitSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_submitSmsCode_custom_response" name="ysrpa_submitSmsCode_custom_response" class="ysrpa_submitSmsCode_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCode_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_submitSmsCode_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_submitSmsCode" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -352,7 +397,7 @@
                         <label for="ysrpa_getPhoneNumberSecond_false">失败</label>
                         <input type="radio" id="ysrpa_getPhoneNumberSecond_other" name="ysrpa_getPhoneNumberSecond" value="other" {% if ysrpa_getPhoneNumberSecond == 'other' %}checked{% endif %}>
                         <label for="ysrpa_getPhoneNumberSecond_other">自定义</label>
-                        <textarea id="ysrpa_getPhoneNumberSecond_custom_response" name="ysrpa_getPhoneNumberSecond_custom_response" class="ysrpa_getPhoneNumberSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_getPhoneNumberSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_getPhoneNumberSecond_custom_response" name="ysrpa_getPhoneNumberSecond_custom_response" class="ysrpa_getPhoneNumberSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_getPhoneNumberSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_getPhoneNumberSecond_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_getPhoneNumberSecond" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -372,7 +417,7 @@
                         <label for="ysrpa_sendSmsCodeSecond_false">失败</label>
                         <input type="radio" id="ysrpa_sendSmsCodeSecond_other" name="ysrpa_sendSmsCodeSecond" value="other" {% if ysrpa_sendSmsCodeSecond == 'other' %}checked{% endif %}>
                         <label for="ysrpa_sendSmsCodeSecond_other">自定义</label>
-                        <textarea id="ysrpa_sendSmsCodeSecond_custom_response" name="ysrpa_sendSmsCodeSecond_custom_response" class="ysrpa_sendSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_sendSmsCodeSecond_custom_response" name="ysrpa_sendSmsCodeSecond_custom_response" class="ysrpa_sendSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_sendSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_sendSmsCodeSecond_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_sendSmsCodeSecond" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -391,7 +436,7 @@
                         <label for="ysrpa_submitSmsCodeSecond_false">失败</label>
                         <input type="radio" id="ysrpa_submitSmsCodeSecond_other" name="ysrpa_submitSmsCodeSecond" value="other" {% if ysrpa_submitSmsCodeSecond == 'other' %}checked{% endif %}>
                         <label for="ysrpa_submitSmsCodeSecond_other">自定义</label>
-                        <textarea id="ysrpa_submitSmsCodeSecond_custom_response" name="ysrpa_submitSmsCodeSecond_custom_response" class="ysrpa_submitSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_submitSmsCodeSecond_custom_response" name="ysrpa_submitSmsCodeSecond_custom_response" class="ysrpa_submitSmsCodeSecond_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_submitSmsCodeSecond_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_submitSmsCodeSecond_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_submitSmsCodeSecond" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -410,7 +455,7 @@
                         <label for="ysrpa_confirmAuth_false">失败</label>
                         <input type="radio" id="ysrpa_confirmAuth_other" name="ysrpa_confirmAuth" value="other" {% if ysrpa_confirmAuth == 'other' %}checked{% endif %}>
                         <label for="ysrpa_confirmAuth_other">自定义</label>
-                        <textarea id="ysrpa_confirmAuth_custom_response" name="ysrpa_confirmAuth_custom_response" class="ysrpa_confirmAuth_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_confirmAuth_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}></textarea>
+                        <textarea id="ysrpa_confirmAuth_custom_response" name="ysrpa_confirmAuth_custom_response" class="ysrpa_confirmAuth_custom-input custom-input" placeholder="请输入自定义响应报文" {% if ysrpa_confirmAuth_custom %}style="display:block;"{% else %}style="display:none;"{% endif %}>{{ ysrpa_confirmAuth_custom or '' }}</textarea>
                         <button type="submit" name="submit_ysrpa_confirmAuth" class="execute-btn">GO</button>
                     </div>
                 </form>
@@ -420,6 +465,20 @@
         </div>
     </div>
     <script>
+        const currentConfigArea = '{{ config_area or "default" }}';
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.dashboard form[method="post"]').forEach(form => {
+                let hidden = form.querySelector('input[name="config_area"]');
+                if (!hidden) {
+                    hidden = document.createElement('input');
+                    hidden.type = 'hidden';
+                    hidden.name = 'config_area';
+                    form.appendChild(hidden);
+                }
+                hidden.value = currentConfigArea;
+            });
+        });
+
         const ysrpa_submitTrue = document.getElementById('ysrpa_submit_true');
         const ysrpa_submitFalse = document.getElementById('ysrpa_submit_false');
         const ysrpa_submitOther = document.getElementById('ysrpa_submit_other');
@@ -614,9 +673,10 @@
                 <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:300px;">字段</th>
                 <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新前</th>
                 <th style="background:#f8f9fa;padding:8px 12px;text-align:left;font-weight:600;width:100px;">更新后</th>
-                <th>响应内容</th>
+                <th>入参</th>
+                <th>出参</th>
             </tr></thead>
-            <tbody id="mockLogsBody"><tr><td colspan="6" style="text-align:center;color:#6b7280;">加载中...</td></tr></tbody>
+            <tbody id="mockLogsBody"><tr><td colspan="7" style="text-align:center;color:#6b7280;">加载中...</td></tr></tbody>
         </table>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;">
@@ -636,14 +696,17 @@ var mockLogsPageSize = 20;
 var mockLogsCurrentPage = 1;
 function fetchMockLogs(type) {
     mockLogType = type || '';
-    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=500';
+    var url = '/api/mock_logs/' + MOCK_LOG_NAME + '?limit=2000';
     if (mockLogType) url += '&type=' + mockLogType;
     fetch(url).then(function(r){return r.json();}).then(function(json){
-        mockLogsAllData = json.data || [];
+        var rawData = json.data || [];
+        mockLogsAllData = rawData.filter(function(item){
+            return !(item && item.type === 'call' && (item.endpoint === '/ysrpa_auth' || item.endpoint === '/ysrpa/auth'));
+        });
         mockLogsCurrentPage = 1;
         renderMockLogsPage();
     }).catch(function(){
-        document.getElementById('mockLogsBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7280;">加载失败</td></tr>';
+        document.getElementById('mockLogsBody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#6b7280;">加载失败</td></tr>';
     });
 }
 function renderMockLogsPage() {
@@ -657,7 +720,7 @@ function renderMockLogsPage() {
     document.getElementById('mockLogsPageTotal').textContent = total;
     if (!page.length) {
         var tr = document.createElement('tr');
-        var td = document.createElement('td'); td.colSpan = 6;
+        var td = document.createElement('td'); td.colSpan = 7;
         td.style.cssText = 'text-align:center;color:#6b7280;';
         td.textContent = '暂无记录';
         tr.appendChild(td); tbody.appendChild(tr);
@@ -686,7 +749,16 @@ function renderMockLogsPage() {
         if (isMod) { td.style.cssText = 'color:#16a34a'; td.textContent = log.new_value || ''; }
         else td.textContent = '-';
         tr.appendChild(td);
-        // 响应内容
+        // 入参
+        td = document.createElement('td');
+        if (!isMod) {
+            var req = document.createElement('span'); req.className = 'log-response';
+            req.textContent = log.request || '-';
+            if (log.request) req.title = log.request;
+            td.appendChild(req);
+        } else td.textContent = '-';
+        tr.appendChild(td);
+        // 出参
         td = document.createElement('td');
         if (!isMod) {
             var rsp = document.createElement('span'); rsp.className = 'log-response';

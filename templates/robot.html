@@ -1,12 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>自动化测试</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/static/css/unified-system.css?v=20260804.4">
-    <script defer src="/static/js/unified-system.js?v=20260804.4"></script>
     <style>
         /* ===== 与 A 页面完全一致的主题变量 ===== */
         :root {
@@ -83,6 +81,106 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 24px;
+        }
+
+
+        .agent-zone {
+            display: none !important;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .agent-zone-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .agent-zone-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .agent-zone-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .agent-search-input {
+            width: 260px;
+            max-width: 52vw;
+            height: 34px;
+            border: 1px solid #d7dce2;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--text);
+            padding: 0 10px;
+            outline: none;
+        }
+
+        .agent-search-input:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 2px rgba(123, 138, 160, 0.18);
+        }
+
+        .agent-zone-stats {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            min-width: 48px;
+            text-align: right;
+        }
+
+        .agent-group {
+            margin-top: 10px;
+        }
+
+        .agent-group-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 8px 0;
+        }
+
+        .agent-group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .agent-empty {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            padding: 8px 2px;
+        }
+
+        .scene-card.agent-dynamic-card {
+            border-color: rgba(123, 138, 160, 0.28);
+        }
+
+        .agent-script-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            line-height: 1;
+            padding: 3px 8px;
+            border-radius: 999px;
+            color: #fff;
+            background: #16a34a;
+        }
+
+        .agent-script-tag.template {
+            background: #f59e0b;
         }
 
         .scene-card {
@@ -340,8 +438,20 @@
 
     <!-- 主容器：玻璃卡片 -->
     <div class="container">
+
+        <div class="agent-zone" id="agentZone">
+            <div class="agent-zone-header">
+                <div class="agent-zone-title">Agent脚本</div>
+                <div class="agent-zone-tools">
+                    <input id="agentScriptSearch" class="agent-search-input" type="text" placeholder="搜索脚本名称 / 关键词" />
+                    <span id="agentScriptStats" class="agent-zone-stats">0 条</span>
+                </div>
+            </div>
+            <div id="agentScriptGroups"></div>
+        </div>
+
         <!-- 横排卡片网格 -->
-        <div class="dashboard">
+        <div class="dashboard" id="automationDashboard">
             <!-- 1. 有验证码 -->
             <div class="scene-card">
                 <div class="scene-header">
@@ -555,19 +665,16 @@
             });
         }
 
-        /* ========== 拉取日志：直接当数组用 ========== */
+                /* ========== 拉取日志：兼容 data / mock_data ========== */
         function loadRobotLogs() {
-            fetch('http://10.58.12.85:5001/robot_logs')
+            fetch('/robot_logs')
                 .then(r => r.json())
                 .then(res => {
-                    console.log('收到响应:', res); // 调试用
-                    if (res.success && Array.isArray(res.mock_data)) {
-                        console.log('找到日志数据，数量:', res.mock_data.length);
-                        renderLogs(res.mock_data);
-                    } else {
-                        console.log('无数据或格式错误:', res);
-                        renderLogs([]);
-                    }
+                    console.log('收到响应:', res);
+                    const list = Array.isArray(res.data)
+                        ? res.data
+                        : (Array.isArray(res.mock_data) ? res.mock_data : []);
+                    renderLogs(list);
                 })
                 .catch(error => {
                     console.error('请求失败:', error);
@@ -575,38 +682,169 @@
                 });
         }
 
-        /* ========== 页面加载完成后调用 ========== */
-        window.addEventListener('DOMContentLoaded', loadRobotLogs);
+        function toSafeId(text) {
+            return String(text || '')
+                .replace(/[^a-zA-Z0-9_-]/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/^_+|_+$/g, '') || 'agent_case';
+        }
 
-        function executeTest(type, btn) {
+        let agentScriptAll = [];
+        let agentScriptKeyword = '';
+
+        function parseUpdateTimeMs(value) {
+            const raw = String(value || '').trim();
+            if (!raw) return 0;
+            const normalized = raw.replace(' ', 'T');
+            const ts = Date.parse(normalized);
+            return Number.isFinite(ts) ? ts : 0;
+        }
+
+        function scriptMatchKeyword(script, keyword) {
+            if (!keyword) return true;
+            const text = [script.display_name, script.filename, script.test_type]
+                .map(v => String(v || '').toLowerCase())
+                .join(' ');
+            return text.includes(keyword);
+        }
+
+        function buildAgentCard(script, key) {
+            const card = document.createElement('div');
+            card.className = 'scene-card agent-dynamic-card';
+            const isTemplate = !Boolean(script.can_execute);
+            const tagClass = isTemplate ? 'agent-script-tag template' : 'agent-script-tag';
+            const tagText = isTemplate ? '模板' : '可执行';
+            const desc = isTemplate
+                ? `模板脚本（${script.script_note || '需补齐接口后执行'}）`
+                : `测试Agent生成脚本（更新时间：${script.updated_at || '-'}）`;
+
+            card.innerHTML = `
+                <div class="scene-header">
+                    <div class="scene-title">AI脚本_${script.display_name || script.filename}</div>
+                    <span class="${tagClass}">${tagText}</span>
+                </div>
+                <div class="scene-description">${desc}</div>
+                <div class="scene-actions">
+                    <button class="execute-btn ${isTemplate ? 'disabled' : ''}" ${isTemplate ? 'disabled' : ''} data-test-type="${script.test_type}" data-test-case-path="${script.test_case_path}"><i class="fas fa-play"></i> ${isTemplate ? '需完善' : '执行'}</button>
+                </div>
+                <div class="scene-details">
+                    <div class="detail-item"><span class="detail-label">最后执行:</span><span class="detail-value" id="last-execution-${key}">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行时长:</span><span class="detail-value" id="execution-time-${key}">-</span></div>
+                    <div class="detail-item"><span class="detail-label">执行结果:</span><span class="detail-value" id="jieguo-${key}">${isTemplate ? '模板脚本' : '-'}</span></div>
+                </div>
+            `;
+            const btn = card.querySelector('.execute-btn');
+            if (!isTemplate && btn) {
+                btn.addEventListener('click', function () {
+                    executeTestByPayload({
+                        test_type: this.dataset.testType,
+                        test_case_path: this.dataset.testCasePath
+                    }, this, key);
+                });
+            }
+            return card;
+        }
+
+        function renderAgentScriptCards() {
+            const groupsWrap = document.getElementById('agentScriptGroups');
+            const stats = document.getElementById('agentScriptStats');
+            if (!groupsWrap) return;
+
+            const keyword = String(agentScriptKeyword || '').trim().toLowerCase();
+            const sorted = (agentScriptAll || [])
+                .filter(item => scriptMatchKeyword(item, keyword))
+                .sort((a, b) => parseUpdateTimeMs(b.updated_at) - parseUpdateTimeMs(a.updated_at));
+
+            const runnable = sorted.filter(item => Boolean(item.can_execute));
+            const templates = sorted.filter(item => !Boolean(item.can_execute));
+            if (stats) stats.textContent = `${sorted.length} 条（可执行 ${runnable.length}）`;
+            groupsWrap.innerHTML = '';
+
+            if (!sorted.length) {
+                groupsWrap.innerHTML = '<div class="agent-empty">暂无匹配脚本</div>';
+                return;
+            }
+
+            const renderOneGroup = (titleText, list) => {
+                if (!Array.isArray(list) || list.length === 0) return;
+                const section = document.createElement('div');
+                section.className = 'agent-group';
+
+                const title = document.createElement('div');
+                title.className = 'agent-group-title';
+                title.textContent = `${titleText}（${list.length}）`;
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'agent-group-grid';
+                list.forEach((script, idx) => {
+                    const key = 'agent_' + toSafeId(`${script.test_type || script.display_name || 'case'}_${idx}`);
+                    grid.appendChild(buildAgentCard(script, key));
+                });
+
+                section.appendChild(grid);
+                groupsWrap.appendChild(section);
+            };
+
+            renderOneGroup('可执行脚本（按更新时间）', runnable);
+            renderOneGroup('模板脚本（需补齐后执行）', templates);
+        }
+
+        function loadAgentScripts() {
+            fetch('/api/robot/scripts')
+                .then(r => r.json())
+                .then(res => {
+                    const allScripts = Array.isArray(res.data) ? res.data : [];
+                    agentScriptAll = allScripts.filter(item => !!item.is_agent);
+                    renderAgentScriptCards();
+                })
+                .catch(err => {
+                    console.error('加载Agent脚本失败:', err);
+                    agentScriptAll = [];
+                    renderAgentScriptCards();
+                });
+        }
+
+        /* ========== 页面加载完成后调用 ========== */
+        window.addEventListener('DOMContentLoaded', function () {
+            loadRobotLogs();
+        });
+
+        function executeTestByPayload(payload, btn, key) {
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 执行中...';
-            const statusDot = document.getElementById(`status-${type}`);
-            statusDot.classList.remove('success', 'error');
-            statusDot.style.background = 'var(--warning-color)';
+            const statusDot = document.getElementById(`status-${key}`);
+            if (statusDot) {
+                statusDot.classList.remove('success', 'error');
+                statusDot.style.background = '#f59e0b';
+            }
 
-            fetch('http://10.58.12.85:5001/execute-test', {
+            fetch('/execute-test', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ test_type: type, parameters: {} })
+                body: JSON.stringify(payload)
             })
                 .then(r => r.json())
                 .then(data => {
                     const ok = String(data.success).toLowerCase() === 'true';
-                    statusDot.classList.add(ok ? 'success' : 'error');
-                    statusDot.style.background = ok ? '#4caf50' : '#f44336';
+                    if (statusDot) {
+                        statusDot.classList.add(ok ? 'success' : 'error');
+                        statusDot.style.background = ok ? '#4caf50' : '#f44336';
+                    }
                     const fix = (id, v) => {
                         const el = document.getElementById(id);
                         if (el) el.textContent = v || '-';
                     };
-                    fix(`last-execution-${type}`, data.datetime);
-                    fix(`execution-time-${type}`, (data.oktime || '-') + ' 秒');
-                    fix(`jieguo-${type}`, data.message);
+                    fix(`last-execution-${key}`, data.datetime);
+                    fix(`execution-time-${key}`, (data.oktime || '-') + ' 秒');
+                    fix(`jieguo-${key}`, data.message);
                     loadRobotLogs();
                 })
                 .catch(() => {
-                    statusDot.classList.add('error');
-                    statusDot.style.background = '#f44336';
+                    if (statusDot) {
+                        statusDot.classList.add('error');
+                        statusDot.style.background = '#f44336';
+                    }
                     loadRobotLogs();
                 })
                 .finally(() => {
@@ -614,9 +852,17 @@
                     btn.innerHTML = '<i class="fas fa-play"></i> 执行';
                 });
         }
+
+        function executeTest(type, btn) {
+            executeTestByPayload({ test_type: type, parameters: {} }, btn, type);
+        }
     </script>
 </body>
 </html>
+
+
+
+
 
 
 

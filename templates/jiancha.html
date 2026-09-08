@@ -493,6 +493,27 @@
 
     <!-- JS逻辑 -->
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
         // 渲染日志到指定容器
         function renderLogs(list, containerId) {
             const logs = document.getElementById(containerId);
@@ -614,7 +635,7 @@
 
             // 只验证纳税人识别号
             if (!validateInputs(['sjjc-nsrsbh'])) {
-                alert('请填写纳税人识别号');
+                uiToast('请填写纳税人识别号');
                 return;
             }
 
@@ -666,7 +687,7 @@
 
             // 只验证纳税人识别号
             if (!validateInputs(['lcjc-nsrsbh'])) {
-                alert('请填写纳税人识别号');
+                uiToast('请填写纳税人识别号');
                 return;
             }
 

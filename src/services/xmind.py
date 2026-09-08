@@ -16,6 +16,7 @@ from flask_cors import CORS
 import xmindparser
 import subprocess
 import sys
+from config.runtime_paths import TEST_TOOL_DATA_DIR
 
 packages = ['flask', 'flask-cors', 'xmindparser', 'pillow']
 subprocess.check_call([sys.executable, '-m', 'pip', 'install'] + packages)
@@ -27,8 +28,7 @@ import xmindparser
 app = Flask(__name__)
 CORS(app)
 
-BASE_DIR = Path(__file__).parent.absolute()
-DATA_DIR = BASE_DIR / "/home/tdops/python/super_test_new/src/test_tool_data"
+DATA_DIR = TEST_TOOL_DATA_DIR
 PROJECTS_DIR = DATA_DIR / "projects"
 ATTACHMENTS_DIR = DATA_DIR / "attachments"
 

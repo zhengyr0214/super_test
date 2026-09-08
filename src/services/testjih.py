@@ -1,10 +1,29 @@
 import json
 import os
 import uuid
+from datetime import datetime
+from pathlib import Path
+import re
+from urllib.parse import quote
 
-from flask import request, jsonify
+from flask import request, jsonify, send_file
 import logging
 from config.logging_config import setup_logging
+from config.runtime_paths import (
+    VERSIONS_FILE,
+    REQUIREMENTS_FILE,
+    NAOTU_DIR,
+    PLAN_FILE,
+    RENYUAN_FILE,
+    BUGS_FILE,
+    TEST_REPORTS_DIR,
+    TEST_TOOL_DATA_DIR,
+)
+
+try:
+    from docx import Document
+except Exception:
+    Document = None
 
 # 在程序最开始配置日志
 setup_logging(
@@ -16,11 +35,15 @@ setup_logging(
 
 logger = logging.getLogger(__name__)
 
-versions = 'D:\\zhengyr\\super_test_new\\src\\file\\versions.txt'
-requirementsfile = 'D:\\zhengyr\\super_test_new\\src\\file\\requirements.txt'
-anli = 'D:\\zhengyr\\super_test_new\\src\\naotu-file'
-plan_txt = "D:\\zhengyr\\super_test_new\\src\\file\\plan.txt"
-userfile = "D:\\zhengyr\\super_test_new\\src\\file\\renyuan.txt"
+versions = os.fspath(VERSIONS_FILE)
+requirementsfile = os.fspath(REQUIREMENTS_FILE)
+anli = os.fspath(NAOTU_DIR)
+plan_txt = os.fspath(PLAN_FILE)
+userfile = os.fspath(RENYUAN_FILE)
+bugs_file = os.fspath(BUGS_FILE)
+reports_dir = os.fspath(TEST_REPORTS_DIR)
+
+os.makedirs(reports_dir, exist_ok=True)
 
 
 def post_testjihua_banben():
@@ -354,3 +377,894 @@ def delete_plan():
     except Exception as e:
         logger.error("删除测试计划-捕获异常！异常原因为：%s", e)
         return jsonify({"success": False, "message": str(e)})
+
+
+def _read_json_list(file_path):
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+            if isinstance(data, dict) and 'list' in data:
+                data = data['list']
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _write_json_list(file_path, data_list):
+    with open(file_path, 'w', encoding='utf-8') as file:
+        json.dump(data_list, file, ensure_ascii=False, indent=4)
+
+
+def _find_plan_by_id(plan_id):
+    plans = _read_json_list(plan_txt)
+    for index, item in enumerate(plans):
+        if str(item.get('id')) == str(plan_id):
+            return plans, index, item
+    return plans, -1, None
+
+
+def _find_requirement_by_plan(plan):
+    requirements = _read_json_list(requirementsfile)
+    demand_id = plan.get('demandId')
+    demand_title = str(plan.get('demand') or '').strip()
+
+    requirement = None
+    if demand_id not in (None, ''):
+        try:
+            demand_id = int(demand_id)
+            requirement = next((r for r in requirements if int(r.get('id', -1)) == demand_id), None)
+        except Exception:
+            requirement = None
+
+    if requirement is None and demand_title:
+        requirement = next((r for r in requirements if str(r.get('title') or '').strip() == demand_title), None)
+
+    return requirements, requirement
+
+
+def _collect_related_bugs(requirement):
+    bugs = _read_json_list(bugs_file)
+    if not requirement:
+        return {
+            'all': [],
+            'unclosed': [],
+            'closed': []
+        }
+
+    requirement_id = requirement.get('id')
+    requirement_title = str(requirement.get('title') or '').strip()
+
+    related = []
+    for bug in bugs:
+        bug_req_id = bug.get('requirementId')
+        bug_req_title = str(bug.get('requirementTitle') or '').strip()
+        match_by_id = False
+        if requirement_id is not None and bug_req_id not in (None, ''):
+            try:
+                match_by_id = int(bug_req_id) == int(requirement_id)
+            except Exception:
+                match_by_id = False
+        match_by_title = requirement_title and bug_req_title == requirement_title
+        if match_by_id or match_by_title:
+            related.append(bug)
+
+    closed = [b for b in related if str(b.get('status') or '').strip() == '关闭']
+    unclosed = [b for b in related if str(b.get('status') or '').strip() != '关闭']
+
+    return {
+        'all': related,
+        'unclosed': unclosed,
+        'closed': closed
+    }
+
+
+def _resolve_xmind_data_dir():
+    candidate = TEST_TOOL_DATA_DIR
+    if candidate.exists() and (candidate / 'projects.json').exists():
+        return candidate
+    return None
+
+
+def _split_execution_text(value):
+    raw = str(value or '').replace('\r\n', '\n')
+    parts = re.split(r'[\n;；]+', raw)
+    cleaned = []
+    for part in parts:
+        line = re.sub(r'^\s*\d+[\.、\)]\s*', '', str(part or '').strip())
+        if line:
+            cleaned.append(line)
+    return cleaned or ['无']
+
+
+def _normalize_header_key(value):
+    text = str(value or '').strip().lower()
+    text = re.sub(r'\s+', '', text)
+    return text
+
+
+def _extract_cases_from_xlsx(repo_file_path):
+    try:
+        from openpyxl import load_workbook
+    except Exception:
+        return []
+
+    try:
+        workbook = load_workbook(repo_file_path, read_only=True, data_only=True)
+        worksheet = workbook.active
+        rows = list(worksheet.iter_rows(values_only=True))
+    except Exception:
+        return []
+
+    if not rows:
+        return []
+
+    header_row = None
+    header_index = -1
+    for index, row in enumerate(rows):
+        values = [str(cell or '').strip() for cell in (row or [])]
+        if any(values):
+            header_row = values
+            header_index = index
+            break
+
+    if header_row is None:
+        return []
+
+    header_map = {}
+    for idx, header in enumerate(header_row):
+        key = _normalize_header_key(header)
+        if key and key not in header_map:
+            header_map[key] = idx
+
+    def find_value(row_values, candidates):
+        for candidate in candidates:
+            idx = header_map.get(_normalize_header_key(candidate))
+            if idx is None:
+                continue
+            if idx >= len(row_values):
+                continue
+            return str(row_values[idx] or '').strip()
+        return ''
+
+    parsed_cases = []
+    for row in rows[header_index + 1:]:
+        row_values = list(row or [])
+        title = find_value(row_values, ['用例标题', '案例标题', '用例名称', '测试用例', '标题'])
+        steps = find_value(row_values, ['测试步骤', '操作步骤', '步骤'])
+        expected = find_value(row_values, ['预期结果', '预期'])
+        precondition = find_value(row_values, ['前置条件', '前提条件'])
+        priority = find_value(row_values, ['优先级'])
+
+        if not any([title, steps, expected, precondition]):
+            continue
+
+        parsed_cases.append({
+            'title': title or '未命名用例',
+            'steps': steps,
+            'expected': expected,
+            'precondition': precondition,
+            'priority': priority or '中',
+        })
+
+    return parsed_cases
+
+
+def _extract_cases_from_json(repo_file_path):
+    try:
+        raw = json.loads(Path(repo_file_path).read_text(encoding='utf-8') or '{}')
+    except Exception:
+        return []
+
+    candidates = []
+    if isinstance(raw, dict):
+        cases = raw.get('cases')
+        if isinstance(cases, list):
+            candidates = cases
+    elif isinstance(raw, list):
+        candidates = raw
+
+    parsed_cases = []
+    for item in candidates:
+        if not isinstance(item, dict):
+            continue
+        parsed_cases.append({
+            'title': str(item.get('title') or item.get('name') or '').strip() or '未命名用例',
+            'steps': str(item.get('steps') or item.get('step') or '').strip(),
+            'expected': str(item.get('expected') or item.get('expected_result') or '').strip(),
+            'precondition': str(item.get('precondition') or item.get('preconditions') or '').strip(),
+            'priority': str(item.get('priority') or '中').strip() or '中',
+        })
+
+    return parsed_cases
+
+
+def _build_execution_project_from_cases(project_name, cases, source_tag, repo_case_path):
+    now_iso = datetime.now().isoformat()
+    name = str(project_name or '').strip() or '测试案例'
+
+    module_node = {
+        'id': 'MOD_SYNC_{}'.format(uuid.uuid4().hex[:12]),
+        'type': 'module',
+        'name': '测试场景',
+        'full_path': '{} > 测试场景'.format(name),
+        'description': '',
+        'children': [],
+        'expanded': True,
+        'depth': 1,
+    }
+
+    for idx, case_item in enumerate(cases or [], 1):
+        if not isinstance(case_item, dict):
+            continue
+        title = str(case_item.get('title') or '').strip() or '测试案例{}'.format(idx)
+        precondition = _split_execution_text(case_item.get('precondition'))
+        steps = _split_execution_text(case_item.get('steps'))
+        expected_results = _split_execution_text(case_item.get('expected'))
+
+        module_node['children'].append({
+            'id': 'TC_SYNC_{}'.format(uuid.uuid4().hex[:16]),
+            'type': 'test_case',
+            'title': title,
+            'full_path': '{} > 测试场景 > {}'.format(name, title),
+            'description': '',
+            'preconditions': precondition,
+            'steps': steps,
+            'expected_results': expected_results,
+            'priority': str(case_item.get('priority') or '中').strip() or '中',
+            'creator': '系统同步',
+            'status': 'pending',
+            'execution_notes': '',
+            'last_executed': None,
+            'attachments': [],
+            'expanded': True,
+            'depth': 2,
+        })
+
+    return {
+        'name': name,
+        'description': '从案例仓库自动同步',
+        'modules': [module_node],
+        'created_at': now_iso,
+        'updated_at': now_iso,
+        'filename': '{}.xmind'.format(name),
+        'original_filename': '{}.xmind'.format(name),
+        'source': source_tag,
+        'repo_case_path': repo_case_path,
+    }
+
+
+def _find_repo_case_candidate(project_name):
+    base_dir = Path(NAOTU_DIR)
+    if not base_dir.exists():
+        return None
+
+    target_norm = _normalize_project_key(project_name)
+    if not target_norm:
+        return None
+
+    priority_map = {'.xmind': 0, '.xlsx': 1, '.json': 2}
+    candidates = []
+
+    for path in base_dir.rglob('*'):
+        if not path.is_file():
+            continue
+        suffix = path.suffix.lower()
+        if suffix not in priority_map:
+            continue
+        if 'temp' in [part.lower() for part in path.parts]:
+            continue
+
+        filename_norm = _normalize_project_key(path.name)
+        stem_norm = _normalize_project_key(path.stem)
+        if target_norm not in (filename_norm, stem_norm):
+            continue
+
+        try:
+            modified_ts = path.stat().st_mtime
+        except Exception:
+            modified_ts = 0
+
+        candidates.append((priority_map[suffix], -modified_ts, path))
+
+    if not candidates:
+        return None
+
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    return candidates[0][2]
+
+
+def _sync_execution_project_from_repo_case(project_name, data_dir):
+    try:
+        from services import xmind as xmind_service
+    except Exception:
+        return ''
+
+    repo_file = _find_repo_case_candidate(project_name)
+    if not repo_file:
+        return ''
+
+    try:
+        repo_case_path = str(repo_file.relative_to(Path(NAOTU_DIR))).replace('\\', '/')
+    except Exception:
+        repo_case_path = repo_file.name
+
+    suffix = repo_file.suffix.lower()
+
+    if suffix == '.xmind':
+        try:
+            project_data = xmind_service.parse_xmind_content(str(repo_file), repo_file.name)
+            project_data['name'] = str(project_name or project_data.get('name') or '').strip() or repo_file.stem
+            project_data['filename'] = '{}.xmind'.format(project_data['name'])
+            project_data['original_filename'] = '{}.xmind'.format(project_data['name'])
+            project_data['source'] = 'repo_sync'
+            project_data['repo_case_path'] = repo_case_path
+        except Exception:
+            return ''
+    elif suffix == '.xlsx':
+        cases = _extract_cases_from_xlsx(repo_file)
+        if not cases:
+            return ''
+        project_data = _build_execution_project_from_cases(project_name, cases, 'repo_sync', repo_case_path)
+    elif suffix == '.json':
+        cases = _extract_cases_from_json(repo_file)
+        if not cases:
+            return ''
+        project_data = _build_execution_project_from_cases(project_name, cases, 'repo_sync', repo_case_path)
+    else:
+        return ''
+
+    try:
+        projects = xmind_service.load_projects()
+        if not isinstance(projects, list):
+            projects = []
+
+        existing = None
+        for project in projects:
+            if not isinstance(project, dict):
+                continue
+            if str(project.get('repo_case_path') or '').strip() == repo_case_path:
+                existing = project
+                break
+
+        if existing is None:
+            for project in projects:
+                if not isinstance(project, dict):
+                    continue
+                source_tag = str(project.get('source') or '').strip()
+                project_name_text = str(project.get('name') or '').strip()
+                if source_tag in ('agent', 'online_cases', 'repo_sync') and project_name_text == str(project_name or '').strip():
+                    existing = project
+                    break
+
+        now_iso = datetime.now().isoformat()
+        if existing is not None:
+            project_id = str(existing.get('id') or '').strip() or xmind_service.generate_project_id()
+            project_data['id'] = project_id
+            project_data['updated_at'] = now_iso
+            if not project_data.get('created_at'):
+                project_data['created_at'] = str(existing.get('created_at') or now_iso)
+
+            if not xmind_service.save_project(project_id, project_data):
+                return ''
+
+            existing['id'] = project_id
+            existing['name'] = project_data.get('name') or str(project_name or '')
+            existing['description'] = project_data.get('description', '')
+            existing['updated_at'] = project_data.get('updated_at') or now_iso
+            existing['created_at'] = existing.get('created_at') or project_data.get('created_at') or now_iso
+            existing['filename'] = project_data.get('filename') or '{}.xmind'.format(existing['name'])
+            existing['original_filename'] = project_data.get('original_filename') or existing['filename']
+            existing['source'] = 'repo_sync'
+            existing['repo_case_path'] = repo_case_path
+        else:
+            project_id = xmind_service.generate_project_id()
+            project_data['id'] = project_id
+            project_data['created_at'] = project_data.get('created_at') or now_iso
+            project_data['updated_at'] = project_data.get('updated_at') or now_iso
+
+            if not xmind_service.save_project(project_id, project_data):
+                return ''
+
+            projects.append({
+                'id': project_id,
+                'name': project_data.get('name') or str(project_name or ''),
+                'description': project_data.get('description', ''),
+                'created_at': project_data.get('created_at') or now_iso,
+                'updated_at': project_data.get('updated_at') or now_iso,
+                'original_filename': project_data.get('original_filename') or project_data.get('filename') or '{}.xmind'.format(project_data.get('name') or project_name),
+                'filename': project_data.get('filename') or '{}.xmind'.format(project_data.get('name') or project_name),
+                'source': 'repo_sync',
+                'repo_case_path': repo_case_path,
+            })
+
+        if not xmind_service.save_projects(projects):
+            return ''
+
+        return str(project_id)
+    except Exception:
+        return ''
+
+
+def _normalize_project_key(value):
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    text = text.replace('\\', '/')
+    text = text.split('/')[-1]
+    text = re.sub(r'\.(xmind|xlsx|json)$', '', text, flags=re.IGNORECASE)
+    text = re.sub(r'\s+', '', text)
+    return text.lower()
+
+
+def _parse_project_datetime(value):
+    raw = str(value or '').strip()
+    if not raw:
+        return datetime.min
+
+    normalized = raw.replace('Z', '+00:00').replace('/', '-').replace('T', ' ')
+    for fmt in ('%Y-%m-%d %H:%M:%S.%f', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M'):
+        try:
+            return datetime.strptime(normalized, fmt)
+        except Exception:
+            pass
+
+    try:
+        return datetime.fromisoformat(raw.replace('Z', '+00:00'))
+    except Exception:
+        return datetime.min
+
+
+def _project_match_meta(project, target_name):
+    target_norm = _normalize_project_key(target_name)
+    if not target_norm:
+        return {
+            'score': 0,
+            'mode': 'none'
+        }
+
+    fields = ('name', 'original_filename', 'filename', 'repo_xmind_path')
+    best_score = 0
+    best_mode = 'none'
+
+    for field in fields:
+        value = str((project or {}).get(field) or '').strip()
+        if not value:
+            continue
+
+        candidate_norm = _normalize_project_key(value)
+        if not candidate_norm:
+            continue
+
+        if candidate_norm == target_norm:
+            return {
+                'score': 100,
+                'mode': f'exact:{field}'
+            }
+
+        if candidate_norm in target_norm or target_norm in candidate_norm:
+            shorter = min(len(candidate_norm), len(target_norm))
+            longer = max(len(candidate_norm), len(target_norm)) or 1
+            ratio = shorter / longer
+
+            # 避免将“测试案例”这类过短关键词误识别为目标项目
+            if shorter >= 8 and ratio >= 0.72:
+                score = int(70 + ratio * 20)
+                if score > best_score:
+                    best_score = score
+                    best_mode = f'fuzzy:{field}'
+
+    return {
+        'score': best_score,
+        'mode': best_mode
+    }
+
+
+def _load_execution_by_project_name(project_name):
+    project_name = str(project_name or '').strip()
+    empty_result = {
+        'project': None,
+        'summary': {'total': 0, 'passed': 0, 'failed': 0, 'pending': 0, 'all_passed': False},
+        'cases': []
+    }
+    if not project_name:
+        return empty_result
+
+    data_dir = _resolve_xmind_data_dir()
+    if not data_dir:
+        return empty_result
+
+    projects_file = data_dir / 'projects.json'
+    projects_dir = data_dir / 'projects'
+
+    try:
+        projects = json.loads(projects_file.read_text(encoding='utf-8') or '[]')
+    except Exception:
+        projects = []
+
+    matched = []
+
+    def collect_matches(items):
+        local_matches = []
+        for project in items:
+            match_meta = _project_match_meta(project, project_name)
+            if match_meta['score'] <= 0:
+                continue
+            project_copy = dict(project or {})
+            project_copy['_match_score'] = match_meta['score']
+            project_copy['_match_mode'] = match_meta['mode']
+            local_matches.append(project_copy)
+        return local_matches
+
+    matched = collect_matches(projects)
+
+    if not matched:
+        synced_project_id = _sync_execution_project_from_repo_case(project_name, data_dir)
+        if synced_project_id:
+            try:
+                projects = json.loads(projects_file.read_text(encoding='utf-8') or '[]')
+            except Exception:
+                projects = []
+            matched = collect_matches(projects)
+
+    if not matched:
+        return empty_result
+
+    # 优先高置信匹配（精确匹配），其次中置信模糊匹配；同分按更新时间倒序
+    matched.sort(
+        key=lambda item: (
+            int(item.get('_match_score') or 0),
+            _parse_project_datetime(item.get('updated_at')),
+            _parse_project_datetime(item.get('created_at')),
+        ),
+        reverse=True,
+    )
+
+    project_meta = matched[0]
+    match_score = int(project_meta.get('_match_score') or 0)
+    match_mode = str(project_meta.get('_match_mode') or 'none')
+    match_confidence = 'high' if match_score >= 100 else ('medium' if match_score >= 80 else 'low')
+
+    project_id = project_meta.get('id')
+    project_file = projects_dir / f"{project_id}.json"
+    if not project_file.exists():
+        return empty_result
+
+    try:
+        project_data = json.loads(project_file.read_text(encoding='utf-8') or '{}')
+    except Exception:
+        project_data = {}
+
+    cases = []
+
+    def walk(nodes, path_stack):
+        for node in nodes or []:
+            title = str(node.get('title') or node.get('name') or '').strip()
+            node_type = str(node.get('type') or '')
+            next_stack = path_stack + ([title] if title else [])
+            if node_type == 'test_case':
+                status = str(node.get('status') or 'pending').strip() or 'pending'
+                cases.append({
+                    'id': node.get('id'),
+                    'title': title or '未命名用例',
+                    'status': status,
+                    'execution_notes': str(node.get('execution_notes') or '').strip(),
+                    'path': ' / '.join(path_stack)
+                })
+            if node.get('children'):
+                walk(node.get('children'), next_stack)
+
+    walk(project_data.get('modules', []), [])
+
+    total = len(cases)
+    passed = len([c for c in cases if c['status'] == 'pass'])
+    failed = len([c for c in cases if c['status'] == 'fail'])
+    pending = len([c for c in cases if c['status'] == 'pending'])
+
+    return {
+        'project': {
+            'id': project_id,
+            'name': str(project_meta.get('name') or project_name),
+            'source': str(project_meta.get('source') or ''),
+            'repo_xmind_path': str(project_meta.get('repo_xmind_path') or ''),
+            'filename': str(project_meta.get('filename') or ''),
+            'original_filename': str(project_meta.get('original_filename') or ''),
+            'updated_at': str(project_meta.get('updated_at') or ''),
+            'created_at': str(project_meta.get('created_at') or ''),
+            'match_mode': match_mode,
+            'match_score': match_score,
+            'match_confidence': match_confidence,
+        },
+        'summary': {
+            'total': total,
+            'passed': passed,
+            'failed': failed,
+            'pending': pending,
+            'all_passed': total > 0 and failed == 0 and pending == 0
+        },
+        'cases': cases
+    }
+
+
+def _build_completion_snapshot(plan):
+    requirements, requirement = _find_requirement_by_plan(plan)
+    bug_info = _collect_related_bugs(requirement)
+    execution = _load_execution_by_project_name(plan.get('case'))
+
+    requirement_id = requirement.get('id') if requirement else None
+    requirement_title = str((requirement or {}).get('title') or plan.get('demand') or '').strip()
+
+    bug_jump_url = '/bug.html'
+    if requirement_title:
+        bug_jump_url = '/bug.html?q={}'.format(quote(requirement_title))
+
+    case_name = str(plan.get('case') or '').strip()
+    case_jump_url = '/xmind.html'
+    case_project = (execution or {}).get('project') or {}
+    case_project_id = str(case_project.get('id') or '').strip()
+    case_project_match_confidence = str(case_project.get('match_confidence') or '').strip().lower()
+    case_project_id_reliable = bool(case_project_id and case_project_match_confidence == 'high')
+    if case_name:
+        if case_project_id_reliable:
+            case_jump_url = '/xmind.html?project_id={}&project={}'.format(quote(case_project_id), quote(case_name))
+        else:
+            case_jump_url = '/xmind.html?project={}'.format(quote(case_name))
+    elif case_project_id_reliable:
+        case_jump_url = '/xmind.html?project_id={}'.format(quote(case_project_id))
+
+    requirement_url_title = quote(requirement_title) if requirement_title else ''
+
+    return {
+        'requirement': {
+            'id': requirement_id,
+            'title': requirement_title,
+            'status': requirement.get('status') if requirement else None,
+            'exists': requirement is not None
+        },
+        'bugs': {
+            'total': len(bug_info['all']),
+            'unclosedCount': len(bug_info['unclosed']),
+            'closedCount': len(bug_info['closed']),
+            'unclosed': bug_info['unclosed']
+        },
+        'execution': {
+            'project': execution['project'],
+            'summary': execution['summary'],
+            'cases': execution['cases']
+        },
+        'jumpUrls': {
+            'bug': bug_jump_url,
+            'case': case_jump_url,
+            'requirement': '/xuqiu.html?requirementId={}&requirement={}'.format(requirement_id, requirement_url_title) if requirement_id else '/xuqiu.html?requirement={}'.format(requirement_url_title)
+        }
+    }
+
+
+def validate_plan_completion():
+    logger.info("测试计划完成前校验-开始处理")
+    try:
+        payload = request.get_json() or {}
+        plan_id = payload.get('planId')
+        if not plan_id:
+            return jsonify({'success': False, 'message': '计划ID不能为空'})
+
+        _, _, plan = _find_plan_by_id(plan_id)
+        if not plan:
+            return jsonify({'success': False, 'message': '未找到对应测试计划'})
+
+        snapshot = _build_completion_snapshot(plan)
+
+        if not snapshot['requirement']['exists']:
+            return jsonify({'success': False, 'message': '关联需求不存在，请先修正测试计划后再完成'})
+
+        return jsonify({
+            'success': True,
+            'data': snapshot
+        })
+    except Exception as e:
+        logger.error("测试计划完成前校验-捕获异常！异常原因为：%s", e)
+        return jsonify({'success': False, 'message': str(e)})
+
+
+def _sanitize_filename(name):
+    text = str(name or '').strip() or '测试计划'
+    text = re.sub(r'[\\/:*?"<>|\r\n]+', '_', text)
+    return text[:80]
+
+
+def _build_test_conclusion(snapshot):
+    execution = snapshot['execution']['summary']
+    bugs_unclosed = snapshot['bugs']['unclosedCount']
+    if bugs_unclosed > 0:
+        return '存在未关闭BUG，暂不满足上线条件。'
+    if execution['failed'] == 0 and execution['pending'] == 0:
+        return '全部测试用例执行通过，建议进入上线准备。'
+    if execution['failed'] > 0:
+        return '存在失败用例，建议复核后再上线。'
+    return '存在未执行用例，建议补充执行后上线。'
+
+
+def _generate_plan_report_docx(plan, snapshot, report_path):
+    if Document is None:
+        raise RuntimeError('缺少python-docx依赖，无法导出Word报告')
+
+    document = Document()
+    document.add_heading('测试报告', level=1)
+    document.add_paragraph('计划名称：{}'.format(plan.get('planName') or ''))
+
+    now_text = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    execution = snapshot['execution']['summary']
+
+    document.add_paragraph('测试需求：{}'.format(snapshot['requirement']['title'] or plan.get('demand') or ''))
+    document.add_paragraph('测试人：{}'.format(plan.get('user') or plan.get('creator') or ''))
+    document.add_paragraph('测试时间：{}'.format(now_text))
+    document.add_paragraph('上线版本：{}'.format(plan.get('version') or ''))
+
+    document.add_heading('案例执行情况', level=2)
+    document.add_paragraph('总数：{}，通过：{}，失败：{}，未执行：{}'.format(
+        execution['total'], execution['passed'], execution['failed'], execution['pending']
+    ))
+
+    case_table = document.add_table(rows=1, cols=5)
+    case_header = case_table.rows[0].cells
+    case_header[0].text = '序号'
+    case_header[1].text = '用例标题'
+    case_header[2].text = '状态'
+    case_header[3].text = '执行备注'
+    case_header[4].text = '路径'
+
+    status_map = {'pass': '通过', 'fail': '失败', 'pending': '未执行'}
+    for index, case in enumerate(snapshot['execution']['cases'], start=1):
+        row_cells = case_table.add_row().cells
+        row_cells[0].text = str(index)
+        row_cells[1].text = str(case.get('title') or '')
+        row_cells[2].text = status_map.get(case.get('status'), str(case.get('status') or ''))
+        row_cells[3].text = str(case.get('execution_notes') or '')
+        row_cells[4].text = str(case.get('path') or '')
+
+    document.add_heading('BUG情况', level=2)
+    document.add_paragraph('关联BUG总数：{}，未关闭：{}，已关闭：{}'.format(
+        snapshot['bugs']['total'], snapshot['bugs']['unclosedCount'], snapshot['bugs']['closedCount']
+    ))
+
+    bug_rows = snapshot['bugs']['unclosed']
+    if bug_rows:
+        bug_table = document.add_table(rows=1, cols=5)
+        bug_header = bug_table.rows[0].cells
+        bug_header[0].text = '序号'
+        bug_header[1].text = 'BUG标题'
+        bug_header[2].text = '状态'
+        bug_header[3].text = '处理人'
+        bug_header[4].text = '反馈时间'
+        for index, bug in enumerate(bug_rows, start=1):
+            row_cells = bug_table.add_row().cells
+            row_cells[0].text = str(index)
+            row_cells[1].text = str(bug.get('title') or '')
+            row_cells[2].text = str(bug.get('status') or '')
+            row_cells[3].text = str(bug.get('handler') or '')
+            row_cells[4].text = str(bug.get('feedbackDate') or '')
+    else:
+        document.add_paragraph('无未关闭BUG。')
+
+    document.add_heading('测试结论', level=2)
+    document.add_paragraph(_build_test_conclusion(snapshot))
+
+    document.save(report_path)
+
+
+def complete_plan_with_actions():
+    logger.info("测试计划完成动作-开始处理")
+    try:
+        payload = request.get_json() or {}
+        plan_id = payload.get('planId')
+        force_continue = bool(payload.get('forceContinue', False))
+
+        if not plan_id:
+            return jsonify({'success': False, 'message': '计划ID不能为空'})
+
+        plans, plan_index, plan = _find_plan_by_id(plan_id)
+        if not plan:
+            return jsonify({'success': False, 'message': '未找到对应测试计划'})
+
+        snapshot = _build_completion_snapshot(plan)
+        if not snapshot['requirement']['exists']:
+            return jsonify({'success': False, 'message': '关联需求不存在，请先修正测试计划后再完成'})
+
+        if snapshot['bugs']['unclosedCount'] > 0:
+            return jsonify({
+                'success': False,
+                'code': 'BLOCKED_BY_BUG',
+                'message': '关联需求下存在未关闭BUG，请处理后再完成。',
+                'data': snapshot
+            })
+
+        execution = snapshot['execution']['summary']
+        if execution['pending'] > 0:
+            return jsonify({
+                'success': False,
+                'code': 'BLOCKED_BY_PENDING',
+                'message': '存在未执行用例，需全部执行后才能完成。',
+                'data': snapshot
+            })
+
+        if execution['failed'] > 0 and not force_continue:
+            return jsonify({
+                'success': False,
+                'code': 'NEED_CONFIRM',
+                'message': '存在失败用例，请确认是否继续完成。',
+                'data': snapshot
+            })
+
+        requirement_id = snapshot['requirement']['id']
+        if requirement_id is not None:
+            requirements = _read_json_list(requirementsfile)
+            for req in requirements:
+                if int(req.get('id', -1)) == int(requirement_id):
+                    req['status'] = 4  # 上线准备
+                    break
+            _write_json_list(requirementsfile, requirements)
+
+        now = datetime.now()
+        now_text = now.strftime('%Y-%m-%d %H:%M:%S')
+        safe_name = _sanitize_filename(plan.get('planName') or plan.get('id'))
+        report_filename = '{}_{}.docx'.format(safe_name, now.strftime('%Y%m%d%H%M%S'))
+        report_path = os.path.join(reports_dir, report_filename)
+
+        _generate_plan_report_docx(plan, snapshot, report_path)
+
+        plans[plan_index]['testCompleteTag'] = '测试完成'
+        plans[plan_index]['testCompleteAt'] = now_text
+        plans[plan_index]['testReportFile'] = report_filename
+        plans[plan_index]['testConclusion'] = _build_test_conclusion(snapshot)
+        _write_json_list(plan_txt, plans)
+
+        updated_plan = plans[plan_index]
+        return jsonify({
+            'success': True,
+            'message': '测试计划已完成，已更新需求状态并生成测试报告。',
+            'data': {
+                'plan': updated_plan,
+                'requirement': {
+                    'id': requirement_id,
+                    'title': snapshot['requirement']['title'],
+                    'status': 4
+                },
+                'report': {
+                    'filename': report_filename,
+                    'downloadUrl': '/api/plan/report/download?planId={}'.format(updated_plan.get('id'))
+                },
+                'snapshot': snapshot
+            }
+        })
+    except Exception as e:
+        logger.error("测试计划完成动作-捕获异常！异常原因为：%s", e)
+        return jsonify({'success': False, 'message': str(e)})
+
+
+def download_plan_report():
+    logger.info("下载测试计划报告-开始处理")
+    try:
+        plan_id = request.args.get('planId')
+        if not plan_id:
+            return jsonify({'success': False, 'message': '计划ID不能为空'})
+
+        _, _, plan = _find_plan_by_id(plan_id)
+        if not plan:
+            return jsonify({'success': False, 'message': '未找到对应测试计划'})
+
+        report_filename = str(plan.get('testReportFile') or '').strip()
+        if not report_filename:
+            return jsonify({'success': False, 'message': '当前计划暂无测试报告'})
+
+        report_path = os.path.join(reports_dir, report_filename)
+        if not os.path.exists(report_path):
+            return jsonify({'success': False, 'message': '测试报告文件不存在'})
+
+        return send_file(
+            report_path,
+            as_attachment=True,
+            download_name=report_filename,
+            mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        )
+    except Exception as e:
+        logger.error("下载测试计划报告-捕获异常！异常原因为：%s", e)
+        return jsonify({'success': False, 'message': str(e)})

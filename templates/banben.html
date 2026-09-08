@@ -373,6 +373,27 @@
 </div>
 
 <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
     // 模拟数据（后备）
     const mockData = {
         versions: [
@@ -453,7 +474,7 @@
             } else {
                 console.log('未找到版本:', decodedTitle);
                 // 如果未找到，显示提示
-                alert(`未找到版本: ${decodedTitle}`);
+                uiToast(`未找到版本: ${decodedTitle}`);
             }
         }
     }
@@ -570,7 +591,7 @@
         const content = document.getElementById('version-content').value.trim();
         const checklist = document.getElementById('version-checklist').value.trim();
         const checklistadd = document.getElementById('version-checklistadd').value.trim();
-        if (!title || !date) return alert('版本标题和上线日期为必填');
+        if (!title || !date) return uiToast('版本标题和上线日期为必填');
 
         const url = id ? `${API_BASE_URL}/versions/${id}` : `${API_BASE_URL}/versions`;
         const method = id ? 'PUT' : 'POST';
@@ -579,12 +600,12 @@
         fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body })
             .then(res => res.ok ? res.json() : Promise.reject())
             .then(() => {
-                alert('保存成功');
+                uiToast('保存成功');
                 document.getElementById('version-modal').style.display = 'none';
                 fetchVersions();
             })
             .catch(() => {
-                alert('接口失败，已更新本地模拟数据');
+                uiToast('接口失败，已更新本地模拟数据');
                 if (id) {
                     const v = currentData.versions.find(x => x.id === parseInt(id));
                     Object.assign(v, { title, date, content, checklist, checklistadd });
@@ -604,7 +625,7 @@
         const version = document.getElementById('bank-version').value.trim();
         const date = document.getElementById('bank-date').value;
         const content = document.getElementById('bank-content').value.trim();
-        if (!name || !version || !date) return alert('银行名称、版本号、上线日期为必填');
+        if (!name || !version || !date) return uiToast('银行名称、版本号、上线日期为必填');
 
         const url = id ? `${API_BASE_URL}/banks/${id}` : `${API_BASE_URL}/banks`;
         const method = id ? 'PUT' : 'POST';
@@ -613,12 +634,12 @@
         fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body })
             .then(res => res.ok ? res.json() : Promise.reject())
             .then(() => {
-                alert('保存成功');
+                uiToast('保存成功');
                 document.getElementById('bank-modal').style.display = 'none';
                 fetchBanks();
             })
             .catch(() => {
-                alert('接口失败，已更新本地模拟数据');
+                uiToast('接口失败，已更新本地模拟数据');
                 if (id) {
                     const b = currentData.banks.find(x => x.id === parseInt(id));
                     Object.assign(b, { name, version, date, content });

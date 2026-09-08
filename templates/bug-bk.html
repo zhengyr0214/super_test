@@ -458,6 +458,27 @@
     </div>
 
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
         // 初始化数据
         let currentPage = 1;
         let pageSize = 10;
@@ -661,7 +682,7 @@
                 document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
 
                 // 显示成功消息
-                alert(`BUG #${data.id} 已成功登记！`);
+                uiToast(`BUG #${data.id} 已成功登记！`);
             })
             .catch(error => {
                 console.error('添加BUG失败:', error);
@@ -680,7 +701,7 @@
 
                 document.getElementById('bugForm').reset();
                 document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
-                alert(`BUG #${newBugWithId.id} 已成功登记（本地模式）！`);
+                uiToast(`BUG #${newBugWithId.id} 已成功登记（本地模式）！`);
             });
         }
 
@@ -826,7 +847,7 @@
                 // 关闭模态框
                 closeEditModal();
 
-                alert('BUG信息已更新！');
+                uiToast('BUG信息已更新！');
             })
             .catch(error => {
                 console.error('更新BUG失败:', error);
@@ -842,7 +863,7 @@
                 }
 
                 closeEditModal();
-                alert('BUG信息已更新（本地模式）！');
+                uiToast('BUG信息已更新（本地模式）！');
             });
         }
 
@@ -871,7 +892,7 @@
                     updateStats();
                 }
 
-                alert(`BUG #${id} 已删除`);
+                uiToast(`BUG #${id} 已删除`);
             })
             .catch(error => {
                 console.error('删除BUG失败:', error);
@@ -887,7 +908,7 @@
                     updateStats();
                 }
 
-                alert(`BUG #${id} 已删除（本地模式）`);
+                uiToast(`BUG #${id} 已删除（本地模式）`);
             });
         }
 

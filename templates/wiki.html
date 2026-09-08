@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wiki 文档</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/unified-system.css?v=20260907_p2">
     <style>
         /* 定义CSS全局变量（颜色、阴影等） */
         :root {
@@ -147,6 +148,17 @@
             background: rgba(255, 255, 255, .9);
             /* 悬停时阴影加深 */
             box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+        }
+
+        .btn-danger {
+            background: #ffe7e7;
+            color: #b42318;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #ffd8d8;
+            box-shadow: 0 4px 10px rgba(180, 35, 24, .18);
         }
 
         /* Wiki内容容器 - 使用网格布局 */
@@ -315,6 +327,42 @@
             /* 弹性布局 */
             flex: 1;
         }
+        .wiki-editor h1, .wiki-editor h2, .wiki-editor h3,
+        .wiki-editor h4, .wiki-editor h5, .wiki-editor h6 {
+            margin: 10px 0 8px;
+            line-height: 1.35;
+            color: #111827;
+        }
+
+        .wiki-editor p {
+            margin: 8px 0;
+        }
+
+        .wiki-editor ul, .wiki-editor ol {
+            margin: 8px 0 8px 24px;
+        }
+
+        .wiki-editor table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, .75);
+        }
+
+        .wiki-editor td, .wiki-editor th {
+            border: 1px solid rgba(148, 163, 184, .7);
+            padding: 6px 8px;
+            vertical-align: top;
+            word-break: break-word;
+        }
+
+        .wiki-editor img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
 
         /* ===== 背景飘带动画效果 ===== */
         .bg-ribbons {
@@ -414,6 +462,42 @@
             scrollbar-color: #f1f3f5 var(--bg-start);
         }
 
+        .sys-confirm-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1400;
+        }
+        .sys-confirm-mask.open { display: flex; }
+        .sys-confirm-card {
+            width: min(92vw, 360px);
+            background: #fff;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+            padding: 14px;
+        }
+        .sys-confirm-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .sys-confirm-content {
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+        .sys-confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
         /* ===== 响应式设计 - 移动端适配 ===== */
         @media (max-width: 768px) {
             .wiki-content-container {
@@ -432,7 +516,7 @@
         }
     </style>
 </head>
-<body>
+<body class="sys-page-wiki">
     <!-- 背景飘带 -->
     <div class="bg-ribbons">
         <svg class="ribbon" viewBox="0 0 800 600" preserveAspectRatio="none">
@@ -449,23 +533,27 @@
     </header>
 
     <!-- 主内容 -->
-    <main class="main">
+    <main class="main sys-family-main">
         <div class="glass-card">
-            <div class="wiki-content-container">
-                <div class="wiki-documents-list">
+            <div class="wiki-content-container sys-family-shell-nested">
+                <div class="wiki-documents-list sys-family-left">
                     <div class="wiki-list-header">
                         <span>文档列表</span>
                         <div>
                             <button id="newDocBtn" class="btn">新建</button>
+                            <button id="importDocBtn" class="btn">导入</button>
                             <button id="editModeBtn" class="btn">编辑</button>
                             <button id="saveDocBtn" class="btn">保存</button>
+                            <button id="exportDocBtn" class="btn">导出</button>
+                            <button id="deleteDocBtn" class="btn btn-danger">删除</button>
                         </div>
                     </div>
                     <ul id="fileList">
                     </ul>
+                    <input id="importFileInput" type="file" accept=".txt,.md,.html,.htm,.json,.docx" style="display:none;" />
                 </div>
 
-                <div class="wiki-editor-container">
+                <div class="wiki-editor-container sys-family-right">
                     <div class="wiki-editor-header">
                         <h3 class="wiki-editor-title" id="docTitle"></h3>
                     </div>
@@ -487,13 +575,73 @@
         </div>
     </main>
 
+    <div id="sysConfirmMask" class="sys-confirm-mask" aria-hidden="true">
+        <div class="sys-confirm-card" role="dialog" aria-modal="true" aria-labelledby="sysConfirmTitle">
+            <div id="sysConfirmTitle" class="sys-confirm-title">确认操作</div>
+            <div id="sysConfirmContent" class="sys-confirm-content">确定继续吗？</div>
+            <div class="sys-confirm-actions">
+                <button type="button" id="sysConfirmCancel" class="btn">取消</button>
+                <button type="button" id="sysConfirmOk" class="btn btn-danger">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/unified-system.js?v=20260907_p2"></script>
     <!-- 修复后的脚本 -->
     <script>
     let isEditMode = false;
-        const API_BASE_URL = 'http://10.58.12.85:5001';   // ← 确认无空格
+        const API_BASE_URL = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '';
         let allDocs = [];                               // 缓存含 content 的完整文档
 
         function qs(sel) { return document.querySelector(sel); }
+
+        function notify(message, type = 'info') {
+            if (window.SysUI && typeof window.SysUI.toast === 'function') {
+                window.SysUI.toast(message, type, 2200);
+                return;
+            }
+            console.warn(message);
+        }
+
+        function confirmAction(message, title = '确认操作') {
+            return new Promise(resolve => {
+                const mask = qs('#sysConfirmMask');
+                const titleNode = qs('#sysConfirmTitle');
+                const contentNode = qs('#sysConfirmContent');
+                const okBtn = qs('#sysConfirmOk');
+                const cancelBtn = qs('#sysConfirmCancel');
+                if (!mask || !titleNode || !contentNode || !okBtn || !cancelBtn) {
+                    resolve(false);
+                    return;
+                }
+
+                titleNode.textContent = title;
+                contentNode.textContent = message;
+                mask.classList.add('open');
+                mask.setAttribute('aria-hidden', 'false');
+
+                const onEsc = (e) => {
+                    if (e.key === 'Escape') close(false);
+                };
+
+                const close = (result) => {
+                    mask.classList.remove('open');
+                    mask.setAttribute('aria-hidden', 'true');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    mask.onclick = null;
+                    document.removeEventListener('keydown', onEsc);
+                    resolve(result);
+                };
+
+                okBtn.onclick = () => close(true);
+                cancelBtn.onclick = () => close(false);
+                mask.onclick = (event) => {
+                    if (event.target === mask) close(false);
+                };
+                document.addEventListener('keydown', onEsc);
+            });
+        }
 
         function unescapeUnicode(str) {
             if (typeof str === 'string' && str.includes('\\u')) {
@@ -510,8 +658,12 @@
 
         function bindEvents() {
             qs('#newDocBtn').addEventListener('click', createNewDoc);
+            qs('#importDocBtn').addEventListener('click', triggerImportDoc);
+            qs('#importFileInput').addEventListener('change', handleImportDoc);
             qs('#editModeBtn').addEventListener('click', toggleEditMode);
             qs('#saveDocBtn').addEventListener('click', saveCurrentDoc);
+            qs('#exportDocBtn').addEventListener('click', exportCurrentDoc);
+            qs('#deleteDocBtn').addEventListener('click', deleteCurrentDoc);
 
             qs('#editorToolbar').addEventListener('click', e => {
                 const btn = e.target.closest('button');
@@ -570,6 +722,53 @@
             exitEditMode();
         }
 
+        function triggerImportDoc() {
+            const input = qs('#importFileInput');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        function handleImportDoc(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            fetch(`${API_BASE_URL}/api/wiki/import`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(async r => {
+                let body = {};
+                try { body = await r.json(); } catch (_) {}
+                if (!r.ok) {
+                    throw new Error(body.message || '导入失败');
+                }
+                return body;
+            })
+            .then(j => {
+                if (!j.success) {
+                    throw new Error(j.message || '导入失败');
+                }
+
+                const imported = Array.isArray(j.documents) ? j.documents : [];
+                if (!imported.length) {
+                    notify('未解析到可导入内容', 'warning');
+                    return;
+                }
+
+                allDocs = [...imported, ...allDocs];
+                renderDocList(allDocs);
+                loadDocument(imported[0].id);
+                notify(`导入成功：${imported.length} 篇文档`, 'success');
+            })
+            .catch(err => {
+                notify(err && err.message ? err.message : '导入失败', 'error');
+            });
+        }
+
         /* 4. 新建文档 */
         function createNewDoc() {
             const id = 'tmp_' + Date.now();   // 前端生成的 id
@@ -595,7 +794,56 @@
                     enterEditMode();
                 }
             })
-            .catch(() => alert('新建文档失败'));
+            .catch(() => notify('新建文档失败', 'error'));
+        }
+
+        async function deleteCurrentDoc() {
+            const active = qs('#fileList li.active');
+            if (!active) return notify('请先选择文档后再删除', 'warning');
+
+            const doc = allDocs.find(d => d.id === active.dataset.id);
+            if (!doc) return notify('文档不存在或已删除', 'warning');
+
+            const ok = await confirmAction(`确认删除文档《${doc.title || '未命名文档'}》吗？`, '删除确认');
+            if (!ok) {
+                return;
+            }
+
+            fetch(`${API_BASE_URL}/api/document/${encodeURIComponent(doc.id)}`, {
+                method: 'DELETE'
+            })
+            .then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(j && j.message ? j.message : '删除失败')))
+            .then(j => {
+                if (!j.success) throw new Error(j.message || '删除失败');
+
+                allDocs = allDocs.filter(item => item.id !== doc.id);
+                renderDocList(allDocs);
+
+                if (!allDocs.length) {
+                    qs('#docTitle').textContent = '';
+                    qs('#wikiEditor').innerHTML = '<p></p>';
+                }
+                notify('删除成功', 'success');
+            })
+            .catch(err => {
+                notify(typeof err === 'string' ? err : (err && err.message ? err.message : '删除失败'), 'error');
+            });
+        }
+
+        function exportCurrentDoc() {
+            const active = qs('#fileList li.active');
+            if (!active) return notify('请先选择文档后再导出', 'warning');
+
+            const doc = allDocs.find(d => d.id === active.dataset.id);
+            if (!doc) return notify('文档不存在或已删除', 'warning');
+
+            const url = `${API_BASE_URL}/api/document/${encodeURIComponent(doc.id)}/export?format=docx`;
+            const link = document.createElement('a');
+            link.href = url;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
         }
 
         /* 5. 编辑/阅读模式切换 */
@@ -620,18 +868,18 @@
         /* 6. 保存（仍走 PUT） */
         function saveCurrentDoc() {
             const active = qs('#fileList li.active');
-            if (!active) return alert('请先选择文档');
+            if (!active) return notify('请先选择文档后再保存', 'warning');
 
             // 从缓存里找真实 id
             const doc = allDocs.find(d => d.id === active.dataset.id);
-            if (!doc) return alert('文档缓存异常，请刷新页面');
+            if (!doc) return notify('文档缓存异常，请刷新页面', 'warning');
 
             const id = doc.id;
             const content = qs('#wikiEditor').innerHTML.trim();
 
             // 从标题栏获取标题
             const title = qs('#docTitle').textContent.trim();
-            if (!title) return alert('标题不能为空');
+            if (!title) return notify('标题不能为空', 'warning');
 
             fetch(`${API_BASE_URL}/api/document/${id}`, {
                 method: 'PUT',
@@ -641,15 +889,15 @@
             .then(r => r.ok ? r.json() : Promise.reject())
             .then(j => {
                 if (j.success) {
-                    alert('已保存');
+                    notify('已保存', 'success');
                     doc.title = title;           // 更新缓存
                     doc.content = content;
                     active.textContent = title;  // 更新列表中的标题
                     qs('#docTitle').textContent = title;  // 更新显示的标题
                     exitEditMode();
-                } else alert('保存失败');
+                } else notify('保存失败', 'error');
             })
-            .catch(() => alert('保存失败'));
+            .catch(() => notify('保存失败', 'error'));
         }
 
         /* 7. 富文本工具栏 */
@@ -662,3 +910,5 @@
 </script>
 </body>
 </html>
+
+

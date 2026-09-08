@@ -65,6 +65,8 @@
             gap: 24px;
             max-width: 1400px;
             width: 100%;
+            height: calc(100vh - 56px);
+            min-height: 0;
             margin-left: auto;
             margin-right: auto;
         }
@@ -78,7 +80,8 @@
             border-radius: 12px;
             box-shadow: var(--shadow);
             padding: 20px;
-            max-height: 70vh;
+            height: 100%;
+            max-height: none;
             overflow-y: auto;
         }
 
@@ -141,6 +144,8 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            height: 100%;
+            min-height: 0;
         }
 
         /* 步骤卡片样式 */
@@ -148,7 +153,16 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            max-height: calc(100vh - 150px);
+            flex: 1;
+            min-height: 0;
+            max-height: none;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        #formContainer {
+            flex: 1;
+            min-height: 0;
             overflow-y: auto;
             padding-right: 8px;
         }
@@ -441,6 +455,7 @@
         @media (max-width: 768px) {
             .main {
                 flex-direction: column;
+                height: auto;
             }
             .plan-list {
                 flex: 0 0 auto;
@@ -536,6 +551,27 @@
 
     <!-- JavaScript 代码 -->
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
         /* ===== 步骤数据 ===== */
         const steps = [
             { id: 1, title: '测试计划', fields: [
@@ -570,6 +606,16 @@
         };
         let isEditMode = false;
         let isEditingPlan = false; // 标记是否正在编辑现有计划
+
+        function uiConfirm(message, title = '确认操作') {
+            if (window.SysUI && typeof window.SysUI.confirm === 'function') {
+                return window.SysUI.confirm(message, { title: title });
+            }
+            if (window.SysUI && typeof window.SysUI.toast === 'function') {
+                window.SysUI.toast('确认弹窗组件未就绪，请刷新后重试', 'warning');
+            }
+            return Promise.resolve(false);
+        }
 
         /* ===== 生成唯一随机数ID ===== */
         function generateUniqueId() {
@@ -687,7 +733,7 @@
         /* ===== 查看版本按钮功能 ===== */
         function viewVersion() {
             if (!planData.version || planData.version.trim() === '') {
-                alert('请先选择版本');
+                uiToast('请先选择版本');
                 return;
             }
 
@@ -699,7 +745,7 @@
         /* ===== 查看需求按钮功能 ===== */
         function viewRequirement() {
             if (!planData.demand || planData.demand.trim() === '') {
-                alert('请先选择需求');
+                uiToast('请先选择需求');
                 return;
             }
 
@@ -709,56 +755,165 @@
         }
 
         /* ===== 执行用例按钮功能 ===== */
-        function executeTestCase() {
+        async function executeTestCase() {
             if (!planData.case || planData.case.trim() === '') {
-                alert('请先选择用例');
-                return;
-            }
-
-            // 跳转到案例执行页面，传递用例标题作为参数
-            const projectName = encodeURIComponent(planData.case);
-            window.location.href = '/xmind.html?project=' + projectName;
-        }
-
-        /* ===== 完成按钮功能 - 使用GET请求传递测试案例名称 ===== */
-        async function completePlan() {
-            if (!planData.case || planData.case.trim() === '') {
-                alert('请先关联测试用例');
+                uiToast('请先选择用例');
                 return;
             }
 
             try {
-                console.log('调用接口，测试案例名称:', planData.case);
+                if (planData.id) {
+                    const res = await fetch('/api/plan/complete/check', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ planId: planData.id }),
+                    });
+                    const result = await res.json();
+                    const jumpUrl = result && result.success && result.data && result.data.jumpUrls ? result.data.jumpUrls.case : '';
+                    if (jumpUrl) {
+                        window.location.href = jumpUrl;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('获取执行跳转链接失败，使用兜底跳转', e);
+            }
 
-                // 调用接口检查项目状态，使用GET请求传递测试案例名称作为查询参数
-                // 注意：后端期望的参数名是 'name'
-                const encodedName = encodeURIComponent(planData.case);
-                const url = '/api/project_stats_by_name?name=' + encodedName;
+            const projectName = encodeURIComponent(planData.case);
+            window.location.href = '/xmind.html?project=' + projectName;
+        }
 
-                const response = await fetch(url, {
-                    method: 'GET',
+        /* ===== 下载测试报告 ===== */
+        function downloadPlanReport() {
+            if (!planData.id) {
+                uiToast('计划ID不存在，无法下载测试报告');
+                return;
+            }
+            const downloadUrl = '/api/plan/report/download?planId=' + encodeURIComponent(planData.id);
+            window.open(downloadUrl, '_blank');
+        }
+
+        /* ===== 完成按钮功能 - 使用GET请求传递测试案例名称 ===== */
+        async function completePlan() {
+            if (!planData.id) {
+                uiToast('计划ID不存在，无法完成');
+                return;
+            }
+
+            try {
+                const checkRes = await fetch('/api/plan/complete/check', {
+                    method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                    }
+                    },
+                    body: JSON.stringify({ planId: planData.id })
                 });
+                const checkResult = await checkRes.json();
 
-                const result = await response.json();
-
-                // 注意：根据您的后端代码，返回数据在 result.data.all_executed 中
-                if (result.success) {
-                    if (result.data.all_executed === false) {
-                        alert('存在未执行案例');
-                    } else if (result.data.all_executed === true) {
-                        alert('计划已完成');
-                    } else {
-                        alert('返回数据格式异常');
-                    }
-                } else {
-                    alert('接口调用失败: ' + (result.message || '未知错误'));
+                if (!checkResult.success) {
+                    uiToast(checkResult.message || '完成前校验失败');
+                    return;
                 }
+
+                const snapshot = checkResult.data || {};
+                const bugInfo = snapshot.bugs || {};
+                const executionSummary = (snapshot.execution || {}).summary || {};
+                const jumpUrls = snapshot.jumpUrls || {};
+
+                // 1) 未关闭BUG阻断
+                if ((bugInfo.unclosedCount || 0) > 0) {
+                    const goBug = await uiConfirm(`关联需求下存在 ${bugInfo.unclosedCount} 个未关闭BUG，暂不能完成。\n点击“确定”前往BUG页面查看，点击“取消”留在当前页。`, '完成前校验');
+                    if (goBug && jumpUrls.bug) {
+                        window.open(jumpUrls.bug, '_blank');
+                    }
+                    return;
+                }
+
+                // 2) 未执行用例阻断（必须全部执行）
+                const failedCount = Number(executionSummary.failed || 0);
+                const pendingCount = Number(executionSummary.pending || 0);
+                let forceContinue = false;
+                if (pendingCount > 0) {
+                    const goCase = await uiConfirm(
+                        `当前仍有 ${pendingCount} 条用例未执行。\n必须全部执行（通过/失败均可）后才能完成。\n点击“确定”前往案例执行，点击“取消”留在当前页。`
+                    );
+                    if (goCase && jumpUrls.case) {
+                        window.open(jumpUrls.case, '_blank');
+                    }
+                    return;
+                }
+
+                // 3) 失败用例二次确认（不阻断）
+                if (failedCount > 0) {
+                    const continueFinish = await uiConfirm(
+                        `当前案例执行情况：失败 ${failedCount} 条。\n点击“确定”继续完成计划，点击“取消”前往案例执行查看。`
+                    );
+                    if (!continueFinish) {
+                        if (jumpUrls.case) {
+                            window.open(jumpUrls.case, '_blank');
+                        }
+                        return;
+                    }
+                    forceContinue = true;
+                }
+
+                const confirmRes = await fetch('/api/plan/complete/confirm', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        planId: planData.id,
+                        forceContinue
+                    })
+                });
+                const confirmResult = await confirmRes.json();
+
+                if (!confirmResult.success) {
+                    const code = confirmResult.code || '';
+                    if (code === 'BLOCKED_BY_BUG') {
+                        const goBug = await uiConfirm(`${confirmResult.message || '存在未关闭BUG'}\n点击“确定”前往BUG页面查看。`, '完成前校验');
+                        if (goBug && confirmResult.data?.jumpUrls?.bug) {
+                            window.open(confirmResult.data.jumpUrls.bug, '_blank');
+                        }
+                        return;
+                    }
+                    if (code === 'BLOCKED_BY_PENDING') {
+                        const goCase = await uiConfirm(`${confirmResult.message || '存在未执行用例'}\n点击“确定”前往案例执行查看。`, '完成前校验');
+                        if (goCase && confirmResult.data?.jumpUrls?.case) {
+                            window.open(confirmResult.data.jumpUrls.case, '_blank');
+                        }
+                        return;
+                    }
+                    if (code === 'NEED_CONFIRM') {
+                        const goOn = await uiConfirm(`${confirmResult.message || '存在失败用例'}\n点击“确定”继续完成，点击“取消”前往案例执行。`, '完成前校验');
+                        if (goOn) {
+                            return completePlan();
+                        }
+                        if (confirmResult.data?.jumpUrls?.case) {
+                            window.open(confirmResult.data.jumpUrls.case, '_blank');
+                        }
+                        return;
+                    }
+                    uiToast(confirmResult.message || '完成失败');
+                    return;
+                }
+
+                const updatedPlan = confirmResult.data?.plan;
+                if (updatedPlan) {
+                    planData = { ...updatedPlan };
+                }
+
+                uiToast(confirmResult.message || '计划已完成');
+
+                // 刷新列表和详情
+                await loadPlanList();
+                renderStepCards();
             } catch (error) {
                 console.error('调用接口出错:', error);
-                alert('调用接口出错，请检查网络连接或服务器状态');
+                uiToast('调用接口出错，请检查网络连接或服务器状态');
             }
         }
 
@@ -981,7 +1136,7 @@
                 renderProgress();
                 renderStep(currentStep);
                 validateCurrentStep();
-                alert('请完成所有必填项');
+                uiToast('请完成所有必填项');
                 return;
             }
 
@@ -993,14 +1148,14 @@
                 });
                 const data = await res.json();
                 if (data.success) {
-                    alert('测试计划创建成功！');
+                    uiToast('测试计划创建成功！');
                     resetForm();
                     loadPlanList();
                 } else {
-                    alert('创建失败：' + data.message);
+                    uiToast('创建失败：' + data.message);
                 }
             } catch (e) {
-                alert('接口异常');
+                uiToast('接口异常');
             }
         }
 
@@ -1033,12 +1188,12 @@
                 renderProgress();
                 renderStep(currentStep);
                 validateCurrentStep();
-                alert('请完成所有必填项');
+                uiToast('请完成所有必填项');
                 return;
             }
 
             if (!planData.id) {
-                alert('计划ID不存在，无法更新');
+                uiToast('计划ID不存在，无法更新');
                 return;
             }
 
@@ -1050,7 +1205,7 @@
                 });
                 const data = await res.json();
                 if (data.success) {
-                    alert('测试计划更新成功！');
+                    uiToast('测试计划更新成功！');
                     // 重置编辑状态，回到查看模式
                     isEditingPlan = false;
                     isEditMode = true;
@@ -1058,21 +1213,21 @@
                     // 重新渲染查看模式
                     renderStepCards();
                 } else {
-                    alert('更新失败：' + data.message);
+                    uiToast('更新失败：' + data.message);
                 }
             } catch (e) {
-                alert('接口异常');
+                uiToast('接口异常');
             }
         }
 
         /* ===== 删除计划 ===== */
         async function deletePlan() {
             if (!planData.id) {
-                alert('计划ID不存在，无法删除');
+                uiToast('计划ID不存在，无法删除');
                 return;
             }
 
-            if (!confirm('确定要删除这个测试计划吗？此操作不可恢复。')) {
+            if (!await uiConfirm('确定要删除这个测试计划吗？此操作不可恢复。', '删除计划')) {
                 return;
             }
 
@@ -1084,17 +1239,17 @@
                 });
                 const data = await res.json();
                 if (data.success) {
-                    alert('测试计划删除成功！');
+                    uiToast('测试计划删除成功！');
                     resetForm();
                     loadPlanList();
                     // 切换到新建表单模式
                     document.getElementById('formContainer').style.display = 'block';
                     document.getElementById('stepsCards').style.display = 'none';
                 } else {
-                    alert('删除失败：' + data.message);
+                    uiToast('删除失败：' + data.message);
                 }
             } catch (e) {
-                alert('接口异常');
+                uiToast('接口异常');
             }
         }
 
@@ -1160,7 +1315,7 @@
                     planListArray.forEach(item => {
                         const li = document.createElement('li');
                         li.className = 'plan-item';
-                        li.textContent = item.planName;
+                        li.textContent = item.testCompleteTag ? `${item.planName} [${item.testCompleteTag}]` : item.planName;
                         li.addEventListener('click', function(e) {
                             viewPlan(item, e);
                         });
@@ -1204,6 +1359,16 @@
         function renderStepCards() {
             const cardsContainer = document.getElementById('stepsCards');
             let cardsHTML = '';
+
+            if (planData.testCompleteTag) {
+                cardsHTML += `
+                    <div class="step-card" style="border:1px solid #22c55e;background:#f0fdf4;">
+                        <h2 style="margin-bottom:8px;color:#15803d;">${planData.testCompleteTag}</h2>
+                        <div style="color:#166534;font-size:13px;">完成时间：${planData.testCompleteAt || '--'}</div>
+                        ${planData.testReportFile ? '<div style="margin-top:10px;"><button class="btn btn-execute" onclick="downloadPlanReport()">下载测试报告</button></div>' : ''}
+                    </div>
+                `;
+            }
 
             steps.forEach((step, index) => {
                 cardsHTML += `
@@ -1255,9 +1420,9 @@
             cardsHTML += `
                 <div class="step-card">
                     <div class="detail-actions">
-                        <button class="btn btn-secondary" onclick="editCurrentPlan()">编辑</button>
+                        ${!planData.testCompleteTag ? '<button class="btn btn-secondary" onclick="editCurrentPlan()">编辑</button>' : ''}
                         <button class="btn btn-danger" onclick="deletePlan()">删除</button>
-                        <button class="btn btn-complete" onclick="completePlan()">完成</button>
+                        ${!planData.testCompleteTag ? '<button class="btn btn-complete" onclick="completePlan()">完成</button>' : ''}
                     </div>
                 </div>
             `;

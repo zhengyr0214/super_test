@@ -200,6 +200,27 @@
 </main>
 
 <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
     /* ========== 全局配置 ========== */
     const API_BASE_URL = '';
     let currentPage = 1;
@@ -285,9 +306,9 @@
         })
             .then(res => res.ok ? res.json() : Promise.reject())
             .then(json => {
-                alert(json.success ? '已保存' : '保存失败');
+                uiToast(json.success ? '已保存' : '保存失败');
             })
-            .catch(() => alert('保存失败'));
+            .catch(() => uiToast('保存失败'));
     }
 
     /* ========== 表格 & 分页 ========== */

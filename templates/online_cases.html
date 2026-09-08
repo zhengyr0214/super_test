@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -73,6 +73,7 @@
 
     .left { display:flex; flex-direction:column; margin-left:0; min-width:0; }
     .toolbar { display:flex; gap:8px; padding:8px; border-bottom:1px solid var(--b); }
+    .toolbar-actions { display:flex; gap:8px; }
     .toolbar input { flex:1; height:32px; border:1px solid #cbd5e1; border-radius:8px; padding:0 10px; }
 
     .btn {
@@ -92,6 +93,35 @@
     .head { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:8px; border-bottom:1px solid var(--b); }
     .head h2 { margin:0; font-size:16px; }
     .head p { margin:2px 0 0; font-size:12px; color:var(--m); }
+    .repo-source {
+      margin:4px 0 0;
+      font-size:12px;
+      color:#334155;
+      max-width:780px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .repo-source b { color:#0f172a; font-weight:600; margin-right:6px; }
+
+    .repo-pick-list {
+      border:1px solid #e2e8f0;
+      border-radius:10px;
+      overflow:auto;
+      max-height:360px;
+      background:#fff;
+    }
+    .repo-pick-item {
+      padding:10px;
+      border-bottom:1px solid #eaf0f6;
+      cursor:pointer;
+    }
+    .repo-pick-item:last-child { border-bottom:none; }
+    .repo-pick-item:hover { background:#f8fbff; }
+    .repo-pick-item.active { background:#eef2ff; border-left:3px solid var(--p); padding-left:7px; }
+    .repo-pick-name { font-size:13px; font-weight:600; color:#0f172a; }
+    .repo-pick-meta { margin-top:3px; font-size:12px; color:#64748b; word-break:break-all; }
+    .repo-pick-empty { padding:16px 12px; font-size:12px; color:#64748b; text-align:center; }
 
     .tabs { display:flex; gap:8px; padding:8px; border-bottom:1px solid var(--b); }
      .tab {
@@ -379,6 +409,8 @@
     }
     .mind-node-add { right:-30px; top:calc(50% - 12px); transform:none; border-color:#818cf8; color:#4338ca; }
     .mind-node-triple { right:-58px; top:calc(50% - 12px); transform:none; border-color:#86efac; color:#15803d; font-size:11px; font-weight:700; }
+    .mind-node-collapse { right:-86px; top:calc(50% - 12px); transform:none; border-color:#93c5fd; color:#1d4ed8; font-size:12px; font-weight:700; }
+    .mind-node-collapse.is-collapsed { background:#eff6ff; }
     .mind-node-del { right:-8px; top:-8px; border-color:#fecaca; color:#dc2626; }
     .mind-node-del:hover { background:#fef2f2; }
     .mind-node.dragging {
@@ -494,7 +526,10 @@
     <section class="card left">
       <div class="toolbar">
         <input id="q" placeholder="搜索在线案例">
-        <button id="new" class="btn p" type="button">新建</button>
+        <div class="toolbar-actions">
+          <button id="openRepo" class="btn" type="button">从仓库打开</button>
+          <button id="new" class="btn p" type="button">新建</button>
+        </div>
       </div>
       <div id="list" class="list"></div>
     </section>
@@ -504,6 +539,7 @@
         <div>
           <h2 id="title">未选择案例</h2>
           <p id="meta">请选择或新建在线案例</p>
+          <p id="repoSource" class="repo-source hide"></p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button id="save" class="btn p" type="button">保存</button>
@@ -576,13 +612,34 @@
 <script>
 (() => {
   const API = '/api/online_cases';
-  const S = { list: [], cur: null, openEntryId: '', openIds: {}, sel: 'root', drag: '', mindReady:false, pan:null, nodeDrag:null };
+  const REPO_LOAD_API = '/api/online_cases/repo/load';
+  const REPO_FILE_LIST_API = '/api/files';
+  const REPO_SAVE_API = (caseId) => API + '/' + encodeURIComponent(caseId) + '/repo/save';
+  const S = { list: [], cur: null, openEntryId: '', sel: 'root', drag: '', mindReady:false, pan:null, nodeDrag:null };
   const STAGE = { width: 8000, height: 5000 };
   const NODE_BOUND_X_PADDING = 12;
   const NODE_BOUND_BOTTOM_PADDING = 12;
-  const NODE_BOUND_TOP_LIMIT = -320;
+  const NODE_BOUND_TOP_DEFAULT = -320;
+  const NODE_BOUND_TOP_MIN = -40000;
+  let NODE_BOUND_TOP_DYNAMIC = NODE_BOUND_TOP_DEFAULT;
   const clampNodeX = (x) => Math.max(NODE_BOUND_X_PADDING, Math.min(STAGE.width - NODE_BOUND_X_PADDING, Number(x || 0)));
-  const clampNodeY = (y) => Math.max(NODE_BOUND_TOP_LIMIT, Math.min(STAGE.height - NODE_BOUND_BOTTOM_PADDING, Number(y || 0)));
+  function computeDynamicTopLimit(graph){
+    const g=graph&&Array.isArray(graph.nodes)?graph:null;
+    if(!g||!g.nodes.length) return NODE_BOUND_TOP_DEFAULT;
+    let minY=Number.POSITIVE_INFINITY;
+    g.nodes.forEach((node)=>{
+      const y=Number((node&&node.y)||0);
+      if(Number.isFinite(y) && y<minY) minY=y;
+    });
+    if(!Number.isFinite(minY)) return NODE_BOUND_TOP_DEFAULT;
+    const candidate=Math.floor(minY-420);
+    return Math.max(NODE_BOUND_TOP_MIN, Math.min(NODE_BOUND_TOP_DEFAULT, candidate));
+  }
+  function refreshDynamicTopLimit(graph){
+    NODE_BOUND_TOP_DYNAMIC=computeDynamicTopLimit(graph);
+    return NODE_BOUND_TOP_DYNAMIC;
+  }
+  const clampNodeY = (y) => Math.max(NODE_BOUND_TOP_DYNAMIC, Math.min(STAGE.height - NODE_BOUND_BOTTOM_PADDING, Number(y || 0)));
   const NODE_TYPE_ORDER = ['normal','case_title','precondition','steps','expected'];
   const NODE_TYPE_LABELS = { root:'根节点', normal:'普通节点', case_title:'案例标题', precondition:'前置条件', steps:'操作步骤', expected:'预期结果' };
   const TYPE_ALIAS = { precondition:['前置条件','前置','precondition','pre-condition'], steps:['操作步骤','步骤','step','steps'], expected:['预期结果','期望结果','expected','expect'] };
@@ -591,6 +648,7 @@
   const E = (id) => document.getElementById(id);
   const R = {
     q: E('q'), list: E('list'), title: E('title'), meta: E('meta'),
+    openRepo: E('openRepo'), repoSource: E('repoSource'),
     caseName: E('caseName'), entrySwitch: E('entrySwitch'), entryList: E('entryList'),
     form: E('form'), mind: E('mind'), tree: E('mindNodes'), mindViewport: E('mindViewport'), mindStage: E('mindStage'), mindLinks: E('mindLinks'), nodeTypeSel: E('nodeTypeSel')
   };
@@ -652,6 +710,19 @@
     d.textContent = msg || '';
     document.body.appendChild(d);
     setTimeout(() => d.remove(), 1700);
+  }
+
+  function notifyCaseLinkage(action, payload){
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'online-cases-updated',
+          action: String(action || 'update'),
+          payload: payload || {},
+          at: Date.now()
+        }, '*');
+      }
+    } catch (_) {}
   }
 
 
@@ -844,19 +915,19 @@
     caseObj.cases = sortEntriesDesc(entries);
     if(!S.openEntryId || !caseObj.cases.some(x => x.id === S.openEntryId)){
       S.openEntryId = caseObj.cases[0].id;
-      S.openIds = {};
-      S.openIds[S.openEntryId] = true;
     }
   }
 
   function normalizeCase(raw){
     const source = raw && typeof raw === 'object' ? raw : {};
+    const repoPath = String(source.repo_source_path || source.last_sync_path || '').replace(/\\/g, '/').replace(/^\/+/, '');
     const out = {
       id: String(source.id || ''),
       name: String(source.name || '未命名在线案例').trim() || '未命名在线案例',
       created_at: String(source.created_at || ''),
       updated_at: String(source.updated_at || ''),
       deleted: !!source.deleted,
+      repo_source_path: repoPath,
       last_sync_path: String(source.last_sync_path || ''),
       mode: normalizeCaseMode(source.mode),
       cases: Array.isArray(source.cases) ? source.cases : [],
@@ -913,6 +984,17 @@
               <input data-key="title" data-entry-id="${esc(item.id)}" value="${esc(item.title || '')}">
             </div>
             <div class="fg">
+              <label>标签(逗号分隔)</label>
+              <input data-key="tags" data-entry-id="${esc(item.id)}" value="${esc(item.tags || '')}">
+            </div>
+          </div>
+
+          <div class="g3">
+            <div class="fg">
+              <label>模块</label>
+              <input data-key="module" data-entry-id="${esc(item.id)}" value="${esc(item.module || '')}">
+            </div>
+            <div class="fg">
               <label>优先级</label>
               <select data-key="priority" data-entry-id="${esc(item.id)}">
                 <option ${item.priority === 'P0' ? 'selected' : ''}>P0</option>
@@ -920,6 +1002,10 @@
                 <option ${item.priority === 'P2' || !item.priority ? 'selected' : ''}>P2</option>
                 <option ${item.priority === 'P3' ? 'selected' : ''}>P3</option>
               </select>
+            </div>
+            <div class="fg">
+              <label>条目ID</label>
+              <input value="${esc(item.id)}" readonly>
             </div>
           </div>
 
@@ -950,7 +1036,7 @@
     }
 
     const sorted = sortEntriesDesc(S.cur.cases);
-    R.entryList.innerHTML = sorted.map((item, idx) => entryCardHtml(item, idx + 1, !!S.openIds[item.id])).join('');
+    R.entryList.innerHTML = sorted.map((item, idx) => entryCardHtml(item, idx + 1, item.id === S.openEntryId)).join('');
   }
 
   function applyModeLock(){
@@ -969,6 +1055,10 @@
       R.caseName.value = '';
       R.title.textContent = '\u672a\u9009\u62e9\u6848\u4f8b';
       R.meta.textContent = '\u8bf7\u9009\u62e9\u6216\u65b0\u5efa\u5728\u7ebf\u6848\u4f8b';
+      if(R.repoSource){
+        R.repoSource.textContent = '';
+        R.repoSource.classList.add('hide');
+      }
       R.entrySwitch.innerHTML = '';
       R.entryList.innerHTML = '<div class="meta">\u6682\u65e0\u6848\u4f8b\uff0c\u8bf7\u5148\u65b0\u5efa</div>';
       R.tree.innerHTML = '<div class="meta">\u6682\u65e0\u5bfc\u56fe\u6570\u636e</div>';
@@ -982,6 +1072,16 @@
     R.caseName.value = S.cur.name || '';
     R.title.textContent = S.cur.name || '\u672a\u547d\u540d\u5728\u7ebf\u6848\u4f8b';
     R.meta.textContent = '\u6848\u4f8b\u6761\u76ee\u6570\uff1a' + (S.cur.cases ? S.cur.cases.length : 0) + ' \u00b7 \u6a21\u5f0f\uff1a' + caseModeLabel(S.cur.mode) + ' \u00b7 \u66f4\u65b0\u65f6\u95f4\uff1a' + (S.cur.updated_at || '-');
+    if(R.repoSource){
+      const sourcePath = String(S.cur.repo_source_path || S.cur.last_sync_path || '').trim();
+      if(sourcePath){
+        R.repoSource.innerHTML = '<b>仓库来源：</b>' + esc(sourcePath);
+        R.repoSource.classList.remove('hide');
+      }else{
+        R.repoSource.textContent = '';
+        R.repoSource.classList.add('hide');
+      }
+    }
 
     renderEntrySwitch();
     renderEntryList();
@@ -1039,7 +1139,7 @@
       d.className = 'item' + (S.cur && S.cur.id === it.id ? ' active' : '');
       d.innerHTML =
         '<div style="font-size:14px;font-weight:600;margin-bottom:4px">' + esc(it.name) + '</div>' +
-        '<div class="meta">条目' + esc(it.case_count || 0) + '个</div>';
+        '<div class="meta">' + esc(it.module || '-') + ' · 条目' + esc(it.case_count || 0) + '个</div>';
       d.onclick = () => openCase(it.id);
       R.list.appendChild(d);
     });
@@ -1050,6 +1150,116 @@
     S.cur = normalizeCase(data.item || {});
     bind();
     renderLeftList();
+  }
+
+  function toRepoCaseFiles(sourceList, keyword){
+    const source = Array.isArray(sourceList) ? sourceList : [];
+    const q = String(keyword || '').trim().toLowerCase();
+    const mapped = [];
+    source.forEach((item) => {
+      const path = String((item && item.path) || '').replace(/\\/g, '/').replace(/^\/+/, '');
+      const name = String((item && item.name) || '');
+      const ext = String(name.split('.').pop() || '').toLowerCase();
+      if(!path || !name || !['json','xlsx','xmind'].includes(ext)) return;
+      const bucket = String((item && item.category) || '');
+      const date = String((item && item.date) || '');
+      const text = (name + ' ' + bucket + ' ' + date + ' ' + path).toLowerCase();
+      if(q && text.indexOf(q) < 0) return;
+      mapped.push({
+        name,
+        ext,
+        path,
+        category: bucket,
+        date,
+        datetime: String((item && item.datetime) || ''),
+      });
+    });
+
+    mapped.sort((a, b) => parseTime(b.datetime) - parseTime(a.datetime));
+    return mapped;
+  }
+
+  function repoListHtml(files, selectedPath){
+    const list = Array.isArray(files) ? files : [];
+    if(!list.length){
+      return '<div class="repo-pick-empty">未找到可编辑的案例文件（JSON/XLSX/XMIND）</div>';
+    }
+    return list.map((item) => {
+      const active = String(item.path || '') === String(selectedPath || '');
+      const meta = [String(item.ext || '').toUpperCase(), item.path, item.datetime].filter(Boolean).join(' · ');
+      return '<div class="repo-pick-item' + (active ? ' active' : '') + '" data-path="' + esc(item.path) + '">' +
+        '<div class="repo-pick-name">' + esc(item.name || '-') + '</div>' +
+        '<div class="repo-pick-meta">' + esc(meta) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function chooseRepoCasePath(){
+    const source = await api(REPO_FILE_LIST_API);
+    const sourceList = Array.isArray(source) ? source : ((source && source.files) || []);
+    let keyword = '';
+    let selectedPath = String((S.cur && (S.cur.repo_source_path || S.cur.last_sync_path)) || '').trim();
+    let filtered = toRepoCaseFiles(sourceList, keyword);
+
+    const result = await openFamilyDialog({
+      title: '从案例仓库打开',
+      okText: '打开编辑',
+      bodyHtml: ''
+        + '<label class="family-modal-label" for="repoCaseKeyword">搜索文件</label>'
+        + '<input id="repoCaseKeyword" class="family-modal-input" placeholder="输入名称或路径关键字">'
+        + '<div id="repoCaseList" class="repo-pick-list">' + repoListHtml(filtered, selectedPath) + '</div>',
+      onReady: (body) => {
+        const keywordInput = body.querySelector('#repoCaseKeyword');
+        const listEl = body.querySelector('#repoCaseList');
+        const rerender = () => {
+          filtered = toRepoCaseFiles(sourceList, keyword);
+          if(filtered.length && !filtered.some(item => String(item.path) === String(selectedPath))){
+            selectedPath = filtered[0].path;
+          }
+          if(listEl){
+            listEl.innerHTML = repoListHtml(filtered, selectedPath);
+          }
+        };
+        if(keywordInput){
+          keywordInput.value = keyword;
+          keywordInput.oninput = () => {
+            keyword = String(keywordInput.value || '').trim();
+            rerender();
+          };
+          keywordInput.focus();
+        }
+        if(listEl){
+          listEl.onclick = (event) => {
+            const row = event.target.closest('.repo-pick-item');
+            if(!row) return;
+            selectedPath = String(row.dataset.path || '').trim();
+            rerender();
+          };
+        }
+      },
+      getValue: () => selectedPath,
+      validate: () => filtered.some(item => String(item.path) === String(selectedPath)) ? '' : '请选择一个仓库案例文件'
+    });
+
+    if(!result || !result.ok) return '';
+    return String(result.value || '').trim();
+  }
+
+  async function openRepoCase(path){
+    const repoPath = String(path || '').trim();
+    if(!repoPath) return;
+
+    const data = await api(REPO_LOAD_API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ path: repoPath })
+    });
+
+    S.cur = normalizeCase((data && data.item) || {});
+    bind();
+    await load();
+    renderLeftList();
+    toast(data.message || ('已打开：' + repoPath));
   }
 
 
@@ -1129,8 +1339,6 @@
     S.cur.cases.push(entry);
     S.cur.cases = sortEntriesDesc(S.cur.cases);
     S.openEntryId = entry.id;
-    S.openIds = {};
-    S.openIds[entry.id] = true;
     bind();
   }
 
@@ -1148,8 +1356,6 @@
     S.cur.cases = S.cur.cases.filter(x => x.id !== target.id);
     S.cur.cases = sortEntriesDesc(S.cur.cases);
     S.openEntryId = S.cur.cases[0].id;
-    S.openIds = {};
-    S.openIds[S.cur.cases[0].id] = true;
     bind();
   }
 
@@ -1190,8 +1396,9 @@
     S.cur = normalizeCase(saved.item || S.cur);
 
     let syncPath = '';
+    let syncData = null;
     try {
-      const syncData = await api(API + '/' + encodeURIComponent(caseId) + '/sync', { method:'POST' });
+      syncData = await api(REPO_SAVE_API(caseId), { method:'POST' });
       S.cur = normalizeCase(syncData.item || S.cur);
       syncPath = syncData.path || '';
     } catch (err) {
@@ -1199,6 +1406,12 @@
     }
 
     toast(syncPath ? ('保存成功，已同步：' + syncPath) : '保存成功');
+    notifyCaseLinkage('save', {
+      case_id: caseId,
+      case_name: String((S.cur && S.cur.name) || ''),
+      sync_path: String(syncPath || ''),
+      execution_project_id: String((syncData && syncData.execution_project_id) || '')
+    });
     await load();
     bind();
     renderLeftList();
@@ -1211,30 +1424,136 @@
     }
     if(!(await modalConfirm('\u786e\u8ba4\u5220\u9664\u5f53\u524d\u5728\u7ebf\u6848\u4f8b\u5417\uff1f', '\u5220\u9664\u6587\u4ef6', '\u5220\u9664'))) return;
 
-    await api(API + '/' + encodeURIComponent(S.cur.id), { method:'DELETE' });
-    toast('删除成功');
+    const removedCaseId = String(S.cur.id || '');
+    const deleted = await api(API + '/' + encodeURIComponent(S.cur.id), { method:'DELETE' });
+    const removedCount = Number((deleted && deleted.removed_execution_project_count) || 0);
+    toast(removedCount > 0 ? ('删除成功，案例执行已同步移除' + removedCount + '个项目') : '删除成功');
+    notifyCaseLinkage('delete', {
+      case_id: removedCaseId,
+      removed_execution_project_count: removedCount
+    });
     S.cur = null;
     bind();
     await load();
   }
 
   function normalizeLabel(text){ return String(text || '').toLowerCase().replace(/[\s_\-.,:;!?()\[\]{}]/g, ''); }
+  function normalizeCollapsed(value){ if(value===true||value===1) return true; const t=String(value==null?'':value).trim().toLowerCase(); return t==='1'||t==='true'||t==='yes'||t==='on'; }
   function inferNodeType(title, fallback){ const raw=String(title||'').trim(); const current=String(fallback||'').trim(); if(current&&current!=='normal') return current; const key=normalizeLabel(raw); if(!key) return current||'normal'; for(const a of TYPE_ALIAS.precondition){if(key===normalizeLabel(a)) return 'precondition';} for(const a of TYPE_ALIAS.steps){if(key===normalizeLabel(a)) return 'steps';} for(const a of TYPE_ALIAS.expected){if(key===normalizeLabel(a)) return 'expected';} return current||'normal'; }
   function nodeTitleByType(type, oldTitle){ const t=String(oldTitle||'').trim(); if(t) return t; if(type==='case_title') return '案例标题'; if(type==='precondition') return '前置条件'; if(type==='steps') return '操作步骤'; if(type==='expected') return '预期结果'; if(type==='root') return (S.cur&&S.cur.name)?S.cur.name:'测试场景'; return '新节点'; }
-  function newGraphNode(partial){ const s=partial&&typeof partial==='object'?partial:{}; const type=String(s.type||'normal'); const id=String(s.id||('n_'+Date.now()+'_'+Math.floor(Math.random()*99999))); const x=Number.isFinite(Number(s.x))?Number(s.x):600; const y=Number.isFinite(Number(s.y))?Number(s.y):320; return {id,title:nodeTitleByType(type,s.title),type,x:clampNodeX(x),y:clampNodeY(y)}; }
+  function newGraphNode(partial){ const s=partial&&typeof partial==='object'?partial:{}; const type=String(s.type||'normal'); const id=String(s.id||('n_'+Date.now()+'_'+Math.floor(Math.random()*99999))); const x=Number.isFinite(Number(s.x))?Number(s.x):600; const y=Number.isFinite(Number(s.y))?Number(s.y):320; return {id,title:nodeTitleByType(type,s.title),type,collapsed:normalizeCollapsed(s.collapsed),x:clampNodeX(x),y:clampNodeY(y)}; }
   function newGraphEdge(from,to){ return { id:'e_'+Date.now()+'_'+Math.floor(Math.random()*99999), from:String(from||''), to:String(to||'') }; }
-  function normalizeGraph(raw, caseName){ const s=raw&&typeof raw==='object'?raw:{}; const nodeList=Array.isArray(s.nodes)?s.nodes:[]; const edgeList=Array.isArray(s.edges)?s.edges:[]; const seen=new Set(); const nodes=[]; nodeList.forEach((item)=>{ if(!item||typeof item!=='object') return; const node=newGraphNode(item); if(!node.id||seen.has(node.id)) return; node.type=inferNodeType(node.title,node.type); nodes.push(node); seen.add(node.id); }); let root=nodes.find(n=>n.type==='root')||nodes.find(n=>n.id==='root'); if(!root){ root=newGraphNode({id:'root',title:caseName||'测试场景',type:'root',x:420,y:240}); nodes.unshift(root); seen.add(root.id);} root.type='root'; root.title=String(root.title||caseName||'测试场景').trim()||(caseName||'测试场景'); const nodeIdSet=new Set(nodes.map(n=>n.id)); const edgeKeySet=new Set(); const parentToSet=new Set(); const edges=[]; edgeList.forEach((item)=>{ if(!item||typeof item!=='object') return; const from=String(item.from||''); const to=String(item.to||''); if(!from||!to||from===to) return; if(!nodeIdSet.has(from)||!nodeIdSet.has(to)||to===root.id||parentToSet.has(to)) return; const key=from+'->'+to; if(edgeKeySet.has(key)) return; edges.push({id:String(item.id||('e_'+Math.random())),from,to}); edgeKeySet.add(key); parentToSet.add(to); }); const incoming=new Set(edges.map(x=>x.to)); nodes.forEach((n)=>{ if(n.id===root.id) return; if(!incoming.has(n.id)) edges.push(newGraphEdge(root.id,n.id)); }); const vs=s.viewport&&typeof s.viewport==='object'?s.viewport:{}; const viewport={ x:Number.isFinite(Number(vs.x))?Number(vs.x):80, y:Number.isFinite(Number(vs.y))?Number(vs.y):40, scale:Number.isFinite(Number(vs.scale))?Math.max(0.35,Math.min(2.2,Number(vs.scale))):1 }; return {nodes,edges,viewport}; }
+  function normalizeGraph(raw, caseName){ const s=raw&&typeof raw==='object'?raw:{}; const nodeList=Array.isArray(s.nodes)?s.nodes:[]; const edgeList=Array.isArray(s.edges)?s.edges:[]; const seen=new Set(); const nodes=[]; nodeList.forEach((item)=>{ if(!item||typeof item!=='object') return; const node=newGraphNode(item); if(!node.id||seen.has(node.id)) return; node.type=inferNodeType(node.title,node.type); nodes.push(node); seen.add(node.id); }); let root=nodes.find(n=>n.type==='root')||nodes.find(n=>n.id==='root'); if(!root){ root=newGraphNode({id:'root',title:caseName||'测试场景',type:'root',x:420,y:240}); nodes.unshift(root); seen.add(root.id);} root.type='root'; root.collapsed=false; root.title=String(root.title||caseName||'测试场景').trim()||(caseName||'测试场景'); const nodeIdSet=new Set(nodes.map(n=>n.id)); const edgeKeySet=new Set(); const parentToSet=new Set(); const edges=[]; edgeList.forEach((item)=>{ if(!item||typeof item!=='object') return; const from=String(item.from||''); const to=String(item.to||''); if(!from||!to||from===to) return; if(!nodeIdSet.has(from)||!nodeIdSet.has(to)||to===root.id||parentToSet.has(to)) return; const key=from+'->'+to; if(edgeKeySet.has(key)) return; edges.push({id:String(item.id||('e_'+Math.random())),from,to}); edgeKeySet.add(key); parentToSet.add(to); }); const incoming=new Set(edges.map(x=>x.to)); nodes.forEach((n)=>{ if(n.id===root.id) return; if(!incoming.has(n.id)) edges.push(newGraphEdge(root.id,n.id)); }); const vs=s.viewport&&typeof s.viewport==='object'?s.viewport:{}; const viewport={ x:Number.isFinite(Number(vs.x))?Number(vs.x):80, y:Number.isFinite(Number(vs.y))?Number(vs.y):40, scale:Number.isFinite(Number(vs.scale))?Math.max(0.35,Math.min(2.2,Number(vs.scale))):1 }; return {nodes,edges,viewport}; }
   function sortNodesByPosition(nodes){ return (Array.isArray(nodes)?nodes.slice():[]).sort((a,b)=>(Number(a.y||0)-Number(b.y||0))||(Number(a.x||0)-Number(b.x||0))); }
   function legacyTreeToGraph(mind,caseName){ const rootMind=mind&&typeof mind==='object'?mind:{id:'root',title:caseName||'测试场景',children:[]}; const nodes=[]; const edges=[]; let cursor=220; function walk(node,parentId,depth){ const src=node&&typeof node==='object'?node:{}; const id=String(src.id||('n_'+Date.now()+'_'+Math.floor(Math.random()*99999))); const title=String(src.title||'').trim()||(depth===0?(caseName||'测试场景'):'未命名节点'); const children=Array.isArray(src.children)?src.children:[]; const startY=cursor; const x=420+depth*260; let y=cursor; if(children.length){ children.forEach((c)=>walk(c,id,depth+1)); const endY=cursor-130; y=Math.round((startY+endY)/2);} else {cursor+=130;} const type=depth===0?'root':inferNodeType(title,'normal'); nodes.push(newGraphNode({id,title,type,x,y})); if(parentId) edges.push(newGraphEdge(parentId,id)); } walk(rootMind,'',0); return normalizeGraph({nodes,edges,viewport:{x:80,y:40,scale:1}},caseName);} 
   function graphFromCases(caseObj){ const root=newGraphNode({id:'root',title:(caseObj&&caseObj.name)||'测试场景',type:'root',x:420,y:240}); const nodes=[root]; const edges=[]; const entries=sortEntriesDesc((caseObj&&caseObj.cases)||[]); let baseY=260; entries.forEach((entry,idx)=>{ const caseId='n_case_'+(idx+1)+'_'+Math.floor(Math.random()*99999); const caseNode=newGraphNode({id:caseId,title:entry.title||('案例'+(idx+1)),type:'case_title',x:760,y:baseY}); nodes.push(caseNode); edges.push(newGraphEdge(root.id,caseNode.id)); const preNode=newGraphNode({id:caseId+'_pre',title:'前置条件',type:'precondition',x:1080,y:baseY-90}); const stepNode=newGraphNode({id:caseId+'_steps',title:'操作步骤',type:'steps',x:1080,y:baseY}); const expNode=newGraphNode({id:caseId+'_exp',title:'预期结果',type:'expected',x:1080,y:baseY+90}); nodes.push(preNode,stepNode,expNode); edges.push(newGraphEdge(caseNode.id,preNode.id)); edges.push(newGraphEdge(caseNode.id,stepNode.id)); edges.push(newGraphEdge(caseNode.id,expNode.id)); const preLines=String(entry.precondition||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean); preLines.forEach((line,i)=>{const n=newGraphNode({id:preNode.id+'_c_'+i,title:line,type:'normal',x:1380,y:baseY-120+i*48}); nodes.push(n); edges.push(newGraphEdge(preNode.id,n.id));}); const stepLines=String(entry.steps||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean); stepLines.forEach((line,i)=>{const n=newGraphNode({id:stepNode.id+'_s_'+i,title:line,type:'normal',x:1380,y:baseY-20+i*48}); nodes.push(n); edges.push(newGraphEdge(stepNode.id,n.id));}); const expLines=String(entry.expected||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean); expLines.forEach((line,i)=>{const n=newGraphNode({id:expNode.id+'_c_'+i,title:line,type:'normal',x:1380,y:baseY+70+i*48}); nodes.push(n); edges.push(newGraphEdge(expNode.id,n.id));}); baseY+=Math.max(250,180+stepLines.length*52); }); return normalizeGraph({nodes,edges,viewport:{x:80,y:40,scale:1}},(caseObj&&caseObj.name)||'测试场景'); }
   function graphToLegacyMind(graph){ const g=normalizeGraph(graph,S.cur&&S.cur.name?S.cur.name:'测试场景'); const nodeMap=new Map(); g.nodes.forEach(n=>nodeMap.set(n.id,n)); const childrenMap=new Map(); g.edges.forEach((e)=>{if(!childrenMap.has(e.from)) childrenMap.set(e.from,[]); childrenMap.get(e.from).push(e.to);}); const root=g.nodes.find(n=>n.type==='root')||g.nodes[0]; function build(id,visited){ if(visited.has(id)) return null; visited.add(id); const node=nodeMap.get(id); if(!node) return null; const children=(childrenMap.get(id)||[]).map(cid=>nodeMap.get(cid)).filter(Boolean).sort((a,b)=>(a.y-b.y)||(a.x-b.x)); const out={id:node.id,title:node.title,children:[]}; children.forEach((c)=>{const b=build(c.id,visited); if(b) out.children.push(b);}); return out;} return build(root.id,new Set())||{id:'root',title:'测试场景',children:[]}; }
-  function ensureGraphData(caseObj){ if(!caseObj||typeof caseObj!=='object') return null; let graph=null; const hasGraph=caseObj.mind_graph&&typeof caseObj.mind_graph==='object'&&Array.isArray(caseObj.mind_graph.nodes)&&caseObj.mind_graph.nodes.length; if(hasGraph) graph=normalizeGraph(caseObj.mind_graph,caseObj.name||'测试场景'); else { const hasMindTree=caseObj.mind&&typeof caseObj.mind==='object'&&Array.isArray(caseObj.mind.children)&&caseObj.mind.children.length; if(hasMindTree) graph=legacyTreeToGraph(caseObj.mind,caseObj.name||'测试场景'); else if(Array.isArray(caseObj.cases)&&caseObj.cases.length) graph=graphFromCases(caseObj); else graph=normalizeGraph(null,caseObj.name||'测试场景'); } caseObj.mind_graph=graph; caseObj.mind=graphToLegacyMind(graph); if(!S.sel||!graph.nodes.some(n=>n.id===S.sel)){const root=graph.nodes.find(n=>n.type==='root')||graph.nodes[0]; S.sel=root?root.id:'root';} return graph; }
-  function getGraph(){ if(!S.cur) return null; return ensureGraphData(S.cur);} function getNode(graph,id){ if(!graph||!Array.isArray(graph.nodes)) return null; return graph.nodes.find(n=>n.id===id)||null;} function getChildren(graph,parentId){ if(!graph) return []; const childIds=graph.edges.filter(e=>e.from===parentId).map(e=>e.to); return sortNodesByPosition(childIds.map(id=>getNode(graph,id)).filter(Boolean)); } function getParentId(graph,nodeId){ if(!graph) return ''; const edge=graph.edges.find(e=>e.to===nodeId); return edge?edge.from:''; }
+  function ensureGraphData(caseObj){ if(!caseObj||typeof caseObj!=='object') return null; let graph=null; const hasGraph=caseObj.mind_graph&&typeof caseObj.mind_graph==='object'&&Array.isArray(caseObj.mind_graph.nodes)&&caseObj.mind_graph.nodes.length; if(hasGraph) graph=normalizeGraph(caseObj.mind_graph,caseObj.name||'测试场景'); else { const hasMindTree=caseObj.mind&&typeof caseObj.mind==='object'&&Array.isArray(caseObj.mind.children)&&caseObj.mind.children.length; if(hasMindTree) graph=legacyTreeToGraph(caseObj.mind,caseObj.name||'测试场景'); else if(Array.isArray(caseObj.cases)&&caseObj.cases.length) graph=graphFromCases(caseObj); else graph=normalizeGraph(null,caseObj.name||'测试场景'); } caseObj.mind_graph=graph; caseObj.mind=graphToLegacyMind(graph); refreshDynamicTopLimit(graph); if(!S.sel||!graph.nodes.some(n=>n.id===S.sel)){const root=graph.nodes.find(n=>n.type==='root')||graph.nodes[0]; S.sel=root?root.id:'root';} return graph; }
+  function getGraph(){
+    if(!S.cur) return null;
+    return ensureGraphData(S.cur);
+  }
+
+  function getNode(graph,id){
+    if(!graph||!Array.isArray(graph.nodes)) return null;
+    return graph.nodes.find(n=>n.id===id)||null;
+  }
+
+  function getChildren(graph,parentId){
+    if(!graph) return [];
+    const childIds=graph.edges.filter(e=>e.from===parentId).map(e=>e.to);
+    return sortNodesByPosition(childIds.map(id=>getNode(graph,id)).filter(Boolean));
+  }
+
+  function getParentId(graph,nodeId){
+    if(!graph) return '';
+    const edge=graph.edges.find(e=>e.to===nodeId);
+    return edge?edge.from:'';
+  }
+
+  function getVisibleNodeIdSet(graph){
+    const g=graph||getGraph();
+    const visible=new Set();
+    if(!g||!Array.isArray(g.nodes)||!g.nodes.length) return visible;
+
+    const nodeMap=new Map();
+    g.nodes.forEach((node)=>{ if(node&&node.id) nodeMap.set(String(node.id),node); });
+
+    const childrenMap=new Map();
+    const hasParent=new Set();
+    (Array.isArray(g.edges)?g.edges:[]).forEach((edge)=>{
+      if(!edge) return;
+      const from=String(edge.from||'');
+      const to=String(edge.to||'');
+      if(!from||!to||from===to||!nodeMap.has(from)||!nodeMap.has(to)) return;
+      if(!childrenMap.has(from)) childrenMap.set(from,[]);
+      childrenMap.get(from).push(to);
+      hasParent.add(to);
+    });
+
+    const visited=new Set();
+    const walk=(nodeId)=>{
+      const id=String(nodeId||'');
+      if(!id||visited.has(id)||!nodeMap.has(id)) return;
+      visited.add(id);
+      visible.add(id);
+      const node=nodeMap.get(id);
+      if(normalizeCollapsed(node&&node.collapsed)) return;
+      const children=childrenMap.get(id)||[];
+      children.forEach((cid)=>walk(cid));
+    };
+
+    const roots=g.nodes.filter((node)=>node&&node.id&&!hasParent.has(String(node.id)));
+    if(roots.length){
+      roots.forEach((node)=>walk(node.id));
+    }else{
+      const first=g.nodes.find((node)=>node&&node.id);
+      if(first) walk(first.id);
+    }
+
+    return visible;
+  }
+
+  function toggleNodeCollapsed(nodeId){
+    const graph=getGraph();
+    const node=getNode(graph,nodeId||S.sel);
+    if(!graph||!node) return;
+    if(String(node.type||'')==='root') return;
+    const children=getChildren(graph,node.id);
+    if(!children.length) return;
+    node.collapsed=!normalizeCollapsed(node.collapsed);
+    const visibleIds=getVisibleNodeIdSet(graph);
+    if(S.sel&&!visibleIds.has(String(S.sel||''))) S.sel=node.id;
+    renderTree();
+  }
   function isCaseTitleNode(graph,node){ if(!graph||!node) return false; if(String(node.type||'')==='case_title') return true; const need=new Set(['precondition','steps','expected']); return getChildren(graph,node.id).some((child)=>need.has(String(child.type||inferNodeType(child.title,'normal')))); }
   function getCaseLinkedChildren(graph,caseNode){ if(!isCaseTitleNode(graph,caseNode)) return []; const need=new Set(['precondition','steps','expected']); return getChildren(graph,caseNode.id).filter((child)=>need.has(String(child.type||inferNodeType(child.title,'normal')))); }
   function updateNodeTypeSelector(){ if(!R.nodeTypeSel) return; const graph=getGraph(); const node=graph?getNode(graph,S.sel):null; const value=node?(node.type||inferNodeType(node.title,'normal')):'normal'; R.nodeTypeSel.value=NODE_TYPE_ORDER.includes(value)?value:'normal'; }
   function applyViewport(graph){ const g=graph||getGraph(); if(!g||!R.mindStage) return; g.viewport=g.viewport&&typeof g.viewport==='object'?g.viewport:{x:80,y:40,scale:1}; g.viewport.scale=Math.max(0.35,Math.min(2.2,Number(g.viewport.scale||1))); g.viewport.x=Number(g.viewport.x||0); g.viewport.y=Number(g.viewport.y||0); R.mindStage.style.transform='translate('+g.viewport.x+'px, '+g.viewport.y+'px) scale('+g.viewport.scale+')'; }
-  function redrawLinks(graph){ if(!R.mindLinks) return; R.mindLinks.innerHTML=''; const g=graph||getGraph(); if(!g) return; g.edges.forEach((edge)=>{ const from=getNode(g,edge.from); const to=getNode(g,edge.to); if(!from||!to) return; const path=document.createElementNS('http://www.w3.org/2000/svg','path'); const c1x=from.x+80,c1y=from.y,c2x=to.x-80,c2y=to.y; path.setAttribute('d','M'+from.x+' '+from.y+' C '+c1x+' '+c1y+', '+c2x+' '+c2y+', '+to.x+' '+to.y); R.mindLinks.appendChild(path); }); }
+  function redrawLinks(graph){
+    if(!R.mindLinks) return;
+    R.mindLinks.innerHTML='';
+    const g=graph||getGraph();
+    if(!g) return;
+    const visibleIds=getVisibleNodeIdSet(g);
+    g.edges.forEach((edge)=>{
+      const from=getNode(g,edge.from);
+      const to=getNode(g,edge.to);
+      if(!from||!to) return;
+      if(!visibleIds.has(String(from.id||''))||!visibleIds.has(String(to.id||''))) return;
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      const fromX=Number(from.x||0),fromY=Number(from.y||0),toX=Number(to.x||0),toY=Number(to.y||0);
+      const dx=toX-fromX;
+      if(Math.abs(dx)<24){
+        path.setAttribute('d','M'+fromX+' '+fromY+' L '+toX+' '+toY);
+      }else{
+        const elbowOffset=Math.max(56,Math.min(196,Math.round(Math.abs(dx)*0.42)));
+        const midX=fromX+(dx>0?elbowOffset:-elbowOffset);
+        path.setAttribute('d','M'+fromX+' '+fromY+' L '+midX+' '+fromY+' L '+midX+' '+toY+' L '+toX+' '+toY);
+      }
+      R.mindLinks.appendChild(path);
+    });
+  }
   function startNodeDrag(e,nodeId){
     if(e.button!==0) return;
     if(e.target&&e.target.closest('.mind-node-action')) return;
@@ -1281,6 +1600,7 @@
     const scale=Number(graph.viewport.scale||1)||1;
     const dx=(e.clientX-S.nodeDrag.startX)/scale;
     const dy=(e.clientY-S.nodeDrag.startY)/scale;
+    refreshDynamicTopLimit(graph);
     const nextX=clampNodeX(S.nodeDrag.originX+dx);
     const nextY=clampNodeY(S.nodeDrag.originY+dy);
     if(Math.abs(nextX-Number(node.x||0))<0.1 && Math.abs(nextY-Number(node.y||0))<0.1) return;
@@ -1434,13 +1754,17 @@
     el.style.left=Number(node.x||0)+'px';
     el.style.top=Number(node.y||0)+'px';
     el.dataset.id=node.id;
+    const childCount=getChildren(graph,node.id).length;
     const canDelete=visualType!=='root';
     const canTriple=visualType!=='root'&&visualType!=='precondition'&&visualType!=='steps'&&visualType!=='expected';
+    const canCollapse=visualType!=='root'&&childCount>0;
+    const isCollapsed=normalizeCollapsed(node.collapsed);
     const canAdd=true;
     const delHtml=canDelete?'<button class="mind-node-action mind-node-del" type="button" title="\u5220\u9664\u8282\u70b9">\u00d7</button>':'';
+    const collapseHtml=canCollapse?('<button class="mind-node-action mind-node-collapse'+(isCollapsed?' is-collapsed':'')+'" type="button" title="'+(isCollapsed?'\u5c55\u5f00\u5b50\u8282\u70b9':'\u6298\u53e0\u5b50\u8282\u70b9')+'">'+(isCollapsed?'+':'\u2212')+'</button>'):'';
     const triHtml=canTriple?'<button class="mind-node-action mind-node-triple" type="button" title="\u4e00\u952e\u4e09\u8fde">\u4e09</button>':'';
     const addHtml=canAdd?'<button class="mind-node-action mind-node-add" type="button" title="\u65b0\u589e\u5b50\u8282\u70b9">+</button>':'';
-    el.innerHTML=delHtml+'<div class="mind-node-title" title="\u70b9\u51fb\u7f16\u8f91\u8282\u70b9\u540d\u79f0">'+esc(node.title||'\u672a\u547d\u540d\u8282\u70b9')+'</div>'+typeHtml+triHtml+addHtml;
+    el.innerHTML=delHtml+'<div class="mind-node-title" title="\u70b9\u51fb\u7f16\u8f91\u8282\u70b9\u540d\u79f0">'+esc(node.title||'\u672a\u547d\u540d\u8282\u70b9')+'</div>'+typeHtml+collapseHtml+triHtml+addHtml;
 
     el.onmousedown=(evt)=>startNodeDrag(evt,node.id);
     el.onclick=(evt)=>{
@@ -1462,6 +1786,16 @@
         evt.preventDefault();
         evt.stopPropagation();
         startInlineNodeEdit(node.id);
+      };
+    }
+
+    const collapseBtn=el.querySelector('.mind-node-collapse');
+    if(collapseBtn){
+      collapseBtn.onmousedown=(evt)=>{ evt.preventDefault(); evt.stopPropagation(); };
+      collapseBtn.onclick=(evt)=>{
+        evt.preventDefault();
+        evt.stopPropagation();
+        toggleNodeCollapsed(node.id);
       };
     }
 
@@ -1502,14 +1836,22 @@
   function renderTree(){
     if(!R.tree||!R.mindLinks) return;
     const graph=getGraph();
+    refreshDynamicTopLimit(graph);
     R.tree.innerHTML='';
     R.mindLinks.innerHTML='';
     if(!graph||!Array.isArray(graph.nodes)||!graph.nodes.length){
       R.tree.innerHTML='<div class="meta" style="padding:12px">\u6682\u65e0\u5bfc\u56fe\u6570\u636e</div>';
       return;
     }
+    const visibleIds=getVisibleNodeIdSet(graph);
+    if(S.sel && !visibleIds.has(String(S.sel||''))){
+      const selNode=getNode(graph,S.sel);
+      const parentId=selNode?getParentId(graph,selNode.id):'';
+      S.sel=parentId||((graph.nodes.find((n)=>n.type==='root')||graph.nodes[0]||{}).id||'');
+    }
+
     const frag=document.createDocumentFragment();
-    graph.nodes.forEach((node)=>{ frag.appendChild(buildMindNodeEl(node)); });
+    graph.nodes.forEach((node)=>{ if(visibleIds.has(String(node.id||''))) frag.appendChild(buildMindNodeEl(node)); });
     R.tree.appendChild(frag);
     redrawLinks(graph);
     applyViewport(graph);
@@ -1565,42 +1907,296 @@
     });
   }
 
+  function moveNodeSubtree(graph,nodeId,dx,dy,opts){
+    if(!graph||!nodeId) return;
+    const options=opts&&typeof opts==='object'?opts:{};
+    const useClamp=(options.clamp!==false);
+    const offsetX=Number(dx||0);
+    const offsetY=Number(dy||0);
+    if(Math.abs(offsetX)<0.1 && Math.abs(offsetY)<0.1) return;
+
+    const ids=new Set([String(nodeId)]);
+    collectDescendants(graph,nodeId,ids);
+
+    ids.forEach((id)=>{
+      const node=getNode(graph,id);
+      if(!node) return;
+      const nextX=Number(node.x||0)+offsetX;
+      const nextY=Number(node.y||0)+offsetY;
+      node.x=useClamp?clampNodeX(nextX):nextX;
+      node.y=useClamp?clampNodeY(nextY):nextY;
+      const el=findMindNodeEl(id);
+      if(el){
+        el.style.left=node.x+'px';
+        el.style.top=node.y+'px';
+      }
+    });
+  }
+
+  function estimateNodeHalfHeight(node){
+    const title=String((node&&node.title)||'').trim();
+    const lines=title.split(/\r?\n/).filter(Boolean);
+    const normalizedLineCount=Math.max(1,lines.length||Math.ceil(title.length/14));
+    const charBased=Math.max(1,Math.ceil(title.length/14));
+    const lineCount=Math.max(normalizedLineCount,charBased);
+    const approxTotalHeight=32+Math.max(0,lineCount-1)*16;
+    return Math.max(24,Math.min(78,Math.round(approxTotalHeight/2)));
+  }
+
+  function estimateSubtreeHeightByStructure(graph,nodeId,memo,stack){
+    if(!graph||!nodeId) return 72;
+    const cache=memo instanceof Map?memo:new Map();
+    const pathSet=stack instanceof Set?stack:new Set();
+    const id=String(nodeId);
+    if(cache.has(id)) return Number(cache.get(id)||72);
+
+    const node=getNode(graph,id);
+    if(!node){
+      cache.set(id,72);
+      return 72;
+    }
+    if(pathSet.has(id)){
+      const fallback=Math.max(48,estimateNodeHalfHeight(node)*2);
+      cache.set(id,fallback);
+      return fallback;
+    }
+
+    pathSet.add(id);
+    const nodeHeight=Math.max(48,estimateNodeHalfHeight(node)*2);
+    const children=getChildren(graph,id);
+    if(!children.length){
+      cache.set(id,nodeHeight);
+      pathSet.delete(id);
+      return nodeHeight;
+    }
+
+    const parentType=String(node.type||inferNodeType(node.title,'normal'));
+    const isCaseParent=(parentType==='case_title' || isCaseTitleNode(graph,node));
+    const tripleTypes=new Set(['precondition','steps','expected']);
+    const typeOrder={ precondition:1, steps:2, expected:3 };
+    const ordered=isCaseParent
+      ? children.slice().sort((a,b)=>{
+          const ta=String(a.type||inferNodeType(a.title,'normal'));
+          const tb=String(b.type||inferNodeType(b.title,'normal'));
+          const oa=tripleTypes.has(ta)?(typeOrder[ta]||99):99;
+          const ob=tripleTypes.has(tb)?(typeOrder[tb]||99):99;
+          if(oa!==ob) return oa-ob;
+          const ay=Number(a.y||0), by=Number(b.y||0);
+          if(ay!==by) return ay-by;
+          const ax=Number(a.x||0), bx=Number(b.x||0);
+          if(ax!==bx) return ax-bx;
+          return String(a.title||'').localeCompare(String(b.title||''));
+        })
+      : children;
+
+    const minGap=isCaseParent?28:18;
+    const sectionSplitGap=isCaseParent?44:minGap;
+    let total=0;
+    ordered.forEach((child,idx)=>{
+      const childHeight=estimateSubtreeHeightByStructure(graph,child.id,cache,pathSet);
+      total+=Math.max(72,childHeight);
+      if(idx<ordered.length-1){
+        const currType=String(child.type||inferNodeType(child.title,'normal'));
+        const next=ordered[idx+1];
+        const nextType=String((next&&next.type)||inferNodeType(next&&next.title,'normal'));
+        const currTriple=tripleTypes.has(currType);
+        const nextTriple=tripleTypes.has(nextType);
+        total+=currTriple&&!nextTriple?sectionSplitGap:minGap;
+      }
+    });
+
+    const height=Math.max(nodeHeight,total+12);
+    cache.set(id,height);
+    pathSet.delete(id);
+    return height;
+  }
+
+  function collectSubtreeNodeIds(graph,nodeId,outSet){
+    const set=outSet instanceof Set?outSet:new Set();
+    if(!graph||!nodeId) return set;
+    const rootId=String(nodeId);
+    if(!set.has(rootId)) set.add(rootId);
+    collectDescendants(graph,rootId,set);
+    return set;
+  }
+
+  function getNodeSetBoundsY(graph,nodeIds){
+    if(!graph||!nodeIds) return { minY:0, maxY:0, height:0 };
+    let minY=Number.POSITIVE_INFINITY;
+    let maxY=Number.NEGATIVE_INFINITY;
+    nodeIds.forEach((id)=>{
+      const node=getNode(graph,id);
+      if(!node) return;
+      const y=Number(node.y||0);
+      const half=estimateNodeHalfHeight(node);
+      if(y-half<minY) minY=y-half;
+      if(y+half>maxY) maxY=y+half;
+    });
+    if(!Number.isFinite(minY) || !Number.isFinite(maxY)) return { minY:0, maxY:0, height:0 };
+    return { minY, maxY, height:Math.max(0,maxY-minY) };
+  }
+
+  function normalizeNodeSetYWithinBounds(graph,nodeIds,margin){
+    if(!graph||!nodeIds||!nodeIds.size) return 0;
+    const bounds=getNodeSetBoundsY(graph,nodeIds);
+    if(!(bounds&&bounds.height>=0)) return 0;
+    const safeMargin=Math.max(0,Number(margin||8));
+    const topLimit=computeDynamicTopLimit(graph)+safeMargin;
+    const bottomLimit=STAGE.height-NODE_BOUND_BOTTOM_PADDING-safeMargin;
+    let shiftY=0;
+    if(bounds.minY<topLimit) shiftY+=(topLimit-bounds.minY);
+    if(bounds.maxY+shiftY>bottomLimit) shiftY+=(bottomLimit-(bounds.maxY+shiftY));
+    if(Math.abs(shiftY)<0.1) return 0;
+    nodeIds.forEach((id)=>{
+      const node=getNode(graph,id);
+      if(!node) return;
+      node.y=Number(node.y||0)+shiftY;
+      const el=findMindNodeEl(id);
+      if(el) el.style.top=node.y+'px';
+    });
+    refreshDynamicTopLimit(graph);
+    return shiftY;
+  }
+
+  function getSubtreeBoundsY(graph,nodeId){
+    if(!graph||!nodeId) return { minY:0, maxY:0, height:0 };
+    const ids=collectSubtreeNodeIds(graph,nodeId,new Set());
+    return getNodeSetBoundsY(graph,ids);
+  }
+
+  function relayoutChildrenByParent(graph,parent,baseX){
+    if(!graph||!parent) return;
+    const children=getChildren(graph,parent.id);
+    if(!children.length) return;
+
+    const parentType=String(parent.type||inferNodeType(parent.title,'normal'));
+    const isSectionParent=(parentType==='precondition' || parentType==='steps' || parentType==='expected');
+    const isCaseParent=(parentType==='case_title' || isCaseTitleNode(graph,parent));
+    const resolvedX=clampNodeX(Number(baseX||children[0].x||Number(parent.x||420)+250));
+
+    if(isSectionParent){
+      const gap=74;
+      const total=(children.length-1)*gap;
+      const startY=Number(parent.y||260)-total/2;
+      const movedIds=new Set();
+      children.forEach((child,idx)=>{
+        const targetX=resolvedX;
+        const targetY=startY+idx*gap;
+        const dx=targetX-Number(child.x||0);
+        const dy=targetY-Number(child.y||0);
+        collectSubtreeNodeIds(graph,child.id,movedIds);
+        moveNodeSubtree(graph,child.id,dx,dy,{ clamp:false });
+      });
+      normalizeNodeSetYWithinBounds(graph,movedIds,10);
+      return;
+    }
+
+    const tripleTypes=new Set(['precondition','steps','expected']);
+    const typeOrder={ precondition:1, steps:2, expected:3 };
+    const orderedChildren=isCaseParent
+      ? children.slice().sort((a,b)=>{
+          const ta=String(a.type||inferNodeType(a.title,'normal'));
+          const tb=String(b.type||inferNodeType(b.title,'normal'));
+          const oa=tripleTypes.has(ta)?(typeOrder[ta]||99):99;
+          const ob=tripleTypes.has(tb)?(typeOrder[tb]||99):99;
+          if(oa!==ob) return oa-ob;
+          const ay=Number(a.y||0), by=Number(b.y||0);
+          if(ay!==by) return ay-by;
+          const ax=Number(a.x||0), bx=Number(b.x||0);
+          if(ax!==bx) return ax-bx;
+          return String(a.title||'').localeCompare(String(b.title||''));
+        })
+      : children;
+
+    const minGap=isCaseParent?24:18;
+    const sectionSplitGap=isCaseParent?42:minGap;
+    const subtreeHeightMemo=new Map();
+    const branchItems=orderedChildren.map((child)=>{
+      const estimatedSubtreeHeight=estimateSubtreeHeightByStructure(graph,child.id,subtreeHeightMemo,new Set());
+      const nodeType=String(child.type||inferNodeType(child.title,'normal'));
+      const isTriple=tripleTypes.has(nodeType);
+      const branchHeight=isCaseParent&&isTriple
+        ? Math.max(104,estimatedSubtreeHeight+24)
+        : Math.max(78,estimatedSubtreeHeight+14);
+      return { child, branchHeight, isTriple };
+    });
+
+    const gapAfterIndex=(idx)=>{
+      if(idx<0||idx>=branchItems.length-1) return 0;
+      const curr=branchItems[idx];
+      const next=branchItems[idx+1];
+      if(curr&&next&&curr.isTriple&&!next.isTriple) return sectionSplitGap;
+      return minGap;
+    };
+
+    const totalHeight=branchItems.reduce((sum,item)=>sum+item.branchHeight,0)
+      + branchItems.reduce((sum,_,idx)=>sum+gapAfterIndex(idx),0);
+    let cursor=Number(parent.y||260)-totalHeight/2;
+    const movedIds=new Set();
+
+    branchItems.forEach((item,idx)=>{
+      const targetCenterY=cursor+item.branchHeight/2;
+      const targetX=resolvedX;
+      const dx=targetX-Number(item.child.x||0);
+      const dy=targetCenterY-Number(item.child.y||0);
+      collectSubtreeNodeIds(graph,item.child.id,movedIds);
+      moveNodeSubtree(graph,item.child.id,dx,dy,{ clamp:false });
+      cursor+=item.branchHeight+gapAfterIndex(idx);
+    });
+
+    normalizeNodeSetYWithinBounds(graph,movedIds,10);
+  }
+
+  function relayoutAncestorChain(graph,startNodeId){
+    if(!graph||!startNodeId) return;
+    const visited=new Set();
+    let childId=String(startNodeId||'');
+    while(childId && !visited.has(childId)){
+      visited.add(childId);
+      const parentId=getParentId(graph,childId);
+      if(!parentId) break;
+      const parent=getNode(graph,parentId);
+      const child=getNode(graph,childId);
+      if(!parent) break;
+      const alignedX=clampNodeX(Number((child&&child.x)||Number(parent.x||420)+250));
+      relayoutChildrenByParent(graph,parent,alignedX);
+      childId=parentId;
+    }
+  }
   function addChild(parentId){
     const graph=getGraph();
     if(!graph) return;
     const parent=(parentId?getNode(graph,parentId):null)||getNode(graph,S.sel)||graph.nodes.find(n=>n.type==='root')||graph.nodes[0];
     if(!parent) return;
+    parent.collapsed=false;
 
     const parentType=String(parent.type||inferNodeType(parent.title,'normal'));
     const sectionChildTitleMap={
-      precondition:'\u8bf7\u586b\u5199\u524d\u7f6e\u6761\u4ef6',
-      steps:'\u8bf7\u586b\u5199\u6b65\u9aa4',
-      expected:'\u8bf7\u586b\u5199\u9884\u671f\u7ed3\u679c'
+      precondition:'请填写前置条件',
+      steps:'请填写步骤',
+      expected:'请填写预期结果'
     };
 
-    let title='\u65b0\u8282\u70b9';
-    let nodeX=Math.min(STAGE.width-60, Number(parent.x||420)+250);
-    let nodeY=Math.min(STAGE.height-60, Number(parent.y||260)+Math.round((Math.random()-0.5)*120));
+    const siblings=getChildren(graph,parent.id);
+    const isSectionParent=(parentType==='precondition' || parentType==='steps' || parentType==='expected');
+    const xOffset=250;
+    const sectionGap=74;
+    const branchGap=88;
 
-    if(parentType==='precondition' || parentType==='steps' || parentType==='expected'){
-      const siblings=getChildren(graph,parent.id);
-      title=sectionChildTitleMap[parentType]||'\u8bf7\u586b\u5199\u5185\u5bb9';
-      nodeX=clampNodeX(Number(parent.x||420)+250);
-      nodeY=clampNodeY(Number(parent.y||260)+siblings.length*74);
-    }
+    const title=isSectionParent?(sectionChildTitleMap[parentType]||'请填写内容'):'新节点';
+    const nodeX=clampNodeX(Number((siblings[0]&&siblings[0].x)||(Number(parent.x||420)+xOffset)));
+    const nodeY=clampNodeY(Number((siblings[siblings.length-1]&&siblings[siblings.length-1].y)||parent.y||260)+(siblings.length?(isSectionParent?sectionGap:branchGap):0));
 
     const node=newGraphNode({title:title,type:'normal',x:nodeX,y:nodeY});
     graph.nodes.push(node);
     graph.edges.push(newGraphEdge(parent.id,node.id));
+
+    relayoutChildrenByParent(graph,parent,Number((siblings[0]&&siblings[0].x)||Number(parent.x||420)+xOffset));
+    relayoutAncestorChain(graph,parent.id);
+
     S.sel=node.id;
-    if(R.tree){
-      R.tree.appendChild(buildMindNodeEl(node));
-      syncMindNodeActive();
-      redrawLinks(graph);
-      updateNodeTypeSelector();
-      return;
-    }
     renderTree();
+    tidyMindLayout({ silent:true, fit:false });
   }
 
   function addSib(){
@@ -1609,29 +2205,38 @@
     const target=getNode(graph,S.sel);
     if(!target) return;
     const parentId=getParentId(graph,target.id);
-    if(!parentId){ toast('\u6839\u8282\u70b9\u4e0d\u80fd\u65b0\u589e\u540c\u7ea7'); return; }
-    const node=newGraphNode({title:'\u65b0\u540c\u7ea7\u8282\u70b9',type:'normal',x:Math.min(STAGE.width-60,target.x+40),y:Math.min(STAGE.height-60,target.y+120)});
+    if(!parentId){ toast('根节点不能新增同级'); return; }
+
+    const parent=getNode(graph,parentId);
+    if(parent) parent.collapsed=false;
+    const parentType=String((parent&&parent.type)||inferNodeType(parent&&parent.title,'normal'));
+    const isSectionParent=(parentType==='precondition' || parentType==='steps' || parentType==='expected');
+    const siblings=getChildren(graph,parentId);
+    const gap=isSectionParent?74:88;
+
+    const alignedX=clampNodeX(Number((siblings[0]&&siblings[0].x)||target.x||600));
+    const lastY=Number((siblings[siblings.length-1]&&siblings[siblings.length-1].y)||target.y||320);
+    const node=newGraphNode({title:'新同级节点',type:'normal',x:alignedX,y:clampNodeY(lastY+gap)});
+
     graph.nodes.push(node);
     graph.edges.push(newGraphEdge(parentId,node.id));
+
+    relayoutChildrenByParent(graph,parent,alignedX);
+    relayoutAncestorChain(graph,parentId);
+
     S.sel=node.id;
-    if(R.tree){
-      R.tree.appendChild(buildMindNodeEl(node));
-      syncMindNodeActive();
-      redrawLinks(graph);
-      updateNodeTypeSelector();
-      return;
-    }
     renderTree();
+    tidyMindLayout({ silent:true, fit:false });
   }
 
-
-  function quickTriple(nodeId){
+function quickTriple(nodeId){
     const graph=getGraph();
     if(!graph) return;
     const selected=getNode(graph,nodeId||S.sel)||graph.nodes.find((n)=>n.type==='root')||graph.nodes[0];
     if(!selected) return;
 
     let caseNode=selected;
+    caseNode.collapsed=false;
     if(caseNode.type==='root'){
       toast('\u8bf7\u9009\u62e9\u975e\u6839\u8282\u70b9\u540e\u518d\u6267\u884c\u4e00\u952e\u4e09\u8fde');
       return;
@@ -1645,6 +2250,7 @@
         return;
       }
       caseNode=parent;
+      caseNode.collapsed=false;
     }
 
     const specs=[
@@ -1674,6 +2280,7 @@
       }
 
       groupNode.type=spec.type;
+      groupNode.collapsed=false;
       const currentTitle=String(groupNode.title||'').trim();
       if(!currentTitle||normalizeLabel(currentTitle)===normalizeLabel('\u65b0\u8282\u70b9')) groupNode.title=spec.title;
 
@@ -1693,10 +2300,23 @@
       }
     });
 
+    const tripleBaseX=clampNodeX(Number(caseNode.x||420)+280);
+    relayoutChildrenByParent(graph,caseNode,tripleBaseX);
+
+    const tripleTypes=new Set(['precondition','steps','expected']);
+    getChildren(graph,caseNode.id).forEach((groupNode)=>{
+      const type=String(groupNode.type||inferNodeType(groupNode.title,'normal'));
+      if(!tripleTypes.has(type)) return;
+      relayoutChildrenByParent(graph,groupNode,clampNodeX(Number(groupNode.x||420)+250));
+    });
+
+    relayoutAncestorChain(graph,caseNode.id);
+
     S.sel=(focusNode&&focusNode.id)||caseNode.id;
     renderTree();
+    tidyMindLayout({ silent:true, fit:false });
     if(focusNode&&focusNode.id){
-      setTimeout(()=>{ startInlineNodeEdit(focusNode.id); },0);
+      setTimeout(()=>{ startInlineNodeEdit(focusNode.id); },320);
     }
     toast('\u5df2\u751f\u6210\u4e00\u952e\u4e09\u8fde\u7ed3\u6784\uff08\u542b\u53ef\u586b\u5199\u5185\u5bb9\u5b50\u8282\u70b9\uff09');
   }
@@ -1726,17 +2346,8 @@
       graph.edges=graph.edges.filter((e)=>!removeIds.has(e.from)&&!removeIds.has(e.to));
       const root=graph.nodes.find((n)=>n.type==='root')||graph.nodes[0];
       S.sel=root?root.id:'';
-      if(R.tree){
-        removeIds.forEach((id)=>{
-          const el=findMindNodeEl(id);
-          if(el&&el.parentNode) el.parentNode.removeChild(el);
-        });
-        syncMindNodeActive();
-        redrawLinks(graph);
-        updateNodeTypeSelector();
-        return;
-      }
       renderTree();
+      tidyMindLayout();
     });
   }
 
@@ -1744,9 +2355,85 @@
   function fitMindView(){ const graph=getGraph(); if(!graph||!R.mindViewport||!graph.nodes.length) return; const xs=graph.nodes.map(n=>Number(n.x||0)); const ys=graph.nodes.map(n=>Number(n.y||0)); const minX=Math.min(...xs)-160,maxX=Math.max(...xs)+160,minY=Math.min(...ys)-120,maxY=Math.max(...ys)+120; const width=Math.max(300,maxX-minX),height=Math.max(220,maxY-minY); const rect=R.mindViewport.getBoundingClientRect(); const scale=Math.max(0.35,Math.min(2.2,Math.min(rect.width/width,rect.height/height))); graph.viewport.scale=scale; graph.viewport.x=(rect.width-width*scale)/2-minX*scale; graph.viewport.y=(rect.height-height*scale)/2-minY*scale; applyViewport(graph); }
   function resetMindView(){ const graph=getGraph(); if(!graph) return; graph.viewport={x:80,y:40,scale:1}; applyViewport(graph); }
 
-  function tidyMindLayout(){
+  function animateMindLayoutTransition(graph, fromMap, toMap, durationMs, opts){
+    const options=opts&&typeof opts==='object'?opts:{};
+    const silent=Boolean(options.silent);
+    const shouldFit=(options.fit!==false);
+    const duration=Math.max(120, Number(durationMs||260));
+
+    if(!graph||!R.tree||!R.mindLinks){
+      graph.nodes.forEach((node)=>{
+        const target=toMap.get(node.id);
+        if(!target) return;
+        node.x=clampNodeX(target.x);
+        node.y=clampNodeY(target.y);
+      });
+      renderTree();
+      if(shouldFit) fitMindView();
+      if(!silent) toast('已自动整理导图布局');
+      return;
+    }
+
+    graph.nodes.forEach((node)=>{
+      const from=fromMap.get(node.id)||toMap.get(node.id);
+      if(!from) return;
+      node.x=clampNodeX(from.x);
+      node.y=clampNodeY(from.y);
+    });
+    renderTree();
+
+    let ticker=null;
+    requestAnimationFrame(()=>{
+      graph.nodes.forEach((node)=>{
+        const target=toMap.get(node.id);
+        const el=findMindNodeEl(node.id);
+        if(!target||!el) return;
+        el.style.transition='left '+duration+'ms cubic-bezier(0.22, 1, 0.36, 1), top '+duration+'ms cubic-bezier(0.22, 1, 0.36, 1)';
+        el.style.left=clampNodeX(target.x)+'px';
+        el.style.top=clampNodeY(target.y)+'px';
+      });
+
+      ticker=setInterval(()=>{
+        graph.nodes.forEach((node)=>{
+          const el=findMindNodeEl(node.id);
+          if(!el) return;
+          const x=parseFloat(el.style.left||'');
+          const y=parseFloat(el.style.top||'');
+          if(Number.isFinite(x)) node.x=clampNodeX(x);
+          if(Number.isFinite(y)) node.y=clampNodeY(y);
+        });
+        redrawLinks(graph);
+      },20);
+    });
+
+    setTimeout(()=>{
+      if(ticker){
+        clearInterval(ticker);
+        ticker=null;
+      }
+      graph.nodes.forEach((node)=>{
+        const target=toMap.get(node.id);
+        if(target){
+          node.x=clampNodeX(target.x);
+          node.y=clampNodeY(target.y);
+        }
+        const el=findMindNodeEl(node.id);
+        if(el) el.style.transition='';
+      });
+      redrawLinks(graph);
+      if(shouldFit) fitMindView();
+      if(!silent) toast('已自动整理导图布局');
+    }, duration+36);
+  }
+  function tidyMindLayout(opts){
+    const options=opts&&typeof opts==='object'?opts:{};
     const graph=getGraph();
     if(!graph||!Array.isArray(graph.nodes)||!graph.nodes.length) return;
+
+    const beforePos=new Map();
+    graph.nodes.forEach((node)=>{
+      beforePos.set(node.id, { x:Number(node.x||0), y:Number(node.y||0) });
+    });
 
     const root=graph.nodes.find((n)=>n.type==='root')||graph.nodes[0];
     if(!root) return;
@@ -1761,58 +2448,119 @@
       childMap.get(e.from).push(e.to);
     });
 
-    const visited=new Set();
-    const levels=[];
-    const queue=[{id:root.id,depth:0,parent:''}];
+    const typeOrder={ precondition:1, steps:2, expected:3 };
+    const tripleTypes=new Set(['precondition','steps','expected']);
+    const compareNodes=(a,b,parentNode)=>{
+      const na=nodeMap.get(a);
+      const nb=nodeMap.get(b);
+      if(!na||!nb) return 0;
 
-    while(queue.length){
-      const cur=queue.shift();
-      if(visited.has(cur.id)) continue;
-      visited.add(cur.id);
-      const node=nodeMap.get(cur.id);
-      if(!node) continue;
-      const depth=Math.max(0,Number(cur.depth||0));
-      if(!levels[depth]) levels[depth]=[];
-      levels[depth].push({node,parent:cur.parent||''});
-      const childIds=(childMap.get(cur.id)||[])
-        .map((id)=>nodeMap.get(id))
-        .filter(Boolean)
-        .sort((a,b)=>(Number(a.y||0)-Number(b.y||0))||(Number(a.x||0)-Number(b.x||0)))
-        .map((n)=>n.id);
-      childIds.forEach((childId)=>queue.push({id:childId,depth:depth+1,parent:cur.id}));
+      const parentIsCase = parentNode && (String(parentNode.type||'')==='case_title' || isCaseTitleNode(graph,parentNode));
+      if(parentIsCase){
+        const ta=String(na.type||inferNodeType(na.title,'normal'));
+        const tb=String(nb.type||inferNodeType(nb.title,'normal'));
+        const oa=(typeOrder[ta]||99);
+        const ob=(typeOrder[tb]||99);
+        if(oa!==ob) return oa-ob;
+      }
+
+      const ya=Number(na.y||0), yb=Number(nb.y||0);
+      if(ya!==yb) return ya-yb;
+      const xa=Number(na.x||0), xb=Number(nb.x||0);
+      if(xa!==xb) return xa-xb;
+      return String(na.title||'').localeCompare(String(nb.title||''));
+    };
+
+    const baseX=420;
+    const levelGap=300;
+    const rootTop=220;
+    const siblingGap=26;
+
+    const visited=new Set();
+
+    function layoutNode(nodeId,depth,topY){
+      const node=nodeMap.get(nodeId);
+      if(!node){
+        return { centerY:topY, minY:topY, maxY:topY, bottomY:topY+siblingGap };
+      }
+
+      if(visited.has(nodeId)){
+        const half=Math.max(20, estimateNodeHalfHeight(node));
+        const center=topY+half;
+        node.x=clampNodeX(baseX+depth*levelGap);
+        node.y=center;
+        return { centerY:center, minY:center-half, maxY:center+half, bottomY:center+half+siblingGap };
+      }
+      visited.add(nodeId);
+
+      node.x=clampNodeX(baseX+depth*levelGap);
+      const nodeHalf=Math.max(20, estimateNodeHalfHeight(node));
+
+      const rawChildren=(childMap.get(nodeId)||[]).filter((id)=>nodeMap.has(id));
+      const children=rawChildren.slice().sort((a,b)=>compareNodes(a,b,node));
+
+      if(!children.length){
+        const center=topY+nodeHalf;
+        node.y=center;
+        const minY=center-nodeHalf;
+        const maxY=center+nodeHalf;
+        return { centerY:center, minY, maxY, bottomY:maxY+siblingGap };
+      }
+
+      let cursor=topY;
+      const childLayouts=[];
+      const parentIsCase = (String(node.type||'')==='case_title' || isCaseTitleNode(graph,node));
+      let prevChildId='';
+      children.forEach((childId,idx)=>{
+        if(idx>0 && parentIsCase){
+          const prevNode=nodeMap.get(prevChildId);
+          const currNode=nodeMap.get(childId);
+          const prevType=String((prevNode&&prevNode.type)||inferNodeType(prevNode&&prevNode.title,'normal'));
+          const currType=String((currNode&&currNode.type)||inferNodeType(currNode&&currNode.title,'normal'));
+          const prevIsTriple=tripleTypes.has(prevType);
+          const currIsTriple=tripleTypes.has(currType);
+          if(prevIsTriple && !currIsTriple){
+            cursor+=34;
+          }
+        }
+        const childLayout=layoutNode(childId,depth+1,cursor);
+        childLayouts.push(childLayout);
+        cursor=childLayout.bottomY;
+        prevChildId=childId;
+      });
+
+      const first=childLayouts[0];
+      const last=childLayouts[childLayouts.length-1];
+      const center=(first.centerY+last.centerY)/2;
+      node.y=center;
+
+      const minY=Math.min(center-nodeHalf,...childLayouts.map((item)=>item.minY));
+      const maxY=Math.max(center+nodeHalf,...childLayouts.map((item)=>item.maxY));
+      return { centerY:center, minY, maxY, bottomY:maxY+siblingGap };
     }
+
+    const rootLayout=layoutNode(root.id,0,rootTop);
 
     const rest=graph.nodes.filter((n)=>!visited.has(n.id));
     if(rest.length){
-      const d=levels.length;
-      if(!levels[d]) levels[d]=[];
-      rest.sort((a,b)=>(Number(a.y||0)-Number(b.y||0))||(Number(a.x||0)-Number(b.x||0))).forEach((n)=>levels[d].push({node:n,parent:''}));
+      let cursor=(rootLayout&&rootLayout.bottomY)||rootTop;
+      rest.sort((a,b)=>(Number(a.y||0)-Number(b.y||0))||(Number(a.x||0)-Number(b.x||0))).forEach((n)=>{
+        const laidOut=layoutNode(n.id,0,cursor);
+        cursor=laidOut.bottomY;
+      });
     }
 
-    const baseX=420;
-    const centerY=260;
-    const levelGap=320;
+    const allNodeIds=new Set(graph.nodes.map((n)=>n.id));
+    normalizeNodeSetYWithinBounds(graph,allNodeIds,10);
 
-    levels.forEach((items,depth)=>{
-      if(!Array.isArray(items)||!items.length) return;
-      items.sort((a,b)=>String(a.parent).localeCompare(String(b.parent))||(Number(a.node.y||0)-Number(b.node.y||0))||(Number(a.node.x||0)-Number(b.node.x||0)));
-      const count=items.length;
-      const levelSpace=Math.max(60,Math.min(112,Math.floor((STAGE.height-220)/Math.max(1,count))));
-      const total=(count-1)*levelSpace;
-      const startY=centerY-total/2;
-      const x=clampNodeX(baseX+depth*levelGap);
-      items.forEach((item,idx)=>{
-        item.node.x=x;
-        item.node.y=clampNodeY(startY+idx*levelSpace);
-      });
+    const targetPos=new Map();
+    graph.nodes.forEach((node)=>{
+      targetPos.set(node.id, { x:Number(node.x||0), y:Number(node.y||0) });
     });
 
-    renderTree();
-    fitMindView();
-    toast('\u5df2\u81ea\u52a8\u6574\u7406\u5bfc\u56fe\u5e03\u5c40');
+    animateMindLayoutTransition(graph,beforePos,targetPos,280,options);
   }
-
-  function pickTypedChild(children,targetType){ const list=Array.isArray(children)?children:[]; return list.find(ch=>String(ch.type||'')===targetType)||list.find(ch=>inferNodeType(ch.title,ch.type||'normal')===targetType)||null; }
+function pickTypedChild(children,targetType){ const list=Array.isArray(children)?children:[]; return list.find(ch=>String(ch.type||'')===targetType)||list.find(ch=>inferNodeType(ch.title,ch.type||'normal')===targetType)||null; }
   function collectNodeContent(graph,node,expectedType){
     if(!graph||!node) return '';
 
@@ -1830,7 +2578,7 @@
     return title;
   }
   function extractCasesFromGraph(caseObj){ const graph=ensureGraphData(caseObj); if(!graph) return []; const fallbackList=Array.isArray(caseObj.cases)?caseObj.cases:[]; const fallbackMap={}; fallbackList.forEach((item)=>{ const key=String((item||{}).title||'').trim(); if(key&&!fallbackMap[key]) fallbackMap[key]=item;}); const sorted=sortNodesByPosition(graph.nodes.filter(n=>n.type!=='root')); const out=[]; sorted.forEach((node,idx)=>{ const children=getChildren(graph,node.id); if(!children.length) return; const preNode=pickTypedChild(children,'precondition'); const stepNode=pickTypedChild(children,'steps'); const expectedNode=pickTypedChild(children,'expected'); if(!preNode||!stepNode||!expectedNode) return; const title=String(node.title||'').trim()||('??'+(idx+1)); const old=fallbackMap[title]||{}; const precondition=collectNodeContent(graph,preNode,'precondition'); const expected=collectNodeContent(graph,expectedNode,'expected'); const steps=collectNodeContent(graph,stepNode,'steps'); out.push({id:String(old.id||('fc_'+Date.now().toString(16)+'_'+idx)),title,module:String(old.module||'').trim(),priority:String(old.priority||'P2').trim()||'P2',tags:String(old.tags||'').trim(),precondition,expected,steps,created_at:String(old.created_at||nowText()),updated_at:nowText()});}); return out; }
-  function syncCasesFromGraph(silent){ if(!S.cur) return false; const generated=extractCasesFromGraph(S.cur); if(!generated.length){ if(!silent) toast('导图中未识别到完整案例（需包含：前置条件/操作步骤/预期结果）'); return false;} const normalized=[]; generated.forEach((item,idx)=>normalized.push(normalizeEntry(item,idx+1,item))); S.cur.cases=sortEntriesDesc(normalized); S.openEntryId=S.cur.cases[0].id; S.openIds={}; S.openIds[S.cur.cases[0].id]=true; bind(); renderLeftList(); if(!silent) toast('已从导图生成'+S.cur.cases.length+'条案例'); return true; }
+  function syncCasesFromGraph(silent){ if(!S.cur) return false; const generated=extractCasesFromGraph(S.cur); if(!generated.length){ if(!silent) toast('导图中未识别到完整案例（需包含：前置条件/操作步骤/预期结果）'); return false;} const normalized=[]; generated.forEach((item,idx)=>normalized.push(normalizeEntry(item,idx+1,item))); S.cur.cases=sortEntriesDesc(normalized); S.openEntryId=S.cur.cases[0].id; bind(); renderLeftList(); if(!silent) toast('已从导图生成'+S.cur.cases.length+'条案例'); return true; }
   function formToMind(){ if(!S.cur) return; collectRoot(); S.cur.mind_graph=graphFromCases(S.cur); S.cur.mind=graphToLegacyMind(S.cur.mind_graph); const root=S.cur.mind_graph.nodes.find(n=>n.type==='root'); S.sel=root?root.id:'root'; renderTree(); fitMindView(); toast('已从表单生成导图'); }
   function mindToForm(){ const ok=syncCasesFromGraph(false); if(ok) return; const entry=currentEntry(); if(!entry){ toast('\u8bf7\u5148\u9009\u62e9\u6216\u65b0\u5efa\u4e00\u4e2a\u6848\u4f8b'); return; } const graph=getGraph(); if(!graph){ toast('\u5bfc\u56fe\u6570\u636e\u4e3a\u7a7a'); return; } const leaves=[]; const childMap=new Map(); graph.edges.forEach(e=>{ if(!childMap.has(e.from)) childMap.set(e.from,[]); childMap.get(e.from).push(e.to); }); const nodeMap=new Map(); graph.nodes.forEach(n=>nodeMap.set(n.id,n)); function walk(id){ const children=(childMap.get(id)||[]).map(cid=>nodeMap.get(cid)).filter(Boolean); if(!children.length){ const node=nodeMap.get(id); if(node && node.type!=='root'){ const t=String(node.title||'').trim(); if(t) leaves.push(t); } return; } children.sort((a,b)=>(a.y-b.y)||(a.x-b.x)).forEach(c=>walk(c.id)); } const root=graph.nodes.find(n=>n.type==='root')||graph.nodes[0]; if(root) walk(root.id); entry.steps=leaves.join('\\n').trim(); entry.updated_at=nowText(); bind(); toast('\u5df2\u4ece\u5bfc\u56fe\u63d0\u53d6\u6b65\u9aa4\u5e76\u5199\u5165\u5f53\u524d\u6848\u4f8b'); }
 
@@ -1854,6 +2602,16 @@
   }
 
   R.q.oninput = () => load().catch(e => toast(e.message || '加载失败'));
+  if(R.openRepo){
+    R.openRepo.onclick = () => {
+      chooseRepoCasePath()
+        .then((path) => {
+          if(!path) return;
+          return openRepoCase(path);
+        })
+        .catch(e => toast(e.message || '仓库加载失败'));
+    };
+  }
   E('new').onclick = () => createCase().catch(e => toast(e.message || '创建失败'));
   E('save').onclick = () => saveCase().catch(e => toast(e.message || '保存失败'));
   E('del').onclick = () => delCase().catch(e => toast(e.message || '删除失败'));
@@ -1863,7 +2621,6 @@
   R.entrySwitch.onchange = () => {
     if(!S.cur) return;
     S.openEntryId = String(R.entrySwitch.value || '');
-    if(S.openEntryId) S.openIds[S.openEntryId] = true;
     renderEntryList();
   };
 
@@ -1884,11 +2641,6 @@
     const entryId = String(btn.getAttribute('data-entry-id') || '');
     if(!entryId) return;
     S.openEntryId = entryId;
-    if(S.openIds[entryId]){
-      delete S.openIds[entryId];
-    } else {
-      S.openIds[entryId] = true;
-    }
     renderEntrySwitch();
     renderEntryList();
   });
@@ -1908,6 +2660,13 @@
     S.cur = normalizeCase({ name:'未命名在线案例' });
     bind();
     try {
+      const params = new URLSearchParams(window.location.search || '');
+      const repoPath = String(params.get('repo_path') || '').trim();
+      if(repoPath){
+        await openRepoCase(repoPath);
+        return;
+      }
+
       await load();
       if(S.list.length) await openCase(S.list[0].id);
     } catch (e) {

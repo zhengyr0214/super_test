@@ -9,6 +9,7 @@ import pandas as pd
 
 
 from config.logging_config import setup_logging
+from config.runtime_paths import BUGS_FILE, NAOTU_DIR, VERSIONS_FILE, REQUIREMENTS_FILE, WORD_FILE
 
 # 在程序最开始配置日志
 setup_logging(
@@ -21,11 +22,11 @@ setup_logging(
 logger = logging.getLogger(__name__)
 
 # 数据存储文件
-bug = '/home/tdops/python/super_test_new/src/file/bugs.json'
-anli = '/home/tdops/python/super_test_new/src/naotu-file'
-versions = '/home/tdops/python/super_test_new/src/file/versions.txt'
-requirementsfile = '/home/tdops/python/super_test_new/src/file/requirements.txt'
-word = "/home/tdops/python/super_test_new/src/file/word.txt"
+bug = os.fspath(BUGS_FILE)
+anli = os.fspath(NAOTU_DIR)
+versions = os.fspath(VERSIONS_FILE)
+requirementsfile = os.fspath(REQUIREMENTS_FILE)
+word = os.fspath(WORD_FILE)
 
 
 #案例
@@ -40,7 +41,7 @@ def get_files_in_directory(directory):
             # 获取文件的完整路径
             file_path = os.path.join(root, file)
             file_list.append(file_path)
-    logger.info("文件路径",file_list)
+    logger.info("文件路径: %s", file_list)
     return file_list
 
 def count_expected_results(directory):

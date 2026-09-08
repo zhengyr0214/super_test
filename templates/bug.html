@@ -503,6 +503,24 @@
             cursor: default;
         }
 
+        .requirement-link {
+            display: inline-block;
+            max-width: 100%;
+            line-height: 36px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .requirement-link:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
     </style>
 </head>
 <body>
@@ -556,6 +574,7 @@
                             <th class="col-150">所属模块</th>
                             <th class="col-250">标题</th>
                             <th class="col-80">状态</th>
+                            <th class="col-150">关联需求</th>
                             <th class="col-200">操作步骤</th>
                             <th class="col-200">预期结果</th>
                             <th class="col-100">反馈时间</th>
@@ -623,6 +642,12 @@
                                 <option value="修复中">修复中</option>
                                 <option value="验证中">验证中</option>
                                 <option value="关闭">关闭</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>关联需求 *</label>
+                            <select id="bugRequirement" class="form-control" required>
+                                <option value="">请选择关联需求</option>
                             </select>
                         </div>
                     </div>
@@ -721,6 +746,29 @@
     </div>
 
     <script>
+function uiToast(message, type = 'info') {
+    if (window.SysUI && typeof window.SysUI.toast === 'function') {
+        window.SysUI.toast(message, type, 2200);
+        return;
+    }
+    if (typeof showNotification === 'function' && showNotification !== uiToast) {
+        showNotification(String(message || ''), type === 'error' ? 'error' : 'success');
+        return;
+    }
+    if (typeof showMessage === 'function' && showMessage !== uiToast) {
+        showMessage(String(message || ''), type);
+        return;
+    }
+    if (typeof showMsg === 'function' && showMsg !== uiToast) {
+        showMsg(String(message || ''), type === 'info' ? 'success' : type);
+        return;
+    }
+    console.warn(message);
+}
+
+
+        const API_BASE_URL = '/api';
+
         // 初始化数据
         let currentPage = 1;
         let pageSize = 5;
@@ -730,6 +778,7 @@
         let filteredBugs = null;
         let currentImages = []; // 当前编辑的图片列表
         let imagesToDelete = []; // 标记要删除的图片
+        let requirementOptions = []; // 需求下拉选项
 
         // 更新翻页插件
         function updatePagination(needRenderBugTable = true) {
@@ -784,6 +833,18 @@
         // DOM 加载完成后执行
         document.addEventListener('DOMContentLoaded', function() {
             console.log('DOM已加载，开始绑定事件...');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const presetQuery = decodeURIComponent(urlParams.get('q') || urlParams.get('requirement') || '').trim();
+            if (presetQuery) {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.value = presetQuery;
+                }
+            }
+
+            // 加载需求下拉
+            fetchRequirements();
 
             // 从后端加载数据
             fetchBugs();
@@ -907,7 +968,7 @@
                     startBtn.disabled = false;
                     console.log('文件格式正确，启用开始导入按钮');
                 } else {
-                    alert('请选择Excel文件（.xlsx 或 .xls 格式）');
+                    uiToast('请选择Excel文件（.xlsx 或 .xls 格式）');
                     event.target.value = '';
                     startBtn.disabled = true;
                     console.log('文件格式不正确');
@@ -926,7 +987,7 @@
             const file = fileInput.files[0];
 
             if (!file) {
-                alert('请先选择Excel文件');
+                uiToast('请先选择Excel文件');
                 console.log('没有选择文件');
                 return;
             }
@@ -965,7 +1026,7 @@
             console.log('准备发送请求到后端...');
 
             // 发送到后端
-            fetch('http://10.58.12.85:5001/api/import_excel', {
+            fetch(`${API_BASE_URL}/import_excel`, {
                 method: 'POST',
                 body: formData
             })
@@ -1041,9 +1102,52 @@
             });
         }
 
+        // 获取需求列表（用于关联需求下拉）
+        function fetchRequirements() {
+            return fetch(`${API_BASE_URL}/requirements`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('获取需求失败');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const requirementData = Array.isArray(data?.data) ? data.data : [];
+                    requirementOptions = requirementData
+                        .map(item => ({
+                            id: Number(item.id),
+                            title: String(item.title || '').trim()
+                        }))
+                        .filter(item => Number.isFinite(item.id) && item.id > 0 && item.title);
+                    renderRequirementOptions();
+                    return requirementOptions;
+                })
+                .catch(error => {
+                    console.error('获取需求列表失败:', error);
+                    requirementOptions = [];
+                    renderRequirementOptions();
+                    return [];
+                });
+        }
+
+        function renderRequirementOptions() {
+            const select = document.getElementById('bugRequirement');
+            if (!select) return;
+
+            const oldValue = select.value;
+            const optionsHtml = requirementOptions
+                .map(item => `<option value="${item.id}">${item.title}</option>`)
+                .join('');
+            select.innerHTML = `<option value="">请选择关联需求</option>${optionsHtml}`;
+
+            if (oldValue && requirementOptions.some(item => String(item.id) === String(oldValue))) {
+                select.value = oldValue;
+            }
+        }
+
         // 获取BUG数据
         function fetchBugs() {
-            fetch('http://10.58.12.85:5001/api/get_bug')
+            fetch(`${API_BASE_URL}/get_bug`)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error('网络响应不正常');
@@ -1060,10 +1164,17 @@
                     // 确保每个bug都有images数组
                     bugs.forEach(bug => {
                         if (!bug.images) bug.images = [];
+                        if (!Object.prototype.hasOwnProperty.call(bug, 'requirementId')) bug.requirementId = null;
+                        if (!Object.prototype.hasOwnProperty.call(bug, 'requirementTitle')) bug.requirementTitle = '';
                     });
 
-                    updateStats();
-                    renderBugTable();
+                    const query = String(document.getElementById('searchInput')?.value || '').trim();
+                    if (query) {
+                        filterBugs(query);
+                    } else {
+                        updateStats();
+                        renderBugTable();
+                    }
                 })
                 .catch(error => {
                     console.error('获取BUG数据失败:', error);
@@ -1073,8 +1184,13 @@
                         return new Date(b.feedbackDate) - new Date(a.feedbackDate);
                     });
                     filteredBugs = null;
-                    updateStats();
-                    renderBugTable();
+                    const query = String(document.getElementById('searchInput')?.value || '').trim();
+                    if (query) {
+                        filterBugs(query);
+                    } else {
+                        updateStats();
+                        renderBugTable();
+                    }
                 });
         }
 
@@ -1086,6 +1202,8 @@
                     module: "用户管理",
                     title: "搜索功能不工作",
                     status: "待确认",
+                    requirementId: 1,
+                    requirementTitle: "用户登录功能优化",
                     operationSteps: "在搜索框输入内容，点击搜索按钮",
                     expectedResult: "应该显示匹配的结果",
                     feedbackDate: "2023-10-01",
@@ -1097,6 +1215,8 @@
                     module: "订单系统",
                     title: "页面加载缓慢",
                     status: "修复中",
+                    requirementId: 2,
+                    requirementTitle: "支付流程重构",
                     operationSteps: "打开页面，观察加载时间",
                     expectedResult: "页面应在3秒内加载完成",
                     feedbackDate: "2023-10-02",
@@ -1108,6 +1228,8 @@
                     module: "支付模块",
                     title: "表单提交失败",
                     status: "验证中",
+                    requirementId: 3,
+                    requirementTitle: "数据导出功能",
                     operationSteps: "填写表单并点击提交按钮",
                     expectedResult: "表单应成功提交并显示确认信息",
                     feedbackDate: "2023-10-03",
@@ -1128,10 +1250,18 @@
                 const bug = bugs.find(b => b.id === id);
                 if (bug) {
                     currentEditId = id;
+                    renderRequirementOptions();
                     document.getElementById('bugId').value = bug.id;
                     document.getElementById('module').value = bug.module || '';
                     document.getElementById('bugTitle').value = bug.title;
                     document.getElementById('bugStatus').value = bug.status;
+                    const requirementSelect = document.getElementById('bugRequirement');
+                    if (requirementSelect) {
+                        if (bug.requirementId && !requirementOptions.some(item => item.id === Number(bug.requirementId)) && bug.requirementTitle) {
+                            requirementSelect.insertAdjacentHTML('beforeend', `<option value="${bug.requirementId}">${bug.requirementTitle}</option>`);
+                        }
+                        requirementSelect.value = bug.requirementId ? String(bug.requirementId) : '';
+                    }
                     document.getElementById('operationSteps').value = bug.operationSteps;
                     document.getElementById('expectedResult').value = bug.expectedResult;
                     document.getElementById('feedbackDate').value = bug.feedbackDate;
@@ -1146,8 +1276,10 @@
                 // 新增模式
                 modalTitle.textContent = '新增BUG';
                 currentEditId = null;
+                renderRequirementOptions();
                 document.getElementById('bugForm').reset();
                 document.getElementById('feedbackDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('bugRequirement').value = '';
 
                 // 清空图片
                 currentImages = [];
@@ -1168,14 +1300,14 @@
         function handleImageUpload(event) {
             const files = event.target.files;
             if (currentImages.length + files.length > 5) {
-                alert('最多只能上传5张图片');
+                uiToast('最多只能上传5张图片');
                 return;
             }
 
             for (let i = 0; i < files.length; i++) {
                 const file = files[i];
                 if (file.size > 5 * 1024 * 1024) { // 5MB限制
-                    alert(`图片 ${file.name} 超过5MB限制`);
+                    uiToast(`图片 ${file.name} 超过5MB限制`);
                     continue;
                 }
 
@@ -1236,10 +1368,24 @@
                 return;
             }
 
+            const requirementSelect = document.getElementById('bugRequirement');
+            const requirementIdValue = requirementSelect ? requirementSelect.value : '';
+            const requirementTitleValue = requirementSelect && requirementSelect.selectedIndex >= 0
+                ? requirementSelect.options[requirementSelect.selectedIndex].text.trim()
+                : '';
+
+            if (!requirementIdValue) {
+                uiToast('请先关联需求');
+                requirementSelect?.focus();
+                return;
+            }
+
             const bugData = {
                 module: document.getElementById('module').value,
                 title: document.getElementById('bugTitle').value,
                 status: document.getElementById('bugStatus').value,
+                requirementId: Number(requirementIdValue),
+                requirementTitle: requirementTitleValue,
                 operationSteps: document.getElementById('operationSteps').value,
                 expectedResult: document.getElementById('expectedResult').value,
                 feedbackDate: document.getElementById('feedbackDate').value,
@@ -1255,11 +1401,11 @@
             let apiUrl, method;
             if (currentEditId) {
                 // 编辑
-                apiUrl = `http://10.58.12.85:5001/api/update_bug/${currentEditId}`;
+                apiUrl = `${API_BASE_URL}/update_bug/${currentEditId}`;
                 method = 'PUT';
             } else {
                 // 新增
-                apiUrl = 'http://10.58.12.85:5001/api/add_bug';
+                apiUrl = `${API_BASE_URL}/add_bug`;
                 method = 'POST';
             }
 
@@ -1326,7 +1472,7 @@
                                 id: currentEditId
                             };
                         }
-                        alert('BUG信息已更新！');
+                        uiToast('BUG信息已更新！');
                     } else {
                         // 添加新BUG
                         const newBug = {
@@ -1334,7 +1480,7 @@
                             id: data.id || Date.now()
                         };
                         bugs.push(newBug);
-                        alert(`BUG #${data.id} 已成功登记！`);
+                        uiToast(`BUG #${data.id} 已成功登记！`);
                     }
 
                     // 重新排序并更新UI
@@ -1365,14 +1511,14 @@
                                 id: currentEditId
                             };
                         }
-                        alert('BUG信息已更新（本地模式）！');
+                        uiToast('BUG信息已更新（本地模式）！');
                     } else {
                         const newBug = {
                             ...bugData,
                             id: Date.now()
                         };
                         bugs.push(newBug);
-                        alert(`BUG #${newBug.id} 已成功登记（本地模式）！`);
+                        uiToast(`BUG #${newBug.id} 已成功登记（本地模式）！`);
                     }
 
                     // 重新排序并更新UI
@@ -1441,8 +1587,13 @@
                 const operationSteps = String(bug.operationSteps || '');
                 const expectedResult = String(bug.expectedResult || '');
                 const handler = String(bug.handler || '');
+                const requirementTitle = String(bug.requirementTitle || '未关联');
+                const requirementId = Number(bug.requirementId || 0);
                 const images = bug.images || [];
                 const feedbackDate = formatDate(bug.feedbackDate);
+                const requirementLink = requirementId > 0
+                    ? `<a class="requirement-link" href="xuqiu.html?requirementId=${encodeURIComponent(requirementId)}&requirement=${encodeURIComponent(requirementTitle)}">${requirementTitle}</a>`
+                    : `<span class="cell-title" title="${requirementTitle}">${requirementTitle}</span>`;
 
                 // 使用B页面的简单方式：直接创建带title属性的span
                 row.innerHTML = `
@@ -1458,6 +1609,7 @@
                         </span>
                     </td>
                     <td><span class="status-badge ${statusClass}">${bug.status}</span></td>
+                    <td>${requirementLink}</td>
                     <td>
                         <span class="cell-title" title="${operationSteps}">
                             ${operationSteps.length > 30 ? operationSteps.substring(0, 30) + '...' : operationSteps}
@@ -1515,9 +1667,11 @@
                 const title = String(bug.title || '');
                 const handler = String(bug.handler || '');
                 const module = String(bug.module || '');
+                const requirementTitle = String(bug.requirementTitle || '');
                 return title.toLowerCase().includes(lowerQuery) ||
                        handler.toLowerCase().includes(lowerQuery) ||
-                       module.toLowerCase().includes(lowerQuery);
+                       module.toLowerCase().includes(lowerQuery) ||
+                       requirementTitle.toLowerCase().includes(lowerQuery);
             });
 
             currentPage = 1;

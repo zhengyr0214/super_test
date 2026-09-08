@@ -5,7 +5,7 @@ import json
 import uuid
 import re
 from datetime import datetime
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 
 from services.anli import UPLOAD_FOLDER as CASE_REPO_ROOT
 
@@ -17,6 +17,12 @@ CASE_MODE_FORM = 'form'
 CASE_MODE_MIND = 'mind'
 VALID_CASE_MODES = {CASE_MODE_FORM, CASE_MODE_MIND}
 
+MIND_STAGE_WIDTH = 8000.0
+MIND_STAGE_HEIGHT = 5000.0
+MIND_BOUND_X_PADDING = 12.0
+MIND_BOUND_BOTTOM_PADDING = 12.0
+MIND_BOUND_TOP_DEFAULT = -320.0
+MIND_BOUND_TOP_MIN = -40000.0
 
 def _normalize_case_mode(value, fallback=CASE_MODE_FORM):
     raw = str(value or '').strip().lower()
@@ -51,6 +57,371 @@ def _safe_filename(text):
 
 def _case_file(case_id):
     return os.path.join(ONLINE_CASES_DIR, '{}.json'.format(case_id))
+
+
+def _read_json_file(path, default=None):
+    fallback = default if default is not None else {}
+    try:
+        with open(path, 'r', encoding='utf-8') as file_obj:
+            data = json.load(file_obj)
+        return data if isinstance(data, dict) else fallback
+    except Exception:
+        return fallback
+
+
+def _normalize_repo_relative_path(raw_path):
+    text = str(raw_path or '').strip().replace('\\', '/').replace('//', '/')
+    return text.lstrip('/')
+
+
+def _resolve_repo_case_path(raw_path):
+    rel_path = _normalize_repo_relative_path(raw_path)
+    if not rel_path:
+        raise ValueError('缺少案例仓库文件路径')
+
+    ext = os.path.splitext(rel_path)[1].lower().lstrip('.')
+    if ext not in {'json', 'xlsx', 'xmind'}:
+        raise ValueError('仅支持加载 JSON / XLSX / XMIND 案例文件')
+
+    candidate = os.path.normpath(os.path.join(CASE_REPO_ROOT, rel_path))
+    repo_root = os.path.normpath(CASE_REPO_ROOT)
+    try:
+        is_inside = os.path.commonpath([candidate, repo_root]) == repo_root
+    except Exception:
+        is_inside = False
+
+    if not is_inside:
+        raise ValueError('仓库文件路径非法')
+
+    return candidate, rel_path.replace('\\', '/'), ext
+
+
+def _resolve_repo_json_path(raw_path):
+    candidate, rel_path, ext = _resolve_repo_case_path(raw_path)
+    if ext != 'json':
+        raise ValueError('仅支持加载JSON案例文件')
+    return candidate, rel_path
+
+
+def _cell_text(value):
+    if value is None:
+        return ''
+    if isinstance(value, str):
+        return value.strip()
+    return str(value).strip()
+
+
+def _pick_repo_sync_path(source_relative_path):
+    rel = _normalize_repo_relative_path(source_relative_path)
+    if not rel:
+        return ''
+    if rel.lower().endswith('.json'):
+        return rel
+
+    base, _ = os.path.splitext(rel)
+    return base + '.json'
+
+
+def _priority_to_p(value):
+    text = str(value or '').strip().lower()
+    if not text:
+        return 'P2'
+    if text in {'p0', '0', '高', 'highest', 'critical'}:
+        return 'P0'
+    if text in {'p1', '1', '中高', 'high'}:
+        return 'P1'
+    if text in {'p2', '2', '中', 'medium'}:
+        return 'P2'
+    if text in {'p3', '3', '低', 'low'}:
+        return 'P3'
+    return 'P2'
+
+
+def _extract_repo_cases_from_xmind(project_data):
+    source = project_data if isinstance(project_data, dict) else {}
+    modules = source.get('modules') if isinstance(source.get('modules'), list) else []
+    cases = []
+
+    def walk(nodes, module_path=''):
+        node_list = nodes if isinstance(nodes, list) else []
+        for node in node_list:
+            if not isinstance(node, dict):
+                continue
+
+            node_type = str(node.get('type') or '').strip().lower()
+            title = str(node.get('title') or node.get('name') or '').strip()
+            current_path = str(node.get('full_path') or '').strip()
+            next_module_path = module_path
+            if node_type == 'module':
+                next_module_path = current_path or title or module_path
+
+            if node_type == 'test_case':
+                preconditions = node.get('preconditions') if isinstance(node.get('preconditions'), list) else []
+                steps = node.get('steps') if isinstance(node.get('steps'), list) else []
+                expected_results = node.get('expected_results') if isinstance(node.get('expected_results'), list) else []
+
+                def to_lines(items):
+                    out = []
+                    for item in items:
+                        text = _cell_text(item)
+                        if text:
+                            out.append(text)
+                    return out
+
+                pre_lines = to_lines(preconditions)
+                step_lines = to_lines(steps)
+                expected_lines = to_lines(expected_results)
+
+                cases.append({
+                    'title': title or '案例{}'.format(len(cases) + 1),
+                    'module': next_module_path,
+                    'priority': _priority_to_p(node.get('priority')),
+                    'tags': '',
+                    'precondition': '\n'.join(pre_lines),
+                    'steps': '\n'.join(step_lines),
+                    'expected': '\n'.join(expected_lines),
+                })
+
+            children = node.get('children') if isinstance(node.get('children'), list) else []
+            if children:
+                walk(children, next_module_path)
+
+    walk(modules, '')
+    return cases
+
+
+def _repo_payload_from_xmind(repo_file_path, repo_relative_path):
+    try:
+        from services import xmind as xmind_service
+    except Exception as exc:
+        raise ValueError('缺少XMind解析能力: {}'.format(exc))
+
+    filename = os.path.basename(repo_file_path)
+    project_data = xmind_service.parse_xmind_content(str(repo_file_path), filename)
+    cases = _extract_repo_cases_from_xmind(project_data)
+    case_name = _pick_repo_case_name({'name': project_data.get('name') if isinstance(project_data, dict) else ''}, repo_relative_path)
+
+    return {
+        'meta': {
+            'name': case_name,
+            'mode': CASE_MODE_MIND,
+        },
+        'mode': CASE_MODE_MIND,
+        'cases': cases,
+        'form': {},
+        'mind': {},
+        'mind_graph': {}
+    }
+
+
+def _repo_payload_from_xlsx(repo_file_path, repo_relative_path):
+    try:
+        workbook = load_workbook(filename=repo_file_path, read_only=True, data_only=True)
+    except Exception as exc:
+        raise ValueError('XLSX文件解析失败: {}'.format(exc))
+
+    header_alias = {
+        '案例标题': 'title', '标题': 'title', '用例标题': 'title', '测试标题': 'title', 'case title': 'title',
+        '模块': 'module', '所属模块': 'module', 'module': 'module',
+        '优先级': 'priority', 'priority': 'priority',
+        '标签': 'tags', 'tag': 'tags', 'tags': 'tags',
+        '前置条件': 'precondition', '前置': 'precondition', 'precondition': 'precondition',
+        '操作步骤': 'steps', '步骤': 'steps', 'step': 'steps', 'steps': 'steps',
+        '预期结果': 'expected', '预期': 'expected', 'expected': 'expected'
+    }
+
+    cases = []
+    try:
+        for sheet_name in workbook.sheetnames:
+            sheet = workbook[sheet_name]
+            rows = list(sheet.iter_rows(values_only=True))
+            if not rows:
+                continue
+
+            header_idx = -1
+            header_map = {}
+            for idx, row in enumerate(rows):
+                values = [str(v).strip() if v is not None else '' for v in row]
+                if not any(values):
+                    continue
+                mapped = {}
+                for col_idx, col_name in enumerate(values):
+                    key = header_alias.get(col_name.lower() if col_name else '', None)
+                    if not key:
+                        key = header_alias.get(col_name, None)
+                    if key:
+                        mapped[key] = col_idx
+                if mapped and ('title' in mapped or 'steps' in mapped or 'expected' in mapped or 'precondition' in mapped):
+                    header_idx = idx
+                    header_map = mapped
+                    break
+
+            if header_idx < 0:
+                continue
+
+            for row in rows[header_idx + 1:]:
+                if not row:
+                    continue
+
+                def col_value(key):
+                    col = header_map.get(key, -1)
+                    if col < 0 or col >= len(row):
+                        return ''
+                    return _cell_text(row[col])
+
+                title = col_value('title')
+                module = col_value('module') or sheet_name
+                priority = _priority_to_p(col_value('priority'))
+                tags = col_value('tags')
+                precondition = col_value('precondition')
+                steps = col_value('steps')
+                expected = col_value('expected')
+
+                if not any([title, precondition, steps, expected, tags]):
+                    continue
+
+                cases.append({
+                    'title': title or '案例{}'.format(len(cases) + 1),
+                    'module': module,
+                    'priority': priority,
+                    'tags': tags,
+                    'precondition': precondition,
+                    'steps': steps,
+                    'expected': expected,
+                })
+    finally:
+        try:
+            workbook.close()
+        except Exception:
+            pass
+
+    case_name = _pick_repo_case_name({}, repo_relative_path)
+    return {
+        'meta': {
+            'name': case_name,
+            'mode': CASE_MODE_FORM,
+        },
+        'mode': CASE_MODE_FORM,
+        'cases': cases,
+        'form': {},
+        'mind': {},
+        'mind_graph': {}
+    }
+
+
+def _load_repo_payload_by_file(repo_file_path, repo_relative_path, file_ext):
+    ext = str(file_ext or '').strip().lower()
+    if ext == 'json':
+        payload = _read_json_file(repo_file_path, None)
+        if not isinstance(payload, dict):
+            raise ValueError('仓库JSON文件格式不正确')
+        return payload
+    if ext == 'xmind':
+        return _repo_payload_from_xmind(repo_file_path, repo_relative_path)
+    if ext == 'xlsx':
+        return _repo_payload_from_xlsx(repo_file_path, repo_relative_path)
+
+    raise ValueError('不支持的仓库文件类型: {}'.format(ext or '-'))
+
+
+def _pick_repo_case_mode(source):
+    payload = source if isinstance(source, dict) else {}
+    meta = payload.get('meta') if isinstance(payload.get('meta'), dict) else {}
+
+    raw_mode = str(payload.get('mode') or meta.get('mode') or '').strip().lower()
+    if raw_mode in VALID_CASE_MODES:
+        return raw_mode
+
+    graph = payload.get('mind_graph') if isinstance(payload.get('mind_graph'), dict) else {}
+    graph_nodes = graph.get('nodes') if isinstance(graph.get('nodes'), list) else []
+    if len(graph_nodes) > 1:
+        return CASE_MODE_MIND
+
+    mind = payload.get('mind') if isinstance(payload.get('mind'), dict) else {}
+    mind_children = mind.get('children') if isinstance(mind.get('children'), list) else []
+    if mind_children:
+        return CASE_MODE_MIND
+
+    return CASE_MODE_FORM
+
+
+def _pick_repo_case_name(source, relative_path):
+    payload = source if isinstance(source, dict) else {}
+    meta = payload.get('meta') if isinstance(payload.get('meta'), dict) else {}
+    raw_name = str(
+        payload.get('name')
+        or meta.get('name')
+        or os.path.splitext(os.path.basename(str(relative_path or '').replace('\\', '/')))[0]
+        or '未命名在线案例'
+    ).strip()
+    return raw_name or '未命名在线案例'
+
+
+def _find_online_case_id_by_repo_path(repo_path):
+    target = _normalize_repo_relative_path(repo_path)
+    if not target:
+        return ''
+
+    for filename in os.listdir(ONLINE_CASES_DIR):
+        if not filename.endswith('.json'):
+            continue
+
+        file_path = os.path.join(ONLINE_CASES_DIR, filename)
+        if not os.path.isfile(file_path):
+            continue
+
+        item = _read_json_file(file_path, {})
+        if not isinstance(item, dict) or item.get('deleted'):
+            continue
+
+        current = _normalize_repo_relative_path(item.get('repo_source_path') or item.get('last_sync_path') or '')
+        if current and current == target:
+            return str(item.get('id') or filename.replace('.json', '')).strip()
+
+    return ''
+
+
+def _build_online_case_from_repo_payload(repo_payload, relative_path, case_id=None, fallback_created_at='', sync_path=''):
+    source = repo_payload if isinstance(repo_payload, dict) else {}
+    mode = _pick_repo_case_mode(source)
+    name = _pick_repo_case_name(source, relative_path)
+
+    resolved_case_id = str(case_id or '').strip() or 'oc_{}_{}'.format(datetime.now().strftime('%Y%m%d%H%M%S'), uuid.uuid4().hex[:6])
+    case_data = _default_case(name=name, case_id=resolved_case_id, mode=mode)
+
+    source_cases = source.get('cases')
+    if isinstance(source_cases, list) and source_cases:
+        case_data['cases'] = source_cases
+    elif isinstance(source.get('form'), dict) and source.get('form'):
+        case_data['cases'] = [source.get('form')]
+
+    _normalize_cases_collection(case_data)
+
+    mind = source.get('mind') if isinstance(source.get('mind'), dict) else {}
+    if not isinstance(mind, dict):
+        mind = {}
+    if not mind.get('id'):
+        mind['id'] = 'root'
+    if not mind.get('title'):
+        mind['title'] = str(name or '测试场景')
+    if not isinstance(mind.get('children'), list):
+        mind['children'] = []
+
+    case_data['name'] = name
+    case_data['mode'] = mode
+    case_data['mind'] = mind
+    case_data['mind_graph'] = _normalize_mind_graph_payload(
+        source.get('mind_graph') if isinstance(source.get('mind_graph'), dict) else {},
+        fallback_title=str(mind.get('title') or name or '测试场景'),
+        fallback_root_id=str(mind.get('id') or 'root')
+    )
+    case_data['deleted'] = False
+    case_data['repo_source_path'] = relative_path
+    case_data['last_sync_path'] = _normalize_repo_relative_path(sync_path or relative_path)
+    if fallback_created_at:
+        case_data['created_at'] = str(fallback_created_at)
+    case_data['updated_at'] = _now_text()
+    return case_data
 
 
 def _sort_cases_desc(cases):
@@ -176,6 +547,21 @@ def _normalize_mind_graph_payload(raw, fallback_title='测试场景', fallback_r
 
     nodes = []
     seen = set()
+    source_min_y = None
+    for item in source_nodes:
+        if not isinstance(item, dict):
+            continue
+        try:
+            raw_y = float(item.get('y'))
+        except Exception:
+            continue
+        if source_min_y is None or raw_y < source_min_y:
+            source_min_y = raw_y
+
+    dynamic_top_limit = MIND_BOUND_TOP_DEFAULT
+    if source_min_y is not None:
+        dynamic_top_limit = min(MIND_BOUND_TOP_DEFAULT, float(source_min_y) - 420.0)
+        dynamic_top_limit = max(MIND_BOUND_TOP_MIN, dynamic_top_limit)
 
     for item in source_nodes:
         if not isinstance(item, dict):
@@ -209,13 +595,23 @@ def _normalize_mind_graph_payload(raw, fallback_title='测试场景', fallback_r
         except Exception:
             y = 320.0
 
-        x = max(40.0, min(7960.0, x))
-        y = max(40.0, min(4960.0, y))
+        x = max(MIND_BOUND_X_PADDING, min(MIND_STAGE_WIDTH - MIND_BOUND_X_PADDING, x))
+        y = max(dynamic_top_limit, min(MIND_STAGE_HEIGHT - MIND_BOUND_BOTTOM_PADDING, y))
+        collapsed_raw = item.get('collapsed')
+        if isinstance(collapsed_raw, bool):
+            collapsed = collapsed_raw
+        elif isinstance(collapsed_raw, (int, float)):
+            collapsed = bool(collapsed_raw)
+        elif isinstance(collapsed_raw, str):
+            collapsed = collapsed_raw.strip().lower() in {'1', 'true', 'yes', 'on'}
+        else:
+            collapsed = False
 
         nodes.append({
             'id': node_id,
             'title': title,
             'type': node_type,
+            'collapsed': collapsed,
             'x': x,
             'y': y,
         })
@@ -226,17 +622,24 @@ def _normalize_mind_graph_payload(raw, fallback_title='测试场景', fallback_r
         if node.get('type') == 'root':
             root = node
             break
+    if root is not None:
+        root['collapsed'] = False
+
     if root is None:
         for node in nodes:
             if node.get('id') == 'root':
                 root = node
                 node['type'] = 'root'
                 break
+    if root is not None:
+        root['collapsed'] = False
+
     if root is None:
         root = {
             'id': str(fallback_root_id or 'root'),
             'title': str(fallback_title or '测试场景'),
             'type': 'root',
+            'collapsed': False,
             'x': 420.0,
             'y': 240.0,
         }
@@ -342,6 +745,7 @@ def _default_case(name, case_id, mode=CASE_MODE_FORM):
         'created_at': now,
         'updated_at': now,
         'deleted': False,
+        'repo_source_path': '',
         'last_sync_path': '',
         'mode': _normalize_case_mode(mode, CASE_MODE_FORM),
         'cases': [first_item],
@@ -368,6 +772,9 @@ def _read_case(path):
 
     _normalize_cases_collection(case_data)
     case_data['mode'] = _normalize_case_mode(case_data.get('mode'), CASE_MODE_FORM)
+    case_data['repo_source_path'] = _normalize_repo_relative_path(
+        case_data.get('repo_source_path') or case_data.get('last_sync_path') or ''
+    )
 
     mind = case_data.get('mind') if isinstance(case_data.get('mind'), dict) else {}
     if not isinstance(mind, dict):
@@ -421,6 +828,11 @@ def _write_case(case_data):
 def _sanitize_payload(payload, existing):
     source = payload if isinstance(payload, dict) else {}
     data = dict(existing)
+
+    repo_source_path_raw = source.get('repo_source_path') if source.get('repo_source_path') is not None else data.get('repo_source_path')
+    data['repo_source_path'] = _normalize_repo_relative_path(repo_source_path_raw)
+    if data.get('repo_source_path') and not str(data.get('last_sync_path') or '').strip():
+        data['last_sync_path'] = data.get('repo_source_path')
 
     existing_mode = _normalize_case_mode(data.get('mode'), CASE_MODE_FORM)
     requested_mode = source.get('mode')
@@ -528,6 +940,52 @@ def list_online_cases():
     return jsonify({'success': True, 'items': items})
 
 
+def load_online_case_from_repo():
+    payload = request.get_json(silent=True) or {}
+    raw_path = payload.get('path')
+
+    try:
+        repo_file_path, repo_relative_path, file_ext = _resolve_repo_case_path(raw_path)
+    except ValueError as exc:
+        return jsonify({'success': False, 'message': str(exc)}), 400
+
+    if not os.path.exists(repo_file_path) or not os.path.isfile(repo_file_path):
+        return jsonify({'success': False, 'message': '仓库文件不存在'}), 404
+
+    try:
+        repo_payload = _load_repo_payload_by_file(repo_file_path, repo_relative_path, file_ext)
+    except ValueError as exc:
+        return jsonify({'success': False, 'message': str(exc)}), 400
+
+    preferred_case_id = str(payload.get('case_id') or '').strip()
+    found_case_id = _find_online_case_id_by_repo_path(repo_relative_path)
+    target_case_id = preferred_case_id or found_case_id
+
+    existing_created_at = ''
+    if target_case_id:
+        existing_path = _case_file(target_case_id)
+        if os.path.exists(existing_path):
+            existing_case = _read_case(existing_path)
+            existing_created_at = str(existing_case.get('created_at') or '')
+
+    case_data = _build_online_case_from_repo_payload(
+        repo_payload=repo_payload,
+        relative_path=repo_relative_path,
+        case_id=target_case_id,
+        fallback_created_at=existing_created_at,
+        sync_path=_pick_repo_sync_path(repo_relative_path)
+    )
+
+    _write_case(case_data)
+    return jsonify({
+        'success': True,
+        'message': '已加载仓库案例（{}），可直接编辑并保存'.format(file_ext.upper()),
+        'source_type': file_ext,
+        'path': repo_relative_path,
+        'item': case_data
+    })
+
+
 def create_online_case():
     payload = request.get_json(silent=True) or {}
     name = str(payload.get('name') or '').strip() or '未命名在线案例'
@@ -579,7 +1037,19 @@ def delete_online_case(case_id):
     existing['deleted'] = True
     existing['updated_at'] = _now_text()
     _write_case(existing)
-    return jsonify({'success': True, 'message': '删除成功'})
+
+    removed_project_ids, remove_error = _remove_execution_projects_by_online_case_id(case_id)
+
+    result = {
+        'success': True,
+        'message': '删除成功',
+        'removed_execution_projects': removed_project_ids,
+        'removed_execution_project_count': len(removed_project_ids)
+    }
+    if remove_error:
+        result['execution_cleanup_error'] = remove_error
+
+    return jsonify(result)
 
 
 def _split_text_lines(value):
@@ -793,23 +1263,48 @@ def _ensure_execution_project_from_online_case(xmind_path, xmind_name, case_data
             existing['source'] = 'online_cases'
             existing['online_case_id'] = case_id
             existing['repo_xmind_path'] = xmind_relative_path
+            if not str(existing.get('created_at') or '').strip():
+                existing['created_at'] = now_iso
 
             # ?????????????
             project_id = str(existing.get('id') or '').strip()
+            if not project_id:
+                project_id = xmind_service.generate_project_id()
+                existing['id'] = project_id
+
             if project_id:
-                loaded = xmind_service.load_project(project_id)
-                if loaded is None:
-                    project_data = xmind_service.parse_xmind_content(str(xmind_path), xmind_name)
-                    project_data['id'] = project_id
-                    project_data['name'] = case_name
-                    project_data['filename'] = xmind_name
-                    project_data['original_filename'] = xmind_name
-                    project_data['source'] = 'online_cases'
-                    project_data['online_case_id'] = case_id
-                    project_data['repo_xmind_path'] = xmind_relative_path
-                    project_data['updated_at'] = now_iso
-                    if not xmind_service.save_project(project_id, project_data):
-                        return False, '??????????', ''
+                project_data = xmind_service.parse_xmind_content(str(xmind_path), xmind_name)
+                project_data['id'] = project_id
+                project_data['name'] = case_name
+                project_data['filename'] = xmind_name
+                project_data['original_filename'] = xmind_name
+                project_data['source'] = 'online_cases'
+                project_data['online_case_id'] = case_id
+                project_data['repo_xmind_path'] = xmind_relative_path
+                project_data['updated_at'] = now_iso
+                if not str(project_data.get('created_at') or '').strip():
+                    project_data['created_at'] = now_iso
+                if not xmind_service.save_project(project_id, project_data):
+                    return False, '保存执行项目失败', ''
+
+            # 清理历史重复项目：按在线案例ID或同名在线XMind去重
+            deduped_projects = []
+            for project in projects:
+                if not isinstance(project, dict):
+                    continue
+                if project is existing:
+                    deduped_projects.append(project)
+                    continue
+
+                same_case = bool(case_id) and str(project.get('online_case_id') or '').strip() == case_id
+                same_file = (str(project.get('source') or '') == 'online_cases'
+                             and str(project.get('filename') or project.get('original_filename') or '').strip() == xmind_name)
+                if same_case or same_file:
+                    continue
+
+                deduped_projects.append(project)
+
+            projects = deduped_projects
 
             if not xmind_service.save_projects(projects):
                 return False, '????????????', ''
@@ -828,6 +1323,11 @@ def _ensure_execution_project_from_online_case(xmind_path, xmind_name, case_data
 
         if not xmind_service.save_project(project_id, project_data):
             return False, '????????????', ''
+
+        projects = [project for project in projects if isinstance(project, dict)
+                    and not ((bool(case_id) and str(project.get('online_case_id') or '').strip() == case_id)
+                             or (str(project.get('source') or '') == 'online_cases'
+                                 and str(project.get('filename') or project.get('original_filename') or '').strip() == xmind_name))]
 
         projects.append({
             'id': project_id,
@@ -850,6 +1350,50 @@ def _ensure_execution_project_from_online_case(xmind_path, xmind_name, case_data
         return False, str(exc), ''
 
 
+
+def _remove_execution_projects_by_online_case_id(case_id):
+    """删除在线案例后，同步清理案例执行项目列表中的关联项目。"""
+    target_id = str(case_id or '').strip()
+    if not target_id:
+        return [], ''
+
+    try:
+        from services import xmind as xmind_service
+    except Exception as exc:
+        return [], '加载执行服务失败: {}'.format(exc)
+
+    try:
+        projects = xmind_service.load_projects()
+        if not isinstance(projects, list):
+            projects = []
+
+        kept = []
+        removed_ids = []
+        for project in projects:
+            if not isinstance(project, dict):
+                continue
+            project_case_id = str(project.get('online_case_id') or '').strip()
+            if project_case_id == target_id:
+                project_id = str(project.get('id') or '').strip()
+                if project_id:
+                    removed_ids.append(project_id)
+                    try:
+                        project_file = xmind_service.PROJECTS_DIR / '{}.json'.format(project_id)
+                        if project_file.exists():
+                            project_file.unlink()
+                    except Exception:
+                        pass
+                continue
+            kept.append(project)
+
+        if len(kept) != len(projects):
+            if not xmind_service.save_projects(kept):
+                return removed_ids, '保存执行项目列表失败'
+
+        return removed_ids, ''
+    except Exception as exc:
+        return [], str(exc)
+
 def sync_online_case_to_repo(case_id):
     path = _case_file(case_id)
     if not os.path.exists(path):
@@ -859,17 +1403,53 @@ def sync_online_case_to_repo(case_id):
     if case_data.get('deleted'):
         return jsonify({'success': False, 'message': '案例已删除'}), 400
 
-    date_dir = datetime.now().strftime('%Y-%m-%d')
-    folder = os.path.join(CASE_REPO_ROOT, '在线案例', date_dir)
-    os.makedirs(folder, exist_ok=True)
+    folder = ''
+    target_name = ''
+    target_path = ''
 
-    base_name = _safe_filename(case_data.get('name'))
-    target_name = base_name + '.json'
-    target_path = os.path.join(folder, target_name)
-    if os.path.exists(target_path):
-        target_name = '{}_{}.json'.format(base_name, case_data.get('id'))
+    last_sync_path = str(case_data.get('last_sync_path') or case_data.get('repo_source_path') or '').strip().replace('\\', '/')
+    reused = False
+    if last_sync_path:
+        normalized = last_sync_path.lstrip('/').replace('\\', '/')
+        if normalized.lower().endswith('.json'):
+            candidate = os.path.normpath(os.path.join(CASE_REPO_ROOT, normalized))
+            repo_root = os.path.normpath(CASE_REPO_ROOT)
+            try:
+                is_inside = os.path.commonpath([candidate, repo_root]) == repo_root
+            except Exception:
+                is_inside = False
+            if is_inside:
+                folder = os.path.dirname(candidate)
+                os.makedirs(folder, exist_ok=True)
+                target_path = candidate
+                target_name = os.path.basename(candidate)
+                reused = True
+
+    if not reused:
+        date_dir = datetime.now().strftime('%Y-%m-%d')
+        folder = os.path.join(CASE_REPO_ROOT, '在线案例', date_dir)
+        os.makedirs(folder, exist_ok=True)
+
+        base_name = _safe_filename(case_data.get('name'))
+        target_name = base_name + '.json'
         target_path = os.path.join(folder, target_name)
+        if os.path.exists(target_path):
+            can_overwrite = False
+            try:
+                existing_payload = _read_json_file(target_path, {})
+                existing_meta = existing_payload.get('meta') if isinstance(existing_payload, dict) else {}
+                existing_id = str((existing_meta or {}).get('id') or existing_payload.get('id') or '').strip()
+                can_overwrite = (existing_id == str(case_data.get('id') or '').strip())
+            except Exception:
+                can_overwrite = False
+            if not can_overwrite:
+                target_name = '{}_{}.json'.format(base_name, case_data.get('id'))
+                target_path = os.path.join(folder, target_name)
 
+    relative_dir = os.path.relpath(folder, CASE_REPO_ROOT).replace('\\', '/')
+    if relative_dir in ('.', ''):
+        relative_dir = '在线案例'
+    repo_source_path = _normalize_repo_relative_path(case_data.get('repo_source_path') or case_data.get('last_sync_path') or '')
     payload = {
         'meta': {
             'id': case_data.get('id'),
@@ -877,6 +1457,7 @@ def sync_online_case_to_repo(case_id):
             'created_at': case_data.get('created_at'),
             'updated_at': case_data.get('updated_at'),
             'mode': case_data.get('mode'),
+            'repo_source_path': repo_source_path,
             'source': 'online_cases'
         },
         'mode': case_data.get('mode'),
@@ -915,7 +1496,7 @@ def sync_online_case_to_repo(case_id):
             ])
 
         workbook.save(xlsx_path)
-        xlsx_relative_path = '在线案例/{}/{}'.format(date_dir, xlsx_name).replace('\\', '/')
+        xlsx_relative_path = '{}/{}'.format(relative_dir, xlsx_name).replace('\\', '/')
     except Exception:
         xlsx_relative_path = ''
 
@@ -928,7 +1509,7 @@ def sync_online_case_to_repo(case_id):
         xmind_path = os.path.join(folder, xmind_name)
         ok, errmsg = _export_case_to_xmind(case_data, xmind_path)
         if ok:
-            xmind_relative_path = '\u5728\u7ebf\u6848\u4f8b/{}/{}'.format(date_dir, xmind_name).replace('\\', '/')
+            xmind_relative_path = '{}/{}'.format(relative_dir, xmind_name).replace('\\', '/')
             linked_ok, linked_err, linked_project_id = _ensure_execution_project_from_online_case(
                 xmind_path=xmind_path,
                 xmind_name=xmind_name,
@@ -944,7 +1525,8 @@ def sync_online_case_to_repo(case_id):
     except Exception as exc:
         xmind_export_error = str(exc)
 
-    relative_path = '在线案例/{}/{}'.format(date_dir, target_name).replace('\\', '/')
+    relative_path = '{}/{}'.format(relative_dir, target_name).replace('\\', '/')
+    case_data['repo_source_path'] = _normalize_repo_relative_path(case_data.get('repo_source_path') or relative_path)
     case_data['last_sync_path'] = relative_path
     case_data['updated_at'] = _now_text()
     _write_case(case_data)
@@ -967,4 +1549,9 @@ def sync_online_case_to_repo(case_id):
         result['execution_sync_error'] = execution_sync_error
 
     return jsonify(result)
+
+
+def save_online_case_to_repo(case_id):
+    """仓库保存语义接口：当前复用在线案例同步逻辑。"""
+    return sync_online_case_to_repo(case_id)
 
