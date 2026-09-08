@@ -341,7 +341,9 @@ def update_plan():
 def delete_plan():
     logger.info("删除测试计划-开始处理")
     try:
-        get_reques = request.get_json()
+        get_reques = request.get_json(silent=True)
+        if not isinstance(get_reques, dict):
+            get_reques = request.form.to_dict() if request.form else {}
         if not isinstance(get_reques, dict):
             logger.error("请求数据格式错误，不是字典：%s", get_reques)
             return jsonify({"success": False, "message": "请求数据格式错误"})
@@ -349,6 +351,8 @@ def delete_plan():
         plan_id = get_reques.get('id')
         if not plan_id:
             return jsonify({"success": False, "message": "计划ID不能为空"})
+
+        delete_options = _parse_plan_delete_options(get_reques)
 
         # 读取现有计划
         with open(plan_txt, 'r', encoding='utf-8') as file:
@@ -360,23 +364,229 @@ def delete_plan():
             if not isinstance(order_data, list):
                 order_data = []
 
-        # 过滤掉要删除的计划
-        original_count = len(order_data)
-        order_data = [plan for plan in order_data if plan.get('id') != plan_id]
+        target_plan = None
+        for plan in order_data:
+            if str(plan.get('id')) == str(plan_id):
+                target_plan = plan
+                break
 
-        if len(order_data) == original_count:
+        if target_plan is None:
             return jsonify({"success": False, "message": "未找到对应的测试计划"})
+
+        # 过滤掉要删除的计划
+        order_data = [plan for plan in order_data if str(plan.get('id')) != str(plan_id)]
 
         # 写回文件，直接存储列表
         with open(plan_txt, 'w', encoding='utf-8') as file:
             json.dump(order_data, file, ensure_ascii=False, indent=4)
 
-        response = {"success": True, "data": "ok"}
+        deleted_detail = {
+            'version': False,
+            'requirement': False,
+            'case': False,
+        }
+
+        if delete_options['deleteVersion']:
+            deleted_detail['version'] = _delete_linked_version(target_plan)
+        if delete_options['deleteRequirement']:
+            deleted_detail['requirement'] = _delete_linked_requirement(target_plan)
+        if delete_options['deleteCase']:
+            deleted_detail['case'] = _delete_linked_case(target_plan)
+
+        response = {
+            "success": True,
+            "data": {
+                "status": "ok",
+                "deleted": deleted_detail,
+                "deleteOptions": delete_options,
+            }
+        }
         logger.info("删除测试计划-处理完成！响应内容如下：%s", response)
         return jsonify(response)
     except Exception as e:
         logger.error("删除测试计划-捕获异常！异常原因为：%s", e)
         return jsonify({"success": False, "message": str(e)})
+
+
+def _to_bool(value, default=True):
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in ('1', 'true', 'yes', 'on', 'y'):
+        return True
+    if text in ('0', 'false', 'no', 'off', 'n'):
+        return False
+    return default
+
+
+def _parse_plan_delete_options(payload):
+    payload = payload if isinstance(payload, dict) else {}
+    return {
+        'deleteVersion': _to_bool(payload.get('deleteVersion'), True),
+        'deleteRequirement': _to_bool(payload.get('deleteRequirement'), True),
+        'deleteCase': _to_bool(payload.get('deleteCase'), True),
+    }
+
+
+def _delete_linked_version(plan):
+    if not isinstance(plan, dict):
+        return False
+
+    version_title = str(plan.get('version') or '').strip()
+    if not version_title:
+        return False
+
+    version_list = _read_json_list(versions)
+    if not isinstance(version_list, list) or not version_list:
+        return False
+
+    target_index = -1
+    for index, item in enumerate(version_list):
+        if str((item or {}).get('title') or '').strip() == version_title:
+            target_index = index
+            break
+
+    if target_index < 0:
+        return False
+
+    version_list.pop(target_index)
+    _write_json_list(versions, version_list)
+    return True
+
+
+def _delete_linked_requirement(plan):
+    if not isinstance(plan, dict):
+        return False
+
+    demand_title = str(plan.get('demand') or '').strip()
+    demand_id = plan.get('demandId')
+    if not demand_title and demand_id in (None, ''):
+        return False
+
+    requirement_list = _read_json_list(requirementsfile)
+    if not isinstance(requirement_list, list) or not requirement_list:
+        return False
+
+    target_index = -1
+    for index, item in enumerate(requirement_list):
+        match_by_id = False
+        if demand_id not in (None, ''):
+            try:
+                match_by_id = int((item or {}).get('id')) == int(demand_id)
+            except Exception:
+                match_by_id = False
+        match_by_title = demand_title and str((item or {}).get('title') or '').strip() == demand_title
+        if match_by_id or match_by_title:
+            target_index = index
+            break
+
+    if target_index < 0:
+        return False
+
+    requirement_list.pop(target_index)
+    _write_json_list(requirementsfile, requirement_list)
+    return True
+
+
+def _extract_case_names(plan):
+    if not isinstance(plan, dict):
+        return []
+
+    raw_case = str(plan.get('case') or '').strip()
+    if not raw_case:
+        return []
+
+    parts = re.split(r'[\n\r,，、;；]+', raw_case)
+    names = []
+    seen = set()
+    for part in parts:
+        name = str(part or '').strip()
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        names.append(name)
+
+    if not names and raw_case:
+        return [raw_case]
+    return names
+
+
+def _delete_linked_case(plan):
+    case_names = _extract_case_names(plan)
+    if not case_names:
+        return False
+
+    case_name_set = set(case_names)
+    case_norm_set = set(_normalize_project_key(name) for name in case_names if str(name).strip())
+
+    deleted_any = False
+    base_dir = Path(NAOTU_DIR)
+    if base_dir.exists():
+        for file_path in base_dir.rglob('*'):
+            if not file_path.is_file():
+                continue
+            if file_path.suffix.lower() not in ('.xmind', '.xlsx', '.json'):
+                continue
+
+            stem_text = str(file_path.stem or '').strip()
+            stem_norm = _normalize_project_key(stem_text)
+            if stem_text not in case_name_set and stem_norm not in case_norm_set:
+                continue
+
+            try:
+                file_path.unlink()
+                deleted_any = True
+            except Exception:
+                pass
+
+    data_dir = _resolve_xmind_data_dir()
+    if data_dir:
+        try:
+            from services import xmind as xmind_service
+            projects = xmind_service.load_projects()
+            if not isinstance(projects, list):
+                projects = []
+
+            kept_projects = []
+            removed_ids = []
+
+            for project in projects:
+                should_remove = False
+                for field in ('name', 'filename', 'original_filename', 'repo_case_path'):
+                    field_value = str((project or {}).get(field) or '').strip()
+                    if not field_value:
+                        continue
+                    if field_value in case_name_set:
+                        should_remove = True
+                        break
+                    if _normalize_project_key(field_value) in case_norm_set:
+                        should_remove = True
+                        break
+
+                if should_remove:
+                    project_id = str((project or {}).get('id') or '').strip()
+                    if project_id:
+                        removed_ids.append(project_id)
+                else:
+                    kept_projects.append(project)
+
+            if removed_ids:
+                if xmind_service.save_projects(kept_projects):
+                    projects_dir = data_dir / 'projects'
+                    for project_id in removed_ids:
+                        project_file = projects_dir / '{}.json'.format(project_id)
+                        if project_file.exists():
+                            try:
+                                project_file.unlink()
+                            except Exception:
+                                pass
+                    deleted_any = True
+        except Exception:
+            pass
+
+    return deleted_any
 
 
 def _read_json_list(file_path):

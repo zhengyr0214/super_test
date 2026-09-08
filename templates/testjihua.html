@@ -452,6 +452,87 @@
             font-size: 13px;
         }
 
+        .plan-delete-options {
+            margin: 6px 0 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .plan-delete-options-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .plan-delete-option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .plan-delete-option-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .plan-delete-option-tip {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        #planDeleteConfirmShell {
+            position: fixed;
+            inset: 0;
+            z-index: 3200;
+            background: rgba(17, 24, 39, 0.38);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #planDeleteConfirmShell .sys-confirm-card {
+            width: min(430px, calc(100vw - 32px));
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        #planDeleteConfirmShell .sys-confirm-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            padding: 18px 20px 10px;
+        }
+
+        #planDeleteConfirmShell .sys-confirm-content {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.65;
+            padding: 0 20px 12px;
+        }
+
+        #planDeleteConfirmShell .sys-confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 12px 20px 18px;
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
         @media (max-width: 768px) {
             .main {
                 flex-direction: column;
@@ -549,6 +630,35 @@
         </section>
     </main>
 
+    <div id="planDeleteConfirmShell" class="sys-confirm-shell" style="display:none;">
+        <div class="sys-confirm-card" role="dialog" aria-modal="true" aria-labelledby="planDeleteConfirmTitle">
+            <div id="planDeleteConfirmTitle" class="sys-confirm-title">删除计划</div>
+            <div class="sys-confirm-content">
+                <div>确定要删除这个测试计划吗？此操作不可恢复。</div>
+                <div class="plan-delete-options">
+                    <div class="plan-delete-options-label">同步删除关联对象（默认全选）：</div>
+                    <label class="plan-delete-option-item">
+                        <input type="checkbox" id="deleteLinkedVersion" checked>
+                        <span>删除关联版本</span>
+                    </label>
+                    <label class="plan-delete-option-item">
+                        <input type="checkbox" id="deleteLinkedRequirement" checked>
+                        <span>删除关联需求</span>
+                    </label>
+                    <label class="plan-delete-option-item">
+                        <input type="checkbox" id="deleteLinkedCase" checked>
+                        <span>删除关联用例</span>
+                    </label>
+                </div>
+                <div class="plan-delete-option-tip">你可以取消勾选任意项，仅删除测试计划本身。</div>
+            </div>
+            <div class="sys-confirm-actions">
+                <button type="button" class="sys-btn" id="planDeleteCancelBtn">取消</button>
+                <button type="button" class="sys-btn sys-btn-primary" id="planDeleteOkBtn">确定删除</button>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript 代码 -->
     <script>
 function uiToast(message, type = 'info') {
@@ -615,6 +725,72 @@ function uiToast(message, type = 'info') {
                 window.SysUI.toast('确认弹窗组件未就绪，请刷新后重试', 'warning');
             }
             return Promise.resolve(false);
+        }
+
+        function uiConfirmDeletePlanWithOptions() {
+            const shell = document.getElementById('planDeleteConfirmShell');
+            const okBtn = document.getElementById('planDeleteOkBtn');
+            const cancelBtn = document.getElementById('planDeleteCancelBtn');
+            const deleteVersionEl = document.getElementById('deleteLinkedVersion');
+            const deleteRequirementEl = document.getElementById('deleteLinkedRequirement');
+            const deleteCaseEl = document.getElementById('deleteLinkedCase');
+
+            if (!shell || !okBtn || !cancelBtn || !deleteVersionEl || !deleteRequirementEl || !deleteCaseEl) {
+                return Promise.resolve({ confirmed: false, options: null });
+            }
+
+            deleteVersionEl.checked = true;
+            deleteRequirementEl.checked = true;
+            deleteCaseEl.checked = true;
+
+            shell.style.display = 'flex';
+            shell.classList.add('open');
+
+            return new Promise(resolve => {
+                let done = false;
+
+                function close(confirmed) {
+                    if (done) return;
+                    done = true;
+
+                    shell.classList.remove('open');
+                    shell.style.display = 'none';
+                    shell.onclick = null;
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    document.removeEventListener('keydown', onKeydown);
+
+                    if (!confirmed) {
+                        resolve({ confirmed: false, options: null });
+                        return;
+                    }
+
+                    resolve({
+                        confirmed: true,
+                        options: {
+                            deleteVersion: !!deleteVersionEl.checked,
+                            deleteRequirement: !!deleteRequirementEl.checked,
+                            deleteCase: !!deleteCaseEl.checked,
+                        }
+                    });
+                }
+
+                function onKeydown(event) {
+                    if (event && event.key === 'Escape') {
+                        close(false);
+                    }
+                }
+
+                okBtn.onclick = () => close(true);
+                cancelBtn.onclick = () => close(false);
+                shell.onclick = (event) => {
+                    if (event.target === shell) {
+                        close(false);
+                    }
+                };
+
+                document.addEventListener('keydown', onKeydown);
+            });
         }
 
         /* ===== 生成唯一随机数ID ===== */
@@ -1227,7 +1403,8 @@ function uiToast(message, type = 'info') {
                 return;
             }
 
-            if (!await uiConfirm('确定要删除这个测试计划吗？此操作不可恢复。', '删除计划')) {
+            const confirmResult = await uiConfirmDeletePlanWithOptions();
+            if (!confirmResult.confirmed) {
                 return;
             }
 
@@ -1235,11 +1412,25 @@ function uiToast(message, type = 'info') {
                 const res = await fetch('/api/delete_plan', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: planData.id })
+                    body: JSON.stringify({
+                        id: planData.id,
+                        deleteVersion: !!(confirmResult.options && confirmResult.options.deleteVersion),
+                        deleteRequirement: !!(confirmResult.options && confirmResult.options.deleteRequirement),
+                        deleteCase: !!(confirmResult.options && confirmResult.options.deleteCase),
+                    })
                 });
                 const data = await res.json();
                 if (data.success) {
-                    uiToast('测试计划删除成功！');
+                    const detail = (data.data && data.data.deleted) || {};
+                    const deletedTips = [];
+                    if (detail.version) deletedTips.push('版本');
+                    if (detail.requirement) deletedTips.push('需求');
+                    if (detail.case) deletedTips.push('用例');
+
+                    const message = deletedTips.length > 0
+                        ? `测试计划删除成功，已同步删除：${deletedTips.join('、')}`
+                        : '测试计划删除成功！';
+                    uiToast(message, 'success');
                     resetForm();
                     loadPlanList();
                     // 切换到新建表单模式

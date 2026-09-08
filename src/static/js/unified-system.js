@@ -2293,7 +2293,8 @@ function refineOnlineCasesPage() {
                 plan: agentParseField('plan'),
                 cases: agentParseField('cases'),
                 script: '',
-                module: (agentData.understanding || {}).module || 'agent'
+                module: (agentData.understanding || {}).module || 'agent',
+                imported_file_meta: agentImportedFileMeta || null
             };
         }
 
@@ -2628,6 +2629,9 @@ function refineOnlineCasesPage() {
                 agentAddLog('写入完成: 版本=' + (detail.version || '跳过') + ' 需求=' + (detail.requirement || '跳过') + ' 计划=' + (detail.plan || '跳过') + ' 案例=' + (detail.cases || '0条'));
                 if (detail.cases_file) {
                     agentAddLog('案例仓库路径: ' + detail.cases_file);
+                }
+                if (detail.requirement_attachment) {
+                    agentAddLog('需求附件已挂载: ' + detail.requirement_attachment);
                 }
                 if (errs.length) {
                     errs.forEach(function(err){ agentAddLog('错误: ' + err); });

@@ -2,6 +2,7 @@
 """测试Agent服务：输入需求 → 检索知识库 → 生成版本/需求/计划/案例/回归脚本"""
 import json
 import os
+import shutil
 from config.config import Config
 import re
 import uuid
@@ -33,6 +34,10 @@ _DEFAULT_NAOTU_DIR = os.path.join(BASE_DIR, 'naotu-file')
 # 与案例仓库(anli.py)保持一致：优先环境变量，避免写入/读取目录不一致
 NAOTU_DIR = os.environ.get('SUPER_TEST_NAOTU_DIR', _DEFAULT_NAOTU_DIR)
 TEST_CASE_DIR = os.path.join(FILE_DIR, 'test_case')
+AGENT_IMPORT_DIR = os.path.join(FILE_DIR, 'uploads', 'agent_requirement')
+REQUIREMENT_ATTACHMENTS_DIR = os.path.join(FILE_DIR, 'requirements')
+os.makedirs(AGENT_IMPORT_DIR, exist_ok=True)
+os.makedirs(REQUIREMENT_ATTACHMENTS_DIR, exist_ok=True)
 
 
 # ========== AI 调用 ==========
@@ -200,6 +205,90 @@ def _extract_docx_requirement_text(raw):
     return text.strip()
 
 
+
+
+def _safe_attachment_name(filename):
+    raw = str(filename or '').strip()
+    if not raw:
+        return 'agent_requirement.txt'
+    raw = os.path.basename(raw)
+    raw = re.sub(r'[\/:*?"<>|]+', '_', raw)
+    raw = re.sub(r'\s+', '_', raw)
+    return raw[:120] or 'agent_requirement.txt'
+
+
+def _format_file_size(file_path):
+    try:
+        size = float(os.path.getsize(file_path))
+    except Exception:
+        return '未知'
+    for unit in ['B', 'KB', 'MB', 'GB']:
+        if size < 1024.0:
+            return '{:.1f} {}'.format(size, unit)
+        size /= 1024.0
+    return '{:.1f} TB'.format(size)
+
+
+def _save_agent_import_file(filename, raw):
+    original_name = str(filename or '').strip() or 'agent_requirement.txt'
+    safe_name = _safe_attachment_name(original_name)
+    ext = os.path.splitext(safe_name)[1].lower() or '.txt'
+    stamp = datetime.now().strftime('%Y%m%d%H%M%S')
+    temp_filename = 'agent_import_{}_{}{}'.format(stamp, uuid.uuid4().hex[:8], ext)
+    temp_path = os.path.join(AGENT_IMPORT_DIR, temp_filename)
+    with open(temp_path, 'wb') as fp:
+        fp.write(raw)
+
+    return {
+        'type': 'agent_import',
+        'temp_filename': temp_filename,
+        'original_name': original_name,
+        'ext': ext,
+        'size': _format_file_size(temp_path)
+    }
+
+
+def _materialize_requirement_attachment(imported_meta):
+    meta = imported_meta if isinstance(imported_meta, dict) else {}
+    attachment = meta.get('imported_attachment') if isinstance(meta.get('imported_attachment'), dict) else meta
+    if not isinstance(attachment, dict):
+        return None
+
+    temp_filename = str(attachment.get('temp_filename') or '').strip()
+    if not temp_filename:
+        return None
+
+    src_path = os.path.normpath(os.path.join(AGENT_IMPORT_DIR, temp_filename))
+    base_dir = os.path.normpath(AGENT_IMPORT_DIR)
+    try:
+        if os.path.commonpath([src_path, base_dir]) != base_dir:
+            logger.warning('Agent附件挂载跳过：临时文件路径非法(%s)', temp_filename)
+            return None
+    except Exception:
+        logger.warning('Agent附件挂载跳过：临时文件路径校验失败(%s)', temp_filename)
+        return None
+
+    if not os.path.exists(src_path) or not os.path.isfile(src_path):
+        logger.warning('Agent附件挂载跳过：临时文件不存在(%s)', temp_filename)
+        return None
+
+    original_name = str(attachment.get('original_name') or temp_filename).strip() or temp_filename
+    safe_name = _safe_attachment_name(original_name)
+    unique_name = 'req_agent_{}_{}_{}'.format(datetime.now().strftime('%Y%m%d%H%M%S'), uuid.uuid4().hex[:6], safe_name)
+    dest_path = os.path.join(REQUIREMENT_ATTACHMENTS_DIR, unique_name)
+
+    try:
+        shutil.copy2(src_path, dest_path)
+    except Exception as exc:
+        logger.warning('Agent附件挂载失败：复制文件异常(%s)', exc)
+        return None
+
+    return {
+        'id': 1,
+        'name': original_name,
+        'size': _format_file_size(dest_path),
+        'filename': unique_name
+    }
 def _parse_requirement_upload(filename, raw):
     if not raw:
         raise ValueError('上传文件为空')
@@ -283,6 +372,11 @@ def test_agent_parse_requirement():
         resolved_type = normalize_doc_type(selected_type, requirement_text)
         meta = dict(meta or {})
         meta['doc_type'] = resolved_type
+        try:
+            meta['imported_attachment'] = _save_agent_import_file(filename, raw)
+        except Exception as save_exc:
+            logger.warning('保存Agent导入原文件失败: %s', save_exc)
+            meta['attachment_error'] = str(save_exc)
 
         return jsonify({'success': True, 'requirement': requirement_text, 'meta': meta, 'doc_type': resolved_type})
     except ValueError as exc:
@@ -694,7 +788,7 @@ def stage_generate_cases_fallback(understanding, wiki_snippets, plan_total=20, d
 
 def cases_to_markdown(cases):
     """将案例列表转为 markdown 表格，供 parse_table_to_excel 使用"""
-    lines = ['| 序号 | 案例标题 | 执行步骤 | 预期结果 |', '| --- | --- | --- | --- |']
+    lines = ['| 序号 | 案例标题 | 操作步骤 | 预期结果 |', '| --- | --- | --- | --- |']
     for i, c in enumerate(cases, 1):
         if isinstance(c, dict):
             lines.append("| {} | {} | {} | {} |".format(
@@ -920,16 +1014,37 @@ def stage_generate_script(understanding, cases):
 
 
 def _split_case_text_for_execution(text):
-    raw = str(text or '').replace('\\r\\n', '\\n')
-    parts = re.split(r'[\\n;；]+', raw)
+    raw = str(text or '').replace('\r\n', '\n').replace('\r', '\n').strip()
+    if not raw:
+        return ['无']
+
+    marker_re = re.compile(r'^\s*(?:\d+[\.、\)]|[（(]?\d+[）)]|第?\d+步[:：]?|第?[一二三四五六七八九十]+步[:：]?|[-*•])\s*')
     cleaned = []
-    for part in parts:
-        line = re.sub(r'^\s*\d+[\.、\)]\s*', '', str(part or '').strip())
-        if line:
-            cleaned.append(line)
+
+    # 优先按分号分步；没有分号时，按“行首步骤标记”切分，避免换行导致误切。
+    if ';' in raw or '；' in raw:
+        parts = re.split(r'[;；]+', raw)
+        for part in parts:
+            line = marker_re.sub('', str(part or '').strip())
+            if line:
+                cleaned.append(line)
+    else:
+        lines = [str(x).strip() for x in raw.split('\n') if str(x).strip()]
+        current = ''
+        for line in lines:
+            if marker_re.match(line):
+                if current:
+                    cleaned.append(current.strip())
+                current = marker_re.sub('', line).strip()
+            else:
+                if current:
+                    current = (current + ' ' + line).strip()
+                else:
+                    current = line
+        if current:
+            cleaned.append(current.strip())
+
     return cleaned or ['无']
-
-
 def _build_execution_project_from_cases(project_name, cases, repo_case_path=''):
     """将测试Agent生成的案例同步为案例执行项目。"""
     try:
@@ -962,6 +1077,7 @@ def _build_execution_project_from_cases(project_name, cases, repo_case_path=''):
             if not isinstance(case, dict):
                 continue
             title = str(case.get('title') or '').strip() or '测试案例{}'.format(idx)
+            preconditions = _split_case_text_for_execution(case.get('precondition'))
             steps = _split_case_text_for_execution(case.get('steps'))
             expected_results = _split_case_text_for_execution(case.get('expected'))
 
@@ -971,7 +1087,7 @@ def _build_execution_project_from_cases(project_name, cases, repo_case_path=''):
                 'title': title,
                 'full_path': '{} > 测试场景 > {}'.format(name, title),
                 'description': '',
-                'preconditions': ['无'],
+                'preconditions': preconditions,
                 'steps': steps,
                 'expected_results': expected_results,
                 'priority': '中',
@@ -1120,16 +1236,21 @@ def stage_write(result, source='agent'):
             pri_map = {'高': 0, '中': 1, '低': 2, 'high': 0, 'medium': 1, 'low': 2}
             pri = requirement.get('priority', '中')
             pri_num = pri_map.get(str(pri).lower() if isinstance(pri, str) else pri, 1)
+            requirement_attachment = _materialize_requirement_attachment(result.get('imported_file_meta'))
+            attachments = [requirement_attachment] if requirement_attachment else []
+
             data.append({
                 'id': max_id + 1,
                 'title': requirement.get('name') or requirement.get('title') or '',
                 'content': requirement.get('desc') or requirement.get('content') or '',
                 'priority': pri_num,
                 'status': 0,
-                'attachments': [],
+                'attachments': attachments,
                 'source': source,
                 'created': today
             })
+            if requirement_attachment:
+                written['requirement_attachment'] = requirement_attachment.get('name')
             with open(REQUIREMENTS_FILE, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             written['requirement'] = True
@@ -1216,7 +1337,7 @@ def stage_write(result, source='agent'):
                     wb = Workbook()
                     ws = wb.active
                     ws.title = '测试案例'
-                    ws.append(['序号', '用例标题', '测试步骤', '预期结果', '用例类型'])
+                    ws.append(['序号', '用例标题', '操作步骤', '预期结果', '用例类型'])
                     for i, c in enumerate(cases, 1):
                         if isinstance(c, dict):
                             ws.append([i, c.get('title', ''), c.get('steps', ''), c.get('expected', ''), c.get('type', '功能')])
@@ -2391,7 +2512,8 @@ def test_agent_write():
         'plan': data.get('plan'),
         'cases': data.get('cases', []),
         'script': '',
-        'module': data.get('module', 'agent')
+        'module': data.get('module', 'agent'),
+        'imported_file_meta': data.get('imported_file_meta')
     }
     written = stage_write(result, source='agent')
     detail = {}
@@ -2400,6 +2522,8 @@ def test_agent_write():
     for key in ['version', 'requirement', 'plan']:
         if result.get(key):
             detail[key] = 'OK' if written.get(key) else 'FAIL'
+    if written.get('requirement_attachment'):
+        detail['requirement_attachment'] = written.get('requirement_attachment')
 
     if result.get('cases'):
         detail['cases'] = '{}条'.format(written.get('cases', 0))
@@ -2420,6 +2544,8 @@ def test_agent_write():
         ok = False
 
     return jsonify({'success': ok, 'written': written, 'detail': detail, 'errors': errors})
+
+
 
 
 

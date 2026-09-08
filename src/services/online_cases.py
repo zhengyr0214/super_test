@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 from flask import request, jsonify
 import os
 import json
@@ -226,8 +226,8 @@ def _repo_payload_from_xlsx(repo_file_path, repo_relative_path):
         '优先级': 'priority', 'priority': 'priority',
         '标签': 'tags', 'tag': 'tags', 'tags': 'tags',
         '前置条件': 'precondition', '前置': 'precondition', 'precondition': 'precondition',
-        '操作步骤': 'steps', '步骤': 'steps', 'step': 'steps', 'steps': 'steps',
-        '预期结果': 'expected', '预期': 'expected', 'expected': 'expected'
+        '操作步骤': 'steps', '测试步骤': 'steps', '步骤': 'steps', 'step': 'steps', 'steps': 'steps', 'operationsteps': 'steps',
+        '预期结果': 'expected', '测试预期': 'expected', '预期': 'expected', 'expected': 'expected', 'expectedresult': 'expected'
     }
 
     cases = []
@@ -276,6 +276,8 @@ def _repo_payload_from_xlsx(repo_file_path, repo_relative_path):
                 precondition = col_value('precondition')
                 steps = col_value('steps')
                 expected = col_value('expected')
+                if not precondition and (title or steps or expected):
+                    precondition = '无'
 
                 if not any([title, precondition, steps, expected, tags]):
                     continue
@@ -469,32 +471,66 @@ def _normalize_steps(raw_steps):
     if isinstance(raw_steps, str):
         return raw_steps.strip()
 
+    if isinstance(raw_steps, dict):
+        action = str(raw_steps.get('action') or '').strip()
+        expected = str(raw_steps.get('expected') or '').strip()
+        if action and expected:
+            return '{} => {}'.format(action, expected)
+        return action or expected
+
     if isinstance(raw_steps, list):
         lines = []
         for item in raw_steps:
-            if not isinstance(item, dict):
+            if isinstance(item, dict):
+                action = str(item.get('action') or '').strip()
+                expected = str(item.get('expected') or '').strip()
+                if action and expected:
+                    lines.append('{} => {}'.format(action, expected))
+                elif action:
+                    lines.append(action)
+                elif expected:
+                    lines.append(expected)
                 continue
-            action = str(item.get('action') or '').strip()
-            expected = str(item.get('expected') or '').strip()
-            if action and expected:
-                lines.append('{} => {}'.format(action, expected))
-            elif action:
-                lines.append(action)
-            elif expected:
-                lines.append(expected)
+
+            plain = str(item or '').strip()
+            if plain:
+                lines.append(plain)
+
         return '\n'.join(lines).strip()
 
     return ''
-
 
 def _normalize_case_item(raw, index=1, fallback=None):
     source = raw if isinstance(raw, dict) else {}
     old = fallback if isinstance(fallback, dict) else {}
     now = _now_text()
 
-    steps_text = _normalize_steps(source.get('steps'))
+    pre_raw = source.get('precondition')
+    if pre_raw is None:
+        pre_raw = source.get('preconditions')
+    if pre_raw is None:
+        pre_raw = source.get('precondition_text')
+
+    expected_raw = source.get('expected')
+    if expected_raw is None:
+        expected_raw = source.get('expected_result')
+    if expected_raw is None:
+        expected_raw = source.get('expected_results')
+
+    steps_raw = source.get('steps')
+    if steps_raw is None:
+        steps_raw = source.get('step')
+    if steps_raw is None:
+        steps_raw = source.get('operation_steps')
+    if steps_raw is None:
+        steps_raw = source.get('operationSteps')
+
+    steps_text = _normalize_steps(steps_raw)
     if not steps_text and source.get('steps_text') is not None:
         steps_text = str(source.get('steps_text') or '').strip()
+
+    precondition_text = _normalize_steps(pre_raw)
+    expected_text = _normalize_steps(expected_raw)
 
     return {
         'id': str(source.get('id') or old.get('id') or 'fc_{}'.format(uuid.uuid4().hex[:8])),
@@ -502,9 +538,9 @@ def _normalize_case_item(raw, index=1, fallback=None):
         'module': str(source.get('module') if 'module' in source else old.get('module', '')).strip(),
         'priority': str(source.get('priority') if 'priority' in source else old.get('priority', 'P2')).strip() or 'P2',
         'tags': str(source.get('tags') if 'tags' in source else old.get('tags', '')).strip(),
-        'precondition': str(source.get('precondition') if 'precondition' in source else old.get('precondition', '')).strip(),
-        'expected': str(source.get('expected') if 'expected' in source else old.get('expected', '')).strip(),
-        'steps': steps_text if steps_text or 'steps' in source or 'steps_text' in source else str(old.get('steps') or '').strip(),
+        'precondition': precondition_text if precondition_text or pre_raw is not None else str(old.get('precondition') or '').strip(),
+        'expected': expected_text if expected_text or expected_raw is not None else str(old.get('expected') or '').strip(),
+        'steps': steps_text if steps_text or steps_raw is not None or 'steps_text' in source else str(old.get('steps') or '').strip(),
         'created_at': str(source.get('created_at') or old.get('created_at') or now),
         'updated_at': str(source.get('updated_at') or now)
     }
@@ -1554,4 +1590,5 @@ def sync_online_case_to_repo(case_id):
 def save_online_case_to_repo(case_id):
     """仓库保存语义接口：当前复用在线案例同步逻辑。"""
     return sync_online_case_to_repo(case_id)
+
 
